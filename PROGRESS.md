@@ -1,20 +1,16 @@
 # PROGRESS — Note de passation entre sessions
 
-Mise à jour par Claude Code à la fin de chaque session (15 lignes au plus).
-
-## Dernière session
-
-Aucune : le projet n'a pas encore démarré.
+## Dernière session : 01 — Mise en place du dépôt (2026-12-07)
 
 ## Fait
-
-- Codebook v0 rédigé (`codebook/codebook_v0.md`, `codebook/codebook_v0.docx`).
-- Plan de travail en sessions (`sessions/README.md`).
+- Dépôt privé `marcgarnier/bilan-macron-liberalisme`, commit initial sur `main`, CI verte.
+- Structure, `config.yaml`, env. `uv` figé, pytest + ruff, README, DECISIONS (D-001), CITATION.cff.
+- Licences : MIT (code), CC BY 4.0 (codebook, données dérivées, textes).
+- Jalons Phase 1 à 4 ; issues #1 à #7 (sessions 02 à 08) dans « Phase 1 ».
 
 ## En suspens
-
-- Lancer `gh auth login` dans le terminal.
+- Vérifier sur Légifrance les dates des gouvernements et régimes de `config.yaml`
+  (saisies de mémoire ; fin de Lecornu II inconnue).
 
 ## Prochaine session
-
-Session 01 — Mise en place du dépôt.
+Session 02 — Collecteur Assemblée nationale (issue #1, branche `session-02/collecte-an`).
