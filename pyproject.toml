@@ -5,13 +5,17 @@ description = "Bilan libéral des présidences Macron : codage assisté par LLM 
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
     "python-dotenv",
     "pyyaml",
+    "requests>=2.34.2",
 ]
 
 [dependency-groups]
 dev = [
     "pytest",
+    "responses>=0.26.3",
     "ruff",
 ]
 

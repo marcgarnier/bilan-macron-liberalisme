@@ -19,6 +19,90 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-07 — Avis du gouvernement sur les amendements : absent des données structurées (D-004)
+
+- **Session** : 02
+- **Contexte** : tâche 5 de la session 02 ; la couche 2 du codebook (section 4) croise les
+  amendements discutés en séance avec l'avis du gouvernement.
+- **Constat** : les 156 618 amendements de la XVIIe (archive du 2026-12-07) ont été
+  balayés : 178 champs distincts, aucun ne porte l'avis de la commission ou du
+  gouvernement. Les seuls champs liés au gouvernement sont l'auteur (`typeAuteur =
+  Gouvernement`, 1 574 amendements, `gouvernementRef`) et
+  `accordGouvernementDepotHorsDelai`. Les extraits XVe et XVIe ont la même structure.
+- **Où se trouve l'avis** : dans les comptes rendus de séance (`syceronbrut`, XML), en
+  texte libre. Chaque paragraphe y porte des attributs `adt` (numéro d'amendement),
+  `art`, `bibard` (numéro du texte), `id_acteur` de l'orateur et `code_grammaire` ; la
+  réponse du ministre (« Défavorable », « Sagesse », « Avis favorable »…) suit la
+  question du président. L'avis est donc récupérable par analyse des comptes rendus
+  (règles textuelles, éventuellement contrôlées par LLM), mais pas comme une variable
+  prête à l'emploi.
+- **Décision** : rien d'implémenté dans cette session (consigne). Les comptes rendus sont
+  téléchargés pour permettre ce travail plus tard. À arbitrer par le chercheur : méthode
+  d'extraction de l'avis et session qui s'en charge.
+- **Conséquences** : la table `amendements` n'a pas de colonne d'avis.
+
+## 2026-12-07 — Collecteur AN : choix techniques et limites des données (D-003)
+
+- **Session** : 02
+- **Décision** :
+  1. **Idempotence** : un fichier n'est retéléchargé que si le serveur annonce une date
+     `Last-Modified` plus récente que celle du manifeste (`data/raw/an/manifeste.json`),
+     ou si le fichier local n'a plus la taille enregistrée. Raison : le domaine répartit
+     les requêtes entre deux serveurs non synchronisés (ETag différents, l'un en retard de
+     2 h, observé le 2026-12-07) ; comparer les ETag ferait retélécharger sans cesse, et
+     parfois remplacer un fichier par une version plus ancienne. Écriture via `.part`,
+     contrôle de taille et d'intégrité ZIP, 4 essais avec attente croissante (503 et
+     coupures observés).
+  2. **Doublons entre législatures** : le fichier « dossiers » d'une législature contient
+     aussi des dossiers et documents d'autres législatures. On garde, pour chaque `uid`,
+     la version du fichier le plus récent (colonne `fichier_legislature`).
+  3. **Amendements mal rattachés** : l'AN range certains amendements dans
+     `json/incorrect_data/` ; ils sont conservés avec `rattachement_incorrect = true` et
+     `dossier_ref` vide (1,2 % de l'échantillon de mars 2026).
+  4. **Aucun filtrage** par période ou par type à ce stade : tout est gardé, le
+     périmètre (codebook, section 4) s'applique à la normalisation (session 04).
+  5. **Échantillon de développement** : mars 2026, XVIIe (4 108 amendements, 129
+     scrutins, 116 dossiers, 576 documents, 13 comptes rendus).
+- **Limites constatées** :
+  - Les documents (`textes`) sont des **métadonnées** : l'archive ne contient pas le
+    texte des articles des projets ou propositions de loi. Le texte par article viendra
+    d'une autre source (Légifrance, session 03, ou pages HTML de l'AN).
+  - Dans l'échantillon, 85 % des amendements n'ont ni sort ni date de sort huit mois
+    après leur dépôt (états « À discuter » ou « En traitement », surtout en séance) : à
+    vérifier sur l'ensemble avant toute analyse fondée sur le sort.
+  - Entre le 14 mai et le 27 juin 2017, l'AN de la XIVe législature ne siège plus et
+    celle de la XVe n'est pas encore installée : aucune donnée AN pertinente n'est
+    attendue ; la XIVe n'est pas collectée.
+- **Conséquences** : `src/collect/an.py`, `src/collect/an_parse.py`, `config.yaml`
+  (section `collecte.an`).
+
+## 2026-12-07 — Sources de l'Assemblée nationale et licence (D-002)
+
+- **Session** : 02
+- **Contexte** : collecter dossiers législatifs, textes, amendements et scrutins des XVe,
+  XVIe et XVIIe législatures.
+- **Sources retenues** (portail `data.assemblee-nationale.fr`, archives ZIP de fichiers
+  JSON, un fichier par objet ; chemins dans `config.yaml`) :
+
+  | Jeu | Contenu | Taille (XV / XVI / XVII) |
+  | --- | --- | --- |
+  | Dossiers législatifs | dossiers (actes, promulgation, NOR) et documents (métadonnées des textes) | 15 / 9 / 12 Mo |
+  | Amendements | auteur, cosignataires, article visé, dispositif, exposé, état et sort | 649 / 363 / 383 Mo |
+  | Scrutins | scrutins publics, décompte global et par groupe, votes nominatifs | 9 / 10 / 32 Mo |
+  | Comptes rendus de séance (Syceron, XML) | débats en séance, paragraphes rattachés aux amendements | 149 / 58 / 65 Mo |
+  | Acteurs et organes (historique, AMO30) | identifiants des députés, groupes, gouvernements | 14 Mo (une seule archive) |
+
+  Total : environ 1,8 Go compressé. Les archives des XVe et XVIe sont figées (juin 2022,
+  juin 2024) ; celles de la XVIIe sont mises à jour chaque jour.
+- **Licence** : Licence Ouverte / Open Licence (Etalab), indiquée sur le portail ;
+  réutilisation libre avec mention de la source (« Assemblée nationale ») et de la date
+  de mise à jour. Version exacte à reporter dans la documentation des données.
+- **Décision** : collecter ces cinq jeux ; seuls les quatre premiers sont parsés pour
+  l'instant (dossiers, textes, amendements, scrutins) ; comptes rendus et acteurs sont
+  conservés bruts pour les sessions suivantes.
+- **Conséquences** : extraits fixes de ces fichiers versionnés dans `tests/fixtures/an/`
+  (licence compatible avec la redistribution).
+
 ## 2026-12-07 — Mise en place du dépôt (D-001)
 
 - **Session** : 01

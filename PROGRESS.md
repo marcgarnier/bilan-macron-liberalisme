@@ -1,16 +1,18 @@
 # PROGRESS — Note de passation entre sessions
 
-## Dernière session : 01 — Mise en place du dépôt (2026-12-07)
+## Dernière session : 02 — Collecteur Assemblée nationale (2026-12-07)
 
 ## Fait
-- Dépôt privé `marcgarnier/bilan-macron-liberalisme`, commit initial sur `main`, CI verte.
-- Structure, `config.yaml`, env. `uv` figé, pytest + ruff, README, DECISIONS (D-001), CITATION.cff.
-- Licences : MIT (code), CC BY 4.0 (codebook, données dérivées, textes).
-- Jalons Phase 1 à 4 ; issues #1 à #7 (sessions 02 à 08) dans « Phase 1 ».
+- `src/collect/an.py` : téléchargement idempotent (manifeste, journal `logs/collecte_an.log`, reprises).
+- `src/collect/an_parse.py` : échantillon d'un mois + 6 tables Parquet (dossiers, actes, textes, amendements, scrutins, scrutins_groupes).
+- Échantillon mars 2026 (XVIIe) dans `data/sample/an/17/` ; 23 tests sur `tests/fixtures/an/`.
+- DECISIONS D-002 (sources, licence), D-003 (choix techniques, limites), D-004 (avis du gouvernement absent des données structurées, présent en texte libre dans les comptes rendus).
 
 ## En suspens
-- Vérifier sur Légifrance les dates des gouvernements et régimes de `config.yaml`
-  (saisies de mémoire ; fin de Lecornu II inconnue).
+- Lancer le téléchargement complet puis le parsing (commandes dans la PR, ~1,8 Go).
+- Méthode d'extraction de l'avis du gouvernement depuis les comptes rendus : à arbitrer.
+- Sort manquant pour 85 % des amendements de l'échantillon : à vérifier sur l'ensemble.
+- Dates des gouvernements dans `config.yaml` toujours à vérifier sur Légifrance.
 
 ## Prochaine session
-Session 02 — Collecteur Assemblée nationale (issue #1, branche `session-02/collecte-an`).
+Session 03 — Collecteurs Sénat et Journal officiel (issue #2, branche `session-03/collecte-senat-jorf`).

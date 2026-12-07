@@ -63,3 +63,34 @@ regimes_majoritaires:
     regime: sans_majorite
     debut: 2024-07-18
     fin: null
+
+# Collecte des données ouvertes de l'Assemblée nationale (session 02, voir DECISIONS D-002).
+# Chemins relatifs à `base_url` ; un fichier ZIP par jeu et par législature.
+collecte:
+  an:
+    base_url: https://data.assemblee-nationale.fr/static/openData/repository
+    dossier_brut: data/raw/an
+    dossier_echantillon: data/sample/an
+    dossier_interim: data/interim/an
+    journal: logs/collecte_an.log
+    delai_entre_requetes_s: 1
+    essais: 4 # reprises en cas d'erreur (503 transitoires observés)
+    legislatures:
+      15:
+        dossiers: 15/loi/dossiers_legislatifs/Dossiers_Legislatifs_XV.json.zip
+        amendements: 15/loi/amendements_legis/Amendements_XV.json.zip
+        scrutins: 15/loi/scrutins/Scrutins_XV.json.zip
+        comptes_rendus: 15/vp/syceronbrut/syseron.xml.zip
+      16:
+        dossiers: 16/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip
+        amendements: 16/loi/amendements_div_legis/Amendements.json.zip
+        scrutins: 16/loi/scrutins/Scrutins.json.zip
+        comptes_rendus: 16/vp/syceronbrut/syseron.xml.zip
+      17:
+        dossiers: 17/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip
+        amendements: 17/loi/amendements_div_legis/Amendements.json.zip
+        scrutins: 17/loi/scrutins/Scrutins.json.zip
+        comptes_rendus: 17/vp/syceronbrut/syseron.xml.zip
+        # Référentiel historique des acteurs et organes (toutes législatures) :
+        # sert à résoudre les identifiants d'auteurs (PA…) et d'organes (PO…).
+        acteurs: 17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip

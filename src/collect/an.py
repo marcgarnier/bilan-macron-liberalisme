@@ -1,0 +1,282 @@
+"""Collecte des données ouvertes de l'Assemblée nationale (XVe, XVIe, XVIIe législatures).
+
+Téléchargement idempotent des archives ZIP publiées sur data.assemblee-nationale.fr :
+un fichier déjà présent n'est retéléchargé que si le serveur annonce une version
+différente (ETag, date de modification ou taille). Chaque téléchargement est consigné
+dans `logs/collecte_an.log` et dans un manifeste JSON à côté des fichiers bruts.
+
+Usage :
+    uv run python -m src.collect.an telecharger --legislatures 15 16 17
+    uv run python -m src.collect.an echantillon --mois 2025-03 --legislature 17
+    uv run python -m src.collect.an parser --source echantillon
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import logging
+import shutil
+import sys
+import time
+import zipfile
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+import requests
+import yaml
+
+RACINE = Path(__file__).resolve().parents[2]
+JEUX = ("dossiers", "amendements", "scrutins", "comptes_rendus", "acteurs")
+USER_AGENT = "bilan-macron-liberalisme/0.1 (recherche universitaire)"
+TAILLE_BLOC = 1 << 20
+
+log = logging.getLogger("collecte_an")
+
+
+def charger_config(chemin: Path | None = None) -> dict:
+    chemin = chemin or RACINE / "config.yaml"
+    return yaml.safe_load(chemin.read_text(encoding="utf-8"))["collecte"]["an"]
+
+
+def configurer_journal(chemin: Path) -> None:
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    if any(getattr(h, "baseFilename", None) == str(chemin) for h in log.handlers):
+        return
+    gestionnaire = logging.FileHandler(chemin, encoding="utf-8")
+    gestionnaire.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+    log.addHandler(gestionnaire)
+    log.setLevel(logging.INFO)
+
+
+# --------------------------------------------------------------------------------------
+# Téléchargement idempotent
+# --------------------------------------------------------------------------------------
+
+
+@dataclass
+class Resultat:
+    url: str
+    chemin: Path
+    statut: str  # "telecharge", "inchange" ou "erreur"
+    octets: int = 0
+    message: str = ""
+
+
+def _sha256(chemin: Path) -> str:
+    h = hashlib.sha256()
+    with chemin.open("rb") as f:
+        for bloc in iter(lambda: f.read(TAILLE_BLOC), b""):
+            h.update(bloc)
+    return h.hexdigest()
+
+
+def lire_manifeste(dossier: Path) -> dict:
+    chemin = dossier / "manifeste.json"
+    if chemin.exists():
+        return json.loads(chemin.read_text(encoding="utf-8"))
+    return {}
+
+
+def ecrire_manifeste(dossier: Path, manifeste: dict) -> None:
+    dossier.mkdir(parents=True, exist_ok=True)
+    texte = json.dumps(manifeste, ensure_ascii=False, indent=2, sort_keys=True)
+    (dossier / "manifeste.json").write_text(texte + "\n", encoding="utf-8")
+
+
+def _signature(entetes: requests.structures.CaseInsensitiveDict) -> dict:
+    return {
+        "etag": entetes.get("ETag"),
+        "last_modified": entetes.get("Last-Modified"),
+        "taille": int(entetes["Content-Length"]) if "Content-Length" in entetes else None,
+    }
+
+
+def est_inchange(entree: dict | None, signature: dict, chemin: Path) -> bool:
+    """Vrai si le fichier local est au moins aussi récent que la version du serveur.
+
+    Le domaine data.assemblee-nationale.fr répartit les requêtes entre plusieurs
+    serveurs qui ne sont pas toujours synchronisés (ETag différents, l'un en retard de
+    quelques heures). On compare donc d'abord les dates de modification, pour ne jamais
+    remplacer un fichier par une version plus ancienne ; l'ETag ne sert qu'à défaut.
+    """
+    if not entree or not chemin.exists():
+        return False
+    if entree.get("taille") is not None and chemin.stat().st_size != entree["taille"]:
+        return False  # fichier local altéré ou tronqué
+    distant, local = _date_http(signature["last_modified"]), _date_http(entree.get("last_modified"))
+    if distant and local:
+        return distant <= local
+    if signature["etag"] and entree.get("etag"):
+        return signature["etag"] == entree["etag"]
+    return False
+
+
+def _date_http(valeur: str | None) -> datetime | None:
+    if not valeur:
+        return None
+    try:
+        return parsedate_to_datetime(valeur)
+    except (TypeError, ValueError):
+        return None
+
+
+def telecharger(
+    url: str, chemin: Path, manifeste: dict, session: requests.Session | None = None
+) -> Resultat:
+    """Télécharge `url` vers `chemin` sauf si la version locale est à jour.
+
+    Le manifeste (dict clé = chemin relatif au dossier brut) est mis à jour en place.
+    L'écriture passe par un fichier `.part` renommé à la fin : une interruption ne laisse
+    jamais un ZIP tronqué sous le nom définitif.
+    """
+    session = session or requests.Session()
+    session.headers.setdefault("User-Agent", USER_AGENT)
+    cle = chemin.name if not chemin.parent.name else f"{chemin.parent.name}/{chemin.name}"
+    try:
+        tete = session.head(url, timeout=60, allow_redirects=True)
+        tete.raise_for_status()
+        signature = _signature(tete.headers)
+        if est_inchange(manifeste.get(cle), signature, chemin):
+            manifeste[cle]["verifie_le"] = _maintenant()
+            log.info("inchange %s", url)
+            return Resultat(url, chemin, "inchange")
+
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        partiel = chemin.with_suffix(chemin.suffix + ".part")
+        debut = time.monotonic()
+        with session.get(url, stream=True, timeout=120) as r:
+            r.raise_for_status()
+            signature = _signature(r.headers)
+            if est_inchange(manifeste.get(cle), signature, chemin):
+                # Le GET a été servi par un serveur en retard sur celui du HEAD.
+                log.info("inchange (version servie plus ancienne) %s", url)
+                return Resultat(url, chemin, "inchange")
+            with partiel.open("wb") as f:
+                for bloc in r.iter_content(TAILLE_BLOC):
+                    f.write(bloc)
+        octets = partiel.stat().st_size
+        if signature["taille"] is not None and octets != signature["taille"]:
+            raise OSError(f"taille reçue {octets} ≠ annoncée {signature['taille']}")
+        if chemin.suffix == ".zip":
+            with zipfile.ZipFile(partiel) as z:
+                if z.testzip() is not None:
+                    raise OSError("archive ZIP corrompue")
+        shutil.move(partiel, chemin)
+        manifeste[cle] = {
+            **signature,
+            "taille": octets,
+            "url": url,
+            "sha256": _sha256(chemin),
+            "telecharge_le": _maintenant(),
+            "verifie_le": _maintenant(),
+        }
+        duree = time.monotonic() - debut
+        log.info("telecharge %s (%d octets, %.1f s)", url, octets, duree)
+        return Resultat(url, chemin, "telecharge", octets)
+    except (requests.RequestException, OSError, zipfile.BadZipFile) as e:
+        log.error("erreur %s : %s", url, e)
+        chemin.with_suffix(chemin.suffix + ".part").unlink(missing_ok=True)
+        return Resultat(url, chemin, "erreur", message=str(e))
+
+
+def _maintenant() -> str:
+    return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def cibles(config: dict, legislatures: list[int], jeux: list[str]) -> list[tuple[str, Path]]:
+    """Liste (url, chemin local) des fichiers à télécharger."""
+    brut = RACINE / config["dossier_brut"]
+    sortie = []
+    for leg in legislatures:
+        chemins = config["legislatures"][leg]
+        for jeu in jeux:
+            if jeu in chemins:
+                url = f"{config['base_url']}/{chemins[jeu]}"
+                sortie.append((url, brut / str(leg) / f"{jeu}.zip"))
+    return sortie
+
+
+def telecharger_avec_reprises(
+    url: str,
+    chemin: Path,
+    manifeste: dict,
+    session: requests.Session,
+    essais: int = 4,
+    attente_s: float = 15,
+) -> Resultat:
+    """Relance après une erreur (le serveur renvoie parfois des 503 transitoires)."""
+    for essai in range(1, essais + 1):
+        resultat = telecharger(url, chemin, manifeste, session)
+        if resultat.statut != "erreur" or essai == essais:
+            return resultat
+        log.warning("nouvel essai %d/%d dans %.0f s : %s", essai + 1, essais, attente_s, url)
+        time.sleep(attente_s)
+        attente_s *= 2
+    return resultat
+
+
+def telecharger_tout(config: dict, legislatures: list[int], jeux: list[str]) -> list[Resultat]:
+    brut = RACINE / config["dossier_brut"]
+    manifeste = lire_manifeste(brut)
+    session = requests.Session()
+    session.headers["User-Agent"] = USER_AGENT
+    resultats = []
+    for url, chemin in cibles(config, legislatures, jeux):
+        resultats.append(
+            telecharger_avec_reprises(url, chemin, manifeste, session, config.get("essais", 4))
+        )
+        ecrire_manifeste(brut, manifeste)
+        time.sleep(config.get("delai_entre_requetes_s", 0))
+    return resultats
+
+
+# --------------------------------------------------------------------------------------
+# Ligne de commande
+# --------------------------------------------------------------------------------------
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sp = p.add_subparsers(dest="commande", required=True)
+
+    t = sp.add_parser("telecharger", help="télécharge les archives (idempotent)")
+    t.add_argument("--legislatures", type=int, nargs="+", default=[15, 16, 17])
+    t.add_argument("--jeux", nargs="+", choices=JEUX, default=list(JEUX))
+
+    e = sp.add_parser("echantillon", help="extrait un mois de données vers data/sample/an")
+    e.add_argument("--mois", required=True, help="AAAA-MM")
+    e.add_argument("--legislature", type=int, required=True)
+
+    pa = sp.add_parser("parser", help="convertit les JSON en Parquet dans data/interim/an")
+    pa.add_argument("--source", choices=["echantillon", "brut"], default="echantillon")
+    pa.add_argument("--legislatures", type=int, nargs="+", default=[15, 16, 17])
+
+    args = p.parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8")
+    config = charger_config()
+    configurer_journal(RACINE / config["journal"])
+
+    if args.commande == "telecharger":
+        resultats = telecharger_tout(config, args.legislatures, args.jeux)
+        for r in resultats:
+            taille = f"{r.octets / 1e6:.0f} Mo" if r.octets else ""
+            print(f"{r.statut:<11} {r.chemin.relative_to(RACINE)} {taille} {r.message}")
+        return 1 if any(r.statut == "erreur" for r in resultats) else 0
+
+    from src.collect import an_parse
+
+    if args.commande == "echantillon":
+        resume = an_parse.extraire_echantillon(config, args.legislature, args.mois)
+    else:
+        resume = an_parse.parser(config, args.source, args.legislatures)
+    for ligne in resume[:20]:
+        print(ligne)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
