@@ -1,0 +1,65 @@
+# Paramètres centralisés du projet « Bilan libéral des présidences Macron ».
+# Toute valeur utilisée par les scripts doit être lue ici, jamais codée en dur.
+
+periode:
+  debut: 2017-05-14 # début du premier mandat d'Emmanuel Macron
+  fin: null # null = jusqu'à la date de collecte
+
+budget:
+  seuil_lot_usd: 25 # au-delà, le script s'arrête et demande confirmation
+
+# Dates à vérifier sur Légifrance (décrets de nomination) avant toute analyse.
+# Convention proposée : début = nomination du Premier ministre ; fin = nomination du
+# Premier ministre suivant (la période d'affaires courantes reste au gouvernement sortant).
+# Valeurs saisies de mémoire ; null = inconnu ou incertain, à compléter.
+gouvernements:
+  - nom: Philippe I
+    debut: 2017-05-15
+    fin: 2017-06-21
+  - nom: Philippe II
+    debut: 2017-06-21
+    fin: 2020-07-03
+  - nom: Castex
+    debut: 2020-07-03
+    fin: 2022-05-16
+  - nom: Borne
+    debut: 2022-05-16
+    fin: 2024-01-09
+  - nom: Attal
+    debut: 2024-01-09
+    fin: 2024-09-05
+  - nom: Barnier
+    debut: 2024-09-05
+    fin: 2024-12-13
+  - nom: Bayrou
+    debut: 2024-12-13
+    fin: 2025-09-09
+  - nom: Lecornu I
+    debut: 2025-09-09
+    fin: 2025-10-10
+  - nom: Lecornu II
+    debut: 2025-10-10
+    fin: null
+
+# Régime majoritaire à l'Assemblée nationale (valeurs à vérifier).
+regimes_majoritaires:
+  - nom: fin de la XIVe législature
+    regime: null
+    debut: 2017-05-14
+    fin: 2017-06-20
+  - nom: XVe législature
+    regime: majorite_absolue
+    debut: 2017-06-21
+    fin: 2022-06-21
+  - nom: XVIe législature
+    regime: majorite_relative
+    debut: 2022-06-22
+    fin: 2024-06-09
+  - nom: dissolution
+    regime: sans_assemblee
+    debut: 2024-06-10
+    fin: 2024-07-17
+  - nom: XVIIe législature
+    regime: sans_majorite
+    debut: 2024-07-18
+    fin: null

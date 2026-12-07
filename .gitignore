@@ -1,0 +1,34 @@
+# Données brutes et intermédiaires (non versionnées ; .gitkeep conservé pour la structure)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/sample/*
+!data/sample/.gitkeep
+
+# Secrets
+.env
+
+# Journaux
+logs/*
+!logs/.gitkeep
+
+# Archives personnelles
+_archives/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Fichiers temporaires d'Excel et d'Office
+~$*.xlsx
+~$*.docx
+
+# Systèmes
+.DS_Store
+Thumbs.db

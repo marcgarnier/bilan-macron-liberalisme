@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Si vous utilisez ce code ou ces données, merci de les citer comme suit."
+title: "Bilan libéral des présidences Macron"
+abstract: "Codage assisté par LLM, validé par un codeur humain, des politiques adoptées en France depuis le 14 mai 2017 selon trois dimensions du libéralisme (économique, libertés publiques, sociétale)."
+type: software
+authors:
+  - family-names: Garnier
+    given-names: Marc
+    affiliation: "Université Laval"
+version: 0.1.0
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/marcgarnier/bilan-macron-liberalisme"
+keywords:
+  - science politique
+  - libéralisme
+  - France
+  - Macron
+  - LLM
+  - codage de contenu
