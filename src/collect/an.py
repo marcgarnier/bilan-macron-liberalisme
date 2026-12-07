@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import json
 import logging
+import re
 import shutil
 import sys
 import time
@@ -125,13 +126,21 @@ def _date_http(valeur: str | None) -> datetime | None:
 
 
 def telecharger(
-    url: str, chemin: Path, manifeste: dict, session: requests.Session | None = None
+    url: str,
+    chemin: Path,
+    manifeste: dict,
+    session: requests.Session | None = None,
+    par_plage: bool = True,
 ) -> Resultat:
     """Télécharge `url` vers `chemin` sauf si la version locale est à jour.
 
     Le manifeste (dict clé = chemin relatif au dossier brut) est mis à jour en place.
     L'écriture passe par un fichier `.part` renommé à la fin : une interruption ne laisse
     jamais un ZIP tronqué sous le nom définitif.
+
+    S'il existe un `.part`, la suite est demandée par une requête partielle (`par_plage`)
+    ou, à défaut, en relisant le fichier entier et en sautant les octets déjà reçus : le
+    serveur de l'AN renvoie parfois des plages vides au-delà de ce qu'il a en cache.
     """
     session = session or requests.Session()
     session.headers.setdefault("User-Agent", USER_AGENT)
@@ -148,23 +157,58 @@ def telecharger(
         chemin.parent.mkdir(parents=True, exist_ok=True)
         partiel = chemin.with_suffix(chemin.suffix + ".part")
         debut = time.monotonic()
-        with session.get(url, stream=True, timeout=120) as r:
+        # Reprise d'un essai interrompu : If-Range garantit que la suite appartient à la
+        # même version du fichier (sinon le serveur renvoie le fichier entier, code 200).
+        deja = partiel.stat().st_size if partiel.exists() else 0
+        version_tete = signature["last_modified"]
+        entetes = {}
+        if deja and par_plage and signature["last_modified"]:
+            entetes = {"Range": f"bytes={deja}-", "If-Range": signature["last_modified"]}
+        with session.get(url, stream=True, timeout=120, headers=entetes) as r:
             r.raise_for_status()
-            signature = _signature(r.headers)
-            if est_inchange(manifeste.get(cle), signature, chemin):
-                # Le GET a été servi par un serveur en retard sur celui du HEAD.
-                log.info("inchange (version servie plus ancienne) %s", url)
-                return Resultat(url, chemin, "inchange")
-            with partiel.open("wb") as f:
+            if r.status_code == 206:
+                plage = r.headers.get("Content-Range", "")
+                m = re.fullmatch(r"bytes (\d+)-\d+/(\d+)", plage)
+                if not m or int(m.group(1)) != deja:
+                    partiel.unlink(missing_ok=True)
+                    raise ValueError(f"plage inattendue : {plage!r}")
+                signature["taille"] = int(m.group(2))
+                mode = "ab"
+                log.info("reprise à l'octet %d %s", deja, url)
+            else:
+                signature = _signature(r.headers)
+                if est_inchange(manifeste.get(cle), signature, chemin):
+                    # Le GET a été servi par un serveur en retard sur celui du HEAD.
+                    log.info("inchange (version servie plus ancienne) %s", url)
+                    return Resultat(url, chemin, "inchange")
+                meme_version = signature["last_modified"] == version_tete
+                if deja and not par_plage and version_tete and meme_version:
+                    mode = "ab"  # même version : on saute les `deja` premiers octets
+                    log.info("reprise à l'octet %d (fichier entier relu) %s", deja, url)
+                else:
+                    deja, mode = 0, "wb"
+            a_sauter = deja if (r.status_code == 200 and mode == "ab") else 0
+            with partiel.open(mode) as f:
                 for bloc in r.iter_content(TAILLE_BLOC):
+                    if a_sauter:
+                        n = min(a_sauter, len(bloc))
+                        bloc, a_sauter = bloc[n:], a_sauter - n
                     f.write(bloc)
         octets = partiel.stat().st_size
+        if signature["taille"] is not None and octets < signature["taille"]:
+            # Coupure sans erreur réseau : on garde le .part pour reprendre.
+            raise ConnectionError(f"reçu {octets} octets sur {signature['taille']}")
         if signature["taille"] is not None and octets != signature["taille"]:
-            raise OSError(f"taille reçue {octets} ≠ annoncée {signature['taille']}")
+            partiel.unlink(missing_ok=True)
+            raise ValueError(f"taille reçue {octets} ≠ annoncée {signature['taille']}")
         if chemin.suffix == ".zip":
-            with zipfile.ZipFile(partiel) as z:
-                if z.testzip() is not None:
-                    raise OSError("archive ZIP corrompue")
+            try:
+                with zipfile.ZipFile(partiel) as z:
+                    if z.testzip() is not None:
+                        raise ValueError("archive ZIP corrompue")
+            except (zipfile.BadZipFile, ValueError):
+                partiel.unlink(missing_ok=True)
+                raise
         shutil.move(partiel, chemin)
         manifeste[cle] = {
             **signature,
@@ -177,9 +221,10 @@ def telecharger(
         duree = time.monotonic() - debut
         log.info("telecharge %s (%d octets, %.1f s)", url, octets, duree)
         return Resultat(url, chemin, "telecharge", octets)
-    except (requests.RequestException, OSError, zipfile.BadZipFile) as e:
+    except (requests.RequestException, OSError, ValueError, zipfile.BadZipFile) as e:
+        # Le .part d'une coupure réseau est gardé pour reprendre au prochain essai ;
+        # celui d'un fichier invalide a déjà été supprimé ci-dessus.
         log.error("erreur %s : %s", url, e)
-        chemin.with_suffix(chemin.suffix + ".part").unlink(missing_ok=True)
         return Resultat(url, chemin, "erreur", message=str(e))
 
 
@@ -208,15 +253,32 @@ def telecharger_avec_reprises(
     essais: int = 4,
     attente_s: float = 15,
 ) -> Resultat:
-    """Relance après une erreur (le serveur renvoie parfois des 503 transitoires)."""
-    for essai in range(1, essais + 1):
-        resultat = telecharger(url, chemin, manifeste, session)
-        if resultat.statut != "erreur" or essai == essais:
+    """Relance après une erreur (503 transitoires, connexions coupées en cours de route).
+
+    Un essai qui a fait grossir le fichier partiel ne compte pas : on reprend aussitôt à
+    l'octet atteint. Seuls les essais sans progrès sont limités à `essais` et espacés
+    d'une attente croissante (plafonnée à 2 minutes).
+    """
+    partiel = chemin.with_suffix(chemin.suffix + ".part")
+    taille = lambda: partiel.stat().st_size if partiel.exists() else 0  # noqa: E731
+    echecs, attente, par_plage = 0, attente_s, True
+    while True:
+        avant = taille()
+        resultat = telecharger(url, chemin, manifeste, session, par_plage)
+        if resultat.statut != "erreur":
             return resultat
-        log.warning("nouvel essai %d/%d dans %.0f s : %s", essai + 1, essais, attente_s, url)
-        time.sleep(attente_s)
-        attente_s *= 2
-    return resultat
+        if taille() > avant:
+            echecs, attente = 0, attente_s
+            log.warning("coupure à %d octets, reprise immédiate : %s", taille(), url)
+            time.sleep(1)
+            continue
+        echecs += 1
+        par_plage = not par_plage  # alterner requête partielle et relecture complète
+        if echecs >= essais:
+            return resultat
+        log.warning("essai sans progrès %d/%d, attente %.0f s : %s", echecs, essais, attente, url)
+        time.sleep(attente)
+        attente = min(attente * 2, 120)
 
 
 def telecharger_tout(config: dict, legislatures: list[int], jeux: list[str]) -> list[Resultat]:

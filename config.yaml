@@ -74,7 +74,7 @@ collecte:
     dossier_interim: data/interim/an
     journal: logs/collecte_an.log
     delai_entre_requetes_s: 1
-    essais: 4 # reprises en cas d'erreur (503 transitoires observés)
+    essais: 12 # essais par fichier (503 et coupures fréquents, reprise à l'octet atteint)
     legislatures:
       15:
         dossiers: 15/loi/dossiers_legislatifs/Dossiers_Legislatifs_XV.json.zip

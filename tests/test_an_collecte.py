@@ -125,3 +125,82 @@ def test_cibles_construit_urls_depuis_config():
     assert [c[1].parts[-2:] for c in cibles] == attendu
     assert cibles[0][0].endswith("15/loi/amendements_legis/Amendements_XV.json.zip")
     assert all(c[0].startswith("https://data.assemblee-nationale.fr/") for c in cibles)
+
+
+@responses.activate
+def test_reprise_a_partir_du_fichier_partiel(tmp_path):
+    corps = zip_octets('{"long": "' + "x" * 5000 + '"}')
+    chemin = tmp_path / "17" / "scrutins.zip"
+    chemin.parent.mkdir(parents=True)
+    moitie = len(corps) // 2
+    chemin.with_suffix(".zip.part").write_bytes(corps[:moitie])
+    responses.head(URL, headers={"Last-Modified": LUNDI, "Content-Length": str(len(corps))})
+    responses.get(
+        URL,
+        status=206,
+        body=corps[moitie:],
+        headers={"Content-Range": f"bytes {moitie}-{len(corps) - 1}/{len(corps)}"},
+        match=[responses.matchers.header_matcher({"Range": f"bytes={moitie}-", "If-Range": LUNDI})],
+    )
+    manifeste = {}
+    r = an.telecharger(URL, chemin, manifeste)
+    assert r.statut == "telecharge"
+    assert chemin.read_bytes() == corps
+    assert manifeste["17/scrutins.zip"]["taille"] == len(corps)
+
+
+@responses.activate
+def test_reprise_refusee_recommence_depuis_le_debut(tmp_path):
+    """Si la version a changé, le serveur ignore la plage (200) : on réécrit tout."""
+    corps = zip_octets()
+    chemin = tmp_path / "17" / "scrutins.zip"
+    chemin.parent.mkdir(parents=True)
+    chemin.with_suffix(".zip.part").write_bytes(b"debut d'une ancienne version")
+    enregistrer(corps, LUNDI)
+    r = an.telecharger(URL, chemin, {})
+    assert r.statut == "telecharge" and chemin.read_bytes() == corps
+
+
+def test_essais_avec_progres_ne_comptent_pas(tmp_path, monkeypatch):
+    """Coupures répétées mais avec progrès : on continue au-delà de la limite d'essais."""
+    monkeypatch.setattr(an.time, "sleep", lambda s: None)
+    chemin = tmp_path / "f.zip"
+    partiel = chemin.with_suffix(".zip.part")
+    appels = []
+
+    def faux_telecharger(url, chemin_, manifeste, session, par_plage=True):
+        appels.append(1)
+        if len(appels) < 5:
+            with partiel.open("ab") as f:
+                f.write(b"x")
+            return an.Resultat(url, chemin_, "erreur")
+        return an.Resultat(url, chemin_, "telecharge")
+
+    monkeypatch.setattr(an, "telecharger", faux_telecharger)
+    r = an.telecharger_avec_reprises(URL, chemin, {}, requests.Session(), essais=2)
+    assert r.statut == "telecharge" and len(appels) == 5
+
+
+def test_essais_sans_progres_limites(tmp_path, monkeypatch):
+    monkeypatch.setattr(an.time, "sleep", lambda s: None)
+    appels = []
+
+    def echec(url, chemin_, manifeste, session, par_plage=True):
+        appels.append(1)
+        return an.Resultat(url, chemin_, "erreur")
+
+    monkeypatch.setattr(an, "telecharger", echec)
+    r = an.telecharger_avec_reprises(URL, tmp_path / "f.zip", {}, requests.Session(), essais=3)
+    assert r.statut == "erreur" and len(appels) == 3
+
+
+@responses.activate
+def test_reprise_par_relecture_complete_saute_les_octets_recus(tmp_path):
+    corps = zip_octets('{"long": "' + "y" * 5000 + '"}')
+    chemin = tmp_path / "17" / "scrutins.zip"
+    chemin.parent.mkdir(parents=True)
+    chemin.with_suffix(".zip.part").write_bytes(corps[:1000])
+    enregistrer(corps, LUNDI)
+    r = an.telecharger(URL, chemin, {}, par_plage=False)
+    assert r.statut == "telecharge" and chemin.read_bytes() == corps
+    assert "Range" not in responses.calls[-1].request.headers

@@ -19,6 +19,25 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-07 — Téléchargement des grosses archives : reprise et essais (D-005)
+
+- **Session** : 02
+- **Contexte** : lors du premier téléchargement complet, le serveur a coupé la connexion
+  au bout de 0,5 à 16 Mo sur toutes les grosses archives des XVe et XVIe (amendements,
+  comptes rendus), à chaque essai. Les requêtes partielles (`Range`) au-delà de ~18 Mo
+  renvoient une réponse vide. Le serveur indique « Not cacheable: too big ». Les petites
+  archives et celles de la XVIIe (383 Mo, plus tôt dans la journée) sont passées.
+- **Décision** : (1) le fichier `.part` d'une coupure est conservé et la suite est
+  demandée par requête partielle avec `If-Range` (même version garantie) ; (2) si la
+  plage revient vide, l'essai suivant relit le fichier entier en sautant les octets déjà
+  reçus ; (3) un essai qui progresse ne compte pas dans la limite ; seuls les essais sans
+  progrès sont limités (`essais: 12` dans `config.yaml`) et espacés (jusqu'à 2 min).
+  L'intégrité est vérifiée à la fin (taille, CRC du ZIP).
+- **Conséquences** : la commande de téléchargement peut être relancée à tout moment,
+  elle reprend où elle s'est arrêtée. Le 2026-12-07, les archives XVe et XVIe
+  d'amendements et de comptes rendus n'ont pas pu être récupérées (à retenter plus tard).
+- **Complète** : D-003 (point 1).
+
 ## 2026-12-07 — Avis du gouvernement sur les amendements : absent des données structurées (D-004)
 
 - **Session** : 02
