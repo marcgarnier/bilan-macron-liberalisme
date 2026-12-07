@@ -3,17 +3,14 @@
 ## Dernière session : 02 — Collecteur Assemblée nationale (2026-12-07)
 
 ## Fait
-- `src/collect/an.py` : téléchargement idempotent (manifeste, journal `logs/collecte_an.log`, reprises).
-- `src/collect/an_parse.py` : échantillon d'un mois + 6 tables Parquet (dossiers, actes, textes, amendements, scrutins, scrutins_groupes).
-- Échantillon mars 2026 (XVIIe) dans `data/sample/an/17/` ; 23 tests sur `tests/fixtures/an/`.
-- DECISIONS D-002 (sources, licence), D-003 (choix techniques, limites), D-004 (avis du gouvernement absent des données structurées, présent en texte libre dans les comptes rendus).
+- `src/collect/an.py` (téléchargement idempotent avec reprise, `enregistrer` pour les fichiers manuels) et `src/collect/an_parse.py` (échantillon mensuel, 6 tables Parquet) ; 30 tests.
+- Échantillon mars 2026 dans `data/sample/an/17/` ; tables `data/interim/an/` produites sans les amendements XV/XVI.
+- DECISIONS D-002 à D-005 (sources, choix techniques, avis du gouvernement absent des données structurées, reprise des téléchargements).
 
 ## En suspens
-- Manquent amendements XV et XVI, comptes rendus XV (serveur qui coupe, D-005) : relancer
-  `telecharger` plus tard, ou télécharger à la main puis `enregistrer`. Puis `parser --source brut`.
-- Méthode d'extraction de l'avis du gouvernement depuis les comptes rendus : à arbitrer.
-- Sort manquant pour 85 % des amendements de l'échantillon : à vérifier sur l'ensemble.
-- Dates des gouvernements dans `config.yaml` toujours à vérifier sur Légifrance.
+- Manquent amendements XV et XVI, comptes rendus XV (serveur qui coupe) : relancer `telecharger`, ou télécharger à la main puis `enregistrer` ; ensuite `parser --source brut`.
+- Avis du gouvernement : méthode d'extraction depuis les comptes rendus à arbitrer.
+- Sort manquant pour 45 % des amendements XVII (59 % en séance) ; dates des gouvernements à vérifier.
 
 ## Prochaine session
 Session 03 — Collecteurs Sénat et Journal officiel (issue #2, branche `session-03/collecte-senat-jorf`).
