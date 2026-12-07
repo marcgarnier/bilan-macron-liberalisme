@@ -281,6 +281,50 @@ def telecharger_avec_reprises(
         attente = min(attente * 2, 120)
 
 
+def enregistrer_fichier(
+    url: str,
+    source: Path,
+    chemin: Path,
+    manifeste: dict,
+    session: requests.Session | None = None,
+) -> Resultat:
+    """Inscrit un fichier téléchargé à la main, après contrôle, comme s'il venait du script.
+
+    Le fichier doit avoir exactement la taille annoncée par le serveur et être un ZIP
+    intègre (CRC de chaque membre). Il est copié vers `chemin` ; la source est laissée.
+    """
+    session = session or requests.Session()
+    session.headers.setdefault("User-Agent", USER_AGENT)
+    cle = f"{chemin.parent.name}/{chemin.name}"
+    try:
+        tete = session.head(url, timeout=60, allow_redirects=True)
+        tete.raise_for_status()
+        signature = _signature(tete.headers)
+        octets = source.stat().st_size
+        if signature["taille"] is not None and octets != signature["taille"]:
+            raise ValueError(f"taille {octets} ≠ {signature['taille']} annoncée : fichier tronqué")
+        with zipfile.ZipFile(source) as z:
+            if z.testzip() is not None:
+                raise ValueError("archive ZIP corrompue")
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, chemin)
+        chemin.with_suffix(chemin.suffix + ".part").unlink(missing_ok=True)
+        manifeste[cle] = {
+            **signature,
+            "taille": octets,
+            "url": url,
+            "sha256": _sha256(chemin),
+            "telecharge_le": _maintenant(),
+            "verifie_le": _maintenant(),
+            "origine": "téléchargement manuel",
+        }
+        log.info("enregistre (manuel) %s depuis %s", url, source.name)
+        return Resultat(url, chemin, "enregistre", octets)
+    except (requests.RequestException, OSError, ValueError, zipfile.BadZipFile) as e:
+        log.error("refus d'enregistrement %s : %s", source, e)
+        return Resultat(url, chemin, "erreur", message=str(e))
+
+
 def telecharger_tout(config: dict, legislatures: list[int], jeux: list[str]) -> list[Resultat]:
     brut = RACINE / config["dossier_brut"]
     manifeste = lire_manifeste(brut)
@@ -317,10 +361,25 @@ def main(argv: list[str] | None = None) -> int:
     pa.add_argument("--source", choices=["echantillon", "brut"], default="echantillon")
     pa.add_argument("--legislatures", type=int, nargs="+", default=[15, 16, 17])
 
+    en = sp.add_parser("enregistrer", help="contrôle et inscrit un fichier téléchargé à la main")
+    en.add_argument("fichier", type=Path)
+    en.add_argument("--legislature", type=int, required=True)
+    en.add_argument("--jeu", choices=JEUX, required=True)
+
     args = p.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     config = charger_config()
     configurer_journal(RACINE / config["journal"])
+
+    if args.commande == "enregistrer":
+        ((url, chemin),) = cibles(config, [args.legislature], [args.jeu])
+        brut = RACINE / config["dossier_brut"]
+        manifeste = lire_manifeste(brut)
+        r = enregistrer_fichier(url, args.fichier, chemin, manifeste)
+        if r.statut == "enregistre":
+            ecrire_manifeste(brut, manifeste)
+        print(f"{r.statut} {r.chemin.relative_to(RACINE)} {r.message}")
+        return 0 if r.statut == "enregistre" else 1
 
     if args.commande == "telecharger":
         resultats = telecharger_tout(config, args.legislatures, args.jeux)

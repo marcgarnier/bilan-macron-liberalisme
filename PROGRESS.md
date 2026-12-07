@@ -9,7 +9,8 @@
 - DECISIONS D-002 (sources, licence), D-003 (choix techniques, limites), D-004 (avis du gouvernement absent des données structurées, présent en texte libre dans les comptes rendus).
 
 ## En suspens
-- Lancer le téléchargement complet puis le parsing (commandes dans la PR, ~1,8 Go).
+- Manquent amendements XV et XVI, comptes rendus XV (serveur qui coupe, D-005) : relancer
+  `telecharger` plus tard, ou télécharger à la main puis `enregistrer`. Puis `parser --source brut`.
 - Méthode d'extraction de l'avis du gouvernement depuis les comptes rendus : à arbitrer.
 - Sort manquant pour 85 % des amendements de l'échantillon : à vérifier sur l'ensemble.
 - Dates des gouvernements dans `config.yaml` toujours à vérifier sur Légifrance.

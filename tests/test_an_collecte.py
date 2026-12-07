@@ -204,3 +204,34 @@ def test_reprise_par_relecture_complete_saute_les_octets_recus(tmp_path):
     r = an.telecharger(URL, chemin, {}, par_plage=False)
     assert r.statut == "telecharge" and chemin.read_bytes() == corps
     assert "Range" not in responses.calls[-1].request.headers
+
+
+@responses.activate
+def test_enregistrer_fichier_manuel(tmp_path):
+    corps = zip_octets()
+    source = tmp_path / "telecharge.xml"
+    source.write_bytes(corps)
+    responses.head(URL, headers={"Last-Modified": LUNDI, "Content-Length": str(len(corps))})
+    manifeste = {}
+    chemin = tmp_path / "16" / "comptes_rendus.zip"
+    r = an.enregistrer_fichier(URL, source, chemin, manifeste)
+    assert r.statut == "enregistre" and chemin.read_bytes() == corps
+    assert manifeste["16/comptes_rendus.zip"]["origine"] == "téléchargement manuel"
+    # Le script considère ensuite le fichier comme à jour.
+    assert an.est_inchange(
+        manifeste["16/comptes_rendus.zip"],
+        an._signature(requests.structures.CaseInsensitiveDict({"Last-Modified": LUNDI})),
+        chemin,
+    )
+
+
+@responses.activate
+def test_enregistrer_refuse_fichier_tronque(tmp_path):
+    corps = zip_octets()
+    source = tmp_path / "tronque.zip"
+    source.write_bytes(corps[:-10])
+    responses.head(URL, headers={"Last-Modified": LUNDI, "Content-Length": str(len(corps))})
+    manifeste = {}
+    r = an.enregistrer_fichier(URL, source, tmp_path / "16" / "c.zip", manifeste)
+    assert r.statut == "erreur" and "tronqué" in r.message
+    assert manifeste == {} and not (tmp_path / "16" / "c.zip").exists()
