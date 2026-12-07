@@ -19,6 +19,33 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-07 — Amendements XVe et XVIe pris sur le miroir Tricoteuses (D-006)
+
+- **Session** : 02
+- **Contexte** : le serveur de l'AN coupe les archives d'amendements XVe (649 Mo) et
+  XVIe (363 Mo) après quelques Mo, par script comme par navigateur (D-005). Le chercheur a
+  récupéré les archives « opendata » du projet Tricoteuses, qui republie les données
+  ouvertes de l'AN (`Amendements_XV_opendata.zip`, `Amendements_XVI_opendata.zip`,
+  téléchargées le 2026-12-07).
+- **Vérifications** :
+  - XVIIe (archive officielle du jour en référence) : 156 618 amendements communs,
+    aucun manquant ; sur 5 000 tirés au hasard, 4 986 identiques au champ près, les 14
+    autres modifiés par l'AN entre les deux instantanés (`chronotag`, date de
+    publication). 6 amendements en plus dans le miroir, déposés entre-temps.
+  - XVe et XVIe : les 1 428 et 1 619 amendements lisibles au début des archives
+    officielles sont strictement identiques dans le miroir.
+  - Seules différences de forme : l'enveloppe JSON `{"amendement": …}` est retirée et
+    l'arborescence ne contient pas le niveau « dossier ».
+- **Décision** : importer les archives XVe et XVIe du miroir (`importer-miroir`), avec
+  leur provenance au manifeste ; le parseur lit les deux formats et retrouve le dossier
+  par le texte amendé (`textes.dossier_ref`). La XVIIe reste officielle. Les entrées du
+  miroir n'ont pas de date de version : `telecharger` retente l'archive officielle et la
+  substitue au miroir dès qu'elle est servie entière.
+- **Conséquences** : provenance à mentionner dans la documentation des données ; les
+  amendements XV/XVI ne portent pas l'indicateur `incorrect_data` (arborescence
+  différente). À remplacer par les archives officielles quand le serveur le permettra.
+- **Complète** : D-005.
+
 ## 2026-12-07 — Téléchargement des grosses archives : reprise et essais (D-005)
 
 - **Session** : 02

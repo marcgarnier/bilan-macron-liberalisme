@@ -85,8 +85,12 @@ def html_en_texte(x) -> str | None:
     return "\n".join(ligne for ligne in lignes if ligne) or None
 
 
-def iter_json(source: Path, prefixe: str = "json/") -> Iterator[tuple[str, dict]]:
-    """Itère (chemin interne, objet JSON) sur une archive ZIP ou un dossier équivalent."""
+def iter_json(source: Path, prefixe: str = "") -> Iterator[tuple[str, dict]]:
+    """Itère (chemin interne, objet JSON) sur une archive ZIP ou un dossier équivalent.
+
+    Accepte l'arborescence officielle (`json/...`) comme celle du miroir Tricoteuses
+    (`amendements_xv_opendata/...`).
+    """
     if source.suffix == ".zip":
         with zipfile.ZipFile(source) as z:
             for nom in sorted(z.namelist()):
@@ -220,7 +224,7 @@ def parser_document(obj: dict) -> dict:
 
 
 def parser_amendement(obj: dict, chemin: str = "") -> dict:
-    a = obj["amendement"]
+    a = obj.get("amendement", obj)  # le miroir Tricoteuses retire l'enveloppe
     ident = a.get("identification") or {}
     auteur = get(a, "signataires", "auteur") or {}
     division = get(a, "pointeurFragmentTexte", "division") or {}
@@ -229,10 +233,12 @@ def parser_amendement(obj: dict, chemin: str = "") -> dict:
     cycle = a.get("cycleDeVie") or {}
     etat = get(cycle, "etatDesTraitements", "etat") or {}
     sous_etat = get(cycle, "etatDesTraitements", "sousEtat") or {}
-    # Le chemin interne de l'archive donne le dossier : json/<dossier>/<texte>/<amdt>.json.
-    # L'AN range dans json/incorrect_data/ les amendements qu'elle n'a pas pu rattacher.
+    # Le chemin interne de l'archive officielle donne le dossier :
+    # json/<dossier>/<texte>/<amdt>.json ; l'AN range dans json/incorrect_data/ les
+    # amendements qu'elle n'a pas pu rattacher. Le miroir Tricoteuses n'a pas le niveau
+    # dossier : `parser_vers` le retrouve alors par le texte amendé.
     parties = chemin.split("/")
-    dossier_ref = parties[1] if len(parties) == 4 and parties[1].startswith("DL") else None
+    dossier_ref = next((x for x in parties[:-1] if x.startswith("DLR")), None)
     type_auteur = val(auteur.get("typeAuteur"))
     return {
         "uid": a["uid"],
@@ -244,7 +250,7 @@ def parser_amendement(obj: dict, chemin: str = "") -> dict:
         "examen_ref": val(a.get("examenRef")),
         "texte_ref": val(a.get("texteLegislatifRef")),
         "dossier_ref": dossier_ref,
-        "rattachement_incorrect": len(parties) > 1 and parties[1] == "incorrect_data",
+        "rattachement_incorrect": "incorrect_data" in parties,
         "parent_ref": val(a.get("amendementParentRef")),
         "type_auteur": type_auteur,
         "est_gouvernement": type_auteur == "Gouvernement",
@@ -493,6 +499,7 @@ def parser_vers(base: Path, sortie: Path, legislatures: list[int]) -> list[str]:
                 e.ajouter(ligne)
             resume.append(f"{nom:<17} {e.fermer():>8} lignes")
 
+    dossier_du_texte = {t["uid"]: t["dossier_ref"] for t in textes.values()}
     ecrivains = {}
 
     def ecrivain(nom: str) -> Ecrivain:
@@ -504,9 +511,10 @@ def parser_vers(base: Path, sortie: Path, legislatures: list[int]) -> list[str]:
         src = _source(base, leg, "amendements")
         if src is not None:
             for nom, obj in iter_json(src):
-                ecrivain("amendements").ajouter(
-                    {**parser_amendement(obj, nom), "fichier_legislature": leg}
-                )
+                a = parser_amendement(obj, nom)
+                if a["dossier_ref"] is None and not a["rattachement_incorrect"]:
+                    a["dossier_ref"] = dossier_du_texte.get(a["texte_ref"])
+                ecrivain("amendements").ajouter({**a, "fichier_legislature": leg})
         src = _source(base, leg, "scrutins")
         if src is not None:
             for _, obj in iter_json(src):
@@ -555,7 +563,8 @@ def extraire_echantillon(
         for nom in z.namelist():
             if not nom.endswith(".json"):
                 continue
-            a = json.loads(z.read(nom))["amendement"]
+            obj = json.loads(z.read(nom))
+            a = obj.get("amendement", obj)
             if (jour(get(a, "cycleDeVie", "dateDepot")) or "").startswith(mois):
                 _copier(z, nom, dest / "amendements")
                 textes_vises.add(val(a.get("texteLegislatifRef")))

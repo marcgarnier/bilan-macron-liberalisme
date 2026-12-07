@@ -235,3 +235,30 @@ def test_enregistrer_refuse_fichier_tronque(tmp_path):
     r = an.enregistrer_fichier(URL, source, tmp_path / "16" / "c.zip", manifeste)
     assert r.statut == "erreur" and "tronqué" in r.message
     assert manifeste == {} and not (tmp_path / "16" / "c.zip").exists()
+
+
+def _zip_miroir(chemin, uid="AMANR5L16PO1B1P0D1N000001"):
+    with zipfile.ZipFile(chemin, "w") as z:
+        z.writestr(f"amendements_xvi_opendata/PIONANR5L16B0001/{uid}.json", f'{{"uid": "{uid}"}}')
+
+
+def test_importer_miroir(tmp_path):
+    source = tmp_path / "Amendements_XVI_opendata.zip"
+    _zip_miroir(source)
+    manifeste = {}
+    chemin = tmp_path / "raw" / "16" / "amendements.zip"
+    r = an.importer_miroir(source, chemin, URL, manifeste)
+    assert r.statut == "importe" and chemin.read_bytes() == source.read_bytes()
+    entree = manifeste["16/amendements.zip"]
+    assert entree["origine"].startswith("miroir Tricoteuses") and entree["url"] == URL
+    # Sans date de version, le script retentera l'archive officielle.
+    sig = {"etag": '"x"', "last_modified": LUNDI, "taille": 1}
+    assert not an.est_inchange(entree, sig, chemin)
+
+
+def test_importer_miroir_refuse_mauvaise_legislature(tmp_path):
+    source = tmp_path / "x.zip"
+    _zip_miroir(source, uid="AMANR5L15PO1B1P0D1N000001")
+    manifeste = {}
+    r = an.importer_miroir(source, tmp_path / "raw" / "16" / "amendements.zip", URL, manifeste)
+    assert r.statut == "erreur" and manifeste == {}

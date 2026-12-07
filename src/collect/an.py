@@ -325,6 +325,47 @@ def enregistrer_fichier(
         return Resultat(url, chemin, "erreur", message=str(e))
 
 
+def importer_miroir(source: Path, chemin: Path, url_officielle: str, manifeste: dict) -> Resultat:
+    """Importe une archive d'amendements du miroir Tricoteuses (voir DECISIONS D-006).
+
+    Contrôles : ZIP intègre (CRC), au moins un fichier JSON d'amendement de la bonne
+    législature. L'entrée du manifeste n'a pas de `last_modified` : `telecharger` retentera
+    donc l'archive officielle et la substituera au miroir dès qu'elle sera disponible.
+    """
+    cle = f"{chemin.parent.name}/{chemin.name}"
+    leg = chemin.parent.name
+    try:
+        with zipfile.ZipFile(source) as z:
+            noms = [n for n in z.namelist() if n.endswith(".json")]
+            if not noms:
+                raise ValueError("aucun fichier JSON dans l'archive")
+            obj = json.loads(z.read(noms[0]))
+            a = obj.get("amendement", obj)
+            if not str(a.get("uid", "")).startswith(f"AMANR5L{leg}"):
+                raise ValueError(f"pas un amendement de la législature {leg} : {a.get('uid')}")
+            if z.testzip() is not None:
+                raise ValueError("archive ZIP corrompue")
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, chemin)
+        manifeste[cle] = {
+            "etag": None,
+            "last_modified": None,
+            "taille": chemin.stat().st_size,
+            "url": url_officielle,
+            "sha256": _sha256(chemin),
+            "telecharge_le": _maintenant(),
+            "verifie_le": _maintenant(),
+            "origine": f"miroir Tricoteuses ({source.name}), {len(noms)} fichiers JSON",
+        }
+        log.info("importe (miroir) %s depuis %s : %d fichiers", cle, source.name, len(noms))
+        return Resultat(
+            url_officielle, chemin, "importe", chemin.stat().st_size, f"{len(noms)} JSON"
+        )
+    except (OSError, ValueError, zipfile.BadZipFile, json.JSONDecodeError) as e:
+        log.error("refus d'import %s : %s", source, e)
+        return Resultat(url_officielle, chemin, "erreur", message=str(e))
+
+
 def telecharger_tout(config: dict, legislatures: list[int], jeux: list[str]) -> list[Resultat]:
     brut = RACINE / config["dossier_brut"]
     manifeste = lire_manifeste(brut)
@@ -366,10 +407,24 @@ def main(argv: list[str] | None = None) -> int:
     en.add_argument("--legislature", type=int, required=True)
     en.add_argument("--jeu", choices=JEUX, required=True)
 
+    im = sp.add_parser("importer-miroir", help="importe une archive d'amendements Tricoteuses")
+    im.add_argument("fichier", type=Path)
+    im.add_argument("--legislature", type=int, required=True)
+
     args = p.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     config = charger_config()
     configurer_journal(RACINE / config["journal"])
+
+    if args.commande == "importer-miroir":
+        ((url, chemin),) = cibles(config, [args.legislature], ["amendements"])
+        brut = RACINE / config["dossier_brut"]
+        manifeste = lire_manifeste(brut)
+        r = importer_miroir(args.fichier, chemin, url, manifeste)
+        if r.statut == "importe":
+            ecrire_manifeste(brut, manifeste)
+        print(f"{r.statut} {r.chemin.relative_to(RACINE)} {r.message}")
+        return 0 if r.statut == "importe" else 1
 
     if args.commande == "enregistrer":
         ((url, chemin),) = cibles(config, [args.legislature], [args.jeu])

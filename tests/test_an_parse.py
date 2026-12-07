@@ -176,3 +176,35 @@ def test_extraire_echantillon_depuis_archives(tmp_path):
     shutil.rmtree(dest)
     with pytest.raises(ValueError):
         p.extraire_echantillon({}, 17, "mars 2026", brut=brut, dest=dest)
+
+
+# --- miroir Tricoteuses (enveloppe retirée, pas de niveau dossier dans le chemin) ------------
+
+
+def test_amendement_au_format_miroir(tmp_path):
+    nom, obj = charger(17, "amendements", "AMANR5L17PO419865B1502P0D1N000012")
+    officiel = p.parser_amendement(obj, nom)
+    miroir = p.parser_amendement(
+        obj["amendement"], "amendements_xvii_opendata/PIONANR5L17B1502/" + nom.rsplit("/", 1)[1]
+    )
+    assert miroir["dossier_ref"] is None
+    assert {**miroir, "dossier_ref": officiel["dossier_ref"]} == officiel
+
+
+def test_parser_vers_retrouve_le_dossier_par_le_texte(tmp_path):
+    base = tmp_path / "src"
+    shutil.copytree(FIXTURES / "17" / "dossiers", base / "17" / "dossiers")
+    nom, obj = charger(17, "amendements", "AMANR5L17PO838901BTC2250P0D1N001083")
+    # Le texte amendé doit figurer dans les documents pour que le dossier soit retrouvé.
+    doc = {"document": {"uid": "PRJLANR5L17BTC2250", "dossierRef": "DLR5L17N52985"}}
+    (base / "17" / "dossiers" / "json" / "document" / "PRJLANR5L17BTC2250.json").write_text(
+        json.dumps(doc), encoding="utf-8"
+    )
+    cible = base / "17" / "amendements" / "amendements_xvii_opendata" / "PRJLANR5L17BTC2250"
+    cible.mkdir(parents=True)
+    (cible / "AMANR5L17PO838901BTC2250P0D1N001083.json").write_text(
+        json.dumps(obj["amendement"]), encoding="utf-8"
+    )
+    p.parser_vers(base, tmp_path / "out", [17])
+    am = pd.read_parquet(tmp_path / "out" / "amendements.parquet")
+    assert am["dossier_ref"].tolist() == ["DLR5L17N52985"]
