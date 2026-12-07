@@ -1,6 +1,6 @@
 # Bilan libéral des présidences Macron
 
-Projet de thèse (science politique, Université Laval). Question : les politiques adoptées
+Projet de recherche en science politique. Question : les politiques adoptées
 en France depuis le 14 mai 2017 vont-elles dans un sens libéral ou non libéral, sur trois
 dimensions (économique, libertés publiques, sociétale) ?
 
