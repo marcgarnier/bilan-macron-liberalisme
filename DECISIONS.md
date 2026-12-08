@@ -19,6 +19,46 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-08 — Collecte complète : durées, anomalies des sources, repères pour la normalisation (D-010)
+
+- **Session** : 03
+- **Durées mesurées** (2026-12-08, connexion domestique) : téléchargement JORF + LEGI
+  3,0 Go en 51 min (≈ 1 Mo/s côté DILA) ; Sénat (Dosleg, Ameli, 5 004 textes Akoma
+  Ntoso, 329 Mo) en 1 h 29 ; conversion Sénat 84 s ; conversion JORF 7 min pour les
+  textes et articles, puis LEGI en deux lectures de l'archive : 2 h 27 au total (pic
+  mémoire ≈ 8,7 Go pendant la première). Les estimations de la PR (20 à 45 min) étaient
+  trop basses.
+- **Anomalies des sources (laissées telles quelles, signalées)** :
+  - deux fichiers Akoma Ntoso sont tronqués sur le serveur du Sénat lui-même
+    (`pjl22-220`, `tas22-035` : même taille en ligne et en local, XML coupé) ; le parseur
+    les signale et continue. À retélécharger plus tard ou à remplacer par le texte HTML ;
+  - quelques dates aberrantes dans Akoma Ntoso (ex. « 0202-03-26 ») : 9 textes datés
+    avant 2019 alors que la base commence en décembre 2019 ; à traiter à la normalisation ;
+  - 10 % des textes Akoma Ntoso sans NOR, presque tous des propositions de résolution
+    (hors corpus) ou de loi.
+- **Repères Ameli pour la normalisation** (pas de modification de code) :
+  - l'auteur « Gouvernement » est l'entité `nomentid = 5` (table `ent`, type `B` ; table
+    `cab`). La table `gvt` liste les membres du gouvernement intervenants, pas les
+    auteurs : ne pas l'utiliser pour repérer les amendements du gouvernement ;
+  - depuis le 14 mai 2017 : 242 560 amendements (196 756 hors commission), dont 5 430 du
+    gouvernement ; avis du gouvernement renseigné sur ≈ 36 % des amendements de séance,
+    stable d'une année sur l'autre (D 49 853, F 12 258, R 5 407, S 3 204) ;
+  - le préfixe `COM-` du numéro distingue les amendements de commission.
+- **Volumes JORF** : 37 346 textes publiés du 2017-05-16 au 2026-12-08 (846 lois,
+  19 lois organiques, 1 loi constitutionnelle, 511 ordonnances, 35 969 décrets dont
+  13 719 numérotés), 160 340 articles.
+- **Volumes LEGI** : 222 467 liens de modification venant de 10 253 textes du corpus
+  (9 450 décrets, 424 lois, 362 ordonnances, 16 lois organiques, 1 loi constitutionnelle),
+  283 780 versions d'articles, aucune version « avant » introuvable. Types : MODIFIE
+  114 354, CREE 54 335, ABROGE 47 764, TRANSFERE 3 202, DEPLACE 2 293, et quelques
+  centaines de MODIFICATION, ABROGATION, CREATION. Pas de version « avant » pour 57 653
+  liens (créations surtout ; 924 MODIFIE dont l'article n'a pas de version antérieure
+  dans LEGI) ; pas de version « après » pour les 47 935 abrogations, comme prévu (D-008).
+  Dates d'effet aberrantes : 2 879 avant le 14 mai 2017 et 577 après 2030 (jusqu'à
+  2222-02-22, vraisemblablement une date conventionnelle d'entrée en vigueur différée), 529 nulles ; à traiter à la normalisation.
+- **Conséquences** : résumés dans `logs/controle_senat_complet.txt`,
+  `logs/controle_legi_complet.txt` et `logs/parsing_*_complet.txt` (non versionnés) ; PROGRESS et PR mis à jour.
+
 ## 2026-12-08 — Remplacement de l'API PISTE par les archives DILA validé (D-009)
 
 - **Session** : 03
