@@ -1,0 +1,603 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<akomaNtoso xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:data="http://data.parlement.fr/v1" xsi:schemaLocation="http://docs.oasis-open.org/legaldocml/ns/akn/3.0 akomantoso30.xsd">
+    <bill contains="singleVersion" name="ppl">
+        <meta>
+            <identification source="#senat">
+                <FRBRWork>
+                    <FRBRthis value="/akn/fr/ppl/ANAT2412421L/main"/>
+                    <FRBRuri value="/akn/fr/ppl/ANAT2412421L"/>
+                    <FRBRalias name="intitule-court" value="Restaurer l'autorité de la justice à l'égard des mineurs délinquants (PPL)"/>
+                    <FRBRalias name="signet-dossier-legislatif-senat" value="ppl24-343"/>
+                    <FRBRalias name="url-senat" value="https://www.senat.fr/dossier-legislatif/ppl24-343.html"/>
+                    <FRBRalias name="url-AN" value="http://www.assemblee-nationale.fr/17/dossiers/restaurer_autorite_justice_mineurs_delinquants_et_parents.asp"/>
+                    <FRBRdate name="#presentation" date="2024-10-15"/>
+                    <FRBRauthor href="#gabriel-attal" as="#auteur"/>
+                    <FRBRcountry value="fr"/>
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/fr/ppl/2024-2025/TA124/fr@/RECT/main"/>
+                    <FRBRuri value="/akn/fr/ppl/2024-2025/TA124/fr@/RECT"/>
+                    <FRBRdate name="#adoption" date="2025-05-19"/>
+                    <FRBRauthor href="#indefinie" as="#legislateur"/>
+                    <FRBRauthoritative value="true"/>
+                    <FRBRlanguage language="fr"/>
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/fr/ppl/2024-2025/TA124/fr@/RECT/main.xml"/>
+                    <FRBRuri value="/akn/fr/ppl/2024-2025/TA124/fr@/RECT"/>
+                    <FRBRdate name="#publication-xml" date="2026-12-07"/>
+                    <FRBRauthor href="#div-lois" as="#editeur"/>
+                </FRBRManifestation>
+            </identification>
+            <workflow source="#senat">
+                <step date="2024-10-15" outcome="déposé à l'Assemblée Nationale" by="#assemblee-nationale" refersTo="#lecture_1" eId="etape_01" href="/akn/fr/ppl/17/448/fr@"/>
+                <step date="2024-11-27" outcome="de la commission (AN)" by="#commission-assemblee-nationale" refersTo="#lecture_1" eId="etape_02" href="/akn/fr/ppl/17/628/fr@"/>
+                <step date="2025-02-13" outcome="adopté par l'Assemblée nationale" by="#assemblee-nationale" refersTo="#lecture_1" eId="etape_03" href="/akn/fr/ppl/17/TA52/fr@"/>
+                <step date="2025-02-13" outcome="transmis au Sénat" by="#senat" refersTo="#lecture_1" eId="etape_04" href="/akn/fr/ppl/2024/343/fr@"/>
+                <step date="2025-03-19" outcome="de la commission" by="#commission-senat" refersTo="#lecture_1" eId="etape_05" href="/akn/fr/ppl/2024/464/fr@"/>
+                <step date="2025-03-26" outcome="modifié par le Sénat" by="#senat" refersTo="#lecture_1" eId="etape_06" href="/akn/fr/ppl/2024/TA93/fr@"/>
+                <step date="2025-05-06" outcome="de la commission" by="#cmp" refersTo="#lecture_4" eId="etape_07" href="/akn/fr/ppl/2024/573/fr@"/>
+                <step date="2025-05-13" outcome="adopté par l'Assemblée nationale" by="#cmp" refersTo="#lecture_4" eId="etape_08" href="/akn/fr/ppl/0/TA111/fr@"/>
+                <step date="2025-05-19" outcome="adopté définitivement par le Sénat" by="#cmp" refersTo="#lecture_4" eId="etape_09" href="/akn/fr/ppl/2024/TA124/fr@RECT"/>
+            </workflow>
+            <references source="#senat">
+                <TLCOrganization showAs="Gouvernement" eId="gouvernement" href="/akn/ontology/organizations/fr/gouvernement"/>
+                <TLCOrganization showAs="Assemblée nationale" eId="assemblee-nationale" href="/akn/ontology/organizations/fr/assemblee-nationale"/>
+                <TLCOrganization showAs="Commission" eId="commission-assemblee-nationale" href="/akn/ontology/organizations/fr/assemblee-nationale/commission"/>
+                <TLCOrganization showAs="Division des lois de l'Assemblée nationale" eId="div-lois-assemblee-nationale" href="/akn/ontology/organizations/fr/assemblee-nationale/div-lois"/>
+                <TLCOrganization showAs="Sénat" eId="senat" href="/akn/ontology/organizations/fr/senat"/>
+                <TLCOrganization showAs="Commission des lois constitutionnelles, de législation, du suffrage universel, du Règlement et d'administration générale" eId="commission-senat" href="/akn/ontology/organizations/fr/senat/commission/lois"/>
+                <TLCOrganization showAs="Division des lois du Sénat" eId="div-lois-senat" href="/akn/ontology/organizations/fr/senat/div-lois"/>
+                <TLCOrganization showAs="Commission mixte paritaire" eId="cmp" href="/akn/ontology/organizations/fr/cmp"/>
+                <TLCRole showAs="Auteur" eId="auteur" href="/akn/ontology/role/author"/>
+                <TLCRole showAs="Législateur" eId="legislateur" href="/akn/ontology/role/legislator"/>
+                <TLCRole showAs="Transmetteur" eId="transmetteur" href="/akn/ontology/role/transmitter"/>
+                <TLCRole showAs="Récepteur" eId="recepteur" href="/akn/ontology/role/receiver"/>
+                <TLCRole showAs="Editeur" eId="editeur" href="/akn/ontology/role/publisher"/>
+                <TLCPerson showAs="Par M. Gabriel ATTAL, Député" eId="gabriel-attal" href="/akn/ontology/persons/fr/gabriel-attal"/>
+                <TLCProcess showAs="1re lecture" eId="lecture_1" href="/akn/ontology/process/lecture/premiere"/>
+                <TLCProcess showAs="2e lecture" eId="lecture_2" href="/akn/ontology/process/lecture/deuxieme"/>
+                <TLCProcess showAs="3e lecture" eId="lecture_3" href="/akn/ontology/process/lecture/troisieme"/>
+                <TLCProcess showAs="4e lecture" eId="lecture_7" href="/akn/ontology/process/lecture/quatrieme"/>
+                <TLCProcess showAs="Commission mixte paritaire" eId="lecture_4" href="/akn/ontology/process/lecture/cmp"/>
+                <TLCProcess showAs="Nouvelle lecture" eId="lecture_5" href="/akn/ontology/process/lecture/nouvelle"/>
+                <TLCProcess showAs="Lecture définitive" eId="lecture_6" href="/akn/ontology/process/lecture/definitive"/>
+                <TLCEvent showAs="Présentation" eId="presentation" href="/akn/ontology/event/presentation"/>
+                <TLCEvent showAs="Dépôt" eId="depot" href="/akn/ontology/event/depot"/>
+                <TLCEvent showAs="Adoption" eId="adoption" href="/akn/ontology/event/adoption"/>
+                <TLCEvent showAs="Publication XML" eId="publication-xml" href="/akn/ontology/event/publication-xml"/>
+            </references>
+        </meta>
+        <preamble>
+            <docTitle>Proposition de loi visant à renforcer l’autorité de la justice à l’égard des mineurs délinquants et de leurs parents</docTitle>
+        </preamble>
+        <body>
+            <article eId="art_1er" GUID="54bc02fa-3c81-490f-8efc-f3f52df9027c">
+                <num>Article 1er</num>
+                <alinea eId="al_1__art_1er" GUID="3dba5ec2-0f51-4afa-8ce1-36660db25f96" data:pastille="1">
+                    <content>
+                        <p>Le code pénal est ainsi modifié :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_2__art_1er" GUID="c48be346-e3ec-453f-8e15-636eea230d8c" data:pastille="2">
+                    <num>1°</num>
+                    <alinea eId="al_3__art_1er" GUID="5aa934a6-e408-4b99-9e70-390ac04541e3" data:pastille="3">
+                        <num>a)</num>
+                        <alinea eId="al_4__art_1er" GUID="71f3986e-23a7-40f7-b9ce-27f71d786aba" data:pastille="4">
+                            <content>
+<p>« Lorsque cette soustraction a directement conduit à la commission, par le mineur, d’au moins un crime ou de plusieurs délits ayant donné lieu à une condamnation définitive, elle est punie de trois ans d’emprisonnement et de 45 000 euros d’amende. » ;</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>
+<i>a)</i> Après le premier alinéa, il est inséré un alinéa ainsi rédigé :</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_5__art_1er" GUID="6d47d3bc-7458-4d16-a0ba-26da86583152" data:pastille="5">
+                        <num>b)</num>
+                        <alinea eId="al_6__art_1er" GUID="1814ea24-fd74-4878-a448-9636e0fe072f" data:pastille="6">
+                            <content>
+<p>– après le mot : « mineur », sont insérés les mots : « ou au détriment de ce dernier » ;</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_7__art_1er" GUID="f135bbb8-273f-487d-a0ad-95a6e52f6f6b" data:pastille="7">
+                            <content>
+<p>– les mots : « du délit prévu à l’article » sont remplacés par les mots : « des délits prévus aux articles 227‑3, 227‑4, 227‑4‑3, 227‑5 à 227‑7, 227‑17‑1 et » ;</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>
+<i>b)</i> Le second alinéa est ainsi modifié :</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>1° L’article 227‑17 est ainsi modifié :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_8__art_1er" GUID="0128734e-ab67-40dc-bac9-bd93a782f3fa" data:pastille="8">
+                    <num>2°</num>
+                    <content>
+                        <p>2° Après le mot : « loi », la fin de l’article 711‑1 est ainsi rédigée : « n°       du       visant à renforcer l’autorité de la justice à l’égard des mineurs délinquants et de leurs parents, en Nouvelle‑Calédonie, en Polynésie française et dans les îles Wallis et Futuna. »</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_2" GUID="e9cfbe7c-9ec4-40a3-af55-3e44ea9acd59">
+                <num>Article 2</num>
+                <alinea eId="al_1__art_2" GUID="ef3de8a9-9273-4a88-b5c4-2451b0c78379" data:pastille="1">
+                    <num>I. –</num>
+                    <alinea eId="al_2__art_2" GUID="f1887560-e77e-4c95-88de-26ba011fdd4d" data:pastille="2">
+                        <content>
+                            <p>« Les parents sont tenus de déférer aux convocations aux audiences et aux auditions du juge des enfants.</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_3__art_2" GUID="0b9dde22-75f5-4065-9a85-71999132cb80" data:pastille="3">
+                        <content>
+                            <p>« Le juge des enfants peut condamner à l’amende civile prévue par le code de procédure civile ceux qui, sans motif légitime, n’y ont pas déféré.</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_4__art_2" GUID="85139ed3-d2de-4923-8e45-06d2e42012e3" data:pastille="4">
+                        <content>
+                            <p>« Les conditions d’application du présent article sont précisées par décret en Conseil d’État. »</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>I. – L’article 375‑1 du code civil est complété par trois alinéas ainsi rédigés :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_5__art_2" GUID="7e30256b-70f8-43ca-8cf1-fda9164db11c" data:pastille="5">
+                    <num>II. –</num>
+                    <alinea eId="al_6__art_2" GUID="3c410ff1-4f32-46fd-bbbc-3c1990185dde" data:pastille="6">
+                        <num>1°</num>
+                        <content>
+                            <p>1° Au deuxième alinéa, le montant : « 3 750 euros » est remplacé par le montant : « 7 500 euros » ;</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_7__art_2" GUID="0281f3de-2b92-4e6f-a010-795030f4cf01" data:pastille="7">
+                        <num>2°</num>
+                        <content>
+                            <p>2° Au dernier alinéa, le mot : « premier » est remplacé par le mot : « deuxième ».</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>II. – L’article L. 311‑5 du code de la justice pénale des mineurs est ainsi modifié :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_8__art_2" GUID="c169fd9a-cb34-4a6f-b28b-c06212eb07d3" data:pastille="8">
+                    <num>III. –</num>
+                    <content>
+                        <p>III. – Le présent article entre en vigueur à une date fixée par le décret prévu à l’article 375‑1 du code civil, et au plus tard le premier jour du sixième mois suivant la promulgation de la présente loi.</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_3" GUID="4bd6b9ca-5e12-4542-93fe-6e50164f71e0">
+                <num>Article 3</num>
+                <alinea eId="al_1__art_3" GUID="a579546f-77ac-41f3-a2d9-35f88a2a1f44" data:pastille="1">
+                    <num>I. –</num>
+                    <alinea eId="al_2__art_3" GUID="d71675ae-2300-4707-a2b2-de8842d58642" data:pastille="2">
+                        <num>1°</num>
+                        <alinea eId="al_3__art_3" GUID="8f05519f-a46c-4f78-b9b9-17288646b27f" data:pastille="3">
+                            <num>a)</num>
+                            <content>
+<p>
+    <i>a)</i> Au début, les mots : « Le père et la mère » sont remplacés par les mots : « Les parents » ;</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_4__art_3" GUID="411182d5-5eb6-4bab-bb29-34ba344b3f90" data:pastille="4">
+                            <num>b)</num>
+                            <content>
+<p>
+    <i>b)</i> Après le mot : « sont », sont insérés les mots : « , de plein droit, » ;</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_5__art_3" GUID="2cb42139-b698-44d8-9c20-8526af4c7239" data:pastille="5">
+                            <num>c)</num>
+                            <content>
+<p>
+    <i>c)</i> À la fin, les mots : « habitant avec eux » sont remplacés par les mots : « , sauf lorsque ceux‑ci ont été confiés à un tiers par une décision administrative ou judiciaire » ;</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>1° Le quatrième alinéa est ainsi modifié :</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_6__art_3" GUID="cd9a30f9-cd3d-4b52-bf18-7ca00cef5662" data:pastille="6">
+                        <num>2°</num>
+                        <content>
+                            <p>2° À l’avant‑dernier alinéa, les mots : « père et mère » sont remplacés par le mot : « parents ».</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>I. – L’article 1242 du code civil est ainsi modifié :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_7__art_3" GUID="ccb3a383-f0f8-4ad5-a277-23694580cf8a" data:pastille="7">
+                    <num>II. –</num>
+                    <alinea eId="al_8__art_3" GUID="d6658594-7467-4783-a1f9-3877085b972f" data:pastille="8">
+                        <num>1°</num>
+                        <alinea eId="al_9__art_3" GUID="23a795c8-af52-424e-ae75-c657a4f0712f" data:pastille="9">
+                            <content>
+<p>« Toutefois, lorsque l’assureur a indemnisé un dommage sur le fondement du quatrième alinéa du même article 1242 et que l’un des parents du mineur ayant causé ce dommage a été définitivement condamné sur le fondement de l’article 227‑17 du code pénal pour des faits en lien avec la commission du dommage, l’assureur peut exiger de ce parent le versement d’une participation à l’indemnisation du dommage ne pouvant excéder 7 500 euros.</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_10__art_3" GUID="b08526b9-4322-406e-b57e-079260d838c9" data:pastille="10">
+                            <content>
+<p>« Toute clause des contrats d’assurance excluant systématiquement l’application du deuxième alinéa du présent article est réputée non écrite. » ;</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>1° L’article L. 121‑2 est complété par deux alinéas ainsi rédigés :</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_11__art_3" GUID="fcf17785-c2e2-4c95-b4b3-fd653574c552" data:pastille="11">
+                        <num>2°</num>
+                        <content>
+                            <p>2° Au début du premier alinéa de l’article L. 121‑12, sont ajoutés les mots : « Sans préjudice du deuxième alinéa de l’article L. 121‑2, ».</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>II. – Le chapitre I<sup>er</sup> du titre II du livre I<sup>er</sup> du code des assurances est ainsi modifié :</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_4" GUID="6cfea175-cf76-4565-a6d4-e0691eadf0be">
+                <num>Article 4</num>
+                <alinea eId="al_1__art_4" GUID="6d0e37f0-1001-4d50-88e5-73aed12e2f81" data:pastille="1">
+                    <content>
+                        <p>Le code de la justice pénale des mineurs est ainsi modifié :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_2__art_4" GUID="62e7ac58-4206-4ce6-aa35-dea2e14c1f38" data:pastille="2">
+                    <num>1°</num>
+                    <alinea eId="al_3__art_4" GUID="2a2725d6-afc9-4523-abe5-bc0f41f07fe6" data:pastille="3">
+                        <content>
+                            <p>« <i>Art. L. 423‑5‑1</i>. – En cas de saisine du tribunal pour enfants par procès‑verbal lors d’un défèrement, le mineur âgé d’au moins seize ans peut faire l’objet d’une procédure d’audience unique en comparution immédiate dans les conditions prévues au présent article s’il :</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_4__art_4" GUID="9af580f6-1785-4efc-8aea-46a25ca935f6" data:pastille="4">
+                        <content>
+                            <p>« 1° A déjà fait l’objet d’une mesure éducative, d’une mesure judiciaire d’investigation éducative, d’une mesure de sûreté, d’une déclaration de culpabilité ou d’une peine prononcée dans le cadre d’une autre procédure et ayant donné lieu à un rapport datant de moins d’un an. Ce rapport est versé au dossier de la procédure par le procureur de la République ; s’il n’a pas déjà été déposé, le procureur de la République peut le requérir à l’occasion du défèrement ;</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_5__art_4" GUID="bc670e43-6800-4305-affa-2f8ef5ec6565" data:pastille="5">
+                        <content>
+                            <p>« 2° Encourt une peine supérieure ou égale à trois ans d’emprisonnement.</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_6__art_4" GUID="d53bce9f-8ec7-449e-ad77-78da5572a813" data:pastille="6">
+                        <content>
+                            <p>« Lorsque les conditions prévues aux 1° et 2° sont réunies, le procureur de la République peut demander au mineur, en présence de son avocat et assisté, le cas échéant, par ses représentants légaux dûment convoqués, s’il consent à renoncer au délai de dix jours prévu à l’article L. 423‑7 avant la comparution. Si le mineur y consent, il est convoqué, aux fins de jugement en audience unique selon la procédure prévue aux articles L. 521‑26 et L. 521‑27, le jour même ou, à défaut, à la première audience utile du tribunal pour enfants qui doit être fixée dans un délai de cinq jours ouvrables.</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_7__art_4" GUID="0b359dde-7e8f-4518-bc3e-b54845e88b64" data:pastille="7">
+                        <content>
+                            <p>« À peine de nullité, les formalités mentionnées au quatrième alinéa du présent article font l’objet d’un procès‑verbal dont une copie est remise au mineur et qui saisit le tribunal pour enfants.</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_8__art_4" GUID="56e6848d-916a-47d7-aca1-a2a2f06a5e0d" data:pastille="8">
+                        <content>
+                            <p>« Si l’audience unique ne peut pas se tenir le jour même, et aussitôt après avoir procédé aux formalités précitées, le procureur de la République fait comparaître le mineur devant le juge des enfants ou le juge des libertés et de la détention, dans les conditions prévues à l’article L. 423‑9, afin qu’il soit statué sur ses réquisitions tendant soit au placement sous contrôle judiciaire, soit au placement sous assignation à résidence avec surveillance électronique, soit au placement en détention provisoire du mineur jusqu’à l’audience.</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_9__art_4" GUID="29e4d6ac-5d7c-4acb-b7fe-485e88411b73" data:pastille="9">
+                        <content>
+                            <p>« Les représentants légaux du mineur sont avisés par tout moyen de la décision du juge des enfants ou du juge des libertés et de la détention. » ;</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>1° Après l’article L. 423‑5, il est inséré un article L. 423‑5‑1 ainsi rédigé :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_10__art_4" GUID="42c5113b-5e1e-483f-87b0-d9366d8bb4c7" data:pastille="10">
+                    <num>2°</num>
+                    <alinea eId="al_11__art_4" GUID="5d3cd2f1-6fed-4a46-82dd-ad7416673917" data:pastille="11">
+                        <content>
+                            <p>« <i>Art. L. 521‑28</i>. – Lorsque le tribunal pour enfants est saisi aux fins de jugement selon la procédure de comparution rapide mentionnée à l’article L. 423‑5‑1 et que le mineur ne consent pas à être jugé sur le champ ou lorsque le tribunal constate que l’affaire n’est pas en état d’être jugée, le tribunal pour enfants, après avoir recueilli les observations du mineur et de son avocat ainsi que de ses représentants légaux, renvoie à une audience qui doit avoir lieu dans un délai qui ne peut être inférieur à dix jours, ni supérieur à un mois.</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_12__art_4" GUID="4619348b-1a5f-46a4-82d8-844454cbc5b9" data:pastille="12">
+                        <content>
+                            <p>« Dans ce cas, le tribunal peut soumettre le mineur, jusqu’à la tenue de l’audience, à l’une des mesures de sûreté prévues au titre III du livre III. »</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>2° La section 3 du chapitre I<sup>er</sup> du titre II du livre V est complétée par un article L. 521‑28 ainsi rédigé :</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_5" GUID="c4bf37ca-3b50-48ae-b177-d6bf1b25af05">
+                <num>Article 5</num>
+                <alinea eId="al_1__art_5" GUID="a49ec89a-8a37-459a-bed1-b245236b8c38">
+                    <content>
+                        <p>Au 1° de l’article L. 423‑4 du code de la justice pénale des mineurs, le mot : « cinq » est remplacé par le mot : « trois » et le mot : « trois » est remplacé par le mot : « un ».</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_6" GUID="ca1156af-6289-4332-844e-97da6917e14e">
+                <num>Article 6</num>
+                <alinea eId="al_1__art_6" GUID="03f6395d-0aff-4967-86d8-3a00a89bdeba" data:pastille="1">
+                    <content>
+                        <p>Le code de la justice pénale des mineurs est ainsi modifié :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_2__art_6" GUID="243bf3a9-a26c-430f-8f7f-4321c9fef6d3" data:pastille="2">
+                    <num>1°</num>
+                    <content>
+                        <p>1° Le dernier alinéa de l’article L. 112‑15 est complété par une phrase ainsi rédigée : « Toutefois, le placement peut se poursuivre après la majorité de l’intéressé sans son accord, sur décision spécialement motivée du juge, lorsqu’il a été prononcé à l’égard d’un mineur pour la poursuite ou l’instruction des infractions à caractère terroriste mentionnées au 1° de l’article 421‑1 et aux articles 421‑2‑1, 421‑5 et 421‑6 du code pénal ou lorsque la peine d’emprisonnement ou de réclusion criminelle encourue est supérieure ou égale à dix ans et concerne une infraction commise en bande organisée. » ;</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_3__art_6" GUID="0c272bfa-2c76-4376-8b14-555a6a7ab2ac" data:pastille="3">
+                    <num>2°</num>
+                    <content>
+                        <p>2° Au 3° de l’article L. 331‑1, après le mot : « pour », sont insérés les mots : « un acte de terrorisme mentionné aux articles 421‑1 à 421‑6 du code pénal, » ;</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_4__art_6" GUID="5c354396-ba28-4d9a-8543-10839d342e1a" data:pastille="4">
+                    <num>3°</num>
+                    <content>
+                        <p>3° L’avant‑dernier alinéa de l’article L. 331‑2 est complété par une phrase ainsi rédigée : « Cette durée est portée à deux ans pour la poursuite ou l’instruction des actes de terrorisme mentionnés aux articles 421‑1 à 421‑6 du code pénal ou lorsque la peine d’emprisonnement ou de réclusion criminelle encourue est supérieure ou égale à dix ans et concerne une infraction commise en bande organisée. » ;</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_5__art_6" GUID="a6a0493e-a83b-4a69-b888-22c6cde10899" data:pastille="5">
+                    <num>4°</num>
+                    <alinea eId="al_6__art_6" GUID="4c519d9b-1275-457c-b96a-c15e87fa7890" data:pastille="6">
+                        <content>
+                            <p>« <i>Art. L. 333‑1‑1</i>. – Le mineur âgé d’au moins treize ans peut être assigné à résidence avec surveillance électronique par le juge des enfants, le tribunal pour enfants, le juge d’instruction ou le juge des libertés et de la détention, dans les conditions et selon les modalités prévues aux articles 137 et 142‑5 à 142‑13 du code de procédure pénale, lorsqu’il encourt une peine d’emprisonnement égale ou supérieure à cinq ans pour des infractions à caractère terroriste ou à dix ans pour une infraction commise en bande organisée. Ces juridictions statuent après avis du service de la protection judiciaire de la jeunesse ou du service pénitentiaire d’insertion et de probation si l’intéressé est majeur au moment de la décision.</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_7__art_6" GUID="e11d4dda-3469-4f44-9636-8cc9b514f1aa" data:pastille="7">
+                        <content>
+                            <p>« Il peut en outre être astreint aux obligations prévues aux 1° à 14° de l’article L. 331‑2 du présent code.</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_8__art_6" GUID="e494b397-c3a8-4199-915f-568758148804" data:pastille="8">
+                        <content>
+                            <p>« Les dispositions relatives au placement sous surveillance électronique mobile ne sont pas applicables. » ;</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>4° Après l’article L. 333‑1, il est inséré un article L. 333‑1‑1 ainsi rédigé :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_9__art_6" GUID="001bafb8-2ef9-416f-b9cb-758fb62767ca" data:pastille="9">
+                    <num>5°</num>
+                    <alinea eId="al_10__art_6" GUID="2da54349-dfe0-47cb-b23e-6ef2c04b7616" data:pastille="10">
+                        <num>a)</num>
+                        <alinea eId="al_11__art_6" GUID="56ccf181-6e59-4f02-9be5-4c6a90718b43" data:amdts="n° 1" data:pastille="11">
+                            <content>
+<p>« La durée totale de détention provisoire mentionnée au 2° de l’article L. 433‑2 est portée à un an pour l’instruction des délits mentionnés aux articles 421‑2‑1 et 421‑2‑6 du code pénal ainsi que des délits commis en bande organisée pour lesquels la peine encourue est égale à dix ans d’emprisonnement. » ;</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>
+<i>a)</i> Au début, il est ajouté un alinéa ainsi rédigé :</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_12__art_6" GUID="b1630d62-114c-4b6a-9ad2-dc2e1be43d7a" data:pastille="12">
+                        <num>b)</num>
+                        <content>
+                            <p>
+<i>b)</i> Après le mot : « instruction », la fin du premier alinéa est ainsi rédigée : « des délits mentionnés aux articles 421‑2‑1 et 421‑2‑6 du code pénal ainsi que des délits commis en bande organisée pour lesquels la peine encourue est égale à dix ans d’emprisonnement. » ;</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_13__art_6" GUID="83385cfa-e940-47c9-b8fe-ce0e2bc51a11" data:pastille="13">
+                        <num>c)</num>
+                        <content>
+                            <p>
+<i>c)</i> Le second alinéa est complété par les mots : « et pour l’instruction des crimes commis en bande organisée ».</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>5° L’article L. 433‑6 est ainsi modifié :</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_7" GUID="8a87ab4d-fae6-4bc4-b078-265478c90435">
+                <num>Article 7</num>
+                <alinea eId="al_1__art_7" GUID="7bffa9f3-b142-454c-be2d-268922a86559" data:pastille="1">
+                    <content>
+                        <p>L’article L. 121‑7 du code de la justice pénale des mineurs est ainsi modifié :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_2__art_7" GUID="cad43f0c-02cf-46b9-8b93-3e94d200f82a" data:pastille="2">
+                    <num>1°</num>
+                    <content>
+                        <p>1° À la première phrase du premier alinéa, les mots : « à titre exceptionnel et » sont supprimés ;</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_3__art_7" GUID="37bbe2c1-9d60-4fe0-a743-6d074ae17106" data:pastille="3">
+                    <num>2°</num>
+                    <alinea eId="al_4__art_7" GUID="5d8eef75-9851-4e63-b6df-df286fb70150" data:pastille="4">
+                        <content>
+                            <p>« Les règles d’atténuation des peines mentionnées aux mêmes articles L. 121‑5 et L. 121‑6 ne s’appliquent pas aux mineurs âgés de plus de seize ans lorsqu’un crime ou un délit puni d’une peine d’au moins cinq ans d’emprisonnement a été commis en état de récidive légale. Toutefois, le tribunal pour enfants et la cour d’assises des mineurs peuvent en décider autrement, par une décision spécialement motivée. »</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>2° Après le même premier alinéa, il est inséré un alinéa ainsi rédigé :</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_8" GUID="65ebc4fe-3d55-4c38-9111-3a2b7b8dfada">
+                <num>Article 8</num>
+                <alinea eId="al_1__art_8" GUID="a00ad098-c345-4e3f-83f7-9da15b1afb45" data:pastille="1">
+                    <num>I. –</num>
+                    <alinea eId="al_2__art_8" GUID="6e103996-45f1-42a2-b3dc-c3f9261f8064" data:pastille="2">
+                        <num>1°</num>
+                        <content>
+                            <p>1° Le premier alinéa est complété par une phrase ainsi rédigée : « Il contient, le cas échéant, les coordonnées de l’assureur garantissant la responsabilité civile des représentants légaux du mineur. » ;</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_3__art_8" GUID="447c61d5-e25a-4f6b-8811-c593091045ca" data:pastille="3">
+                        <num>2°</num>
+                        <alinea eId="al_4__art_8" GUID="d0a92bee-8020-443e-88a5-8f1dfbb316cf" data:pastille="4">
+                            <content>
+<p>« Le recueil de renseignements socio‑éducatifs peut être remplacé par une note de situation actualisée lorsque le mineur est suivi par les services de la protection judiciaire de la jeunesse dans le cadre d’une mesure éducative judiciaire, d’une mesure éducative judiciaire provisoire, d’une mesure de sûreté ou d’une peine. »</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>2° Il est ajouté un alinéa ainsi rédigé :</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>I. – L’article L. 322‑3 du code de la justice pénale des mineurs est ainsi modifié :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_5__art_8" GUID="4b8667be-63b7-43bb-a1da-cb4b24b8eb9a" data:pastille="5">
+                    <num>II. –</num>
+                    <content>
+                        <p>II. – Le I entre en vigueur à une date fixée par décret, et au plus tard le premier jour du sixième mois suivant la publication de la présente loi.</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_9" GUID="0af8353d-8927-4c9a-ae49-2be51613b96e">
+                <num>Article 9</num>
+                <alinea eId="al_1__art_9" GUID="81618a07-4417-4c50-866c-ec4e786669f8">
+                    <content>
+                        <p>À la seconde phrase du 2° de l’article L. 423‑9 du code de la justice pénale des mineurs, après le mot : « cas, », sont insérés les mots : « le rapport mentionné au <i>a</i> du 2° de l’article L. 423‑4 est obligatoire avant toute réquisition ou décision de placement en détention provisoire et ».</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_10" GUID="1f00ffe3-43d3-4b33-ae3f-01cb8b13215e">
+                <num>Article 10</num>
+                <alinea eId="al_1__art_10" GUID="79067d6c-c6c0-40a7-b7a5-8d4078836790" data:pastille="1">
+                    <num>I. –</num>
+                    <alinea eId="al_2__art_10" GUID="0d044756-9008-4d20-b312-9c69e933bd40" data:pastille="2">
+                        <content>
+                            <p>« Elle peut comporter l’obligation de se présenter périodiquement pour une durée maximale de six mois aux services, associations habilitées ou autorités désignés par le juge des enfants, le tribunal pour enfants, le juge d’instruction ou le juge des libertés et de la détention qui sont tenus d’observer la plus stricte discrétion sur les faits reprochés au mineur. »</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>I. – Après le deuxième alinéa de l’article L. 323‑1 du code de la justice pénale des mineurs, il est inséré un alinéa ainsi rédigé :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_3__art_10" GUID="539e9b93-9c80-4eb2-88c0-fceb57458e17" data:pastille="3">
+                    <num>II. –</num>
+                    <content>
+                        <p>II. – Au premier alinéa de l’article L. 223‑3 du code de l’action sociale et des familles, le mot : « troisième » est remplacé par le mot : « dernier ».</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_11" GUID="fba3d944-6d25-46e6-8aee-6a60cc872637">
+                <num>Article 11</num>
+                <alinea eId="al_1__art_11" GUID="c11a5101-8b75-4254-93dd-2e6fc07694ab" data:pastille="1">
+                    <content>
+                        <p>L’article L. 323‑2 du code de la justice pénale des mineurs est complété par trois alinéas ainsi rédigés :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_2__art_11" GUID="9f22aea7-31d1-4b64-809d-10016d802ccb" data:pastille="2">
+                    <content>
+                        <p>« En cas de constatation d’une violation des interdictions prévues aux 5° à 7° de l’article L. 112‑2, le service d’enquête doit en aviser le juge des enfants mandant ou, à défaut, le magistrat du parquet territorialement compétent. Les représentants légaux du mineur sont informés de la violation constatée. Les enquêteurs dressent ensuite un procès‑verbal, qui est transmis sans délai au juge des enfants.</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_3__art_11" GUID="812690c7-975e-4083-b855-fb8637a2b795" data:pastille="3">
+                    <content>
+                        <p>« Le juge des enfants peut convoquer le mineur et ses représentants légaux pour procéder à un rappel des modalités et du contenu de la mesure éducative judiciaire provisoire à laquelle il est soumis. L’accomplissement de ces formalités est constaté par procès‑verbal, dont une copie est remise au mineur et à ses représentants légaux après émargement.</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_4__art_11" GUID="8abf8c44-6d72-49b1-a0fd-ca190003b184" data:pastille="4">
+                    <content>
+                        <p>« L’avant‑dernier alinéa du présent article est également applicable lorsque le juge est informé, par le service de la protection judiciaire de la jeunesse auquel l’exécution et la coordination de cette mesure sont confiées, de tout événement de nature à justifier la modification de la mesure. »</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_12" GUID="68e7eb68-fea2-4a5a-93d8-89b6b728d5de">
+                <num>Article 12</num>
+                <alinea eId="al_1__art_12" GUID="6fd6baf5-1275-400b-9d4d-729fce3db0e5" data:pastille="1">
+                    <content>
+                        <p>Le chapitre III du titre II du livre III du code de la justice pénale des mineurs est complété par un article L. 323‑4 ainsi rédigé :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_2__art_12" GUID="2376628c-110c-42a8-a614-5047273a5526" data:pastille="2">
+                    <content>
+                        <p>« <i>Art. L. 323‑4</i>. – Lorsqu’il existe une ou plusieurs raisons plausibles de soupçonner que le mineur faisant l’objet d’une mesure éducative provisoire a violé une des interdictions auxquelles il est soumis au titre des 5° à 7° de l’article L. 112‑2 ou qu’il ne respecte pas les conditions d’un placement prononcé au titre de l’article L. 112‑14 et que les conditions prévues à l’article L. 331‑1 sont remplies, il peut être placé en rétention dans les conditions prévues à l’article 141‑4 du code de procédure pénale.</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_3__art_12" GUID="03d03794-adb2-4ddd-ab8a-67c7d584ccf3" data:pastille="3">
+                    <content>
+                        <p>« Le mineur retenu bénéficie des droits prévus à l’article L. 332‑1 du présent code.</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_4__art_12" GUID="47702487-034c-45bc-a919-fa7b3c469285" data:pastille="4">
+                    <content>
+                        <p>« Il ne peut être retenu plus de douze heures.</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_5__art_12" GUID="8a4cd0be-317e-4c0e-bec9-77afe9f42f9e" data:pastille="5">
+                    <content>
+                        <p>« À l’issue de la mesure, le juge des enfants peut ordonner que le mineur soit conduit devant lui soit pour lui rappeler le contenu et les modalités de la mesure, soit pour statuer sur le prononcé d’une mesure de sûreté dans les conditions prévues aux articles L. 331‑1 à L. 331‑7 et L. 333‑1.</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_6__art_12" GUID="1d9e8632-5089-4270-b0a6-3dbddf2beeac" data:pastille="6">
+                    <content>
+                        <p>« Le juge des enfants peut également demander à un officier ou un agent de police judiciaire d’aviser le mineur qu’il est convoqué devant lui à une date ultérieure. »</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_13" GUID="3db8582d-27b2-43ec-922d-0e041b5a692b">
+                <num>Article 13</num>
+                <alinea eId="al_1__art_13" GUID="c44207b3-aa74-44d8-a9f0-d0966ac18696" data:pastille="1">
+                    <num>I. –</num>
+                    <alinea eId="al_2__art_13" GUID="bb7885bf-e64e-4908-b034-4be7430ade40" data:pastille="2">
+                        <content>
+                            <p>« 3° Demander au mineur de ne pas aller et venir sur la voie publique sans être accompagné de l’un de ses représentants légaux, aux conditions et pour les motifs déterminés par le procureur de la République, pour une durée qui ne peut excéder six mois, sauf pour l’exercice d’une activité professionnelle, pour le suivi d’un enseignement ou d’une formation professionnelle ou pour un motif impérieux d’ordre médical ou administratif. »</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>I. – L’article L. 422‑1 du code de la justice pénale des mineurs est complété par un 3° ainsi rédigé :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_3__art_13" GUID="cbbc75b5-fcd9-4a97-b1f9-985d4759602f" data:pastille="3">
+                    <num>II. –</num>
+                    <content>
+                        <p>II. – Le 11° de l’article 230‑19 du code de procédure pénale est complété par les mots : « ainsi que l’interdiction prononcée en application du 3° de l’article L. 422‑1 du code de la justice pénale des mineurs ».</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_14" GUID="d47fd470-2b97-42e2-9131-1607f772c795">
+                <num>Article 14</num>
+                <alinea eId="al_1__art_14" GUID="5e7c723d-e970-4c87-bf33-ce8bd63d7c56" data:pastille="1">
+                    <content>
+                        <p>Le 7° de l’article L. 112‑2 du code de la justice pénale des mineurs est ainsi rédigé :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_2__art_14" GUID="0db30254-e46f-4a1c-b127-c73657ff6dce" data:pastille="2">
+                    <content>
+                        <p>« 7° Une interdiction d’aller et venir sur la voie publique sans être accompagné de l’un de ses représentants légaux aux horaires fixés par la juridiction pour une durée qui ne peut excéder six mois, sauf pour l’exercice d’une activité professionnelle, pour le suivi d’un enseignement ou d’une formation professionnelle ou pour un motif impérieux d’ordre médical ou administratif ; ».</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_15" GUID="2a67bd0e-e44a-4bf2-a98b-44b0bc1ee3d5">
+                <num>Article 15</num>
+                <alinea eId="al_1__art_15" GUID="c1945a17-ca1c-4b17-b846-9b7a0315253f" data:pastille="1">
+                    <num>I. –</num>
+                    <alinea eId="al_2__art_15" GUID="1b020dd1-0e12-4cb0-8f90-b8a769bb2253" data:pastille="2">
+                        <content>
+                            <p>Les articles L. 251‑5 et L. 251‑6 du code de l’organisation judiciaire sont applicables.</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_3__art_15" GUID="08360774-34b7-440c-8e4d-3e735d37138a" data:pastille="3">
+                        <content>
+                            <p>Au plus tard six mois avant le terme de l’expérimentation, le Gouvernement adresse au Parlement un rapport procédant à l’évaluation de celle‑ci.</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>I. – Par dérogation à l’article L. 231‑4 du code de la justice pénale des mineurs, à titre expérimental et pour une durée de dix‑huit mois à compter de la publication du décret mentionné au II du présent article, dans deux tribunaux judiciaires désignés par arrêté du ministre de la justice, le nombre des assesseurs composant le tribunal pour enfants est porté à quatre lorsque le tribunal pour enfants connaît des crimes commis par les mineurs de moins de seize ans.</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_4__art_15" GUID="9f314caf-add4-4d40-ad92-7539d9b42de1" data:pastille="4">
+                    <num>II. –</num>
+                    <content>
+                        <p>II. – Un décret précise les modalités d’application du I du présent article.</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_16" GUID="a01b7006-659e-4fc0-8084-d54d9c5017d8">
+                <num>Article 16</num>
+                <alinea eId="al_1__art_16" GUID="b193132b-95e7-4a17-ac2d-eaf3b79bf23e">
+                    <content>
+                        <p>Après le mot : « loi », la fin des articles L. 721‑1, L. 722‑1 et L. 723‑1 du code de la justice pénale des mineurs est ainsi rédigée : « n°       du       visant à restaurer l’autorité de la justice à l’égard des mineurs délinquants et de leurs parents, sous réserve des adaptations prévues au présent chapitre. »</p>
+                    </content>
+                </alinea>
+            </article>
+        </body>
+    </bill>
+</akomaNtoso>

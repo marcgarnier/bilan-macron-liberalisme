@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<akomaNtoso xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:data="http://data.parlement.fr/v1" xsi:schemaLocation="http://docs.oasis-open.org/legaldocml/ns/akn/3.0 akomantoso30.xsd">
+    <bill contains="singleVersion" name="ppl">
+        <meta>
+            <identification source="#senat">
+                <FRBRWork>
+                    <FRBRthis value="/akn/fr/ppl/SENA0002553L/main"/>
+                    <FRBRuri value="/akn/fr/ppl/SENA0002553L"/>
+                    <FRBRalias name="intitule-court" value="Résoudre le fléau des désordres fonciers outre-mer (PPL)"/>
+                    <FRBRalias name="signet-dossier-legislatif-senat" value="ppl25-450"/>
+                    <FRBRalias name="url-senat" value="https://www.senat.fr/dossier-legislatif/ppl25-450.html"/>
+                    <FRBRalias name="url-AN" value="http://www.assemblee-nationale.fr/17/dossiers/DLR5L17N53917.asp"/>
+                    <FRBRdate name="#presentation" date="2026-03-05"/>
+                    <FRBRauthor href="#victorin-lurel-et-aln" as="#auteur"/>
+                    <FRBRcountry value="fr"/>
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/fr/ppl/2026-2027/TA25/fr@/main"/>
+                    <FRBRuri value="/akn/fr/ppl/2026-2027/TA25/fr@"/>
+                    <FRBRdate name="#adoption" date="2026-11-03"/>
+                    <FRBRauthor href="#senat" as="#legislateur"/>
+                    <FRBRauthoritative value="true"/>
+                    <FRBRlanguage language="fr"/>
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/fr/ppl/2026-2027/TA25/fr@/main.xml"/>
+                    <FRBRuri value="/akn/fr/ppl/2026-2027/TA25/fr@"/>
+                    <FRBRdate name="#publication-xml" date="2026-11-12"/>
+                    <FRBRauthor href="#div-lois" as="#editeur"/>
+                </FRBRManifestation>
+            </identification>
+            <workflow source="#senat">
+                <step date="2026-03-05" outcome="déposé au Sénat" by="#senat" refersTo="#lecture_1" eId="etape_01" href="/akn/fr/ppl/2025/450/fr@RECT"/>
+                <step date="2026-10-28" outcome="de la commission" by="#commission-senat" refersTo="#lecture_1" eId="etape_02" href="/akn/fr/ppl/2026/116/fr@"/>
+                <step date="2026-11-03" outcome="adopté par le Sénat" by="#senat" refersTo="#lecture_1" eId="etape_03" href="/akn/fr/ppl/2026/TA25/fr@"/>
+            </workflow>
+            <references source="#senat">
+                <TLCOrganization showAs="Gouvernement" eId="gouvernement" href="/akn/ontology/organizations/fr/gouvernement"/>
+                <TLCOrganization showAs="Assemblée nationale" eId="assemblee-nationale" href="/akn/ontology/organizations/fr/assemblee-nationale"/>
+                <TLCOrganization showAs="Commission" eId="commission-assemblee-nationale" href="/akn/ontology/organizations/fr/assemblee-nationale/commission"/>
+                <TLCOrganization showAs="Division des lois de l'Assemblée nationale" eId="div-lois-assemblee-nationale" href="/akn/ontology/organizations/fr/assemblee-nationale/div-lois"/>
+                <TLCOrganization showAs="Sénat" eId="senat" href="/akn/ontology/organizations/fr/senat"/>
+                <TLCOrganization showAs="Commission des lois constitutionnelles, de législation, du suffrage universel, du Règlement et d'administration générale" eId="commission-senat" href="/akn/ontology/organizations/fr/senat/commission/lois"/>
+                <TLCOrganization showAs="Division des lois du Sénat" eId="div-lois-senat" href="/akn/ontology/organizations/fr/senat/div-lois"/>
+                <TLCRole showAs="Auteur" eId="auteur" href="/akn/ontology/role/author"/>
+                <TLCRole showAs="Législateur" eId="legislateur" href="/akn/ontology/role/legislator"/>
+                <TLCRole showAs="Transmetteur" eId="transmetteur" href="/akn/ontology/role/transmitter"/>
+                <TLCRole showAs="Récepteur" eId="recepteur" href="/akn/ontology/role/receiver"/>
+                <TLCRole showAs="Editeur" eId="editeur" href="/akn/ontology/role/publisher"/>
+                <TLCPerson showAs="Par M. Victorin LUREL, Mme Catherine CONCONNE, M. Patrick KANNER, Mme Audrey BÉLIM, M. Saïd OMAR OILI, Mmes Viviane ARTIGALAS, Florence BLATRIX CONTAT, Nicole BONNEFOY, MM. Denis BOUAD, Hussein BOURGI, Mmes Isabelle BRIQUET, Colombe BROSSEL, Marion CANALÈS, M. Rémi CARDON, Mme Marie-Arlette CARLOTTI, MM. Christophe CHAILLOU, Yan CHANTREL, Mme Hélène CONWAY-MOURET, M. Thierry COZIC, Mme Karine DANIEL, M. Jérôme DARRAS, Mme Marie-Pierre de LA GONTRIE, MM. Gilbert-Luc DEVINAZ, Vincent ÉBLÉ, Mme Frédérique ESPAGNAC, MM. Sébastien FAGNEN, Rémi FÉRAUD, Mme Corinne FÉRET, MM. Jean-Luc FICHET, Hervé GILLÉ, Mme Laurence HARRIBEY, MM. Olivier JACQUIN, Éric JEANSANNETAS, Patrice JOLY, Bernard JOMIER, Mme Gisèle JOURDA, M. Éric KERROUCHE, Mmes Annie LE HOUEROU, Audrey LINKENHELD, M. Jean-Jacques LOZACH, Mme Monique LUBIN, M. Didier MARIE, Mme Paulette MATRAY, MM. Serge MÉRILLOU, Jean-Jacques MICHAU, Mme Marie-Pierre MONIER, M. Franck MONTAUGÉ, Mme Corinne NARASSIGUIN, MM. Alexandre OUIZILLE, Sebastien PLA, Mme Émilienne POUMIROL, MM. Claude RAYNAL, Christian REDON-SARRAZY, Mme Sylvie ROBERT, MM. Pierre-Alain ROIRON, David ROS, Mme Laurence ROSSIGNOL, MM. Lucien STANZIONE, Rachid TEMAL, Jean-Claude TISSOT, Simon UZENAT, Mickaël VALLET, Jean-Marc VAYSSOUZE-FAURE, Michaël WEBER et Adel ZIANE, Sénateurs et Sénatrices" eId="victorin-lurel-et-aln" href="/akn/ontology/persons/fr/victorin-lurel-et-aln"/>
+                <TLCProcess showAs="1re lecture" eId="lecture_1" href="/akn/ontology/process/lecture/premiere"/>
+                <TLCProcess showAs="2e lecture" eId="lecture_2" href="/akn/ontology/process/lecture/deuxieme"/>
+                <TLCProcess showAs="3e lecture" eId="lecture_3" href="/akn/ontology/process/lecture/troisieme"/>
+                <TLCProcess showAs="4e lecture" eId="lecture_7" href="/akn/ontology/process/lecture/quatrieme"/>
+                <TLCProcess showAs="Commission mixte paritaire" eId="lecture_4" href="/akn/ontology/process/lecture/cmp"/>
+                <TLCProcess showAs="Nouvelle lecture" eId="lecture_5" href="/akn/ontology/process/lecture/nouvelle"/>
+                <TLCProcess showAs="Lecture définitive" eId="lecture_6" href="/akn/ontology/process/lecture/definitive"/>
+                <TLCEvent showAs="Présentation" eId="presentation" href="/akn/ontology/event/presentation"/>
+                <TLCEvent showAs="Dépôt" eId="depot" href="/akn/ontology/event/depot"/>
+                <TLCEvent showAs="Adoption" eId="adoption" href="/akn/ontology/event/adoption"/>
+                <TLCEvent showAs="Publication XML" eId="publication-xml" href="/akn/ontology/event/publication-xml"/>
+            </references>
+        </meta>
+        <preamble>
+            <docTitle>Proposition de loi visant à résoudre le fléau des désordres fonciers outre-mer</docTitle>
+        </preamble>
+        <body>
+            <article eId="art_1er" GUID="da6a9277-7b3e-49b1-a268-85af7b4b25af">
+                <num>Article 1er</num>
+                <alinea eId="al_1__art_1er" GUID="f455a1e6-6a16-4a2a-aab7-9fc31f2167ab" data:pastille="1">
+                    <content>
+                        <p>La loi n° 2018‑1244 du 27 décembre 2018 visant à faciliter la sortie de l’indivision successorale et à relancer la politique du logement en outre‑mer est ainsi modifiée :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_2__art_1er" GUID="89b248b0-44ab-4c70-aba7-3b07ba297bbe" data:mention="(Supprimé)" data:pastille="2">
+                    <num>1°</num>
+                    <content>
+                        <p>1° <i>(Supprimé)</i></p>
+                    </content>
+                </alinea>
+                <alinea eId="al_3__art_1er" GUID="4ede4206-2d20-4c9a-b217-07f9876853f0" data:pastille="3">
+                    <num>2°</num>
+                    <alinea eId="al_4__art_1er" GUID="490cac8e-eb80-4fad-8d21-389305f8832e" data:pastille="4">
+                        <num>a)</num>
+                        <alinea eId="al_5__art_1er" GUID="1a2ca4e3-483e-49a9-91fd-8b6414c30a7b" data:pastille="5">
+                            <content>
+<p>– à la première phrase, les mots : « qui ne sont pas à l’initiative du projet » sont remplacés par les mots : « non signataires » ;</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_6__art_1er" GUID="d9560d1d-acdd-4478-9ee5-2775cb0b3dfb" data:pastille="6">
+                            <content>
+<p>– à la fin de la seconde phrase, les mots : « qui sont à l’initiative du projet » sont remplacés par les mots : « signataires du projet ou à leur mandataire » ;</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>
+<i>a)</i> Le premier alinéa est ainsi modifié :</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_7__art_1er" GUID="969e0acd-e76b-491a-828e-ffe410540885" data:pastille="7">
+                        <num>b)</num>
+                        <content>
+                            <p>
+<i>b)</i> La première phrase du quatrième alinéa est complétée par les mots : « , par lettre recommandée au notaire ayant notifié le projet ou en se manifestant directement auprès de lui » ;</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_8__art_1er" GUID="6c3f130b-aa6b-4a92-b280-f90c68cc13b0" data:pastille="8">
+                        <num>c)</num>
+                        <content>
+                            <p>
+<i>c)</i> À la première phrase du cinquième alinéa, les mots : « à l’initiative de la vente » sont remplacés par les mots : « signataires du projet » ;</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_9__art_1er" GUID="22e5a1f7-2f62-4151-8244-4a37c6a646ab" data:pastille="9">
+                        <num>d)</num>
+                        <content>
+                            <p>
+<i>d)</i> À la fin du sixième alinéa, les mots : « qui ne sont pas à l’initiative du projet » sont remplacés par les mots : « non signataires » ;</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_10__art_1er" GUID="01707b45-0456-417b-b7ea-e17d8dfa320c" data:pastille="10">
+                        <num>e)</num>
+                        <alinea eId="al_11__art_1er" GUID="dd2aed26-968b-4301-b9c5-c67d8264e2f4" data:pastille="11">
+                            <content>
+<p>– à la première phrase, les mots : « tribunal judiciaire » sont remplacés par les mots : « président du tribunal judiciaire statuant selon la procédure accélérée au fond » ;</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_12__art_1er" GUID="6eee3591-1a8f-4e53-8b1f-91ea174c26d3" data:pastille="12">
+                            <content>
+<p>– à la seconde phrase, après le mot : « Le », sont insérés les mots : « président du » ;</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>
+<i>e)</i> L’avant‑dernier alinéa est ainsi modifié :</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>2° L’article 2 est ainsi modifié :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_13__art_1er" GUID="3811e4a5-a14b-4c95-81fb-012e41b3975d" data:pastille="13">
+                    <num>3°</num>
+                    <alinea eId="al_14__art_1er" GUID="e6c35ddd-0987-4c10-81a9-8e0c42c73a94" data:mention="(Supprimé)" data:pastille="14">
+                        <content>
+                            <p>« <i>Art. 2‑2</i>. – <i>(Supprimé)</i></p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_15__art_1er" GUID="3b21f9cb-5f6d-4250-9234-5250ab9a343a" data:pastille="15">
+                        <content>
+                            <p>« <i>Art. 2‑3</i>. – Pour le calcul de la quote‑part indivise prévue aux articles 1<sup>er</sup> et 2 et pour la notification prévue au premier alinéa du même article 2, seuls sont pris en compte les indivisaires dont l’existence ne peut être légitimement ignorée ou qui peuvent être identifiés sans diligences manifestement disproportionnées. Tout indivisaire qui n’a pas pu être identifié peut exercer son droit d’opposition prévu au quatrième alinéa dudit article 2, dans un délai de trois mois qui suit la dernière mesure de publicité du projet de vente ou de partage.</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_16__art_1er" GUID="854e0675-21cc-4d5e-8aab-4d447ab3b7fd" data:pastille="16">
+                        <content>
+                            <p>« <i>Art. 2‑4</i>. – Pour l’application de l’article 815‑5‑1 du code civil dans les collectivités régies par l’article 73 de la Constitution et dans les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon, l’aliénation du bien indivis s’effectue par licitation ou de gré à gré et est autorisée par le président du tribunal judiciaire statuant selon la procédure accélérée au fond. » ;</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>3° Après l’article 2‑1, sont insérés des articles 2‑2 à 2‑4 ainsi rédigés :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_17__art_1er" GUID="3b9a9935-8cd3-4f99-97a6-533fa1173adb" data:pastille="17">
+                    <num>4°</num>
+                    <alinea eId="al_18__art_1er" GUID="d8b4f41a-c91a-4107-9364-1f72155a6f32" data:amdts="n° 13" data:pastille="18">
+                        <content>
+                            <p>« Le référent appuie les communes ainsi que le groupement d’intérêt public ou l’opérateur public foncier prévus à l’article 35 de la loi n° 2009‑594 du 27 mai 2009 pour le développement économique des outre‑mer dans la mise en œuvre d’un plan d’actions de résorption des désordres fonciers conclu par convention entre l’État, la collectivité et, le cas échéant, l’association des maires de la collectivité concernée, notamment par la mise en œuvre d’aides financières auprès des usagers.</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_19__art_1er" GUID="543471a6-5a6b-4e9e-aaac-784e8ba339a9" data:pastille="19">
+                        <content>
+                            <p>« Dans les collectivités mentionnées au premier alinéa du présent article, chaque commune désigne un référent pour la régularisation foncière, chargé de contribuer, avec le groupement d’intérêt public ou l’opérateur public foncier, à la mise en œuvre du plan d’actions de résorption des désordres fonciers. Ce référent est choisi par le conseil municipal parmi les élus ou les fonctionnaires de la commune. »</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>4° L’article 6 est complété par deux alinéas ainsi rédigés :</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_2" GUID="b8d9ee85-12fe-4872-b19b-124884b11065">
+                <num>Article 2</num>
+                <alinea eId="al_1__art_2" GUID="dee86f42-d442-4dc3-9b74-ced5a486f613" data:pastille="1">
+                    <content>
+                        <p>Dans les collectivités régies par l’article 73 de la Constitution et dans les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_2__art_2" GUID="ee392d6d-93ef-42fa-a62d-dcfb6494328d" data:mention="(Supprimé)" data:pastille="2">
+                    <num>1°</num>
+                    <content>
+                        <p>1° <i>(Supprimé)</i></p>
+                    </content>
+                </alinea>
+                <alinea eId="al_2__art_2" GUID="a26eb012-184f-42e7-ac2a-9ae63cdb9d17" data:mention="(Supprimé)" data:pastille="2">
+                    <num>2°</num>
+                    <content>
+                        <p>2° <i>(Supprimé)</i></p>
+                    </content>
+                </alinea>
+                <alinea eId="al_3__art_2" GUID="f6e506f0-80c7-48e4-835c-1920b0b5fb95" data:pastille="3">
+                    <num>3°</num>
+                    <content>
+                        <p>3° Pour l’application de l’article 813 du code civil et les successions ouvertes entre le 1<sup>er</sup> janvier 2026 et le 31 décembre 2038, les héritiers détenteurs de plus de la moitié des droits successoraux peuvent confier l’administration de la succession à l’un d’eux ou à un tiers. Le mandat est notifié à tous les indivisaires qui ne sont pas à l’initiative du projet dans les conditions prévues à l’article 2 de la loi n° 2018‑1244 du 27 décembre 2018 visant à faciliter la sortie de l’indivision successorale et à relancer la politique du logement en outre‑mer. Le mandat n’embrasse que les actes d’administration ;</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_4__art_2" GUID="c02a6714-707f-483a-83cf-a929c8105dd6" data:amdts="n° 15" data:pastille="4">
+                    <num>4°</num>
+                    <content>
+                        <p>4° Pour l’application, jusqu’au 31 décembre 2038, des articles 815‑5 et 815‑6 du code civil, la mise en péril de l’intérêt commun et l’urgence sont présumées, jusqu’à preuve contraire, si la succession est ouverte depuis plus de cinq ans ;</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_5__art_2" GUID="0979d775-2116-4849-8af8-c5885a16a966" data:mention="(Supprimé)" data:pastille="5">
+                    <num>5°</num>
+                    <content>
+                        <p>5° <i>(Supprimé)</i></p>
+                    </content>
+                </alinea>
+                <alinea eId="al_5__art_2" GUID="af8a264c-8675-4626-88fc-7a838d90c068" data:mention="(Supprimé)" data:pastille="5">
+                    <num>6°</num>
+                    <content>
+                        <p>6° <i>(Supprimé)</i></p>
+                    </content>
+                </alinea>
+                <alinea eId="al_5__art_2" GUID="5e54285a-54e8-46a5-903b-719187f07169" data:mention="(Supprimé)" data:pastille="5">
+                    <num>7°</num>
+                    <content>
+                        <p>7° <i>(Supprimé)</i></p>
+                    </content>
+                </alinea>
+                <alinea eId="al_6__art_2" GUID="524bf8c8-a0a0-4efc-af50-aecf39332c25" data:amdts="n° 12" data:pastille="6">
+                    <num>8°</num>
+                    <content>
+                        <p>8° Pour l’application, jusqu’au 31 décembre 2038, des articles L. 252‑1 à L. 252‑6 du code de la construction et de l’habitation, le bailleur peut être constitué par les détenteurs des droits sur un bien immobilier en indivision représentés par le ou les indivisaires titulaires de plus de la moitié en pleine propriété des droits indivis. Le bail à réhabilitation est alors conclu devant le notaire de leur choix. Le notaire choisi pour établir l’acte de bail en notifie le projet par acte extrajudiciaire aux indivisaires non signataires et le publie dans les conditions prévues à l’article 2 de la loi n° 2018‑1244 du 27 décembre 2018 précitée. Tout indivisaire peut faire connaître son opposition au bail dans les conditions prévues au même article 2 ;</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_7__art_2" GUID="e78295e2-d694-469d-afad-b1bfde448226" data:mention="(Supprimé)" data:pastille="7">
+                    <num>9°</num>
+                    <content>
+                        <p>9° <i>(Supprimé)</i></p>
+                    </content>
+                </alinea>
+                <alinea eId="al_7__art_2" GUID="0457589f-8dd4-4642-903a-02859bae3867" data:mention="(Supprimé)" data:pastille="7">
+                    <num>10°</num>
+                    <content>
+                        <p>10° <i>(Supprimé)</i></p>
+                    </content>
+                </alinea>
+                <alinea eId="al_8__art_2" GUID="a4316f4a-c0ec-4d1b-b5c8-bcc5b645a657" data:pastille="8">
+                    <num>11°</num>
+                    <content>
+                        <p>11° Les organismes ou services mentionnés à l’article L. 815‑7 du code de la sécurité sociale disposent d’un délai de deux mois à compter de la notification du décès pour indiquer au notaire ou au représentant de la famille si la personne décédée était bénéficiaire d’une aide récupérable ;</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_9__art_2" GUID="170be2bc-d972-4394-baa8-53e2af138817" data:mention="(Supprimé)" data:pastille="9">
+                    <num>12°</num>
+                    <content>
+                        <p>12° <i>(Supprimé)</i></p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_3" GUID="b58ac331-b7aa-4fb7-8770-bf5f371b59a6">
+                <num>Article 3</num>
+                <alinea eId="al_1__art_3" GUID="abb2059c-5d7c-4a79-a485-afbd9fa3bde1" data:mention="(Supprimé)" data:pastille="1">
+                    <num>I. –</num>
+                    <content>
+                        <p>I. – <i>(Supprimé)</i></p>
+                    </content>
+                </alinea>
+                <alinea eId="al_2__art_3" GUID="41ca3cb6-fbf9-42ab-bc80-5a305981daaa" data:pastille="2">
+                    <num>II. –</num>
+                    <alinea eId="al_3__art_3" GUID="2c5eff75-2fd0-4673-8779-8513dbb1e736" data:mention="(nouveau)" data:pastille="3">
+                        <num>1° A</num>
+                        <content>
+                            <p>1° A <i>(nouveau)</i> À l’article 750 <i>bis</i> C, le mot : « immeubles » est remplacé par le mot : « biens » ;</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_4__art_3" GUID="2e7ca4e1-5988-472c-a446-e746500e8e66" data:mention="(Supprimé)" data:pastille="4">
+                        <num>1°</num>
+                        <content>
+                            <p>1° <i>(Supprimé)</i></p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_5__art_3" GUID="7db6db12-541c-46d3-b76b-b5ddbfa7c994" data:mention="(nouveau)" data:pastille="5">
+                        <num>1° bis</num>
+                        <alinea eId="al_6__art_3" GUID="3b3373ca-7f01-4b25-bc3f-c909ae12891c" data:pastille="6">
+                            <num>a)</num>
+                            <alinea eId="al_7__art_3" GUID="b6ea9dfc-417d-4d8e-bd12-999c74da591a" data:pastille="7">
+<content>
+    <p>– les mots : « le Département‑Région de Mayotte » sont remplacés par les mots : « les collectivités régies par l’article 73 de la Constitution et dans les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon » ;</p>
+</content>
+                            </alinea>
+                            <alinea eId="al_8__art_3" GUID="9c4490b1-d5a5-4a3b-b3c2-db1501008476" data:pastille="8">
+<content>
+    <p>– l’année : « 2028 » est remplacée par l’année : « 2038 » ;</p>
+</content>
+                            </alinea>
+                            <content>
+<p>
+    <i>a)</i> Le I est ainsi modifié :</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_9__art_3" GUID="e5c733f2-d49a-4dc6-aabe-09ef05cbeb68" data:pastille="9">
+                            <num>b)</num>
+                            <content>
+<p>
+    <i>b)</i> À la fin du premier alinéa du II, les mots : « de Mayotte » sont remplacés par les mots : « , à Mayotte, et au service de la publicité foncière, pour les autres collectivités régies par l’article 73 de la Constitution et pour les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon » ;</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_10__art_3" GUID="1f971934-0ac8-4ffa-a134-7800bb77e596" data:pastille="10">
+                            <num>c)</num>
+                            <alinea eId="al_11__art_3" GUID="31450b32-bd5e-429e-a7b7-1ad2749b2c75" data:pastille="11">
+<content>
+    <p>– les mots : « à Mayotte » sont supprimés ;</p>
+</content>
+                            </alinea>
+                            <alinea eId="al_12__art_3" GUID="f99d906d-f6a8-4812-a77b-15d49ae6b585" data:pastille="12">
+<content>
+    <p>– après la seconde occurrence du mot : « ou », sont insérés les mots : « , pour Mayotte, » ;</p>
+</content>
+                            </alinea>
+                            <alinea eId="al_13__art_3" GUID="f7fbe2c8-54c2-4f4e-89d5-37c13b4095e1" data:pastille="13">
+<content>
+    <p>– après la seconde occurrence du mot : « Mayotte », sont insérés les mots : « ou au service de la publicité foncière, pour les autres collectivités régies par l’article 73 de la Constitution et pour les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon, » ;</p>
+</content>
+                            </alinea>
+                            <content>
+<p>
+    <i>c)</i> Le 2° du même II est ainsi modifié :</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>1° <i>bis</i> <i>(nouveau)</i> L’article 1043 B est ainsi modifié :</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_14__art_3" GUID="f00670e3-4889-4bac-b7bc-a38e54a05207" data:mention="(nouveau)" data:pastille="14">
+                        <num>1° ter</num>
+                        <alinea eId="al_15__art_3" GUID="150f998a-f719-48b2-9800-fa84888a9c90" data:pastille="15">
+                            <content>
+<p>« 14° <i>bis</i> A : Droits de succession. Exonération des immeubles et droits immobiliers situés dans les collectivités régies par l’article 73 de la Constitution et dans les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_16__art_3" GUID="bc367835-0d60-4c64-bc1b-a44b3ed37d4c" data:pastille="16">
+                            <content>
+<p>« <i>Art. 1135 </i>bis<i> A</i>. – I. – Sous réserve du II, et jusqu’au 31 décembre 2038, les successions ouvertes depuis plus de dix ans à la date de publication de la loi n°       du       visant à résoudre le fléau des désordres fonciers outre‑mer sont exonérées de droits de mutation par décès sur les immeubles et droits immobiliers mentionnés au I de l’article 1<sup>er</sup> de la loi n° 2018‑1244 du 27 décembre 2018 visant à faciliter la sortie de l’indivision successorale et à relancer la politique du logement en outre‑mer.</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_17__art_3" GUID="a0a290c2-21c7-4ef2-a4a2-66c168b690df" data:amdts="n° 11" data:pastille="17">
+                            <content>
+<p>« II. – Ces exonérations ne sont applicables aux immeubles et droits immobiliers pour lesquels le droit de propriété du défunt n’a pas été constaté antérieurement à son décès par un acte régulièrement transcrit ou publié qu’à la condition que les attestations notariées mentionnées au 3° de l’article 28 du décret n° 55‑22 du 4 janvier 1955 portant réforme de la publicité foncière relatives à ces biens soient publiées dans les vingt‑quatre mois suivant la date de publication de la loi n°       du       visant à résoudre le fléau des désordres fonciers outre‑mer. » ;</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>1° <i>ter</i> <i>(nouveau)</i> Après le 14° <i>bis</i> de la section IX du chapitre IV du titre IV de la première partie, il est inséré un 14° <i>bis</i> A ainsi rédigé :</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_18__art_3" GUID="63f81e47-bb72-4360-86f4-47df9264935f" data:pastille="18">
+                        <num>2°</num>
+                        <alinea eId="al_19__art_3" GUID="3b49eba3-1981-4d1c-a583-9af3180cbc41" data:pastille="19">
+                            <num>a)</num>
+                            <content>
+<p>
+    <i>a)</i> À la fin de l’intitulé, les mots : « à Mayotte » sont remplacés par les mots : « dans les collectivités régies par l’article 73 de la Constitution et dans les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon » ;</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_20__art_3" GUID="03e0b0ca-c541-46d2-a3dc-9bdb4a374f31" data:pastille="20">
+                            <num>b)</num>
+                            <alinea eId="al_21__art_3" GUID="aad68df0-61ac-482e-9a58-6c96c8ff19db" data:pastille="21">
+<content>
+    <p>– les mots : « à Mayotte » sont remplacés par les mots : « dans les collectivités régies par l’article 73 de la Constitution et dans les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon » ;</p>
+</content>
+                            </alinea>
+                            <alinea eId="al_22__art_3" GUID="692f476e-9401-4ee3-b172-f435a990a78c" data:pastille="22">
+<content>
+    <p>– à la fin, l’année : « 2028 » est remplacée par l’année : « 2038 » ;</p>
+</content>
+                            </alinea>
+                            <content>
+<p>
+    <i>b)</i> L’article 1135 <i>ter</i> est ainsi modifié :</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>2° Le 14° <i>ter</i> de la même section IX est ainsi modifié :</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_23__art_3" GUID="6a0b86bc-06a1-4860-801b-eecca4016f3a" data:mention="(nouveau)" data:pastille="23">
+                        <num>3°</num>
+                        <alinea eId="al_24__art_3" GUID="4cc39d74-57cd-42dc-a80a-00aad87da1e0" data:pastille="24">
+                            <content>
+<p>« 14° <i>quater</i> : Droits de mutation à titre gratuit. Exonération des biens recueillis par cantonnement dans les collectivités régies par l’article 73 de la Constitution et dans les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_25__art_3" GUID="d6ec8c8f-867b-4dbf-b574-e041d665b977" data:pastille="25">
+                            <content>
+<p>« <i>Art. 1135 </i>quater . – Sont exonérés de droits de mutation à titre gratuit les biens recueillis en application du III de l’article 3 de la loi n°       du       visant à résoudre le fléau des désordres fonciers outre‑mer, sous réserve que ces transmissions aient été constatées par un acte régulièrement transcrit ou publié entre la date de publication de la même loi n°       du       et le 31 décembre 2038.</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_26__art_3" GUID="78c9b2ae-e09d-415d-b192-2acb08c3412e" data:pastille="26">
+                            <content>
+<p>« 14° <i>quinquies</i> : Droits de mutation à titre gratuit. Exonération des donations dans les collectivités régies par l’article 73 de la Constitution et dans les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_27__art_3" GUID="01a1afd4-6825-4979-9b21-2d757b1a019b" data:amdts="n° 11" data:pastille="27">
+                            <content>
+<p>« <i>Art. 1135 </i>quinquies . – I. – Sous réserve du II, jusqu’au 31 décembre 2038, les donations portant sur les immeubles et droits immobiliers situés dans les collectivités régies par l’article 73 de la Constitution et dans les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon sont, à concurrence de la moitié de leur valeur, exonérées de droits de mutation, lorsque le montant de la part nette taxable, déterminé avant application du présent article, est inférieur aux montants mentionnés aux deuxième à cinquième lignes des tableaux I et II de l’article 777.</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_28__art_3" GUID="7c509847-0dfb-4e7e-838a-8299f2334c91" data:amdts="n° 11" data:pastille="28">
+                            <content>
+<p>« II. – Ces exonérations ne sont applicables aux immeubles et droits immobiliers pour lesquels le droit de propriété du donateur n’a pas été constaté antérieurement à la donation par un acte régulièrement transcrit ou publié qu’à la condition que l’acte constatant ce droit soit publié dans les vingt‑quatre mois suivant la date de publication de la loi n°       du       visant à résoudre le fléau des désordres fonciers outre‑mer.</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_29__art_3" GUID="828215dd-45f7-4c6d-b20c-94ca5a661fac" data:amdts="n° 11" data:pastille="29">
+                            <content>
+<p>« III. – Le présent article s’applique sans préjudice de l’article 1135 <i>ter</i>. » ;</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>3° <i>(nouveau)</i> Après le même 14° <i>ter</i>, sont insérés des 14° <i>quater</i> et 14° <i>quinquies</i> ainsi rédigés :</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_30__art_3" GUID="7e35bcfd-9c57-4a3d-ba72-dd27ab518606" data:mention="(nouveau)" data:pastille="30">
+                        <num>4°</num>
+                        <alinea eId="al_31__art_3" GUID="75d5b2c5-3146-4c31-9805-4f2ee27e1980" data:pastille="31">
+                            <num>a)</num>
+                            <content>
+<p>
+    <i>a)</i> Au début du premier alinéa, les mots : « À Mayotte » sont remplacés par les mots : « Dans les collectivités régies par l’article 73 de la Constitution et dans les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon » ;</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_32__art_3" GUID="925d9346-41eb-426e-9c35-3c574dca711e" data:pastille="32">
+                            <num>b)</num>
+                            <content>
+<p>
+    <i>b)</i> Au deuxième alinéa, l’année : « 2028 » est remplacée par l’année : « 2038 » ;</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>4° <i>(nouveau)</i> Le I de l’article 1388 <i>sexies</i> est ainsi modifié :</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_33__art_3" GUID="9a791102-0e90-4a96-9083-95e9085aac78" data:mention="(nouveau)" data:pastille="33">
+                        <num>5°</num>
+                        <alinea eId="al_34__art_3" GUID="2ddd39a9-3d28-45d3-9ca5-a94c89a8fa1f" data:pastille="34">
+                            <num>a)</num>
+                            <content>
+<p>
+    <i>a)</i> Au début, les mots : « À Mayotte » sont remplacés par les mots : « Dans les collectivités régies par l’article 73 de la Constitution et dans les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon » ;</p>
+                            </content>
+                        </alinea>
+                        <alinea eId="al_35__art_3" GUID="8b1091cd-abfc-47d0-98a2-557ef65fbad5" data:pastille="35">
+                            <num>b)</num>
+                            <content>
+<p>
+    <i>b)</i> L’année : « 2028 » est remplacée par l’année : « 2038 » ;</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>5° <i>(nouveau)</i> Le premier alinéa du I de l’article 1396 <i>bis</i> est ainsi modifié :</p>
+                        </content>
+                    </alinea>
+                    <alinea eId="al_36__art_3" GUID="c84ee6b4-673a-49d3-bb1b-e1ac1fbadd87" data:mention="(nouveau)" data:pastille="36">
+                        <num>6°</num>
+                        <alinea eId="al_37__art_3" GUID="3d9c3660-5f6b-44a3-af9c-2868393fa795" data:pastille="37">
+                            <content>
+<p>« <i>Art. 1607 </i>quater . – Jusqu’au 31 décembre 2038, dans les collectivités régies par l’article 73 de la Constitution et dans les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon, lorsqu’une société d’aménagement foncier et d’établissement rural y est constituée, le plafond mentionné au cinquième alinéa de l’article 1607 <i>bis</i> et à l’avant‑dernier alinéa de l’article 1607 <i>ter</i> du présent code est porté à 22 euros par habitant. »</p>
+                            </content>
+                        </alinea>
+                        <content>
+                            <p>6° <i>(nouveau)</i> La section VII <i>bis</i> du chapitre premier du titre III de la deuxième partie est complétée par un article 1607 <i>quater</i> ainsi rédigé :</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>II. – Le livre premier du code général des impôts est ainsi modifié :</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_38__art_3" GUID="a58ad3e1-c4f7-4e86-81f6-7de7e20cce6a" data:mention="(nouveau)" data:pastille="38">
+                    <num>III. –</num>
+                    <alinea eId="al_39__art_3" GUID="0fa53511-668b-4a31-93bf-a6fdebc84862" data:pastille="39">
+                        <content>
+                            <p>L’article 1135 <i>quater</i> du code général des impôts est applicable.</p>
+                        </content>
+                    </alinea>
+                    <content>
+                        <p>III <i>(nouveau)</i>. – Dans les collectivités régies par l’article 73 de la Constitution et dans les collectivités de Saint‑Barthélemy, de Saint‑Martin et de Saint‑Pierre‑et‑Miquelon, jusqu’au 31 décembre 2038, le légataire mentionné à l’article 1002‑1 du code civil peut s’entendre, sans préjudice de l’article 912 du même code, de tout héritier aux successions mentionnées à l’article 1<sup>er</sup> de la loi n° 2018‑1244 du 27 décembre 2018 visant à faciliter la sortie de l’indivision successorale et à relancer la politique du logement en outre‑mer.</p>
+                    </content>
+                </alinea>
+            </article>
+            <article eId="art_4" GUID="0c6c5f4e-bc1f-42e9-b5ab-8b2ddfbb2766" data:mention="(Supprimé)">
+                <num>Article 4</num>
+            </article>
+            <article eId="art_5" GUID="fe75c1a0-d060-4617-8419-99ee9d8a74fc">
+                <num>Article 5</num>
+                <alinea eId="al_1__art_5" GUID="333ae0af-20f3-4bcf-b479-4aff359369fa" data:pastille="1">
+                    <num>I. –</num>
+                    <content>
+                        <p>I. – Les éventuelles conséquences financières résultant pour les collectivités territoriales de la présente loi sont compensées, à due concurrence, par une majoration de la dotation globale de fonctionnement.</p>
+                    </content>
+                </alinea>
+                <alinea eId="al_2__art_5" GUID="9a148293-86a5-4b9b-8dc8-255ceaa16cb3" data:pastille="2">
+                    <num>II. –</num>
+                    <content>
+                        <p>II. – Les éventuelles conséquences financières résultant pour l’État du I et de la présente loi sont compensées, à due concurrence, par la création d’une taxe additionnelle à l’accise sur les tabacs prévue au chapitre IV du titre I<sup>er</sup> du livre III du code des impositions sur les biens et services.</p>
+                    </content>
+                </alinea>
+            </article>
+        </body>
+    </bill>
+</akomaNtoso>

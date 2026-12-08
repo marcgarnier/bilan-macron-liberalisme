@@ -94,3 +94,40 @@ collecte:
         # Référentiel historique des acteurs et organes (toutes législatures) :
         # sert à résoudre les identifiants d'auteurs (PA…) et d'organes (PO…).
         acteurs: 17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip
+
+  # Collecte des données ouvertes du Sénat (session 03, voir DECISIONS D-007).
+  # Dosleg et Ameli : dumps PostgreSQL (texte) mis à jour chaque nuit ; Akoma Ntoso : un
+  # fichier XML par texte déposé ou adopté au Sénat depuis le 1er décembre 2019.
+  senat:
+    base_url: https://data.senat.fr
+    archives:
+      dosleg: data/dosleg/dosleg.zip
+      ameli: data/ameli/ameli.zip
+    akn_listes:
+      depots: https://www.senat.fr/akomantoso/depots.xml
+      adoptions: https://www.senat.fr/akomantoso/adoptions.xml
+    akn_url: https://www.senat.fr/akomantoso
+    dossier_brut: data/raw/senat
+    dossier_echantillon: data/sample/senat
+    dossier_interim: data/interim/senat
+    journal: logs/collecte_senat.log
+    delai_entre_requetes_s: 0.5
+    essais: 6
+
+  # Journal officiel et droit consolidé : archives ouvertes de la DILA (session 03, voir
+  # DECISIONS D-008). Pour chaque fonds : la dernière archive globale (Freemium_*_global)
+  # puis les archives quotidiennes publiées depuis, appliquées dans l'ordre.
+  jorf:
+    base_url: https://echanges.dila.gouv.fr/OPENDATA
+    fonds: [JORF, LEGI]
+    dossier_brut: data/raw/jorf
+    dossier_echantillon: data/sample/jorf
+    dossier_interim: data/interim/jorf
+    journal: logs/collecte_jorf.log
+    delai_entre_requetes_s: 1
+    essais: 12
+    # Natures de textes retenues (codebook, section 4 : lois, ordonnances, décrets).
+    natures: [LOI, LOI_ORGANIQUE, LOI_CONSTIT, ORDONNANCE, DECRET]
+    # Liens LEGI « modifié / créé / abrogé / transféré par » (sens cible) qui rattachent
+    # une version d'article consolidé au texte publié qui l'a produite.
+    liens_modification: [MODIFIE, MODIFICATION, CREE, CREATION, ABROGE, ABROGATION, TRANSFERE, DEPLACE]

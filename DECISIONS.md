@@ -19,6 +19,149 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-08 — Collecte complète : durées, anomalies des sources, repères pour la normalisation (D-010)
+
+- **Session** : 03
+- **Durées mesurées** (2026-12-08, connexion domestique) : téléchargement JORF + LEGI
+  3,0 Go en 51 min (≈ 1 Mo/s côté DILA) ; Sénat (Dosleg, Ameli, 5 004 textes Akoma
+  Ntoso, 329 Mo) en 1 h 29 ; conversion Sénat 84 s ; conversion JORF 7 min pour les
+  textes et articles, puis LEGI en deux lectures de l'archive : 2 h 27 au total (pic
+  mémoire ≈ 8,7 Go pendant la première). Les estimations de la PR (20 à 45 min) étaient
+  trop basses.
+- **Anomalies des sources (laissées telles quelles, signalées)** :
+  - deux fichiers Akoma Ntoso sont tronqués sur le serveur du Sénat lui-même
+    (`pjl22-220`, `tas22-035` : même taille en ligne et en local, XML coupé) ; le parseur
+    les signale et continue. À retélécharger plus tard ou à remplacer par le texte HTML ;
+  - quelques dates aberrantes dans Akoma Ntoso (ex. « 0202-03-26 ») : 9 textes datés
+    avant 2019 alors que la base commence en décembre 2019 ; à traiter à la normalisation ;
+  - 10 % des textes Akoma Ntoso sans NOR, presque tous des propositions de résolution
+    (hors corpus) ou de loi.
+- **Repères Ameli pour la normalisation** (pas de modification de code) :
+  - l'auteur « Gouvernement » est l'entité `nomentid = 5` (table `ent`, type `B` ; table
+    `cab`). La table `gvt` liste les membres du gouvernement intervenants, pas les
+    auteurs : ne pas l'utiliser pour repérer les amendements du gouvernement ;
+  - depuis le 14 mai 2017 : 242 560 amendements (196 756 hors commission), dont 5 430 du
+    gouvernement ; avis du gouvernement renseigné sur ≈ 36 % des amendements de séance,
+    stable d'une année sur l'autre (D 49 853, F 12 258, R 5 407, S 3 204) ;
+  - le préfixe `COM-` du numéro distingue les amendements de commission.
+- **Volumes JORF** : 37 346 textes publiés du 2017-05-16 au 2026-12-08 (846 lois,
+  19 lois organiques, 1 loi constitutionnelle, 511 ordonnances, 35 969 décrets dont
+  13 719 numérotés), 160 340 articles.
+- **Volumes LEGI** : 222 467 liens de modification venant de 10 253 textes du corpus
+  (9 450 décrets, 424 lois, 362 ordonnances, 16 lois organiques, 1 loi constitutionnelle),
+  283 780 versions d'articles, aucune version « avant » introuvable. Types : MODIFIE
+  114 354, CREE 54 335, ABROGE 47 764, TRANSFERE 3 202, DEPLACE 2 293, et quelques
+  centaines de MODIFICATION, ABROGATION, CREATION. Pas de version « avant » pour 57 653
+  liens (créations surtout ; 924 MODIFIE dont l'article n'a pas de version antérieure
+  dans LEGI) ; pas de version « après » pour les 47 935 abrogations, comme prévu (D-008).
+  Dates d'effet aberrantes : 2 879 avant le 14 mai 2017 et 577 après 2030 (jusqu'à
+  2222-02-22, vraisemblablement une date conventionnelle d'entrée en vigueur différée), 529 nulles ; à traiter à la normalisation.
+- **Conséquences** : résumés dans `logs/controle_senat_complet.txt`,
+  `logs/controle_legi_complet.txt` et `logs/parsing_*_complet.txt` (non versionnés) ; PROGRESS et PR mis à jour.
+
+## 2026-12-08 — Remplacement de l'API PISTE par les archives DILA validé (D-009)
+
+- **Session** : 03
+- **Contexte** : D-008 adoptait les archives ouvertes de la DILA pour `jorf.py` sous
+  réserve de validation, `sessions/session_03.md` prévoyant l'API Légifrance (PISTE).
+- **Décision** : le chercheur valide le remplacement (réponse « Oui », 2026-12-08). L'API
+  PISTE n'est pas utilisée ; aucun identifiant PISTE n'est requis dans `.env`.
+- **Source** : `https://echanges.dila.gouv.fr/OPENDATA/` (fonds JORF et LEGI : archive
+  globale la plus récente puis archives quotidiennes postérieures).
+- **Licence** : Licence Ouverte / Open Licence 2.0 (Etalab) ; mention « DILA » et date de
+  mise à jour.
+- **Justification** : aucun compte ni quota ; source officielle (la DILA édite le JORF et
+  Légifrance) ; collecte exhaustive de tous les textes publiés depuis le 14 mai 2017 et
+  de l'historique des versions consolidées, au lieu d'appels texte par texte.
+- **Méthode** : développement sur échantillon (archives quotidiennes, mois 2026-11) ; les
+  archives globales (JORF ≈ 1,6 Go, LEGI ≈ 1,2 Go) sont téléchargées par le chercheur avec
+  `uv run python -m src.collect.jorf telecharger`.
+- **Remplace** : la réserve de validation de D-008 (le reste de D-008 s'applique).
+
+## 2026-12-08 — Journal officiel et droit consolidé : archives DILA plutôt que l'API PISTE (D-008)
+
+- **Session** : 03
+- **Contexte** : `sessions/session_03.md` prévoyait l'API Légifrance (PISTE), qui demande un
+  compte et des identifiants absents de `.env`. La DILA publie aussi, sans compte, les
+  fonds complets du JORF et de LEGI sur `echanges.dila.gouv.fr/OPENDATA/`.
+- **Options envisagées** : (A) attendre le compte PISTE et interroger l'API texte par
+  texte (quotas, des dizaines de milliers d'appels) ; (B) archives ouvertes DILA ;
+  (C) moissonner le site Légifrance (exclu : conditions d'utilisation).
+- **Décision** : (B), sous réserve de validation par le chercheur (question posée en
+  session ; aucune réponse à l'ouverture de la PR). Rien n'empêche d'ajouter PISTE plus
+  tard pour des vérifications ciblées.
+- **Sources** : pour chaque fonds, la dernière archive globale
+  (`Freemium_jorf_global_*`, 1,6 Go ; `Freemium_legi_global_*`, 1,2 Go, refaites
+  périodiquement) puis les archives quotidiennes postérieures (≈ 2 à 18 Mo chacune), avec
+  les listes `liste_suppression_*.dat`. Lecture en flux, sans extraction sur disque.
+- **Périmètre** : natures `LOI`, `LOI_ORGANIQUE`, `LOI_CONSTIT`, `ORDONNANCE`, `DECRET`
+  (`config.yaml`), publiées depuis `periode.debut`. Tous les décrets sont gardés, y
+  compris individuels (nominations) : le tri « décret réglementaire » (codebook, section 4)
+  se fera à la normalisation (indices : numéro, titre « portant nomination »).
+- **Avant / après** : dans LEGI, une version d'article consolidé porte des liens
+  `MODIFIE`, `CREE`, `ABROGE`… (sens « cible ») vers le texte publié qui l'a produite.
+  Pour chaque lien vers un texte JORF retenu : version « après » = cette version,
+  « avant » = la version qui la précède dans la liste `VERSIONS` ; création : pas
+  d'avant ; abrogation : la version liée est le dernier texte en vigueur (« avant »),
+  pas d'après. Le rattachement à l'article JORF modificateur se fait par
+  (identifiant du texte, numéro d'article) à la normalisation.
+- **Texte** : contenus HTML de la DILA ramenés à du texte (un paragraphe ou `<br/>` par
+  ligne, espaces insécables → espace, trait d'union insécable → « - »).
+- **Échantillon** : mois de publication **2026-11**, tiré des seules archives
+  quotidiennes (≈ 280 Mo) pour éviter 2,8 Go de téléchargement en développement ; le
+  mois de l'AN et du Sénat (2026-03) exigerait les archives globales. Les versions
+  « avant » antérieures à la dernière globale manquent dans l'échantillon (compte dans
+  le résumé) ; elles seront présentes après le téléchargement complet.
+- **Licence** : Licence Ouverte / Open Licence 2.0 (Etalab), mention « Direction de
+  l'information légale et administrative (DILA) » et date de mise à jour. La DILA
+  rappelle (`AVERTISSEMENT-Donnees_a_caractere_personnel.pdf`) que certains textes
+  contiennent des données personnelles : pas de réindexation nominative ; à rappeler
+  sur le site.
+- **Lacune** : les projets de loi **initiaux** (couche 1 du codebook) ne sont ni dans le
+  JORF ni dans les données AN ; le Sénat ne les fournit, article par article, que depuis
+  décembre 2019 et pour les textes déposés ou transmis au Sénat (D-007). Source à
+  trouver pour 2017-2019 et pour les projets déposés à l'AN (session à prévoir).
+- **Conséquences** : `src/collect/jorf.py`, `src/collect/jorf_parse.py`, section
+  `collecte.jorf` de `config.yaml`, tables `data/interim/jorf/` (`textes`, `articles`,
+  `legi_modifications`, `legi_versions`), extraits fixes `tests/fixtures/jorf/`.
+
+## 2026-12-08 — Sources du Sénat et licence (D-007)
+
+- **Session** : 03
+- **Sources retenues** (`config.yaml`, section `collecte.senat`) :
+
+  | Jeu | Contenu | Format, taille |
+  | --- | --- | --- |
+  | Dosleg | dossiers législatifs, lectures, textes (métadonnées), rapports, scrutins et votes nominatifs | dump PostgreSQL, 16 Mo compressé (130 Mo) |
+  | Ameli | amendements (commission et séance) : dispositif, objet, auteurs, **avis de la commission et du gouvernement**, sort | dump PostgreSQL LATIN1, 270 Mo compressé (1,25 Go) |
+  | Akoma Ntoso (« Monalisa ») | dispositif article par article de chaque texte déposé ou adopté au Sénat depuis le 1er décembre 2019, avec le NOR | un XML par texte (≈ 5 000 fichiers, ≈ 200 Mo) |
+
+- **Choix techniques** : les dumps sont lus sans serveur PostgreSQL (`src/collect/pgdump.py` :
+  blocs `COPY`, types tirés des `CREATE TABLE`, encodage lu dans `SET client_encoding`),
+  une table Parquet par table SQL, **sans filtre de période** (le filtrage se fera à la
+  normalisation : coût faible, aucune perte). Téléchargement par la mécanique de l'AN
+  (manifeste, reprise) ; les textes Akoma Ntoso ne sont retéléchargés que si la date
+  de mise à jour annoncée par `depots.xml` / `adoptions.xml` a changé. `www.senat.fr`
+  compresse à la volée : requêtes en `Accept-Encoding: identity` pour que la taille
+  annoncée soit celle du fichier.
+- **Texte des articles (Akoma Ntoso)** : ordre de lecture rétabli (dans le XML, le
+  contenu d'un alinéa suit ses sous-alinéas) ; numéros d'alinéa (« 1° », « a) ») gardés
+  une fois ; mention de l'article conservée à part (« (Supprimé) », « (Non modifié) ») ;
+  espaces et traits d'union insécables normalisés comme pour le JORF.
+- **Apport pour D-004** : Ameli donne l'avis du gouvernement (`avgid`) et de la commission
+  (`avcid`) sur chaque amendement du Sénat ; l'échantillon de mars 2026 : 55 avis du
+  gouvernement sur 475 amendements (les autres sont des amendements de commission).
+- **Échantillon** : mois **2026-03** (même mois que l'AN) : amendements déposés dans le
+  mois ; dossiers ayant un texte daté du mois, une loi promulguée dans le mois ou un
+  amendement de l'échantillon (dossier complet) ; scrutins du mois ; textes Akoma Ntoso
+  du Sénat datés du mois. Dumps réduits au même format que les dumps complets.
+- **Licence** : licence de réutilisation du Sénat (`data.senat.fr/licence/`), calquée sur
+  la Licence Ouverte : réutilisation libre, y compris commerciale, avec mention de la
+  source (« Sénat ») et de la date de mise à jour ; compatible CC-BY 2.0 et OGL. Les
+  extraits fixes de `tests/fixtures/senat/` peuvent donc être versionnés.
+- **Conséquences** : `src/collect/senat.py`, `senat_parse.py`, `pgdump.py`, `akn.py` ;
+  tables `data/interim/senat/{dosleg,ameli,akn}/`.
+
 ## 2026-12-07 — Amendements XVe et XVIe pris sur le miroir Tricoteuses (D-006)
 
 - **Session** : 02
