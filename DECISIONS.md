@@ -19,6 +19,25 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-08 — Remplacement de l'API PISTE par les archives DILA validé (D-009)
+
+- **Session** : 03
+- **Contexte** : D-008 adoptait les archives ouvertes de la DILA pour `jorf.py` sous
+  réserve de validation, `sessions/session_03.md` prévoyant l'API Légifrance (PISTE).
+- **Décision** : le chercheur valide le remplacement (réponse « Oui », 2026-12-08). L'API
+  PISTE n'est pas utilisée ; aucun identifiant PISTE n'est requis dans `.env`.
+- **Source** : `https://echanges.dila.gouv.fr/OPENDATA/` (fonds JORF et LEGI : archive
+  globale la plus récente puis archives quotidiennes postérieures).
+- **Licence** : Licence Ouverte / Open Licence 2.0 (Etalab) ; mention « DILA » et date de
+  mise à jour.
+- **Justification** : aucun compte ni quota ; source officielle (la DILA édite le JORF et
+  Légifrance) ; collecte exhaustive de tous les textes publiés depuis le 14 mai 2017 et
+  de l'historique des versions consolidées, au lieu d'appels texte par texte.
+- **Méthode** : développement sur échantillon (archives quotidiennes, mois 2026-11) ; les
+  archives globales (JORF ≈ 1,6 Go, LEGI ≈ 1,2 Go) sont téléchargées par le chercheur avec
+  `uv run python -m src.collect.jorf telecharger`.
+- **Remplace** : la réserve de validation de D-008 (le reste de D-008 s'applique).
+
 ## 2026-12-08 — Journal officiel et droit consolidé : archives DILA plutôt que l'API PISTE (D-008)
 
 - **Session** : 03
