@@ -6,6 +6,9 @@ data/interim/*
 data/sample/*
 !data/sample/.gitkeep
 
+# Téléchargements manuels en attente d'enregistrement (src.collect.an enregistrer)
+fichiers manquants/
+
 # Secrets
 .env
 

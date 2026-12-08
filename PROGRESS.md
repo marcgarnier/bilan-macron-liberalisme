@@ -1,16 +1,16 @@
 # PROGRESS — Note de passation entre sessions
 
-## Dernière session : 01 — Mise en place du dépôt (2026-12-07)
+## Dernière session : 02 — Collecteur Assemblée nationale (2026-12-07)
 
 ## Fait
-- Dépôt privé `marcgarnier/bilan-macron-liberalisme`, commit initial sur `main`, CI verte.
-- Structure, `config.yaml`, env. `uv` figé, pytest + ruff, README, DECISIONS (D-001), CITATION.cff.
-- Licences : MIT (code), CC BY 4.0 (codebook, données dérivées, textes).
-- Jalons Phase 1 à 4 ; issues #1 à #7 (sessions 02 à 08) dans « Phase 1 ».
+- `src/collect/an.py` (téléchargement idempotent avec reprise, `enregistrer` pour les fichiers manuels) et `src/collect/an_parse.py` (échantillon mensuel, 6 tables Parquet) ; 34 tests.
+- Tables `data/interim/an/` complètes : 632 341 amendements (XV 311 934, XVI 163 789, XVII 156 618), 11 114 dossiers, 18 885 scrutins.
+- DECISIONS D-002 à D-006 ; amendements XV/XVI pris sur le miroir Tricoteuses (vérifié identique, D-006).
 
 ## En suspens
-- Vérifier sur Légifrance les dates des gouvernements et régimes de `config.yaml`
-  (saisies de mémoire ; fin de Lecornu II inconnue).
+- Comptes rendus XV toujours manquants (serveur AN qui coupe) ; archives officielles XV/XVI à substituer au miroir plus tard (`telecharger`).
+- Avis du gouvernement : méthode d'extraction depuis les comptes rendus à arbitrer.
+- Sort manquant : 33 % (XV), 53 % (XVI), 45 % (XVII) ; dates des gouvernements à vérifier.
 
 ## Prochaine session
-Session 02 — Collecteur Assemblée nationale (issue #1, branche `session-02/collecte-an`).
+Session 03 — Collecteurs Sénat et Journal officiel (issue #2, branche `session-03/collecte-senat-jorf`).
