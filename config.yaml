@@ -41,25 +41,31 @@ gouvernements:
     debut: 2025-10-10
     fin: null
 
-# Régime majoritaire à l'Assemblée nationale (valeurs à vérifier).
+# Régime majoritaire à l'Assemblée nationale (valeurs à vérifier). `legislature` : numéro de
+# la législature de l'AN en cours à cette date (null pendant la dissolution).
 regimes_majoritaires:
   - nom: fin de la XIVe législature
+    legislature: 14
     regime: null
     debut: 2017-05-14
     fin: 2017-06-20
   - nom: XVe législature
+    legislature: 15
     regime: majorite_absolue
     debut: 2017-06-21
     fin: 2022-06-21
   - nom: XVIe législature
+    legislature: 16
     regime: majorite_relative
     debut: 2022-06-22
     fin: 2024-06-09
   - nom: dissolution
+    legislature: null
     regime: sans_assemblee
     debut: 2024-06-10
     fin: 2024-07-17
   - nom: XVIIe législature
+    legislature: 17
     regime: sans_majorite
     debut: 2024-07-18
     fin: null
@@ -131,3 +137,19 @@ collecte:
     # Liens LEGI « modifié / créé / abrogé / transféré par » (sens cible) qui rattachent
     # une version d'article consolidé au texte publié qui l'a produite.
     liens_modification: [MODIFIE, MODIFICATION, CREE, CREATION, ABROGE, ABROGATION, TRANSFERE, DEPLACE]
+
+# Normalisation : table des dispositions à coder (session 04, voir DECISIONS D-011).
+normalisation:
+  sortie: data/processed/dispositions.parquet
+  sortie_echantillon: data/processed/echantillon/dispositions.parquet
+  # Avis du gouvernement extraits des comptes rendus de séance de l'AN (D-012).
+  avis_cr: data/interim/an/avis_cr.parquet
+  avis_cr_echantillon: data/interim/an/echantillon/avis_cr.parquet
+  journal: logs/normalisation.log
+  an_organe_seance: AN # valeur de `organe_examen` des amendements de séance
+  senat_entite_gouvernement: 5 # Ameli : `nomentid` de l'auteur « Gouvernement » (D-010)
+  # Natures Akoma Ntoso des projets de loi (initiative du gouvernement).
+  natures_projets: [pjl, pjlo, pjlc, plf, plfr, plfss, plfrss]
+  couche3:
+    graine: 20170514 # graine du nombre pseudo-aléatoire `alea` de chaque amendement
+    taux: null # part des amendements de la couche 3 à tirer (à fixer par le chercheur)
