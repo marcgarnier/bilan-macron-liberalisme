@@ -153,3 +153,22 @@ normalisation:
   couche3:
     graine: 20170514 # graine du nombre pseudo-aléatoire `alea` de chaque amendement
     taux: null # part des amendements de la couche 3 à tirer (à fixer par le chercheur)
+
+# API Claude : tarifs par million de jetons [entrée, sortie], relevés le 2026-11-03
+# (skill claude-api). Servent aux estimations préalables à tout envoi.
+api:
+  tarifs:
+    claude-haiku-5-5: [0.10, 0.50]
+    claude-sonnet-5-5: [2.00, 10.00]
+    claude-opus-5-5: [4.00, 20.00]
+
+# Classement par LLM des avis du gouvernement non résolus par les règles (D-014).
+avis_llm:
+  dossier: data/interim/an/avis_llm
+  test_taille: 200 # interventions classées par les règles, tirées pour mesurer l'accord
+  test_longueur_min: 250 # caractères : on teste sur les interventions longues (cas difficiles)
+  graine: 20170514
+  effort: low
+  max_tokens: 2048
+  sortie_estimee: 300 # jetons de sortie par requête (réflexion comprise), pour l'estimation
+  paralleles: 4

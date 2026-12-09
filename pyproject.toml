@@ -5,6 +5,7 @@ description = "Bilan libéral des présidences Macron : codage assisté par LLM 
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "anthropic>=2.18.0",
     "pandas>=3.1.2",
     "pyarrow>=26.0.1",
     "python-dotenv",

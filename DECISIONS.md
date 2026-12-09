@@ -19,6 +19,38 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-08 — Test du classement des avis par LLM : non concluant sans corrigé humain (D-014)
+
+- **Session** : 04 (suite)
+- **Contexte** : D-012 laisse environ 7 100 amendements AN sans avis net (indéterminé ou
+  mixte). Option prévue : les faire classer par l'API Claude, après un test d'accord avec
+  les avis déjà classés par les règles.
+- **Méthode** : `src/normalize/avis_llm.py`. 200 interventions longues (≥ 250 caractères,
+  50 par avis F/D/S/R), tirées avec la graine 20170514, sorties structurées (schéma JSON),
+  effort `low`. Le script n'envoie rien sans `--envoyer`, contrôle le seuil de
+  `config.yaml` et journalise la consommation réelle par requête
+  (`data/interim/an/avis_llm/`).
+- **Résultats**, coût réel total 0,53 $ :
+  - **v1** (une étiquette par intervention, dont « mixte ») : Haiku 5.5 85,5 % d'accord
+    avec les règles, Sonnet 5.5 84,5 %, Haiku-Sonnet 92,5 %. Sur les interventions qui
+    portent sur un seul amendement : 92 à 93 %. Sur les 19 cas où les deux modèles
+    contredisent ensemble les règles, la plupart sont des erreurs des règles : « avis
+    favorable » visant un avis médical, « retirer » visant un contenu, « retrait, sinon
+    sagesse » codé sagesse, « même avis défavorable » codé sagesse. Les autres sont des avis
+    différenciés que l'étiquette « mixte » ne peut pas rendre.
+  - **v2** (une étiquette par amendement) : Haiku 79,3 % sur 469 amendements. Le modèle
+    devient trop prudent : 54 « aucun avis », dont plusieurs fautifs (« Avis favorable aux
+    deux amendements »), mais d'autres justes (avis visant un amendement non listé).
+- **Décision** : pas de lot complet pour l'instant. L'accord avec les règles n'est pas un
+  bon critère, puisque les règles se trompent elles aussi sur les interventions longues. Il
+  faut un corrigé humain, à l'aveugle, sur un échantillon d'avis avant de choisir entre
+  règles, Haiku v1 et Haiku v2. Haiku 5.5 suffit : il est aussi bon que Sonnet 5.5, pour un
+  vingtième du coût.
+- **Limites** : test sur les seules XVIe–XVIIe législatures (les comptes rendus XV
+  arrivent avec la PR de D-013) ; interventions longues seulement, donc les cas difficiles.
+- **Fichiers** : `src/normalize/avis_llm.py`, `tests/test_avis_llm.py`, `config.yaml`
+  (`api.tarifs`, `avis_llm`).
+
 ## 2026-12-08 — Avis du gouvernement extrait des comptes rendus de l'AN par règles (D-012)
 
 - **Session** : 04

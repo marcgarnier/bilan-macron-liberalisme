@@ -9,7 +9,7 @@
 
 ## En suspens (à trancher par le chercheur)
 - Taux de tirage de la couche 3 (`normalisation.couche3.taux`) ; exclusion `publication_traite` (décrets publiant un accord) à confirmer.
-- Passe LLM sur les 7 106 avis indéterminés ou mixtes : ≈ 0,16 $ (Haiku 5.5) à 6,6 $ (Opus 5.5), non lancée.
+- Passe LLM sur les avis indéterminés (`avis_llm.py`, D-014) : test fait (0,53 $), Haiku ≈ Sonnet, mais il faut un corrigé humain d'avis avant le lot complet (≈ 0,50 $).
 - Pas d'avis AN pour la XVe (comptes rendus absents) ; amendements retenus au 49.3 non identifiés ; projets initiaux déposés à l'AN absents.
 - Auteurs AN en identifiants PA… (référentiel AMO à brancher) ; formats de liens AN et Sénat à vérifier.
 
