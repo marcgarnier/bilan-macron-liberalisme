@@ -19,6 +19,44 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Codebook v0.1 : ambiguïtés du pilote tranchées par le chercheur (D-020)
+
+- **Session** : 06 bis, sur décision explicite du chercheur (réponses données une à une en
+  conversation aux 12 questions de `docs/ambiguites_codebook.md`).
+- **Décisions de fond** :
+  - sanitaire : restriction −1 en **libertés publiques**, NC en sociétal sauf effet propre ;
+  - entreprises : toute nouvelle obligation ou interdiction pesant sur les entreprises est −1
+    en économique, règles générales comprises (consommation, sécurité, étiquetage,
+    déclaration) ; le renforcement du droit de la concurrence reste +1 ;
+  - mineurs : la protection visant spécifiquement les mineurs est NC aussi en libertés
+    publiques ;
+  - amendement de suppression : le texte de l'article supprimé n'étant pas fourni, 0
+    (intensité 0) sur la ou les dimensions que l'article semble toucher, NC ailleurs,
+    confiance 1, signalé dans la justification.
+- **Décisions techniques** :
+  - confiance : 3 = texte clair, règle applicable sans hésitation ; 2 = règle qui demande une
+    interprétation ; 1 = doute (inchangé) ;
+  - instrument de Hood : définitions proposées en session 06 validées ;
+  - domaine contesté : une seule valeur ; si deux se recouvrent, le plus spécifique (celui qui
+    explique la direction), l'autre cité dans la justification ; « autre » = hors liste, nommé ;
+  - pilote exclu des échantillons de validation (CLAUDE.md prévaut ; section 12 corrigée :
+    mise au point de 150 hors pilote) ;
+  - conventions de la session 06 validées : disposition non pertinente → dimensions NC et
+    instrument vide ; extrait cité tiré du dispositif ; titres sans en-tête « Nature n° … du … ».
+- **Exclusion** : les décrets portant publication d'un traité ou d'un accord
+  (`publication_traite`, déjà marqués en D-011) sont une exclusion explicite du codebook
+  (section 4), au même titre que les lois de ratification.
+- **Amendements** : taux de 1 % confirmé (D-018), tirage stratifié par chambre et législature
+  (`normalisation.description.strates`).
+- **Exemples d'ancrage** : 13 textes réels et 3 articles de la LF 2018 (IFI) sont écartés de
+  tous les tirages de validation (`codage.ancrage`, 440 dispositions), liste validée par le
+  chercheur. Les exemples génériques (crédit d'impôt sectoriel, circonstance aggravante,
+  bouclier tarifaire, rachat d'EDF…) ne renvoient à aucun texte sûr et ne sont pas écartés.
+- **Fichiers** : `codebook/codebook_v0.md` (journal des versions : v0.1), `codebook/codebook.yaml`
+  (`version: v0.1`, plus aucun `a_valider`), `src/coding/codebook.py` (rendu de l'échelle de
+  confiance), `src/coding/pilote.py` (`ids_ancrage`), `config.yaml`.
+- **Remplace** : les points en suspens de D-019 sur le codebook.
+
 ## 2026-12-09 — Codebook opérationnel, message envoyé au modèle et pilote (D-019)
 
 - **Session** : 06.

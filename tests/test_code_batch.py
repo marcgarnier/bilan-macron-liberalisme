@@ -51,7 +51,9 @@ def variante(**chgt) -> dict:
 
 def test_codebook_yaml_complet():
     c = cb.charger()
-    assert c["version"] == "v0"
+    assert c["version"] == "v0.1"
+    assert [e["valeur"] for e in c["echelles"]["confiance"]] == [1, 2, 3]
+    assert "a_valider" not in cb.CHEMIN_CODEBOOK.read_text(encoding="utf-8")
     assert list(c["dimensions"]) == list(cb.DIMENSIONS)
     assert len(c["regles_transversales"]) == 12
     for d in c["dimensions"].values():
@@ -375,8 +377,10 @@ def test_flux_reessai(tmp_path):
     assert set(finals) == {"jorf:A1", "jorf:A2"} and all(x["valide"] for x in finals.values())
     assert finals["jorf:A2"]["tentative"] == 2
     f = finals["jorf:A1"]
-    assert f["modele"] == "claude-haiku-5-5" and f["codebook_version"] == "v0"
-    assert f["date_codage"].startswith("2026-12-09") and f["codebook_sha256"] == cb.empreinte()
+    assert f["modele"] == "claude-haiku-5-5" and f["codebook_version"] == "v0.1"
+    assert (
+        re.match(r"\d{4}-\d{2}-\d{2}", f["date_codage"]) and f["codebook_sha256"] == cb.empreinte()
+    )
     assert len(cbt.lire_jsonl(run.tentatives)) == 3
     assert run.manifeste()["lots"][0]["cout_reel_usd"] > 0
 
@@ -403,3 +407,28 @@ def test_rapport_tableau_markdown():
     df = pd.crosstab(pd.Series(["1", "0", "1"], name="d"), pd.Series([1, 0, 2], name="i"))
     assert _md(df).splitlines()[0] == "| d | 0 | 1 | 2 |"
     assert QUESTIONS.count("\n1. ") == 1 and "12. Pilote" in QUESTIONS
+
+
+def test_ids_ancrage_textes_articles_et_exclusions():
+    from src.coding.pilote import ids_ancrage
+
+    meta = pd.DataFrame(
+        {"id": ["a1", "a2", "b1", "c1", "c2"], "texte_id": ["TA", "TA", "TB", "TC", "TC"]}
+    )
+    cfg = {
+        "codage": {
+            "ancrage": {"textes": ["TA"], "articles": ["c2"]},
+            "pilote": {"exclure_ids": ["b1"]},
+        }
+    }
+    assert ids_ancrage(meta, cfg) == ["a1", "a2", "b1", "c2"]
+    cfg["codage"]["ancrage"] = None
+    assert ids_ancrage(meta, cfg) == ["b1"]
+
+
+def test_textes_d_ancrage_dans_la_config():
+    from src.normalize.commun import charger_config
+
+    a = charger_config()["codage"]["ancrage"]
+    assert len(a["textes"]) == 13 and len(a["articles"]) == 3
+    assert all(t.startswith("JORFTEXT") for t in a["textes"])

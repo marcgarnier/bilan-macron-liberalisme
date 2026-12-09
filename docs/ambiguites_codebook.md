@@ -1,7 +1,7 @@
 # Ambiguïtés rencontrées en convertissant le codebook v0 (session 06)
 
-Aucune n'a été tranchée dans `codebook/codebook.yaml` : ce qui y figure est fidèle au v0 ou
-marqué `statut: a_valider`. Chaque point attend la décision du chercheur.
+**Toutes tranchées par le chercheur le 2026-12-09 (DECISIONS D-020, codebook v0.1).** Le texte
+ci-dessous décrit les questions telles qu'elles se posaient au pilote.
 
 ## Bloquantes pour le sens des codes
 

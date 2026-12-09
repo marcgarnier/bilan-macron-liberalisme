@@ -74,6 +74,7 @@ Certaines dispositions sont exclues, parce qu'elles n'ont pas de contenu directi
 | Exclu | Raison |
 | --- | --- |
 | Lois autorisant la ratification de traités | Pas de contenu normatif interne codable ; le traité relève d'une autre analyse |
+| Décrets portant publication d'un traité ou d'un accord | Même raison : ils rendent applicable en droit interne un engagement déjà pris (ajout v0.1) |
 | Habilitations à légiférer par ordonnance | La substance est codée sur l'ordonnance elle-même |
 | Ratifications d'ordonnances sans modification | Double compte de l'ordonnance |
 | Codifications à droit constant | Aucun changement du droit |
@@ -105,7 +106,9 @@ Chaque disposition reçoit un filtre de pertinence, trois couples direction–in
 | Justification et extrait cité | texte libre (≤ 50 mots) + citation exacte | LLM | Lue en arbitrage |
 | Thème (Comparative Agendas Project) | 21 grands thèmes | LLM, passe séparée | Sous-échantillon |
 
-Deux conventions s'appliquent partout. « NC » (non concernée) signifie que la disposition ne touche pas la dimension ; « 0 » signifie qu'elle la touche sans direction nette, parce que ses effets se compensent ou restent indéterminés. L'intensité vaut 0 lorsque la direction est 0 ou NC, et 1 à 3 sinon. Une disposition non pertinente n'est pas codée sur les dimensions.
+Deux conventions s'appliquent partout. « NC » (non concernée) signifie que la disposition ne touche pas la dimension ; « 0 » signifie qu'elle la touche sans direction nette, parce que ses effets se compensent ou restent indéterminés. L'intensité vaut 0 lorsque la direction est 0 ou NC, et 1 à 3 sinon. Une disposition non pertinente n'est pas codée sur les dimensions : toutes sont NC, d'intensité 0, et l'instrument reste vide.
+
+L'instrument suit la typologie de Hood (1983), avec une ou plusieurs valeurs : **information** (communication, recommandation, publication, collecte de données) ; **autorité** (règle, interdiction, autorisation, obligation, sanction) ; **trésor** (impôt, subvention, prestation, dépense, exonération) ; **organisation** (création ou modification de services, d'organismes, d'effectifs, de procédures administratives).
 
 ## 6. Dimension économique
 
@@ -122,7 +125,7 @@ Deux règles découlent des fondements posés plus haut. Conformément à la tra
 | Baisse générale d'impôts ou de cotisations | Hausse de prélèvements ; nouvel impôt |
 | Réduction d'une dépense ou d'un transfert | Nouvelle dépense, subvention ou aide sectorielle ; avantage fiscal ciblé |
 | Assouplissement du droit du travail (licenciement, temps de travail, négociation d'entreprise) | Nouvelle protection de l'emploi ou des salariés |
-| Ouverture à la concurrence, fin d'un monopole ou d'une profession réglementée, renforcement du droit de la concurrence | Nouvelle obligation ou interdiction pesant sur les entreprises |
+| Ouverture à la concurrence, fin d'un monopole ou d'une profession réglementée, renforcement du droit de la concurrence | Nouvelle obligation ou interdiction pesant sur les entreprises (voir ci-dessous) |
 | Privatisation, cession de participations publiques | Nationalisation, prise de participation, création d'opérateur public |
 | Durcissement des conditions ou baisse d'une prestation sociale | Extension de la couverture ou hausse d'une prestation |
 | Suppression d'un contrôle de prix ou d'un tarif réglementé | Encadrement ou plafonnement des prix (loyers, énergie) |
@@ -171,7 +174,8 @@ L'indice des libertés civiles de V-Dem servira de point de comparaison externe 
 
 - Une infraction protégeant des tiers est NC, sauf si elle restreint une liberté civile ou des garanties (voir ci-dessus).
 - Les droits des personnes sous le contrôle de l'État, étrangers compris (rétention, recours, assignation), sont codés normalement. Seuls les critères d'admission sur le territoire relèvent du domaine contesté « immigration » (section 11).
-- Les mesures sanitaires restrictives sont codées −1 et signalées en domaine contesté « sanitaire », avec leur temporalité.
+- Les mesures sanitaires restrictives sont codées −1 sur cette dimension (NC en sociétal, sauf effet propre) et signalées en domaine contesté « sanitaire », avec leur temporalité.
+- Les mesures de protection visant spécifiquement les mineurs (par exemple une restriction d'accès à un service) sont NC aussi sur cette dimension et signalées en domaine contesté « mineurs ».
 - Une mesure qui présente une restriction comme une protection (« pour la sécurité de tous ») est codée d'après ce qu'elle permet à l'État de faire, non d'après sa justification.
 
 **Exemples d'ancrage** (formulations stylisées ; les textes réels correspondants sont exclus de l'échantillon de test)
@@ -232,11 +236,11 @@ Ces douze règles s'appliquent à toutes les dimensions et priment sur l'intuiti
 2. **Le statu quo est la référence.** Pour un texte adopté, c'est le droit en vigueur la veille ; pour un amendement, c'est le texte en discussion qu'il modifie.
 3. **Chaque dimension est codée séparément.** NC si la disposition ne la touche pas, 0 si elle la touche sans direction nette.
 4. **Effets opposés dans une même dimension.** On code l'effet dominant ; si aucun ne domine, 0 avec une confiance de 1 et un commentaire.
-5. **Amendement de suppression.** Sa direction est l'inverse de celle de la disposition qu'il supprime, ce qui suppose de lire l'article visé.
+5. **Amendement de suppression.** Sa direction est l'inverse de celle de la disposition qu'il supprime, ce qui suppose de lire l'article visé. Le texte de l'article supprimé n'étant pas fourni au codeur, on code 0 (intensité 0) sur la ou les dimensions que l'article visé semble toucher, NC sur les autres, avec une confiance de 1, et on le signale dans la justification (D-020).
 6. **Abrogation.** Supprimer un instrument est un changement à part entière, codé selon sa propre direction : supprimer un impôt est +1, supprimer une garantie procédurale est −1.
 7. **Mesures temporaires et expérimentations.** Direction et intensité sont codées normalement ; la temporalité est notée à part.
 8. **Contraintes externes.** Une transposition de directive ou une mise en conformité avec une décision de justice est codée normalement et signalée dans la variable « contrainte externe ».
-9. **Coder à l'aveugle.** Ni l'auteur, ni le groupe politique, ni le gouvernement, ni la date, ni ce que l'on sait du débat public autour du texte n'entrent dans le codage.
+9. **Coder à l'aveugle.** Ni l'auteur, ni le groupe politique, ni le gouvernement, ni la date, ni ce que l'on sait du débat public autour du texte n'entrent dans le codage. Le titre montré au LLM est privé de son en-tête « Nature n° … du … » ; les dates citées dans le corps du texte restent.
 10. **Renvoi à un décret.** Une disposition qui pose un principe et renvoie ses modalités à un décret est codée sur ce qu'elle fixe elle-même ; le décret sera codé à part.
 11. **Application mécanique.** Une revalorisation par indexation, une mise à jour de référence ou une coordination est « non pertinente ».
 12. **En cas de doute.** Confiance 1 et commentaire ; ne jamais compléter le texte par des suppositions sur ce qu'il « veut dire ».
@@ -260,6 +264,12 @@ L'intensité traduit les trois ordres de changement de Hall (1993) ; la saillanc
 | 2 | Sectorielle : modification visible pour un secteur ou une catégorie importante de la population |
 | 3 | Majeure : réforme structurante touchant une large partie de la population ou un principe fondamental |
 
+| Confiance | Critère |
+| --- | --- |
+| 1 | Doute sérieux ; effets opposés sans effet dominant ; texte insuffisant pour coder |
+| 2 | Application d'une règle qui demande une interprétation |
+| 3 | Texte clair, règle applicable sans hésitation |
+
 La saillance objective est calculée au niveau du texte, puis attribuée à chacun de ses articles. Elle combine le nombre d'amendements déposés, la durée des débats en séance, l'existence d'un scrutin public solennel, la saisine du Conseil constitutionnel et le recours au 49.3. La saillance codée, elle, distingue les articles d'un même texte ; les deux mesures sont donc complémentaires.
 
 L'indice de base d'une dimension *d* sur une période *p* (gouvernement, année) est la moyenne pondérée des changements codés, où *s* est la direction, *k* l'intensité et *w* le poids de saillance de la disposition *i*. Les analyses de robustesse font varier la pondération (section 11).
@@ -278,10 +288,12 @@ L'environnement en offre l'exemple le plus net. Une norme qui contraint les entr
 | --- | --- | --- |
 | Environnement | Contrainte sur les entreprises : −1 en économique | Instruments de marché (taxe, quotas) codés 0 ; ou domaine exclu |
 | Immigration (critères d'admission) | Restriction : −1 en libertés publiques ; ouverture : +1 | Domaine exclu |
-| Sanitaire et santé publique | Restriction : −1 (libertés publiques ou sociétal) | Codé NC quand la mesure vise à empêcher la transmission à des tiers |
+| Sanitaire et santé publique | Restriction : −1 en libertés publiques ; NC en sociétal sauf effet propre | Codé NC quand la mesure vise à empêcher la transmission à des tiers |
 | Religion et laïcité | Restriction de l'expression religieuse : −1 en libertés publiques | Codé 0 |
 | Anti-discrimination | +1 en sociétal ; −1 en économique si obligations pour les employeurs | Économique codé NC |
-| Mineurs | Protection : NC en sociétal | Codé −1 en sociétal |
+| Mineurs | Protection : NC en sociétal et en libertés publiques | Codé −1 en sociétal |
+
+Une disposition reçoit un seul domaine contesté. Si deux domaines se recouvrent, on retient le plus spécifique, celui qui explique la direction du code, et l'on cite l'autre dans la justification. « Autre » désigne un domaine contesté hors liste, à nommer dans la justification.
 
 **Analyses de robustesse prévues**
 
@@ -304,7 +316,7 @@ Enfin, un bon accord moyen ne suffit pas. Egami, Hinck, Stewart et Wei (2023) mo
 
 | Échantillon | Taille | Usage | Moment |
 | --- | --- | --- | --- |
-| Mise au point | 150 (dont 50 de pilote) | Comparer LLM et humain, corriger le codebook et le prompt | Avant le gel du codebook |
+| Mise au point | 150 (hors pilote) | Comparer LLM et humain, corriger le codebook et le prompt | Avant le gel du codebook |
 | Test | 400, stratifié | Évaluation finale du LLM | Après le gel |
 | Retest | 60, tirés du test | Stabilité intra-codeur | Au moins deux semaines après le test |
 | Audit de production | 2 à 3 % des codes + divergences entre deux passages | Contrôle continu | Pendant le codage complet |
@@ -379,6 +391,8 @@ Toute modification du codebook est consignée ici avec sa raison, puis reportée
 | Version | Date | Changement | Raison |
 | --- | --- | --- | --- |
 | v0 | 7 décembre 2026 | Première version : trois dimensions, échelles, règles, domaines contestés, protocole de validation | Rédaction initiale |
+| v0 | 8 décembre 2026 | Suppression de la couche « préférences révélées » et de l'avis du gouvernement | Le projet mesure les politiques adoptées (D-016) |
+| v0.1 | 9 décembre 2026 | Sanitaire en libertés publiques ; obligations des entreprises ; mineurs NC en libertés publiques ; amendements de suppression ; échelle de confiance ; instrument de Hood ; priorité entre domaines contestés ; titres sans en-tête ; pilote hors validation ; exclusion des décrets de publication des traités | Ambiguïtés relevées au pilote, tranchées par le chercheur (D-020) |
 
 ## 16. Références
 
