@@ -244,3 +244,23 @@ codage:
       - jorf:JORFARTI000036339239
       - jorf:JORFARTI000036339337
       - jorf:JORFARTI000036339208
+
+# Validation humaine (session 07, voir DECISIONS D-021 et codebook, section 12). Les fichiers
+# Excel et les identifiants tirés sont versionnés dans `validation/` ; les clés (item → disposition,
+# métadonnées masquées, strates) restent hors Git, dans `dossier_cles` sous le dossier de données.
+validation:
+  dossier: validation
+  dossier_cles: data/interim/validation
+  journaux: logs # liste des problèmes d'un fichier rendu
+  tailles: {mise_au_point: 150, test: 400, retest: 60}
+  graines: {mise_au_point: 20261210, test: 20261211, retest: 20261212, audit: 20261213}
+  # Parts des types de texte dans les échantillons (couche 1, parts égales comme au pilote) ;
+  # « amendement » : part réservée aux amendements de l'échantillon descriptif (0 = aucun).
+  parts_types: {loi: 0.25, projet_initial: 0.25, ordonnance: 0.25, decret: 0.25, amendement: 0}
+  # Strates croisées à l'intérieur de chaque type (allocation proportionnelle).
+  strates: [periode, initiative, dimension_predite]
+  retest_delai_jours: 14 # recodage au moins deux semaines après l'export
+  audit_taux: 0.025 # part des dispositions codées tirée pour l'audit de production
+  texte_max_cellule: 32000 # au-delà, suite du texte dans la feuille « Textes longs »
+  bootstrap: {repetitions: 2000, graine: 20170514}
+  seuils: {alpha: 0.80, alpha_provisoire: 0.667, erreurs_graves: 0.02}

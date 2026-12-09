@@ -19,6 +19,52 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Outils de validation humaine : tirage, aveugle, mesures (D-021)
+
+- **Session** : 07 (outils seulement, testés sur données factices ; aucun code réel du LLM).
+- **Contexte** : construire l'export Excel à l'aveugle, le calcul des scores, le retest,
+  l'audit de production et la correction DSL (codebook, section 12).
+- **Décision** :
+  - *Tirage* : parts fixes par type de texte (`validation.parts_types`, par défaut parts
+    égales entre lois, projets initiaux, ordonnances et décrets, amendements à 0, comme au
+    pilote), puis allocation proportionnelle (plus forts restes) entre les strates croisées
+    période (législature de l'AN) × initiative × dimension prédite par le LLM (« inconnue »
+    sans réponses du LLM). Graines dans `config.yaml` ; ordre aléatoire ; identifiants
+    opaques (V-, R-, A-). Exclus : pilote, textes d'ancrage, dispositions exclues à la
+    normalisation et l'autre échantillon (mise au point et test disjoints).
+  - *Aveugle* : le classeur ne contient ni réponse du LLM ni strate qui en dérive ; titre
+    sans l'en-tête « Nature n° … du … » (règle 9, comme pour le modèle) ; ni date, auteur,
+    législature ou gouvernement. La clé item → disposition et métadonnées reste hors Git
+    (`data/interim/validation/`) ; `validation/<nom>_ids.json` (versionné) ne porte que
+    graine, items, identifiants et empreintes.
+  - *Saisie* : non pertinent → dimensions laissées vides (lues NC, intensité 0), confiance
+    seule exigée ; pertinent → six cases de dimension, saillance et confiance. Empreinte
+    SHA-256 (16 caractères) du texte et du contexte ; textes de plus de 32 000 caractères
+    continués dans la feuille « Textes longs ».
+  - *Mesures* : alpha nominal (pertinence, direction avec NC comme catégorie), ordinal
+    (intensité, saillance), d'intervalle (score signé direction × intensité) ; kappa non
+    pondéré pour les variables nominales, quadratique sinon ; saillance comparée sur les
+    dispositions jugées pertinentes des deux côtés. Erreur grave : +1 contre −1 sur une
+    dimension ; mineure : tout autre désaccord de direction ou de pertinence. Biais par
+    gouvernement, période, type, dimension (et thème quand la passe CAP existera) :
+    accord et écart signé LLM − humain, IC 95 % par bootstrap de grappes (2 000 tirages),
+    différence d'accord avec le reste.
+  - *Arbitrage* : pertinence ou direction différente, ou intensité écartée de 2 ou plus ;
+    fichier séparé jamais écrasé ; les codes d'origine seuls servent aux mesures.
+  - *Retest* : 60 items du test, nouveaux identifiants et nouvel ordre, « à coder au plus
+    tôt » 14 jours après l'export ; avertissement si le fichier est enregistré avant.
+  - *Audit* : 2,5 % des dispositions codées (π connu) et toutes celles où deux passages
+    divergent (π = 1) ; π conservé pour la correction DSL.
+  - *DSL* : pseudo-résultat Ŷ + R/π (Y − Ŷ), moyenne ou MCO avec variance sandwich (HC0) ;
+    pas de *cross-fitting*, les codes du LLM n'étant pas ajustés sur les codes humains.
+- **Justification** : codebook, section 12 ; CLAUDE.md (aveugle, codes d'origine intacts) ;
+  Krippendorff (2011) pour l'alpha (valeurs publiées retrouvées par les tests) ; Egami et
+  al. (2023) pour DSL.
+- **À confirmer par le chercheur** : part des amendements dans les échantillons (0 par
+  défaut) ; parts égales entre types plutôt que proportionnelles à leur poids.
+- **Conséquences** : `src/validation/`, section `validation` de `config.yaml`,
+  `tests/test_validation.py`, dépendance `matplotlib`.
+
 ## 2026-12-09 — Codebook v0.1 : ambiguïtés du pilote tranchées par le chercheur (D-020)
 
 - **Session** : 06 bis, sur décision explicite du chercheur (réponses données une à une en
