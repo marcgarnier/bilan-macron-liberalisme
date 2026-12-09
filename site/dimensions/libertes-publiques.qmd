@@ -1,0 +1,14 @@
+---
+title: "Dimension libertés publiques"
+description: "Les droits des individus face à la puissance publique"
+---
+
+::: {.callout-note}
+Page en construction : le contenu sera calculé à partir des données codées.
+:::
+
+## Contenu prévu
+
+- Évolution dans le temps.
+- Comparaison par gouvernement.
+- Mesures marquantes, avec l'extrait cité de chaque texte.

@@ -1,0 +1,15 @@
+---
+title: "Fiabilité et limites"
+description: "Accord entre l'IA et le codage humain, biais repérés, robustesse"
+---
+
+::: {.callout-note}
+Page en construction : le contenu sera calculé à partir des données codées.
+:::
+
+## Contenu prévu
+
+- Accord entre l'IA et le codeur humain, avec son incertitude.
+- Biais repérés par gouvernement, période et dimension.
+- Analyses de robustesse.
+- Limite principale : la validation repose sur un seul codeur humain.

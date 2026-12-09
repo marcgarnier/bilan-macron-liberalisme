@@ -1,0 +1,13 @@
+---
+title: "Gouvernement par gouvernement"
+description: "De Philippe à Lecornu"
+---
+
+::: {.callout-note}
+Page en construction : le contenu sera calculé à partir des données codées.
+:::
+
+## Contenu prévu
+
+- Une fiche par gouvernement, avec le régime majoritaire à l'Assemblée nationale.
+- Les trois dimensions côte à côte, avec leur incertitude.

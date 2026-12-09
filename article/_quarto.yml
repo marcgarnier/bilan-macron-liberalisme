@@ -1,0 +1,17 @@
+# Manuscrit (session 08, DECISIONS D-022). PDF par Typst (intégré à Quarto, sans LaTeX) et Word.
+project:
+  type: default
+  output-dir: _output
+
+lang: fr
+bibliography: references.bib
+link-citations: true
+
+format:
+  typst:
+    toc: false
+    section-numbering: "1."
+    papersize: a4
+  docx:
+    toc: false
+    number-sections: true

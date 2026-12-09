@@ -1,0 +1,13 @@
+---
+title: "Explorateur des textes"
+description: "Chercher une loi et voir comment chaque article a été codé"
+---
+
+::: {.callout-note}
+Page en construction : le contenu sera calculé à partir des données codées.
+:::
+
+## Contenu prévu
+
+- Recherche par titre ou par mot-clé.
+- Pour chaque article : codes, justification et extrait cité.

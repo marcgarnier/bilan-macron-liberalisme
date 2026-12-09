@@ -1,0 +1,15 @@
+---
+title: "La méthode, simplement"
+description: "Codebook, intelligence artificielle et vérification humaine"
+---
+
+::: {.callout-note}
+Page en construction : le contenu sera calculé à partir des données codées.
+:::
+
+## Contenu prévu
+
+- Ce qu'est un codebook et pourquoi il en faut un.
+- Ce que fait l'IA : lire chaque disposition et la coder selon des règles écrites.
+- Ce que fait l'humain : coder à l'aveugle un échantillon et mesurer l'accord.
+- Un article de loi codé pas à pas.

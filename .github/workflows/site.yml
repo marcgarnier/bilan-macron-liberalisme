@@ -1,0 +1,62 @@
+name: Site et article
+
+# Construit le site (et rend l'article) à chaque pull request pour vérifier qu'ils se
+# construisent ; publie le site sur GitHub Pages à chaque fusion dans `main`.
+# Réglage requis une fois : Settings → Pages → Build and deployment → Source : « GitHub Actions ».
+# La CI n'appelle jamais l'API Claude.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Installer l'environnement figé
+        run: uv sync --locked
+      - name: Données du site
+        run: uv run python -m src.site.donnees
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Construire le site
+        run: quarto render site
+      - name: Rendre l'article (PDF et Word)
+        run: quarto render article
+      - name: Joindre l'article
+        uses: actions/upload-artifact@v4
+        with:
+          name: article
+          path: article/_output/
+      - name: Préparer la publication
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/_site
+
+  publier:
+    needs: construire
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - name: Publier sur GitHub Pages
+        id: deploiement
+        uses: actions/deploy-pages@v4

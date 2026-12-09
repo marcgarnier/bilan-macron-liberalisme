@@ -1,0 +1,30 @@
+---
+title: "Bilan libéral des présidences Macron"
+subtitle: "Les politiques adoptées depuis le 14 mai 2017 vont-elles dans un sens libéral ou non libéral ?"
+toc: false
+---
+
+::: {.callout-note}
+Site en construction : les résultats ne sont pas encore calculés. La page
+[Démo](demo.qmd) montre un graphique construit sur des **données fictives**.
+:::
+
+## « Libéral » : ni compliment, ni critique
+
+Ici, « libéral » décrit une **direction** et non un jugement. Une mesure va dans un sens
+libéral lorsqu'elle laisse plus de place au marché, aux libertés individuelles face à
+l'État ou aux choix de vie de chacun ; elle va dans un sens non libéral lorsqu'elle étend le
+rôle de la puissance publique sur ces mêmes terrains. Le site ne dit pas si c'est bien ou
+mal : il mesure.
+
+## Trois dimensions
+
+- **Économique** : le partage entre l'État et le marché.
+- **Libertés publiques** : les droits des individus face à la puissance publique.
+- **Sociétale** : les choix de mode de vie et de mœurs.
+
+## À venir sur cette page
+
+- La réponse en une phrase.
+- Trois chiffres clés, recalculés à partir des données.
+- Une « boussole » des trois dimensions.
