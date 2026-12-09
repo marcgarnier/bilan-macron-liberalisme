@@ -1,5 +1,4 @@
 # PROGRESS — Note de passation entre sessions
-
 ## Dernière session : 09 — Mise au point : tirage, codage Haiku, Excel (2026-12-09)
 
 ## Fait
