@@ -19,6 +19,25 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Scores du deuxième tour de mise au point (D-028)
+
+- **Session** : 10 (suite).
+- **Contexte** : fichier `mise_au_point_2.xlsx` rendu complet (intégrité vérifiée ; copies
+  figées, vierge et rendue, dans `data/interim/validation/rendus/`). Selon le chercheur, il
+  a décidé lui-même de chaque code dans un autre fichier, puis les a fait saisir
+  automatiquement. Ce mode de saisie est à mentionner dans la méthode.
+- **Résultats** (150 dispositions, Haiku 5.5, codebook v0.3) : accord brut proche du premier
+  tour (pertinence 0,77 ; direction économique 0,75, libertés publiques 0,89, sociétale
+  0,97), alphas en baisse (pertinence 0,50, direction économique 0,45 ; libertés publiques
+  et sociétale peu interprétables, ces dimensions étant presque toujours NC). Erreurs graves :
+  3 sur 150 (2,0 %, seuil < 2 %). Accord de 0,99 quand le LLM déclare une confiance de 3.
+- **Constat** : le chercheur juge 111 dispositions sur 150 non pertinentes (63 sur 150 au
+  premier tour) ; 29 désaccords « non pertinent (humain) / pertinent (LLM) », dont 12 où le
+  commentaire du chercheur cite un domaine contesté (§ 11), qui prévoit un codage par défaut
+  et non une exclusion. La frontière de la pertinence est à clarifier avec le chercheur.
+- **Conséquences** : `validation/rapports/mise_au_point_2/`,
+  `validation/arbitrage_mise_au_point_2.xlsx` (non versionné). Aucun changement de règle.
+
 ## 2026-12-09 — Deuxième tour de mise au point (D-027)
 
 - **Session** : 10 (suite).

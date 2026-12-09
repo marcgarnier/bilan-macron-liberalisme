@@ -8,8 +8,8 @@
   premier coup, 0,032 $) ; classeur `validation/mise_au_point_2.xlsx` (non versionné).
 
 ## En suspens
-- **Le chercheur code `validation/mise_au_point_2.xlsx`** à l'aveugle (copie de sauvegarde).
+- Scores du 2e tour (D-028) : pas de progrès d'accord ; frontière de la pertinence à clarifier.
 - Arbitrage facultatif du premier tour : `validation/arbitrage_mise_au_point.xlsx`.
 
 ## Prochaine session
-Scores du deuxième tour (`score_validation score mise_au_point_2`), puis corrections ou gel.
+Revue des désaccords de pertinence du 2e tour, règle à préciser, puis troisième tour ou gel.
