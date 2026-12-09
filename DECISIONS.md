@@ -19,6 +19,43 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Gel du codebook v1.0 (D-036)
+
+- **Session** : 10 (fin).
+- **Décision** (chercheur : « Fusionne et gèle ») : le codebook v0.5 est gelé sans changement
+  de règle sous le numéro v1.0 (`codebook/codebook.yaml`, § 15 de `codebook_v0.md`) ;
+  étiquette Git `codebook-v1.0` sur le commit de fusion dans `main`.
+- **Écart au protocole** : le § 12 prévoit de boucler jusqu'aux seuils. Après trois tours,
+  Haiku reste sous le seuil de 0,80 et au-dessus de 2 % d'erreurs graves (D-031, D-035).
+  Le chercheur choisit de geler quand même ; l'article et le site publieront les scores de
+  l'échantillon de test tels quels, avec cet écart, la comparaison Sonnet (D-032) et
+  l'analyse de robustesse sur les codes de confiance 3 (D-034).
+- **Suite** : l'échantillon de test (400) est tiré et codé avec la v1.0 ; aucune règle ne
+  change plus avant la fin du test.
+
+## 2026-12-09 — Codebook v0.5 et recodage Haiku du troisième tour (D-035)
+
+- **Session** : 10 (suite).
+- **Contexte** : le chercheur demande une dernière mise à jour avant le gel. Les erreurs de
+  Haiku au troisième tour que Sonnet et le chercheur évitent tous deux portent surtout sur
+  la gestion interne de l'administration, les pouvoirs sur des personnes privées et les
+  obligations des entreprises codées en libertés publiques.
+- **Décision** (choix du chercheur, une question par point) : règle 11 étendue à
+  l'organisation interne des administrations et des juridictions et à la gestion de leurs
+  agents (non pertinent) ; un pouvoir public sur des personnes privées n'est jamais une
+  réorganisation entre acteurs publics, et étendre une règle à de nouvelles personnes est
+  pertinent (intensité 1) ; une obligation ou un contrôle pesant sur une entreprise se code en
+  économique seulement, sauf atteinte à une liberté civile.
+- **Mesure** : mêmes 150 dispositions recodées par Haiku 5.5 avec la v0.5 (accord sur
+  0,105 $ au plus ; coût réel 0,029 $ ; 146 valides), comparées aux codes inchangés du
+  chercheur. Alpha v0.4 → v0.5 : pertinence 0,62 → 0,70 ; direction économique 0,58 → 0,61 ;
+  signe économique 0,58 → 0,62 ; signe libertés publiques 0,71 → 0,74 ; signe sociétal
+  0,66 → 1,00 ; saillance 0,37 → 0,41. Erreurs graves 4,1 % → 2,7 %.
+- **Limite** : gain mesuré sur l'échantillon qui a servi à formuler les précisions, donc
+  optimiste ; la mesure qui fait foi sera l'échantillon de test.
+- **Conséquences** : `codebook/codebook.yaml` (`version: v0.5`), `codebook/codebook_v0.md`
+  (§ 5, § 7, règle 11, § 15), tests ; `validation/rapports/mise_au_point_3_haiku_v05/`.
+
 ## 2026-12-09 — Modèle de production : Haiku 5.5 seul (D-034)
 
 - **Session** : 10 (suite).

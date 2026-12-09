@@ -5,7 +5,7 @@
 # chercheur (DECISIONS D-020) et reportées ici comme dans `codebook_v0.md`.
 # `src/coding/codebook.py` rend ce fichier en message système (texte) et en schéma JSON.
 
-version: v0.4
+version: v1.0 # gelée le 9 décembre 2026 (D-036)
 source: codebook/codebook_v0.md
 
 consigne: |
@@ -46,7 +46,8 @@ pertinence:
     habilitation à légiférer par ordonnance, ratification d'ordonnance sans modification,
     codification à droit constant, entrée en vigueur, coordination, disposition
     rédactionnelle, mise à jour de référence, revalorisation par indexation, demande de
-    rapport au Parlement, réorganisation entre acteurs publics (règle 11). Une disposition
+    rapport au Parlement, réorganisation entre acteurs publics, organisation interne des
+    administrations et des juridictions, gestion de leurs agents (règle 11). Une disposition
     non pertinente : pertinent=false, motif_non_pertinent renseigné, dimensions toutes à NC
     (intensité 0). Une disposition pertinente touche au moins une dimension (+1, −1 ou 0).
   motifs: [ratification, habilitation, ratification_ordonnance, codification, coordination, indexation, autre]
@@ -135,6 +136,7 @@ dimensions:
       - "Les mesures sanitaires restrictives sont −1 sur cette dimension (NC en sociétal, sauf effet propre) et signalées en domaine contesté « sanitaire », avec leur temporalité."
       - "Les mesures de protection visant spécifiquement les mineurs (par exemple une restriction d'accès à un service) sont NC aussi sur cette dimension et signalées en domaine contesté « mineurs »."
       - "Une mesure qui présente une restriction comme une protection (« pour la sécurité de tous ») est codée d'après ce qu'elle permet à l'État de faire, non d'après sa justification."
+      - "Une obligation ou un contrôle pesant sur l'activité d'une entreprise se code en économique seulement (NC ici), sauf s'il touche une liberté civile (données personnelles, expression, vie privée)."
     ancrages:
       - {disposition: "Transfert dans le droit commun de mesures administratives réservées jusque-là à l'état d'urgence", direction: -1, intensite: 2, raison: "Nouveaux instruments permanents sans autorisation préalable du juge"}
       - {disposition: "Autorisation de l'usage de drones de captation d'images par les forces de l'ordre", direction: -1, intensite: 2, raison: "Nouvelle technique de surveillance"}
@@ -195,7 +197,7 @@ regles_transversales:
   - "Contraintes externes : une transposition de directive ou une mise en conformité avec une décision de justice est codée normalement et signalée dans la variable « contrainte_externe »."
   - "Coder à l'aveugle : ni l'auteur, ni le groupe politique, ni le gouvernement, ni la date, ni ce que l'on sait du débat public autour du texte n'entrent dans le codage."
   - "Renvoi à un décret : une disposition qui pose un principe et renvoie ses modalités à un décret est codée sur ce qu'elle fixe elle-même."
-  - "Application mécanique : une revalorisation par indexation, une mise à jour de référence, une coordination, une demande de rapport au Parlement ou une réorganisation entre acteurs publics (transfert de compétences ou de biens entre administrations ou collectivités, gouvernance d'un organisme public) est « non pertinente » (motif coordination ou autre)."
+  - "Application mécanique : une revalorisation par indexation, une mise à jour de référence, une coordination, une demande de rapport au Parlement ou une réorganisation entre acteurs publics (transfert de compétences ou de biens entre administrations ou collectivités, gouvernance d'un organisme public), y compris l'organisation interne des administrations et des juridictions (composition, élections internes, procédures internes) et la gestion de leurs agents (congés, carrière, rémunération), est « non pertinente » (motif coordination ou autre). En revanche, un pouvoir d'une autorité publique sur des personnes privées (information, contrôle, sanction) n'est jamais une réorganisation entre acteurs publics, et étendre une règle existante à de nouvelles personnes est pertinent (intensité 1, recalibrage du périmètre)."
   - "En cas de doute : confiance 1 et commentaire ; ne jamais compléter le texte par des suppositions sur ce qu'il « veut dire »."
 
 echelles:
