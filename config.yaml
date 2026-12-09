@@ -271,6 +271,14 @@ validation:
 # Site grand public (session 08, voir DECISIONS D-022 et `docs/livrables.md`). Palette
 # lisible par les daltoniens (Okabe et Ito) ; contrastes vérifiés par `tests/test_site.py`
 # (texte : 4,5:1 au moins, éléments graphiques : 3:1 au moins, WCAG 2.1 AA).
+# Analyse (sessions 14 et suivantes). Chaque résultat est publié deux fois : sur tous les codes,
+# puis sur les seuls codes de confiance >= confiance_min (analyse de robustesse, D-039), avec la
+# part des dispositions retenues.
+analyse:
+  robustesse:
+    confiance_min: 3
+    publier_couverture: true
+
 site:
   dossier: site
   dossier_donnees: site/donnees # fichiers produits par `src.site.donnees`, non versionnés
