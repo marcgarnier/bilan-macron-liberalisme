@@ -29,7 +29,7 @@ from src.normalize.commun import RACINE, charger_config
 
 CHAMPS_MESSAGE = [
     "id", "type_disposition", "type_texte", "version", "source", "texte_titre",
-    "numero_article", "article_vise", "texte", "expose",
+    "numero_article", "article_vise", "texte", "expose", "texte_abroge",
 ]  # fmt: skip
 STRATES_COUCHE_1 = ["loi", "projet_initial", "ordonnance", "decret"]
 

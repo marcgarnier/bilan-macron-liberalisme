@@ -143,6 +143,7 @@ normalisation:
   sortie: data/processed/dispositions.parquet
   sortie_echantillon: data/processed/echantillon/dispositions.parquet
   journal: logs/normalisation.log
+  texte_abroge_max_car: 4000 # texte des articles abrogés montré au codeur (D-025)
   an_organe_seance: AN # valeur de `organe_examen` des amendements de séance
   senat_entite_gouvernement: 5 # Ameli : `nomentid` de l'auteur « Gouvernement » (D-010)
   # Natures Akoma Ntoso des projets de loi (initiative du gouvernement).

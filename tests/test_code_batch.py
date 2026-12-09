@@ -51,7 +51,7 @@ def variante(**chgt) -> dict:
 
 def test_codebook_yaml_complet():
     c = cb.charger()
-    assert c["version"] == "v0.1"
+    assert c["version"] == "v0.2"
     assert [e["valeur"] for e in c["echelles"]["confiance"]] == [1, 2, 3]
     assert "a_valider" not in cb.CHEMIN_CODEBOOK.read_text(encoding="utf-8")
     assert list(c["dimensions"]) == list(cb.DIMENSIONS)
@@ -111,6 +111,26 @@ def test_non_pertinent_valide():
         pertinent=False, motif_non_pertinent="coordination", dimensions=dims, instrument=[]
     )
     assert cb.erreurs_schema(r) == []
+
+
+def test_pertinent_sans_dimension_refuse():
+    dims = {d: {"direction": "NC", "intensite": 0} for d in cb.DIMENSIONS}
+    erreurs = cb.erreurs_schema(variante(dimensions=dims))
+    assert any("au moins une dimension" in e for e in erreurs)
+    dims["economique"] = {"direction": 0, "intensite": 0}
+    assert not any(
+        "au moins une dimension" in e for e in cb.erreurs_schema(variante(dimensions=dims))
+    )
+
+
+def test_message_montre_le_texte_abroge():
+    r = {"id": "x", "type_disposition": "article", "type_texte": "loi", "version": "finale",
+         "source": "jorf", "texte_titre": "Loi", "numero_article": "3",
+         "texte": "L'article L. 1 est abrogé.",
+         "texte_abroge": "Article L. 1 : Impôt sur X."}  # fmt: skip
+    m = cbt.message_utilisateur(r)
+    assert "Texte abrogé par cette disposition" in m and "Impôt sur X." in m
+    assert "Texte abrogé" not in cbt.message_utilisateur({**r, "texte_abroge": None})
 
 
 def test_extrait_dans_texte():
@@ -377,7 +397,7 @@ def test_flux_reessai(tmp_path):
     assert set(finals) == {"jorf:A1", "jorf:A2"} and all(x["valide"] for x in finals.values())
     assert finals["jorf:A2"]["tentative"] == 2
     f = finals["jorf:A1"]
-    assert f["modele"] == "claude-haiku-5-5" and f["codebook_version"] == "v0.1"
+    assert f["modele"] == "claude-haiku-5-5" and f["codebook_version"] == "v0.2"
     assert (
         re.match(r"\d{4}-\d{2}-\d{2}", f["date_codage"]) and f["codebook_sha256"] == cb.empreinte()
     )

@@ -122,6 +122,18 @@ def test_normaliser_texte():
             "codification",
         ),
         (
+            "Ordonnance n° 2025-1091 du 19 novembre 2025 portant réécriture du code de "
+            "procédure pénale (partie législative)",
+            "ORDONNANCE",
+            "codification",
+        ),
+        (
+            "Décret n° 2023-1008 portant sixième partie réglementaire du code des transports",
+            "DECRET",
+            "codification",
+        ),
+        ("Ordonnance n° 2020-2 portant réécriture des règles de construction", "ORDONNANCE", None),
+        (
             "Décret n° 2026-1 portant publication de l'accord entre la France et le Chili",
             "DECRET",
             "publication_traite",

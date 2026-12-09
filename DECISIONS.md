@@ -19,6 +19,41 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Codebook v0.2 : règles tranchées après la mise au point (D-025)
+
+- **Session** : 10.
+- **Contexte** : sources de désaccord relevées par D-024.
+- **Décision** (choix du chercheur, une règle à la fois) :
+  - *Codifications* : écartées avant codage d'après le titre. La règle `codification` couvre
+    aussi « portant <rang> partie réglementaire du code » et « portant réécriture du code …
+    (partie législative) » ; 5 707 articles de la couche 1 nouvellement exclus (réécriture du
+    code de procédure pénale, 4 247 ; sixième partie réglementaire du code des transports,
+    1 459). Couche 1 non exclue : 96 464 articles.
+  - *Abrogations* : le texte de l'article abrogé (version « avant » de LEGI, liens `ABROGE` et
+    `ABROGATION`) est joint au message du modèle et à la colonne « Contexte » du classeur
+    (`texte_abroge`, 4 000 caractères au plus, `normalisation.texte_abroge_max_car`) ; 4 518
+    articles de la couche 1 en bénéficient (`src/normalize/abrogations.py`).
+  - *Cohérence* : une disposition pertinente touche au moins une dimension (+1, −1 ou 0) ; le
+    contrôle des réponses refuse « pertinent » avec trois NC.
+  - *Non pertinentes* : demandes de rapport au Parlement et réorganisations entre acteurs
+    publics (règle 11).
+  - *Économie* : petites obligations pesant sur des acteurs privés −1 et allègements +1,
+    intensité 1 ; obligations de l'administration NC ; allègement ou aide réservé à un
+    secteur, un territoire, une catégorie ou un événement −1 ; pouvoirs de contrôle sur des
+    activités économiques en économique seulement.
+  - *Non-discrimination* : la règle existante est maintenue (+1 en sociétal, et −1 en
+    économique si des obligations pèsent sur les employeurs) ; elle est rappelée au § 6. La
+    première présentation de la question l'avait omise ; corrigée avant toute écriture.
+- **Conséquences** : `codebook/codebook_v0.md` (§ 4, § 6, § 9, § 15), `codebook/codebook.yaml`
+  (`version: v0.2`), `src/normalize/exclusions.py`, `src/normalize/dispositions.py`,
+  `src/coding/code_batch.py`, `src/coding/codebook.py`, `src/validation/export_validation.py`,
+  `config.yaml`, tests. `data/processed/dispositions.parquet` régénéré (copie de la version
+  précédente : `data/interim/dispositions_avant_D025.parquet`).
+- **Points ouverts pour le chercheur** : (1) le code de la justice pénale des mineurs (2019)
+  est exclu comme codification alors qu'il a réformé le fond ; (2) des textes mixtes
+  (« recodification … et diverses modifications ») restent codés ; (3) limite de 50 mots
+  de la justification, cause de la plupart des réponses invalides au premier passage.
+
 ## 2026-12-09 — Scores de la mise au point (D-024)
 
 - **Session** : 10.

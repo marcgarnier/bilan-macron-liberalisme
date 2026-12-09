@@ -209,8 +209,15 @@ def erreurs_schema(reponse: object) -> list[str]:
                 erreurs.append(
                     f"dimensions/{d} : doit être NC si la disposition est non pertinente"
                 )
-    elif reponse["motif_non_pertinent"] is not None:
-        erreurs.append("motif_non_pertinent : doit être null si pertinent=true")
+    else:
+        if reponse["motif_non_pertinent"] is not None:
+            erreurs.append("motif_non_pertinent : doit être null si pertinent=true")
+        # codebook v0.2 (D-025) : une disposition pertinente touche au moins une dimension
+        if all(v["direction"] == "NC" for v in reponse["dimensions"].values()):
+            erreurs.append(
+                "dimensions : au moins une dimension doit être touchée (+1, -1 ou 0) si "
+                "pertinent=true ; sinon pertinent=false avec un motif"
+            )
     if len(reponse["justification"].split()) > MAX_MOTS_JUSTIFICATION:
         erreurs.append(f"justification : plus de {MAX_MOTS_JUSTIFICATION} mots")
     if not reponse["extrait_cite"].strip():

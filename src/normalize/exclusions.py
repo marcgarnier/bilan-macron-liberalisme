@@ -66,8 +66,13 @@ RE_LOI_REGLEMENT = re.compile(
     re.I,
 )
 RE_CODIFICATION = re.compile(
-    r"\b(?:portant|relati(?:f|ve) [àa]) (?:la )?partie (?:l[ée]gislative|r[ée]glementaire)"
-    r"(?: \(?[^)]*\)?)? du code\b",
+    r"\b(?:portant|relati(?:f|ve) [àa]) (?:la )?"
+    # rang de la partie : « portant sixième partie réglementaire du code » (D-025)
+    r"(?:(?:premi|deuxi|troisi|quatri|cinqui|sixi|septi|huiti|neuvi)[èe]me )?"
+    r"partie (?:l[ée]gislative|r[ée]glementaire)(?: \(?[^)]*\)?)? du code\b"
+    # « portant réécriture du code de procédure pénale (partie législative) » (D-025)
+    r"|\bportant r[ée][ée]criture du code\b[^()]*"
+    r"\((?:partie )?(?:l[ée]gislative|r[ée]glementaire)\)",
     re.I,
 )
 RE_PUBLICATION_TRAITE = re.compile(

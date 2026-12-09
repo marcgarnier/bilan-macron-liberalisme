@@ -62,7 +62,7 @@ COLONNES_META = [
 ]  # fmt: skip
 CHAMPS_TEXTE = [
     "id", "type_disposition", "type_texte", "version", "source", "texte_titre",
-    "numero_article", "article_vise", "texte", "expose",
+    "numero_article", "article_vise", "texte", "expose", "texte_abroge",
 ]  # fmt: skip
 SUITE = "\n[… suite dans la feuille « Textes longs »]"
 ECHANTILLONS = ("mise_au_point", "test")
@@ -169,7 +169,11 @@ def contenu(textes: pd.DataFrame) -> pd.DataFrame:
         + t.article_vise.map(_s).replace("", "non précisé")
         + np.where(t.expose.map(_s) != "", "\n\nExposé sommaire :\n" + t.expose.map(_s), "")
     )
-    out["contexte"] = np.where(amd, ctx_amd, "")
+    abroge = t["texte_abroge"].map(_s) if "texte_abroge" in t.columns else pd.Series("", t.index)
+    ctx_abroge = np.where(
+        abroge != "", "Texte abrogé (version en vigueur la veille) :\n" + abroge, ""
+    )
+    out["contexte"] = np.where(amd, ctx_amd, ctx_abroge)
     out["texte"] = t.texte.map(_s)
     out["empreinte"] = [empreinte(a, b) for a, b in zip(out.texte, out.contexte, strict=True)]
     return out
@@ -347,7 +351,9 @@ def ecrire_echantillon(
 
 
 def charger_textes(chemin: Path, ids: list[str]) -> pd.DataFrame:
-    t = pq.read_table(chemin, columns=CHAMPS_TEXTE, filters=[("id", "in", ids)])
+    presentes = set(pq.read_schema(chemin).names)  # tables d'avant D-025 : sans texte_abroge
+    champs = [c for c in CHAMPS_TEXTE if c in presentes]
+    t = pq.read_table(chemin, columns=champs, filters=[("id", "in", ids)])
     return t.to_pandas()
 
 

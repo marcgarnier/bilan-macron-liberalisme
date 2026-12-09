@@ -79,6 +79,9 @@ def message_utilisateur(r: dict) -> str:
     lignes += ["---", _s(r.get("texte"))]
     if amendement and _s(r.get("expose")):
         lignes += ["Exposé sommaire :", r["expose"]]
+    if not amendement and _s(r.get("texte_abroge")):
+        lignes += ["---", "Texte abrogé par cette disposition (version en vigueur la veille) :"]
+        lignes.append(r["texte_abroge"])
     return "\n".join(lignes)
 
 
@@ -337,7 +340,8 @@ def recuperer(client, cfg: dict, run: Run, approuve: float | None, depasser: boo
             brute = "".join(b.text for b in msg.content if b.type == "text")
             usage, modele_exact, stop = _usage(msg), msg.model, msg.stop_reason
             cout_lot += cout_reel(usage, tarif, e, e["cache_lecture"][run.modele])
-            ev = evaluer(brute, i, _s(df.loc[i, "texte"]) + "\n" + _s(df.loc[i, "expose"]))
+            source = [_s(df.loc[i, c]) for c in ("texte", "expose", "texte_abroge") if c in df]
+            ev = evaluer(brute, i, "\n".join(source))
             if stop == "max_tokens":
                 ev["valide"], ev["reponse"] = False, None
                 ev["erreurs"] = ["réponse tronquée (max_tokens)"] + ev["erreurs"]
