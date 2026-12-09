@@ -19,6 +19,103 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Modèle de production : Haiku 5.5 seul (D-034)
+
+- **Session** : 10 (suite).
+- **Décision** (choix du chercheur, après D-032 et D-033) : tout le corpus est codé par
+  Haiku 5.5 (≈ 20 $ pour la couche 1). Ni Sonnet seul (≈ 320 $), ni cascade (≈ 195 $), ni
+  tirage des décrets. `codage.modele_production: claude-haiku-5-5` devient le modèle par
+  défaut de `code_batch`.
+- **Conséquences pour les résultats** : la fiabilité publiée est celle de Haiku au troisième
+  tour (D-031) — aucun alpha ≥ 0,80, erreurs graves 4,1 % (au-dessus du seuil de 2 %) —
+  puis celle de l'échantillon de test. L'article et le site le disent tels quels, avec la
+  comparaison Sonnet (D-032) en annexe de méthode. Analyse de robustesse prévue, sans coût :
+  résultats restreints aux codes de confiance 3 (accord de 0,98 avec le chercheur aux trois
+  tours).
+- **Fichiers** : `config.yaml`, `src/coding/code_batch.py`.
+
+## 2026-12-09 — Cascade Haiku → Sonnet simulée sur le troisième tour (D-033)
+
+- **Session** : 10 (suite).
+- **Contexte** : réduire le coût du codage avec Sonnet (≈ 320 $ pour la couche 1, D-032).
+  Sonnet coûte ≈ 0,0033 $ par disposition, dont environ 60 % pour les jetons de sortie ; le
+  message système (codebook) est déjà mis en cache et le lot déjà remisé de 50 %.
+- **Simulation** (sans appel à l'API, réponses déjà payées) : on garde la réponse de Haiku
+  quand il déclare une confiance de 3 (67 dispositions sur 150), Sonnet sinon (83). Contre
+  les codes du chercheur : pertinence 0,77 ; direction économique 0,72 ; signe économique
+  0,79 ; signe libertés publiques 0,81 ; signe sociétal 1,00 ; saillance 0,65 ; erreurs
+  graves 1,3 % — au niveau de Sonnet seul. Variante (Haiku gardé seulement s'il est sûr et
+  non pertinent, 55 sur 150) : identique à Sonnet seul, saillance comprise.
+- **Limite** : mesure sur l'échantillon qui a servi à choisir la règle (150 dispositions) ;
+  le seuil « confiance 3 » était déjà le plus fiable aux tours 1 et 2 (0,98 et 0,99). À
+  confirmer sur l'échantillon de test.
+- **Ordre de grandeur, couche 1** (97 902 articles, dont 75 350 de décrets) : Sonnet seul
+  ≈ 320 $ ; cascade ≈ 195 $ (Haiku partout ≈ 20 $ + Sonnet sur ≈ 55 %). Choix en attente.
+- **Conséquences** : `data/interim/codage/mise_au_point_3/cascade/` (hors Git),
+  `validation/rapports/mise_au_point_3_cascade*/`.
+
+## 2026-12-09 — Troisième tour recodé par Sonnet 5.5 (D-032)
+
+- **Session** : 10 (suite).
+- **Contexte** : au troisième tour, Haiku reste sous les seuils, et 3 de ses 6 erreurs graves
+  enfreignent une règle existante (D-031). Le chercheur demande, à titre d'exception à
+  l'usage de Haiku seul, de recoder les mêmes dispositions avec Sonnet 5.5 pour savoir si
+  la limite vient du modèle ou du codebook.
+- **Codage** : mêmes 150 dispositions, même codebook v0.4, Sonnet 5.5 en lot ; estimation
+  0,54 $ (haut : 2,0528 $, plafond accordé) ; coût réel 0,489 $ ; 150 réponses valides
+  (147 au premier passage), extrait retrouvé 148 fois.
+- **Résultats** (alpha, Haiku → Sonnet, contre les mêmes codes humains) : pertinence 0,62 →
+  0,75 ; direction économique 0,58 → 0,71 ; signe économique 0,58 → 0,76 ; signe libertés
+  publiques 0,71 → 0,84 ; signe sociétal 0,66 → 1,00 ; saillance 0,37 → 0,75. Erreurs
+  graves : 4,1 % → 1,3 % (seuil < 2 % atteint). Accord de 1,00 quand Sonnet déclare une
+  confiance de 3. Le seuil de 0,80 n'est atteint que pour le signe en libertés publiques et
+  le sociétal ; le seuil provisoire de 0,667 l'est partout sauf la direction en libertés
+  publiques (0,65).
+- **Conclusion** : la limite venait surtout du modèle. Ordre de grandeur pour la couche 1
+  (97 902 articles), au coût par disposition observé : environ 20 $ avec Haiku, 320 $ avec
+  Sonnet (hors amendements). Choix du modèle de production en attente du chercheur.
+- **Conséquences** : `src/validation/score_validation.py` (option `--etiquette` : rapport
+  annexe sans arbitrage) et test ; `validation/rapports/mise_au_point_3_sonnet/`.
+
+## 2026-12-09 — Scores du troisième tour de mise au point (D-031)
+
+- **Session** : 10 (suite).
+- **Contexte** : fichier `mise_au_point_3.xlsx` rendu complet (intégrité vérifiée ; copies
+  figées dans `data/interim/validation/rendus/`), saisi comme au deuxième tour (codes décidés
+  par le chercheur dans un autre fichier, puis saisis par un programme : D-028).
+- **Résultats** (148 dispositions, Haiku 5.5, codebook v0.4) — alpha, tours 1 / 2 / 3 :
+  pertinence 0,70 / 0,50 / 0,62 ; direction économique 0,53 / 0,45 / 0,58 ; signe libertés
+  publiques — / 0,50 / 0,71 ; signe sociétal — / 0,00 / 0,66 ; saillance 0,67 / 0,71 / 0,37
+  (n = 52). Accord brut sur la pertinence : 0,81. Aucun alpha ≥ 0,80 ; seul le signe en
+  libertés publiques dépasse le seuil provisoire de 0,667. Erreurs graves : 6 sur 148
+  (4,1 %, seuil < 2 %), toutes en économique. Accord de 0,98 quand le LLM déclare une
+  confiance de 3.
+- **Lecture des erreurs graves** (codes du LLM consultés après le rendu) : 3 erreurs du LLM
+  contre une règle existante (aide ciblée −1, extension d'une prestation −1, renforcement du
+  droit de la concurrence +1) ; 1 cas où le codebook donne plutôt raison au LLM (exclusion
+  d'une obligation d'ouverture à la concurrence) ; 2 cas discutables.
+- **Pertinence** : 23 dispositions « non pertinentes » pour le chercheur et pertinentes pour
+  le LLM ; dans 13 des 92 non pertinentes, le commentaire du chercheur décrit un prélèvement,
+  une exonération, une rémunération ou une prestation, pertinents selon la liste fermée v0.4.
+- **Conséquences** : `validation/rapports/mise_au_point_3/`,
+  `validation/arbitrage_mise_au_point_3.xlsx` (non versionné). Décision de gel en attente.
+
+## 2026-12-09 — Troisième et dernier tour de mise au point (D-030)
+
+- **Session** : 10 (suite).
+- **Contexte** : le chercheur fait de ce tour le dernier avant le gel du codebook.
+- **Décision** : tirage `mise_au_point_3` (graine 20261215) de 150 dispositions (38 lois,
+  37 projets initiaux, 37 ordonnances, 38 décrets), disjoint des tours 1 et 2. Le classeur
+  contient une « fiche réflexe » (onglet « Mode d'emploi ») : la procédure v0.4 en quatre
+  étapes, générée depuis `codebook.yaml` (aucune règle nouvelle).
+- **Codage** : Haiku 5.5, codebook v0.4, accord du chercheur sur 0,11 $ au plus. 148 réponses
+  valides sur 150 (131 au premier passage, 2 invalides après réessai, exclues des scores).
+  Extrait cité retrouvé : 144. Coût réel : 0,031 $. Codes non montrés au chercheur.
+- **Si les seuils ne sont pas atteints** : gel quand même, sur décision du chercheur, avec
+  les scores obtenus publiés tels quels ; à consigner au moment des scores.
+- **Conséquences** : `src/validation/export_validation.py` (`lignes_fiche`), `config.yaml`,
+  `tests/test_validation.py`, `validation/mise_au_point_3_ids.json`.
+
 ## 2026-12-09 — Codebook v0.4 : pertinence par liste fermée (D-029)
 
 - **Session** : 10 (suite).

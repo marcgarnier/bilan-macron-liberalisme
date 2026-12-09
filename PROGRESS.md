@@ -1,15 +1,14 @@
 # PROGRESS — Note de passation entre sessions
-## Dernière session : 10 — Mise au point : scores, codebook v0.3, deuxième tour (2026-12-09)
+## Dernière session : 10 — Mise au point en trois tours, codebook v0.4 (2026-12-09)
 
 ## Fait
-- Premier tour (D-024) : erreurs graves 0,7 %, aucun alpha ≥ 0,80 ; codebook v0.2 puis v0.3
-  (D-025, D-026). Couche 1 non exclue : 97 902 articles.
-- Deuxième tour (D-027) : 150 dispositions tirées, codées par Haiku (150 valides, 136 du
-  premier coup, 0,032 $) ; classeur `validation/mise_au_point_2.xlsx` (non versionné).
+- Trois tours de 150 (D-024, D-028, D-031) ; codebook v0.2 → v0.4 (D-025, D-026, D-029).
+- 3e tour : Haiku sous les seuils (erreurs graves 4,1 %) ; Sonnet meilleur (D-032, 0,49 $).
+- Modèle de production : Haiku seul (D-034) ; cascade simulée mais écartée (D-033).
 
 ## En suspens
-- Scores du 2e tour (D-028) : pas de progrès ; pertinence par liste fermée, codebook v0.4 (D-029).
-- Arbitrage facultatif du premier tour : `validation/arbitrage_mise_au_point.xlsx`.
+- **À décider** : gel du codebook v1.0 (scores de Haiku publiés tels quels).
+- Arbitrages facultatifs : `validation/arbitrage_mise_au_point*.xlsx` (non versionnés).
 
 ## Prochaine session
-Troisième tour de mise au point avec le codebook v0.4 (tirage, Haiku avec accord, Excel).
+Gel du codebook v1.0 (étiquette `codebook-v1.0`), puis échantillon de test (400).

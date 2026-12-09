@@ -1,0 +1,774 @@
+{
+ "echantillon": "mise_au_point_3",
+ "graine": 20261215,
+ "date_tirage": "2026-12-09T20:10:11+00:00",
+ "pas_avant": null,
+ "criteres": {
+  "parts_types": {
+   "loi": 0.25,
+   "projet_initial": 0.25,
+   "ordonnance": 0.25,
+   "decret": 0.25,
+   "amendement": 0
+  },
+  "strates": [
+   "periode",
+   "initiative",
+   "dimension_predite"
+  ]
+ },
+ "codebook_version": "v0.4",
+ "n": 150,
+ "items": [
+  {
+   "item": "V-001",
+   "id": "jorf:JORFARTI000049473996",
+   "empreinte": "1abb3b114031b183"
+  },
+  {
+   "item": "V-002",
+   "id": "jorf:JORFARTI000036644804",
+   "empreinte": "e6acc50287909cdb"
+  },
+  {
+   "item": "V-003",
+   "id": "jorf:JORFARTI000038219906",
+   "empreinte": "4bd7111e586a4fde"
+  },
+  {
+   "item": "V-004",
+   "id": "jorf:JORFARTI000053092920",
+   "empreinte": "67ccbfda74851089"
+  },
+  {
+   "item": "V-005",
+   "id": "akn:pjl22-140:17",
+   "empreinte": "200b25d3d07add12"
+  },
+  {
+   "item": "V-006",
+   "id": "jorf:JORFARTI000053092860",
+   "empreinte": "b89cf9a4f9164d9c"
+  },
+  {
+   "item": "V-007",
+   "id": "jorf:JORFARTI000038496995",
+   "empreinte": "ae772fcf8927826f"
+  },
+  {
+   "item": "V-008",
+   "id": "akn:pjl18-288:73",
+   "empreinte": "bdbcf1935e0efad9"
+  },
+  {
+   "item": "V-009",
+   "id": "akn:pjl20-588:58",
+   "empreinte": "5fb5116ebd6f1ab4"
+  },
+  {
+   "item": "V-010",
+   "id": "jorf:JORFARTI000042658132",
+   "empreinte": "37ab94373f61407e"
+  },
+  {
+   "item": "V-011",
+   "id": "jorf:JORFARTI000044590485",
+   "empreinte": "eb829d4e631098fb"
+  },
+  {
+   "item": "V-012",
+   "id": "jorf:JORFARTI000054694940",
+   "empreinte": "ec7c68f9ab204a1d"
+  },
+  {
+   "item": "V-013",
+   "id": "jorf:JORFARTI000039424799",
+   "empreinte": "0d122fab82d60bcf"
+  },
+  {
+   "item": "V-014",
+   "id": "jorf:JORFARTI000051169123",
+   "empreinte": "7c7478582934a3f4"
+  },
+  {
+   "item": "V-015",
+   "id": "jorf:JORFARTI000042176601",
+   "empreinte": "03d0cd888edd031c"
+  },
+  {
+   "item": "V-016",
+   "id": "jorf:JORFARTI000054497907",
+   "empreinte": "4a6f67cbbefded85"
+  },
+  {
+   "item": "V-017",
+   "id": "jorf:JORFARTI000044488631",
+   "empreinte": "ef2ab59b09ae36c1"
+  },
+  {
+   "item": "V-018",
+   "id": "jorf:JORFARTI000048074377",
+   "empreinte": "821130dc4edfce03"
+  },
+  {
+   "item": "V-019",
+   "id": "jorf:JORFARTI000037882402",
+   "empreinte": "560aea155bff519d"
+  },
+  {
+   "item": "V-020",
+   "id": "jorf:JORFARTI000041506849",
+   "empreinte": "f503747791dfb031"
+  },
+  {
+   "item": "V-021",
+   "id": "jorf:JORFARTI000046556534",
+   "empreinte": "fec152726fc16389"
+  },
+  {
+   "item": "V-022",
+   "id": "jorf:JORFARTI000048430508",
+   "empreinte": "3f392de10a64f2e0"
+  },
+  {
+   "item": "V-023",
+   "id": "akn:pjl25-836:10",
+   "empreinte": "43f2cc72696c23be"
+  },
+  {
+   "item": "V-024",
+   "id": "jorf:JORFARTI000054666564",
+   "empreinte": "b6120e97a81efe75"
+  },
+  {
+   "item": "V-025",
+   "id": "akn:pjl18-369:42",
+   "empreinte": "0f54c4fffe1b6a8d"
+  },
+  {
+   "item": "V-026",
+   "id": "akn:pjl25-944:22",
+   "empreinte": "c455e7f1a8551cd7"
+  },
+  {
+   "item": "V-027",
+   "id": "jorf:JORFARTI000043530300",
+   "empreinte": "3473612d49a69a55"
+  },
+  {
+   "item": "V-028",
+   "id": "jorf:JORFARTI000055005987",
+   "empreinte": "3e0b085950466b0c"
+  },
+  {
+   "item": "V-029",
+   "id": "jorf:JORFARTI000035567955",
+   "empreinte": "c4e9818d1f2dde64"
+  },
+  {
+   "item": "V-030",
+   "id": "jorf:JORFARTI000042045767",
+   "empreinte": "6f50db8fc0d60ed4"
+  },
+  {
+   "item": "V-031",
+   "id": "jorf:JORFARTI000053568909",
+   "empreinte": "d2925cc7d71992a2"
+  },
+  {
+   "item": "V-032",
+   "id": "akn:pjl22-569:3",
+   "empreinte": "f3dd9e695da21e09"
+  },
+  {
+   "item": "V-033",
+   "id": "akn:pjl20-588:79",
+   "empreinte": "e7c072d79214ec87"
+  },
+  {
+   "item": "V-034",
+   "id": "akn:pjl18-369:70",
+   "empreinte": "6cbb79f819d820cf"
+  },
+  {
+   "item": "V-035",
+   "id": "jorf:JORFARTI000039138117",
+   "empreinte": "e72356f5e1db7ad6"
+  },
+  {
+   "item": "V-036",
+   "id": "jorf:JORFARTI000036585102",
+   "empreinte": "989fb1c021f05a98"
+  },
+  {
+   "item": "V-037",
+   "id": "akn:pjl25-024:27",
+   "empreinte": "cd378358a16ff09f"
+  },
+  {
+   "item": "V-038",
+   "id": "akn:pjl19-218:70",
+   "empreinte": "ffe679bb831c95b6"
+  },
+  {
+   "item": "V-039",
+   "id": "jorf:JORFARTI000043534894",
+   "empreinte": "50bfd25a3bf2a4b6"
+  },
+  {
+   "item": "V-040",
+   "id": "jorf:JORFARTI000043317602",
+   "empreinte": "4781c5a993abcc8e"
+  },
+  {
+   "item": "V-041",
+   "id": "jorf:JORFARTI000045341362",
+   "empreinte": "2bb6b2fcbdcd06cf"
+  },
+  {
+   "item": "V-042",
+   "id": "jorf:JORFARTI000044537508",
+   "empreinte": "53bb5af7c25e8e91"
+  },
+  {
+   "item": "V-043",
+   "id": "jorf:JORFARTI000047106239",
+   "empreinte": "a6f068d84f15cf36"
+  },
+  {
+   "item": "V-044",
+   "id": "jorf:JORFARTI000044044450",
+   "empreinte": "1e4d7b357c599845"
+  },
+  {
+   "item": "V-045",
+   "id": "jorf:JORFARTI000043957123",
+   "empreinte": "13a3d15e6b8c47ff"
+  },
+  {
+   "item": "V-046",
+   "id": "jorf:JORFARTI000039085372",
+   "empreinte": "939a3f82d2cd6f33"
+  },
+  {
+   "item": "V-047",
+   "id": "jorf:JORFARTI000038489307",
+   "empreinte": "a7f454589afb09c8"
+  },
+  {
+   "item": "V-048",
+   "id": "jorf:JORFARTI000051900466",
+   "empreinte": "220954f59474ce14"
+  },
+  {
+   "item": "V-049",
+   "id": "akn:pjl24-870:13",
+   "empreinte": "3805541017bdc445"
+  },
+  {
+   "item": "V-050",
+   "id": "jorf:JORFARTI000048151656",
+   "empreinte": "64a6f83254fab8bd"
+  },
+  {
+   "item": "V-051",
+   "id": "jorf:JORFARTI000051316267",
+   "empreinte": "cbcfc55c93072008"
+  },
+  {
+   "item": "V-052",
+   "id": "jorf:JORFARTI000053091945",
+   "empreinte": "7d7cb2883431d7f2"
+  },
+  {
+   "item": "V-053",
+   "id": "akn:pjl21-889:11",
+   "empreinte": "92c21de3120825b9"
+  },
+  {
+   "item": "V-054",
+   "id": "jorf:JORFARTI000048727439",
+   "empreinte": "647c3fbc09a14af5"
+  },
+  {
+   "item": "V-055",
+   "id": "akn:pjl20-254:3",
+   "empreinte": "06de1cbe4252f331"
+  },
+  {
+   "item": "V-056",
+   "id": "jorf:JORFARTI000044590938",
+   "empreinte": "cc8e28a0d5883da2"
+  },
+  {
+   "item": "V-057",
+   "id": "jorf:JORFARTI000041940021",
+   "empreinte": "5eac1e916ed785f8"
+  },
+  {
+   "item": "V-058",
+   "id": "akn:pjl19-218:132",
+   "empreinte": "11edd59a367c6fee"
+  },
+  {
+   "item": "V-059",
+   "id": "jorf:JORFARTI000051871491",
+   "empreinte": "ba7062262439e5ea"
+  },
+  {
+   "item": "V-060",
+   "id": "akn:pjl22-304:27",
+   "empreinte": "e1326b14c4dcbfb1"
+  },
+  {
+   "item": "V-061",
+   "id": "jorf:JORFARTI000044553492",
+   "empreinte": "7f797405f9194561"
+  },
+  {
+   "item": "V-062",
+   "id": "jorf:JORFARTI000037182040",
+   "empreinte": "a6ac732303fd06f3"
+  },
+  {
+   "item": "V-063",
+   "id": "jorf:JORFARTI000045057664",
+   "empreinte": "b7211cdcb4f7c66e"
+  },
+  {
+   "item": "V-064",
+   "id": "jorf:JORFARTI000051656493",
+   "empreinte": "3358df4ebd88947d"
+  },
+  {
+   "item": "V-065",
+   "id": "akn:pjl19-218:36",
+   "empreinte": "7712bc0dee2ec30e"
+  },
+  {
+   "item": "V-066",
+   "id": "akn:pjl25-394:7",
+   "empreinte": "bd9c77bedbcae645"
+  },
+  {
+   "item": "V-067",
+   "id": "jorf:JORFARTI000044546481",
+   "empreinte": "5fe252329f1e55f8"
+  },
+  {
+   "item": "V-068",
+   "id": "akn:pjl24-630:17",
+   "empreinte": "fd0f7a5b3170a6d7"
+  },
+  {
+   "item": "V-069",
+   "id": "jorf:JORFARTI000043023278",
+   "empreinte": "d2f146de4503ac41"
+  },
+  {
+   "item": "V-070",
+   "id": "jorf:JORFARTI000036957937",
+   "empreinte": "0d16619555a09ca6"
+  },
+  {
+   "item": "V-071",
+   "id": "jorf:JORFARTI000043914914",
+   "empreinte": "a3472269ca6fbc98"
+  },
+  {
+   "item": "V-072",
+   "id": "jorf:JORFARTI000037307701",
+   "empreinte": "8b060e91a2bd0998"
+  },
+  {
+   "item": "V-073",
+   "id": "jorf:JORFARTI000053093045",
+   "empreinte": "417eb2c4e572053c"
+  },
+  {
+   "item": "V-074",
+   "id": "akn:pjl26-192:47",
+   "empreinte": "72ea7895e055377f"
+  },
+  {
+   "item": "V-075",
+   "id": "jorf:JORFARTI000048727467",
+   "empreinte": "100fa75f8b474828"
+  },
+  {
+   "item": "V-076",
+   "id": "jorf:JORFARTI000044591149",
+   "empreinte": "4e88f7b207e8d0f1"
+  },
+  {
+   "item": "V-077",
+   "id": "jorf:JORFARTI000054498641",
+   "empreinte": "01f09a0205954f73"
+  },
+  {
+   "item": "V-078",
+   "id": "akn:pjl24-033:54",
+   "empreinte": "51ce50b31c48277b"
+  },
+  {
+   "item": "V-079",
+   "id": "jorf:JORFARTI000036334139",
+   "empreinte": "f31a775fa766ed10"
+  },
+  {
+   "item": "V-080",
+   "id": "jorf:JORFARTI000044591199",
+   "empreinte": "a38fc04cd22984f9"
+  },
+  {
+   "item": "V-081",
+   "id": "jorf:JORFARTI000042665361",
+   "empreinte": "66f80ad26a063673"
+  },
+  {
+   "item": "V-082",
+   "id": "jorf:JORFARTI000043567202",
+   "empreinte": "1f990aee8d693fe2"
+  },
+  {
+   "item": "V-083",
+   "id": "akn:pjl23-112:21",
+   "empreinte": "0e92185e4af24be0"
+  },
+  {
+   "item": "V-084",
+   "id": "jorf:JORFARTI000045221560",
+   "empreinte": "7c80bcf8782fa9ce"
+  },
+  {
+   "item": "V-085",
+   "id": "jorf:JORFARTI000038792206",
+   "empreinte": "2a940967faa54728"
+  },
+  {
+   "item": "V-086",
+   "id": "jorf:JORFARTI000044464614",
+   "empreinte": "473e50fc54bed424"
+  },
+  {
+   "item": "V-087",
+   "id": "jorf:JORFARTI000039666722",
+   "empreinte": "79c708de44496f93"
+  },
+  {
+   "item": "V-088",
+   "id": "jorf:JORFARTI000053734013",
+   "empreinte": "24edd8f40d2c5232"
+  },
+  {
+   "item": "V-089",
+   "id": "akn:pjl19-218:30",
+   "empreinte": "b20416f741492d25"
+  },
+  {
+   "item": "V-090",
+   "id": "jorf:JORFARTI000045978700",
+   "empreinte": "76f3d6cde248d537"
+  },
+  {
+   "item": "V-091",
+   "id": "akn:pjl25-944:8",
+   "empreinte": "d4a7d00ec74d654c"
+  },
+  {
+   "item": "V-092",
+   "id": "akn:pjl20-535:9",
+   "empreinte": "77119950d478a3ae"
+  },
+  {
+   "item": "V-093",
+   "id": "jorf:JORFARTI000039666602",
+   "empreinte": "460d93f1fe4af0e0"
+  },
+  {
+   "item": "V-094",
+   "id": "jorf:JORFARTI000048603929",
+   "empreinte": "679d60681606f8bf"
+  },
+  {
+   "item": "V-095",
+   "id": "jorf:JORFARTI000041801070",
+   "empreinte": "c30933cbf05d8442"
+  },
+  {
+   "item": "V-096",
+   "id": "akn:pjl24-033:48",
+   "empreinte": "07200bafb4bd42da"
+  },
+  {
+   "item": "V-097",
+   "id": "jorf:JORFARTI000039481323",
+   "empreinte": "190dbab93c096c20"
+  },
+  {
+   "item": "V-098",
+   "id": "akn:pjl19-283:7",
+   "empreinte": "e556e83ebf16ff82"
+  },
+  {
+   "item": "V-099",
+   "id": "jorf:JORFARTI000053093348",
+   "empreinte": "6b57d3502232d49f"
+  },
+  {
+   "item": "V-100",
+   "id": "jorf:JORFARTI000036252411",
+   "empreinte": "fb0904a008ac254c"
+  },
+  {
+   "item": "V-101",
+   "id": "jorf:JORFARTI000051169713",
+   "empreinte": "3c927354c4e4b0e0"
+  },
+  {
+   "item": "V-102",
+   "id": "jorf:JORFARTI000047805483",
+   "empreinte": "0f5427d28abc6211"
+  },
+  {
+   "item": "V-103",
+   "id": "akn:pjl25-118:21",
+   "empreinte": "358395fa75f4d69a"
+  },
+  {
+   "item": "V-104",
+   "id": "jorf:JORFARTI000045167566",
+   "empreinte": "c7f134476b391245"
+  },
+  {
+   "item": "V-105",
+   "id": "jorf:JORFARTI000039675373",
+   "empreinte": "521bc9d7646357fb"
+  },
+  {
+   "item": "V-106",
+   "id": "akn:pjl18-294:20",
+   "empreinte": "d5840123942ccb38"
+  },
+  {
+   "item": "V-107",
+   "id": "akn:pjl19-196:2",
+   "empreinte": "5627b73922c61d59"
+  },
+  {
+   "item": "V-108",
+   "id": "jorf:JORFARTI000052075898",
+   "empreinte": "e2f160e98fed4ba7"
+  },
+  {
+   "item": "V-109",
+   "id": "jorf:JORFARTI000048729040",
+   "empreinte": "fb6326f0fc9876ff"
+  },
+  {
+   "item": "V-110",
+   "id": "jorf:JORFARTI000044220697",
+   "empreinte": "9249a95f962132b6"
+  },
+  {
+   "item": "V-111",
+   "id": "jorf:JORFARTI000047915032",
+   "empreinte": "6d69f8c44bb63499"
+  },
+  {
+   "item": "V-112",
+   "id": "jorf:JORFARTI000037548000",
+   "empreinte": "0b8b82b8bcd58b1c"
+  },
+  {
+   "item": "V-113",
+   "id": "jorf:JORFARTI000036666403",
+   "empreinte": "cb8a27a847afbff6"
+  },
+  {
+   "item": "V-114",
+   "id": "jorf:JORFARTI000049392605",
+   "empreinte": "692dc3784d841e81"
+  },
+  {
+   "item": "V-115",
+   "id": "jorf:JORFARTI000053093177",
+   "empreinte": "a06f5091c1853b37"
+  },
+  {
+   "item": "V-116",
+   "id": "jorf:JORFARTI000047887622",
+   "empreinte": "833d9a9e2e07370d"
+  },
+  {
+   "item": "V-117",
+   "id": "jorf:JORFARTI000042014842",
+   "empreinte": "c13714f8599db001"
+  },
+  {
+   "item": "V-118",
+   "id": "jorf:JORFARTI000046168794",
+   "empreinte": "c1ecc8bc2e705753"
+  },
+  {
+   "item": "V-119",
+   "id": "jorf:JORFARTI000054498986",
+   "empreinte": "77463276133f26b4"
+  },
+  {
+   "item": "V-120",
+   "id": "jorf:JORFARTI000038729915",
+   "empreinte": "04369d9347d0a2cf"
+  },
+  {
+   "item": "V-121",
+   "id": "jorf:JORFARTI000053509617",
+   "empreinte": "6d9ae144436745a2"
+  },
+  {
+   "item": "V-122",
+   "id": "jorf:JORFARTI000045614782",
+   "empreinte": "3111864d209fbcc4"
+  },
+  {
+   "item": "V-123",
+   "id": "jorf:JORFARTI000048730851",
+   "empreinte": "02558d00515926b0"
+  },
+  {
+   "item": "V-124",
+   "id": "jorf:JORFARTI000054683341",
+   "empreinte": "39a5d8b02df8ef80"
+  },
+  {
+   "item": "V-125",
+   "id": "jorf:JORFARTI000049880714",
+   "empreinte": "341f14f5cc2aa799"
+  },
+  {
+   "item": "V-126",
+   "id": "akn:pjl19-473:3",
+   "empreinte": "78bc2cdc3d289e98"
+  },
+  {
+   "item": "V-127",
+   "id": "jorf:JORFARTI000050714606",
+   "empreinte": "8cb707d5ee3d2e22"
+  },
+  {
+   "item": "V-128",
+   "id": "jorf:JORFARTI000044087800",
+   "empreinte": "0f2ccd1951e282a8"
+  },
+  {
+   "item": "V-129",
+   "id": "jorf:JORFARTI000043534901",
+   "empreinte": "b1b3832582fbbcfa"
+  },
+  {
+   "item": "V-130",
+   "id": "akn:pjl22-569:25",
+   "empreinte": "3f4fd6e5e3624e49"
+  },
+  {
+   "item": "V-131",
+   "id": "jorf:JORFARTI000053508374",
+   "empreinte": "e96ea3bca7a1dec9"
+  },
+  {
+   "item": "V-132",
+   "id": "jorf:JORFARTI000042619967",
+   "empreinte": "217a404ffa0e24a8"
+  },
+  {
+   "item": "V-133",
+   "id": "akn:pjl20-535:19",
+   "empreinte": "94cd20039461ea72"
+  },
+  {
+   "item": "V-134",
+   "id": "jorf:JORFARTI000047106233",
+   "empreinte": "52fa98d934594071"
+  },
+  {
+   "item": "V-135",
+   "id": "jorf:JORFARTI000039002800",
+   "empreinte": "f95bea688cc67024"
+  },
+  {
+   "item": "V-136",
+   "id": "jorf:JORFARTI000044553455",
+   "empreinte": "02a7dbf348b3c5a6"
+  },
+  {
+   "item": "V-137",
+   "id": "jorf:JORFARTI000043492471",
+   "empreinte": "8408d03649b33875"
+  },
+  {
+   "item": "V-138",
+   "id": "jorf:JORFARTI000035250867",
+   "empreinte": "7ed07e5d477856cd"
+  },
+  {
+   "item": "V-139",
+   "id": "jorf:JORFARTI000053226975",
+   "empreinte": "a56d3721c5c34272"
+  },
+  {
+   "item": "V-140",
+   "id": "jorf:JORFARTI000051272231",
+   "empreinte": "f707ad97b7aa1214"
+  },
+  {
+   "item": "V-141",
+   "id": "akn:pjl21-889:1",
+   "empreinte": "8889aabb19119c4c"
+  },
+  {
+   "item": "V-142",
+   "id": "jorf:JORFARTI000039681927",
+   "empreinte": "6ec904b525cc059d"
+  },
+  {
+   "item": "V-143",
+   "id": "akn:pjl21-876:13",
+   "empreinte": "fc8c8fdb9ded55a2"
+  },
+  {
+   "item": "V-144",
+   "id": "akn:pjl25-472:14",
+   "empreinte": "c165c25770abfdc2"
+  },
+  {
+   "item": "V-145",
+   "id": "jorf:JORFARTI000045221883",
+   "empreinte": "eb9ce5266bfd9a1c"
+  },
+  {
+   "item": "V-146",
+   "id": "jorf:JORFARTI000037882645",
+   "empreinte": "03ed0e2e209f6120"
+  },
+  {
+   "item": "V-147",
+   "id": "jorf:JORFARTI000041506916",
+   "empreinte": "6b20a3bcad9101ce"
+  },
+  {
+   "item": "V-148",
+   "id": "jorf:JORFARTI000043868471",
+   "empreinte": "2312070a505b4563"
+  },
+  {
+   "item": "V-149",
+   "id": "jorf:JORFARTI000041708281",
+   "empreinte": "431db5d7d5d8bab6"
+  },
+  {
+   "item": "V-150",
+   "id": "akn:pjl24-544:25",
+   "empreinte": "b61d4c4c132057b4"
+  }
+ ]
+}

@@ -202,6 +202,30 @@ def lignes_regles() -> list[str]:
     return [f"Codebook opérationnel, version {cb.charger()['version']}", ""] + lignes[debut:fin]
 
 
+def lignes_fiche() -> list[str]:
+    """Fiche réflexe : la procédure de codage en quatre étapes, tirée de codebook.yaml."""
+    c = cb.charger()
+    e = c["echelles"]
+    out = [
+        f"# Fiche réflexe (codebook {c['version']}) : dans cet ordre, pour chaque ligne",
+        "",
+        "# Étape 1 — Pertinence",
+        " ".join(c["pertinence"]["regle"].split()),
+        "",
+        "# Étape 2 — Dimensions (économique, libertés publiques, sociétale)",
+        "NC si la dimension n'est pas touchée ; sinon +1 (plus libéral), −1 (moins libéral) "
+        "ou 0 (touchée sans direction nette). Une disposition pertinente touche au moins une "
+        "dimension. Code l'effet juridique du texte, pas son intention affichée.",
+        "",
+        "# Étape 3 — Domaine contesté : codage par défaut",
+    ]
+    out += [f"• {d['domaine']} : {d['defaut']}" for d in c["domaines_contestes"]["tableau"]]
+    out += ["", "# Étape 4 — Intensité, saillance, confiance"]
+    for nom in ("intensite", "saillance", "confiance"):
+        out += [f"• {nom} {x['valeur']} : {x['critere']}" for x in e[nom]]
+    return out + [""]
+
+
 def lignes_mode_emploi(nom: str, n: int, pas_avant: date | None) -> list[str]:
     out = [
         f"Échantillon : {nom} ({n} dispositions)",
@@ -218,6 +242,8 @@ def lignes_mode_emploi(nom: str, n: int, pas_avant: date | None) -> list[str]:
         "pas changé. Tes codes ne seront jamais modifiés : l'arbitrage se fait à part.",
         "",
         "Validation à codeur unique : aucun second codeur humain (codebook, section 12).",
+        "",
+        *lignes_fiche(),
     ]
     if pas_avant:
         out.insert(1, f"À coder au plus tôt le {pas_avant.isoformat()} (retest).")
