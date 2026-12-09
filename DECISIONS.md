@@ -19,6 +19,61 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Codebook v0.4 : pertinence par liste fermée (D-029)
+
+- **Session** : 10 (suite).
+- **Contexte** : désaccords de pertinence du deuxième tour (D-028).
+- **Décision** (choix du chercheur) :
+  - *Domaines contestés et expérimentations* : le codebook est appliqué tel quel (codage par
+    défaut du § 11 et signalement ; règle 7). La phrase « un domaine contesté ou une
+    expérimentation n'est pas un motif de non-pertinence » le rappelle, sans changer la règle.
+  - *Frontière de la pertinence* : liste fermée. Est pertinente toute disposition qui change
+    ce qu'un acteur peut, doit ou ne doit pas faire, même modestement (délai, définition,
+    procédure, critère d'accès) ; un changement modeste reçoit une saillance de 1 et, s'il a
+    une direction, une intensité de 1. Seules les catégories du § 4 et de la règle 11 sont non
+    pertinentes.
+- **Correction** : la règle de pertinence de `codebook.yaml` (v0.2) enchaînait « Une
+  disposition pertinente touche au moins une dimension » et « Dans ce cas : pertinent=false »,
+  ce qui prêtait à confusion ; réécrite.
+- **Conséquences** : `codebook/codebook_v0.md` (§ 5, § 15), `codebook/codebook.yaml`
+  (`version: v0.4`), tests. Les codes d'origine des deux premiers tours ne changent pas.
+
+## 2026-12-09 — Scores du deuxième tour de mise au point (D-028)
+
+- **Session** : 10 (suite).
+- **Contexte** : fichier `mise_au_point_2.xlsx` rendu complet (intégrité vérifiée ; copies
+  figées, vierge et rendue, dans `data/interim/validation/rendus/`). Selon le chercheur, il
+  a décidé lui-même de chaque code dans un autre fichier, puis les a fait saisir
+  automatiquement. Ce mode de saisie est à mentionner dans la méthode.
+- **Résultats** (150 dispositions, Haiku 5.5, codebook v0.3) : accord brut proche du premier
+  tour (pertinence 0,77 ; direction économique 0,75, libertés publiques 0,89, sociétale
+  0,97), alphas en baisse (pertinence 0,50, direction économique 0,45 ; libertés publiques
+  et sociétale peu interprétables, ces dimensions étant presque toujours NC). Erreurs graves :
+  3 sur 150 (2,0 %, seuil < 2 %). Accord de 0,99 quand le LLM déclare une confiance de 3.
+- **Constat** : le chercheur juge 111 dispositions sur 150 non pertinentes (63 sur 150 au
+  premier tour) ; 29 désaccords « non pertinent (humain) / pertinent (LLM) », dont 12 où le
+  commentaire du chercheur cite un domaine contesté (§ 11), qui prévoit un codage par défaut
+  et non une exclusion. La frontière de la pertinence est à clarifier avec le chercheur.
+- **Conséquences** : `validation/rapports/mise_au_point_2/`,
+  `validation/arbitrage_mise_au_point_2.xlsx` (non versionné). Aucun changement de règle.
+
+## 2026-12-09 — Deuxième tour de mise au point (D-027)
+
+- **Session** : 10 (suite).
+- **Contexte** : vérifier l'effet du codebook v0.3 sur l'accord LLM–humain (codebook, § 12 :
+  boucle jusqu'aux seuils).
+- **Décision** : chaque tour de mise au point porte un nom et une graine propres
+  (`mise_au_point_2`, graine 20261214, `validation.graines`) ; tout échantillon déjà tiré
+  (`validation/*_ids.json`) est exclu des tirages suivants, test compris. 150 dispositions
+  (38 lois, 37 projets initiaux, 37 ordonnances, 38 décrets), aucune du premier tour.
+- **Codage** : Haiku 5.5, codebook v0.3, accord du chercheur sur 0,11 $ au plus. 150 réponses
+  valides sur 150, dont 136 au premier passage (contre 104 au premier tour) ; 6 justifications
+  trop longues au premier passage (contre 44). Extrait cité retrouvé : 143 sur 150. Coût
+  réel : 0,032 $. Codes non montrés au chercheur avant le retour de son fichier.
+- **Conséquences** : `src/validation/export_validation.py` (`ids_exclus`, graine par nom),
+  `config.yaml`, `tests/test_validation.py`, `validation/mise_au_point_2_ids.json` ;
+  classeur `validation/mise_au_point_2.xlsx` non versionné.
+
 ## 2026-12-09 — Codebook v0.3 : points ouverts de la v0.2 tranchés (D-026)
 
 - **Session** : 10 (suite).

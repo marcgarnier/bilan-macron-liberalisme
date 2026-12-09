@@ -220,6 +220,18 @@ def test_export_reproductible_et_test_disjoint(env):
     assert not set(_cle(env, "test").id) & set(a.id)
 
 
+def test_second_tour_disjoint_et_test_exclut_les_deux(env):
+    exporter(env["cfg"], env["dir"], "mise_au_point")
+    env["cfg"]["validation"]["graines"]["mise_au_point_2"] = 99
+    c = exporter(env["cfg"], env["dir"], "mise_au_point", nom="mise_au_point_2")
+    a, b = _cle(env, "mise_au_point"), _cle(env, "mise_au_point_2")
+    assert not set(a.id) & set(b.id)
+    assert json.loads(c["ids"].read_text(encoding="utf-8"))["graine"] == 99
+    env["cfg"]["validation"]["tailles"]["test"] = 20
+    exporter(env["cfg"], env["dir"], "test")
+    assert not set(_cle(env, "test").id) & (set(a.id) | set(b.id))
+
+
 def test_texte_long_reconstitue(env):
     env["cfg"]["validation"]["parts_types"] = {"loi": 1, "projet_initial": 0, "ordonnance": 0,
                                                "decret": 0, "amendement": 0}  # fmt: skip

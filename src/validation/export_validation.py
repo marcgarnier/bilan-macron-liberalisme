@@ -314,10 +314,12 @@ def ids_exclus(cfg: dict, meta: pd.DataFrame, sauf: str) -> list[str]:
     pilote = dossier / "pilote_ids.json"
     if pilote.exists():
         exclus |= set(json.loads(pilote.read_text(encoding="utf-8"))["ids"])
-    for nom in ECHANTILLONS:
-        f = dossier / f"{nom}_ids.json"
-        if nom != sauf and f.exists():
-            exclus |= {x["id"] for x in json.loads(f.read_text(encoding="utf-8"))["items"]}
+    # tous les échantillons déjà tirés (mise au point en plusieurs tours, test…), sauf `sauf`
+    for f in sorted(dossier.glob("*_ids.json")):
+        nom = f.name.removesuffix("_ids.json")
+        if nom in (sauf, "pilote"):
+            continue
+        exclus |= {x["id"] for x in json.loads(f.read_text(encoding="utf-8"))["items"]}
     return sorted(exclus)
 
 
@@ -386,7 +388,10 @@ def exporter(
     """Tire l'échantillon demandé et écrit classeur, identifiants et clé."""
     v = cfg["validation"]
     nom = nom or echantillon
-    graine = v["graines"]["audit" if echantillon == "audit" else echantillon]
+    # graine propre à un tour nommé (ex. mise_au_point_2), sinon celle de l'échantillon
+    graine = (
+        v["graines"].get(nom) or v["graines"]["audit" if echantillon == "audit" else echantillon]
+    )
     c = chemins(cfg, donnees, nom)
     if c["xlsx"].exists() and not ecraser:
         raise FileExistsError(f"{c['xlsx'].name} existe déjà (--ecraser pour le remplacer)")

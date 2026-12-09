@@ -5,7 +5,7 @@
 # chercheur (DECISIONS D-020) et reportées ici comme dans `codebook_v0.md`.
 # `src/coding/codebook.py` rend ce fichier en message système (texte) et en schéma JSON.
 
-version: v0.3
+version: v0.4
 source: codebook/codebook_v0.md
 
 consigne: |
@@ -37,13 +37,18 @@ conventions:
 
 pertinence:
   regle: >
-    Une disposition est non pertinente si elle n'a pas de contenu directionnel propre :
-    ratification de traité, habilitation à légiférer par ordonnance, ratification d'ordonnance
-    sans modification, codification à droit constant, entrée en vigueur, coordination,
-    disposition rédactionnelle, mise à jour de référence, revalorisation par indexation,
-    demande de rapport au Parlement, réorganisation entre acteurs publics (règle 11). Une
-    disposition pertinente touche au moins une dimension (+1, −1 ou 0). Dans ce cas : pertinent=false, motif_non_pertinent renseigné, dimensions
-    toutes à NC / 0.
+    Liste fermée (v0.4). Est pertinente toute disposition qui change ce qu'un acteur peut,
+    doit ou ne doit pas faire (droit, obligation, interdiction, pouvoir, prélèvement,
+    dépense), même modestement : un délai, une définition, une procédure, un critère d'accès.
+    Un changement modeste reçoit une saillance de 1 et, s'il a une direction, une intensité
+    de 1. Un domaine contesté ou une expérimentation n'est pas un motif de non-pertinence.
+    Seules sont non pertinentes les catégories suivantes : ratification de traité,
+    habilitation à légiférer par ordonnance, ratification d'ordonnance sans modification,
+    codification à droit constant, entrée en vigueur, coordination, disposition
+    rédactionnelle, mise à jour de référence, revalorisation par indexation, demande de
+    rapport au Parlement, réorganisation entre acteurs publics (règle 11). Une disposition
+    non pertinente : pertinent=false, motif_non_pertinent renseigné, dimensions toutes à NC
+    (intensité 0). Une disposition pertinente touche au moins une dimension (+1, −1 ou 0).
   motifs: [ratification, habilitation, ratification_ordonnance, codification, coordination, indexation, autre]
 
 dimensions:

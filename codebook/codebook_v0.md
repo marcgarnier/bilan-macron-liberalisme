@@ -87,6 +87,8 @@ Pour un texte censuré en partie par le Conseil constitutionnel, on code la vers
 
 Chaque disposition reçoit un filtre de pertinence, trois couples direction–intensité (un par dimension), une saillance et des variables de contexte. Les variables principales sont validées par le codage humain ; les variables de contexte le sont sur un sous-échantillon.
 
+**Pertinence : liste fermée (v0.4).** Est pertinente toute disposition qui change ce qu'un acteur peut, doit ou ne doit pas faire (droit, obligation, interdiction, pouvoir, prélèvement, dépense), même modestement : un délai, une définition, une procédure, un critère d'accès. Un changement modeste reçoit une saillance de 1 et, s'il a une direction, une intensité de 1. Un domaine contesté (§ 11) ou une expérimentation (règle 7) n'est pas un motif de non-pertinence. Seules sont non pertinentes les catégories du § 4 et de la règle 11 : ratification, habilitation, ratification d'ordonnance sans modification, codification à droit constant, entrée en vigueur, coordination, disposition rédactionnelle, mise à jour de référence, revalorisation par indexation, demande de rapport au Parlement, réorganisation entre acteurs publics.
+
 | Variable | Valeurs | Codée par | Validation humaine |
 | --- | --- | --- | --- |
 | Pertinence | oui / non | LLM | Oui |
@@ -399,6 +401,7 @@ Toute modification du codebook est consignée ici avec sa raison, puis reportée
 | v0.1 | 9 décembre 2026 | Sanitaire en libertés publiques ; obligations des entreprises ; mineurs NC en libertés publiques ; amendements de suppression ; échelle de confiance ; instrument de Hood ; priorité entre domaines contestés ; titres sans en-tête ; pilote hors validation ; exclusion des décrets de publication des traités | Ambiguïtés relevées au pilote, tranchées par le chercheur (D-020) |
 | v0.2 | 9 décembre 2026 | Codifications repérées par le titre ; texte des articles abrogés fourni ; pertinence = au moins une dimension touchée ; demandes de rapport et réorganisations publiques non pertinentes ; petites obligations et allègements (intensité 1) ; aides ciblées −1 ; contrôles sur les entreprises en économique | Désaccords de la mise au point, tranchés par le chercheur (D-025) |
 | v0.3 | 9 décembre 2026 | Code de la justice pénale des mineurs et textes mixtes codés ; décrets d'application d'une codification codés ; consigne des 50 mots renforcée ; citation possible du texte abrogé joint | Points ouverts de la v0.2, tranchés par le chercheur (D-026) |
+| v0.4 | 9 décembre 2026 | Pertinence définie par une liste fermée ; petits changements pertinents (intensité et saillance 1) ; domaines contestés et expérimentations jamais non pertinents | Désaccords de pertinence du 2e tour, tranchés par le chercheur (D-029) |
 
 ## 16. Références
 
