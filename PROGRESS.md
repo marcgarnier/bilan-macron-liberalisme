@@ -9,7 +9,7 @@
 ## En suspens
 - Scores du 2e tour (D-028) : pas de progrès ; pertinence par liste fermée, codebook v0.4 (D-029).
 - 3e et dernier tour (D-030) : 150 tirées, Haiku 148 valides (0,031 $), fiche réflexe dans l'Excel.
-- **Le chercheur code `validation/mise_au_point_3.xlsx`** (fiche réflexe, liste fermée).
+- Scores du 3e tour (D-031) : progrès, seuils non atteints ; décision de gel du codebook à prendre.
 
 ## Prochaine session
-Scores du 3e tour (`score_validation score mise_au_point_3`), puis gel du codebook v1.0.
+Gel du codebook v1.0 (étiquette `codebook-v1.0`) selon la décision du chercheur, puis test.

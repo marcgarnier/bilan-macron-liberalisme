@@ -19,6 +19,29 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Scores du troisième tour de mise au point (D-031)
+
+- **Session** : 10 (suite).
+- **Contexte** : fichier `mise_au_point_3.xlsx` rendu complet (intégrité vérifiée ; copies
+  figées dans `data/interim/validation/rendus/`), saisi comme au deuxième tour (codes décidés
+  par le chercheur dans un autre fichier, puis saisis par un programme : D-028).
+- **Résultats** (148 dispositions, Haiku 5.5, codebook v0.4) — alpha, tours 1 / 2 / 3 :
+  pertinence 0,70 / 0,50 / 0,62 ; direction économique 0,53 / 0,45 / 0,58 ; signe libertés
+  publiques — / 0,50 / 0,71 ; signe sociétal — / 0,00 / 0,66 ; saillance 0,67 / 0,71 / 0,37
+  (n = 52). Accord brut sur la pertinence : 0,81. Aucun alpha ≥ 0,80 ; seul le signe en
+  libertés publiques dépasse le seuil provisoire de 0,667. Erreurs graves : 6 sur 148
+  (4,1 %, seuil < 2 %), toutes en économique. Accord de 0,98 quand le LLM déclare une
+  confiance de 3.
+- **Lecture des erreurs graves** (codes du LLM consultés après le rendu) : 3 erreurs du LLM
+  contre une règle existante (aide ciblée −1, extension d'une prestation −1, renforcement du
+  droit de la concurrence +1) ; 1 cas où le codebook donne plutôt raison au LLM (exclusion
+  d'une obligation d'ouverture à la concurrence) ; 2 cas discutables.
+- **Pertinence** : 23 dispositions « non pertinentes » pour le chercheur et pertinentes pour
+  le LLM ; dans 13 des 92 non pertinentes, le commentaire du chercheur décrit un prélèvement,
+  une exonération, une rémunération ou une prestation, pertinents selon la liste fermée v0.4.
+- **Conséquences** : `validation/rapports/mise_au_point_3/`,
+  `validation/arbitrage_mise_au_point_3.xlsx` (non versionné). Décision de gel en attente.
+
 ## 2026-12-09 — Troisième et dernier tour de mise au point (D-030)
 
 - **Session** : 10 (suite).
