@@ -19,6 +19,23 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Analyse de robustesse sur les codes sûrs (D-039)
+
+- **Session** : 12 (suite).
+- **Décision** (choix du chercheur) : chaque résultat de fond (indices par gouvernement,
+  période, dimension) est publié deux fois : sur tous les codes, puis sur les seuls codes de
+  confiance 3 du LLM, avec la part des dispositions retenues. Une conclusion n'est dite
+  solide que si les deux versions vont dans le même sens. Paramètre :
+  `analyse.robustesse.confiance_min: 3`.
+- **Correction d'une affirmation antérieure** : l'accord de 0,985 à confiance 3 (D-038) vaut
+  pour toutes les variables, mais il est porté surtout par les dispositions non pertinentes,
+  faciles. Au test, parmi les dispositions que le LLM juge pertinentes, 15 % seulement ont une
+  confiance de 3. Quand le chercheur et le LLM les jugent toutes deux pertinentes, l'accord
+  de direction est de 0,89 à confiance 3 (27 codes) contre 0,59 à confiance 2 (107).
+- **Limite** : le sous-ensemble de confiance 3 est petit et formé des cas les plus nets ; il
+  peut ne pas représenter l'ensemble. La couverture sera publiée à côté de chaque résultat.
+- **Conséquences** : `config.yaml` (section `analyse`).
+
 ## 2026-12-09 — Scores de l'échantillon de test (D-038)
 
 - **Session** : 12.
