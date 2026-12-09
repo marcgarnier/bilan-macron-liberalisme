@@ -19,6 +19,36 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Mise au point : tirage, codage Haiku, dépôt public, site en dernier (D-023)
+
+- **Session** : 09.
+- **Contexte** : premier échantillon de validation réel (codebook, section 12) ; choix laissés
+  ouverts par D-021.
+- **Décision** :
+  - *Amendements* : aucun dans les échantillons de validation (`parts_types.amendement: 0`),
+    sur décision du chercheur ; la couche 2 « description » reste dans le plan (D-016, D-018).
+  - *Types* : parts égales entre lois, projets initiaux, ordonnances et décrets, confirmées par
+    le chercheur. Tirage : graine 20261210, 150 dispositions (38 lois, 37 projets initiaux,
+    37 ordonnances, 38 décrets), hors pilote et ancrage (`validation/mise_au_point_ids.json`).
+  - *Ordre* : tirage et classeur Excel produits avant tout codage du LLM ; la strate
+    « dimension prédite » vaut donc « inconnue » pour la mise au point (coder toute la
+    population pour stratifier coûterait le codage complet).
+  - *Codage* : Haiku 5.5 seul (Batch API), codebook v0.1, accord du chercheur sur 0,10 $ au
+    plus. 150 réponses : 104 valides au premier passage, 147 après le réessai, 3 invalides
+    (2 justifications de plus de 50 mots, 1 champ vide) ; extrait cité retrouvé dans 143 des
+    147 réponses valides. Coût réel : 0,038 $. Les codes du LLM ne sont pas montrés au
+    chercheur avant le retour de son fichier codé.
+  - *Dépôt* : rendu public le 2026-12-09 à la demande du chercheur (historique vérifié : ni
+    clé, ni jeton, ni donnée) ; GitHub Pages n'exige donc plus de compte payant.
+  - *Site* : construit en dernier, une fois tous les résultats obtenus (plan inchangé,
+    sessions 21 à 25).
+- **Constat pour la session 10** : 44 des 46 réponses invalides au premier passage avaient une
+  justification de plus de 50 mots ; la consigne de longueur est à renforcer ou la limite à
+  revoir (règle du format de sortie : accord du chercheur requis).
+- **Conséquences** : `src/coding/depuis_validation.py` (dossier de codage d'un échantillon
+  tiré), `tests/test_depuis_validation.py`, sortie console UTF-8 dans les scripts ;
+  `validation/mise_au_point.xlsx` non versionné tant qu'il n'est pas codé.
+
 ## 2026-12-09 — Outils du site et de l'article (D-022)
 
 - **Session** : 08.

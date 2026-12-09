@@ -383,6 +383,7 @@ def _client(donnees: Path) -> anthropic.Anthropic:
 
 
 def main(argv: list[str] | None = None) -> int:
+    sys.stdout.reconfigure(encoding="utf-8")  # console Windows (cp1252)
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("action", choices=["estimer", "soumettre", "recuperer", "systeme"])
     p.add_argument("--run", default="pilote")

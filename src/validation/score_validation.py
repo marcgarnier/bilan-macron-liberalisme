@@ -565,6 +565,7 @@ def retest(cfg: dict, donnees: Path, rendu_test: Path, rendu_retest: Path) -> Pa
 
 
 def main(argv: list[str] | None = None) -> int:
+    sys.stdout.reconfigure(encoding="utf-8")  # console Windows (cp1252)
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sp = p.add_subparsers(dest="commande", required=True)
     s = sp.add_parser("score")
