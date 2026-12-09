@@ -172,3 +172,12 @@ avis_llm:
   max_tokens: 2048
   sortie_estimee: 300 # jetons de sortie par requête (réflexion comprise), pour l'estimation
   paralleles: 4
+
+# Corrigé humain des avis du gouvernement (D-015) : échantillon codé à l'aveugle.
+validation_avis:
+  graine: 20171121
+  depuis_test: 15 # interventions par avis F/D/S/R, prises dans l'échantillon du test D-014
+  indetermines: 30 # interventions que les règles n'ont pas su classer (I)
+  mixtes: 10 # interventions à avis mixte selon les règles (M)
+  fichier: validation/avis_gouvernement/avis_a_coder.xlsx
+  manifeste: data/interim/an/avis_llm/corrige_manifeste.parquet

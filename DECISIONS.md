@@ -19,6 +19,34 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-08 — Corrigé humain des avis du gouvernement, à l'aveugle (D-015)
+
+- **Session** : 04 (suite)
+- **Contexte** : D-014 montre que l'accord avec les règles ne permet pas de choisir la
+  méthode de classement des avis, puisque les règles se trompent elles aussi. Le chercheur
+  code donc un échantillon à l'aveugle.
+- **Échantillon** (`src/validation/avis_corrige.py`, graine 20171121) : 100 interventions,
+  238 amendements.
+  - 60 viennent de l'échantillon du test D-014 (15 par avis F/D/S/R des règles), pour
+    comparer règles, Haiku v1, Sonnet v1 et Haiku v2 sur les mêmes cas.
+  - 40 viennent des interventions que les règles n'ont pas classées (30 indéterminées,
+    10 mixtes), cible du lot complet. Les deux consignes LLM y seront appliquées après le
+    codage (≈ 0,02 $).
+  - Ordre mélangé, codes opaques A001–A100.
+- **Aveugle** : le fichier `validation/avis_gouvernement/avis_a_coder.xlsx` ne contient
+  que le texte de l'intervention, les numéros d'amendements et l'avis de la commission
+  repéré automatiquement (information aussi donnée au LLM, nécessaire pour les « même
+  avis »). Il ne contient ni réponse des règles ou du LLM, ni date, législature,
+  gouvernement ou orateur. La strate est dans un manifeste non versionné
+  (`data/interim/an/avis_llm/corrige_manifeste.parquet`).
+- **Codage** : un avis par intervention (favorable, defavorable, sagesse, retrait,
+  aucun_avis) ou « differencie » avec un avis par numéro. Le fichier codé rendu n'est
+  jamais modifié ; un arbitrage éventuel se fait dans un fichier séparé.
+- **Critère proposé** : retenir pour le lot complet la méthode la plus juste sur les 40
+  cas non classés, si elle atteint au moins 90 % ; les 60 cas du test mesurent l'erreur des
+  règles sur les avis qu'elles classent déjà.
+- **Limites** : codeur unique ; 40 cas cibles seulement (intervalle de confiance large).
+
 ## 2026-12-08 — Test du classement des avis par LLM : non concluant sans corrigé humain (D-014)
 
 - **Session** : 04 (suite)
@@ -46,8 +74,9 @@ ajouter une nouvelle qui la remplace et y renvoyer.
   faut un corrigé humain, à l'aveugle, sur un échantillon d'avis avant de choisir entre
   règles, Haiku v1 et Haiku v2. Haiku 5.5 suffit : il est aussi bon que Sonnet 5.5, pour un
   vingtième du coût.
-- **Limites** : test sur les seules XVIe–XVIIe législatures (les comptes rendus XV
-  arrivent avec la PR de D-013) ; interventions longues seulement, donc les cas difficiles.
+- **Limites** : interventions longues seulement, donc les cas difficiles. Le test a tourné
+  après l'ajout des comptes rendus XV (D-013) : l'échantillon compte 110 interventions de
+  la XVe, 44 de la XVIe et 46 de la XVIIe ; les tests v1 et v2 portent sur les mêmes 200.
 - **Fichiers** : `src/normalize/avis_llm.py`, `tests/test_avis_llm.py`, `config.yaml`
   (`api.tarifs`, `avis_llm`).
 
