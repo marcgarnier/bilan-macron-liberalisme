@@ -19,6 +19,29 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Troisième tour recodé par Sonnet 5.5 (D-032)
+
+- **Session** : 10 (suite).
+- **Contexte** : au troisième tour, Haiku reste sous les seuils, et 3 de ses 6 erreurs graves
+  enfreignent une règle existante (D-031). Le chercheur demande, à titre d'exception à
+  l'usage de Haiku seul, de recoder les mêmes dispositions avec Sonnet 5.5 pour savoir si
+  la limite vient du modèle ou du codebook.
+- **Codage** : mêmes 150 dispositions, même codebook v0.4, Sonnet 5.5 en lot ; estimation
+  0,54 $ (haut : 2,0528 $, plafond accordé) ; coût réel 0,489 $ ; 150 réponses valides
+  (147 au premier passage), extrait retrouvé 148 fois.
+- **Résultats** (alpha, Haiku → Sonnet, contre les mêmes codes humains) : pertinence 0,62 →
+  0,75 ; direction économique 0,58 → 0,71 ; signe économique 0,58 → 0,76 ; signe libertés
+  publiques 0,71 → 0,84 ; signe sociétal 0,66 → 1,00 ; saillance 0,37 → 0,75. Erreurs
+  graves : 4,1 % → 1,3 % (seuil < 2 % atteint). Accord de 1,00 quand Sonnet déclare une
+  confiance de 3. Le seuil de 0,80 n'est atteint que pour le signe en libertés publiques et
+  le sociétal ; le seuil provisoire de 0,667 l'est partout sauf la direction en libertés
+  publiques (0,65).
+- **Conclusion** : la limite venait surtout du modèle. Ordre de grandeur pour la couche 1
+  (97 902 articles), au coût par disposition observé : environ 20 $ avec Haiku, 320 $ avec
+  Sonnet (hors amendements). Choix du modèle de production en attente du chercheur.
+- **Conséquences** : `src/validation/score_validation.py` (option `--etiquette` : rapport
+  annexe sans arbitrage) et test ; `validation/rapports/mise_au_point_3_sonnet/`.
+
 ## 2026-12-09 — Scores du troisième tour de mise au point (D-031)
 
 - **Session** : 10 (suite).

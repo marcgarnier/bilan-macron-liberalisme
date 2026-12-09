@@ -512,7 +512,11 @@ def controler(
     return rendu, codes
 
 
-def score(cfg: dict, donnees: Path, nom: str, rendu_chemin: Path, resultats: Path) -> Path:
+def score(
+    cfg: dict, donnees: Path, nom: str, rendu_chemin: Path, resultats: Path, etiquette=None
+) -> Path:
+    """`etiquette` : rapport annexe (ex. autre modèle) dans rapports/<nom>_<etiquette>/, sans
+    fichier d'arbitrage (l'arbitrage porte sur le modèle de référence)."""
     c = chemins(cfg, donnees, nom)
     cle = pd.read_parquet(c["cle"])
     rendu, humain = controler(rendu_chemin, cle, nom, cfg)
@@ -522,11 +526,15 @@ def score(cfg: dict, donnees: Path, nom: str, rendu_chemin: Path, resultats: Pat
     t = t.merge(rendu[["item", "nature", "texte", "contexte"]], on="item")
     t = ajouter_signes(ajouter_signes(t, "_h"), "_l")
     dossier = RACINE / cfg["validation"]["dossier"] / "rapports" / nom
+    if etiquette:
+        dossier = dossier.with_name(f"{nom}_{etiquette}")
     lignes = rapport(nom, t, cfg, dossier, len(humain))
     (dossier / "rapport.md").write_text("\n".join(lignes) + "\n", encoding="utf-8")
     arb = RACINE / cfg["validation"]["dossier"] / f"arbitrage_{nom}.xlsx"
     d = desaccords(t)
-    if arb.exists():
+    if etiquette:
+        pass
+    elif arb.exists():
         print(f"{arb.name} existe déjà : non remplacé (ton arbitrage est conservé).")
     else:
         ecrire_arbitrage(d, arb)
@@ -572,6 +580,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("nom", help="mise_au_point, test, audit…")
     s.add_argument("--resultats", type=Path, required=True, help="resultats.jsonl du LLM")
     s.add_argument("--rendu", type=Path, help="fichier rendu (défaut : validation/<nom>.xlsx)")
+    s.add_argument("--etiquette", help="rapport annexe rapports/<nom>_<etiquette>, sans arbitrage")
     r = sp.add_parser("retest")
     r.add_argument("--test", type=Path, help="défaut : validation/test.xlsx")
     r.add_argument("--retest", type=Path, help="défaut : validation/retest.xlsx")
@@ -581,7 +590,7 @@ def main(argv: list[str] | None = None) -> int:
     cfg = charger_config()
     if args.commande == "score":
         rendu = args.rendu or chemins(cfg, args.donnees, args.nom)["xlsx"]
-        score(cfg, args.donnees, args.nom, rendu, args.resultats)
+        score(cfg, args.donnees, args.nom, rendu, args.resultats, args.etiquette)
     else:
         rt = args.test or chemins(cfg, args.donnees, "test")["xlsx"]
         rr = args.retest or chemins(cfg, args.donnees, "retest")["xlsx"]

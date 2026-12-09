@@ -295,6 +295,13 @@ def test_score_bout_en_bout(env):
     ws.parent.save(arb)
     score(env["cfg"], env["dir"], "mise_au_point", rendu2, env["res"])
     assert load_workbook(arb)["Arbitrage"].cell(2, ws.max_column).value == "mon arbitrage"
+    # rapport annexe (autre modèle) : dossier à part, rapport principal et arbitrage intacts
+    avant = (dossier / "rapport.md").read_text(encoding="utf-8")
+    annexe = score(env["cfg"], env["dir"], "mise_au_point", rendu, env["res"], etiquette="sonnet")
+    assert annexe.name == "mise_au_point_sonnet" and (annexe / "rapport.md").exists()
+    assert (dossier / "rapport.md").read_text(encoding="utf-8") == avant
+    assert load_workbook(arb)["Arbitrage"].cell(2, ws.max_column).value == "mon arbitrage"
+    assert not (arb.parent / "arbitrage_mise_au_point_sonnet.xlsx").exists()
 
 
 def test_fichier_rendu_avec_erreurs(env, capsys):
