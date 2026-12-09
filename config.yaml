@@ -150,7 +150,7 @@ normalisation:
   # Couche 2 « description » : échantillon aléatoire des amendements (D-016).
   description:
     graine: 20170514 # graine du nombre pseudo-aléatoire `alea` de chaque amendement
-    taux: null # part des amendements à tirer (à fixer par le chercheur)
+    taux: 0.01 # part des amendements à tirer, fixée par le chercheur (D-018)
 
 # API Claude : tarifs par million de jetons [entrée, sortie], relevés le 2026-11-03
 # (skill claude-api). Servent aux estimations préalables à tout envoi.
@@ -159,3 +159,47 @@ api:
     claude-haiku-5-5: [0.10, 0.50]
     claude-sonnet-5-5: [2.00, 10.00]
     claude-opus-5-5: [4.00, 20.00]
+
+# Saillance objective des textes (session 05, voir DECISIONS D-017). Les chemins sont relatifs
+# au dossier de données (racine du dépôt par défaut, option `--donnees` sinon).
+saillance:
+  sortie_textes: data/processed/saillance_textes.parquet
+  sortie_dispositions: data/processed/saillance_dispositions.parquet
+  journal: logs/saillance.log
+  # Poids des cinq composantes dans l'indice (moyenne pondérée des composantes disponibles) ;
+  # les analyses de robustesse (codebook, section 11) peuvent les faire varier.
+  poids:
+    amendements: 1
+    seance: 1
+    scrutin_solennel: 1
+    saisine_cc: 1
+    recours_49_3: 1
+  # Indice non calculé si moins de composantes sont disponibles (source absente).
+  min_composantes: 3
+  # Classes provisoires 1, 2, 3 : tiers de l'indice parmi les lois de référence.
+  quantiles_classes: [0.3333, 0.6667]
+  types_lois: [loi, loi_organique, loi_constitutionnelle]
+  types_projets: [projet_de_loi, projet_de_loi_organique, projet_de_loi_constitutionnelle]
+
+# Estimation des coûts et mesure des jetons (session 05, voir `docs/estimation_couts.md`).
+estimation:
+  graine_jetons: 20170514 # graine du tirage des 200 dispositions mesurées
+  nb_dispositions_jetons: 200
+  modeles: [claude-haiku-5-5, claude-sonnet-5-5]
+  # Multiplicateurs appliqués aux tarifs d'entrée de `api.tarifs` : lot (Batch API), écriture
+  # du cache de 5 minutes et lecture du cache (skill claude-api, 2026-11-03 ; la lecture de
+  # Sonnet 5.5 est à 0,10 $ le million, soit 0,05 ; celle de Haiku 5.5 n'est pas confirmée :
+  # 0,1 par prudence).
+  remise_lot: 0.5
+  # Hypothèses à confirmer au pilote (session 06) : consigne ajoutée au codebook dans le message
+  # système, jetons de raisonnement par disposition (0 = réflexion désactivée ou négligeable)
+  # et valeur testée en sensibilité.
+  jetons_consigne_systeme: 1000
+  jetons_raisonnement: 0
+  jetons_raisonnement_sensibilite: 1000
+  taux_amendements: [0.005, 0.01, 0.02, 0.05]
+  tranches_aleatoires: {pilote: 50, mise_au_point: 150, test: 400} # tirées dans la couche 1
+  cache_ecriture: 1.25
+  cache_lecture:
+    claude-haiku-5-5: 0.1
+    claude-sonnet-5-5: 0.05

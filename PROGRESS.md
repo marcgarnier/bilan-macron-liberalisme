@@ -1,15 +1,15 @@
 # PROGRESS — Note de passation entre sessions
 
-## Dernière session : 04 — Normalisation de la table des dispositions (2026-12-08)
+## Dernière session : 05 — Saillance, statistiques, estimation des coûts (2026-12-08)
 
 ## Fait
-- `src/normalize/dispositions.py` → `data/processed/dispositions.parquet` : 770 222 lignes, 706 541 non exclues (122 s) ; `exclusions.py` (motifs, jamais de suppression) ; DECISIONS D-011, D-016 ; 108 tests.
-- Couches (D-016, couche « préférences révélées » et avis du gouvernement supprimés) : 1 = 102 171 articles (JORF + 282 projets initiaux du Sénat, 275 reliés à leur loi) ; 2 = 604 370 amendements, à échantillonner sur `alea`.
-- Identiques fusionnés : 266 371. Tarifs de l'API dans `config.yaml` (`api.tarifs`) pour les estimations ; SDK `anthropic` installé, clé dans `.env`.
+- `src/analysis/saillance.py` : indice de saillance objective par loi (D-017) → `data/processed/saillance_textes.parquet` (+ `saillance_dispositions.parquet`) ; 463 lois de référence, 462 avec indice ; décrets et ordonnances : non applicable.
+- `docs/statistiques_descriptives.md` (volumes, années, gouvernements, longueurs) et `docs/estimation_couts.md` (deux modèles, Batch API, codebook en cache, taux 0,5 / 1 / 2 / 5 %) : tous deux générés par script.
+- Jetons mesurés sur 200 dispositions (`analysis/jetons.json`, endpoint gratuit) : ≈ 0,40 jeton par caractère ; codebook v0 = 19 948 jetons. 118 tests.
 
 ## En suspens (à trancher par le chercheur)
-- Taux de tirage de la couche 2 (`normalisation.description.taux`) ; exclusion `publication_traite` (décrets publiant un accord) à confirmer.
-- Projets initiaux déposés d'abord à l'AN absents ; auteurs AN en identifiants PA… (référentiel AMO) ; formats de liens AN et Sénat à vérifier.
+- Modèle de codage (après le pilote) ; taux des amendements fixé à 1 % (D-018) ; poids, seuils des classes et traitement des décrets dans l'indice (D-017) ; durée de débat = jours de séance faute d'horodatage.
+- Reste de la session 04 : `publication_traite`, auteurs AN en PA…, lien projet → loi par `loinumjo` (devrait être `numero`, 34 articles sans loi).
 
 ## Prochaine session
-Session 05 (`sessions/`), après fusion de la PR #10.
+Session 06 : codebook opérationnel, script de codage, pilote de 50 dispositions ; confirmer le coût de chaque lot au-delà de 25 $.

@@ -19,6 +19,70 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-08 — Taux de tirage des amendements : 1 % (D-018)
+
+- **Session** : 05 (suite), sur décision explicite du chercheur.
+- **Contexte** : `normalisation.description.taux` était nul ; `docs/estimation_couts.md` chiffre
+  les taux de 0,5, 1, 2 et 5 %.
+- **Décision** : la couche 2 (description) est codée sur 1 % des amendements à coder, soit
+  environ 6 044 amendements, tirés sur `alea` (graine 20170514). Elle reste secondaire et sans
+  effet sur l'indice principal (D-016). Le modèle n'est pas encore choisi (après le pilote).
+- **Conséquences** : `config.yaml` (`taux: 0.01`) ; coût estimé de cette couche : 1,32 $ avec
+  Haiku 5.5, 20,09 $ avec Sonnet 5.5 (scénario central).
+- **Remplace** : néant.
+
+## 2026-12-08 — Saillance objective des textes, mesure des jetons, estimation des coûts (D-017)
+
+- **Session** : 05
+- **Contexte** : le codebook (section 10) fixe cinq indicateurs de saillance objective,
+  calculés au niveau du texte puis attribués à ses articles, mais pas leur combinaison. La
+  table des dispositions ne porte que `recours_49_3`.
+- **Unité de saillance** : la loi promulguée, identifiée par son numéro « AAAA-N » (un
+  rectificatif au JORF partage le numéro) ; à défaut, le dossier législatif lui-même (texte
+  non promulgué, utile aux amendements de la couche 2). Articles des lois et des projets de
+  loi initiaux (via `texte_promulgue_id`) héritent de l'unité de leur loi. **Décrets et
+  ordonnances : saillance non applicable** (pas de débat parlementaire), aucune valeur.
+- **Rattachement** : dossier AN → loi par `code_loi` du dossier (616 dossiers, tous retrouvés
+  au JORF), complété par le lien NOR de D-011 ; signet du Sénat → loi par `numero` de Dosleg
+  (numéro JORF), complété par les projets initiaux. `loinumjo` est le numéro de la loi dans la
+  série du Sénat, non le numéro JORF : D-011 l'utilise à tort comme numéro JORF (voir
+  conséquences).
+- **Indicateurs** (colonnes de `saillance_textes.parquet`) : `n_amendements` (amendements
+  déposés à l'AN et au Sénat, identiques comptés un par un) ; `jours_seance` (jours distincts
+  d'actes « discussion en séance publique » du dossier AN, qui couvre aussi les lectures du
+  Sénat et la CMP) ; `scrutin_solennel` (un acte du dossier renvoie à un scrutin AN de type
+  SPS) ; `saisine_cc` (acte « saisine du Conseil constitutionnel » du dossier AN, ou saisine
+  renseignée dans Dosleg) ; `recours_49_3` (table des dispositions).
+- **Durée des débats** : les comptes rendus de séance ne portent aucun horodatage (seulement
+  la date) ; la durée en minutes n'est pas disponible. Le nombre de jours de séance en est la
+  mesure retenue. Un dossier sans acte de séance a 0 jour ; un texte absent des dossiers AN
+  a une valeur manquante.
+- **Indice** (`saillance_indice`, dans [0, 1]) : moyenne pondérée des composantes
+  disponibles, poids égaux (`saillance.poids`). `n_amendements` et `jours_seance` sont
+  ramenés à leur rang centile « à mi-rang » parmi les lois de référence (lois promulguées
+  depuis le 14 mai 2017 ayant au moins un article non exclu : 463, dont 462 avec un indice) ; les trois indicateurs
+  binaires valent 0 ou 1. Indice non calculé si moins de trois composantes sont disponibles
+  (`saillance.min_composantes`). `saillance_classe` (1, 2, 3 : tiers de l'indice parmi les
+  lois de référence) est **provisoire** ; seuils et poids sont des paramètres de robustesse
+  (section 11), à fixer par le chercheur.
+- **Limites** : le scrutin public solennel et la durée sont ceux de l'AN (pas de scrutin du
+  Sénat) ; les 49.3 portent sur 9 lois seulement (le marquage ne couvre que l'AN, D-011) ; le
+  rang centile fait peser les gros textes (lois de finances) sur le haut de l'échelle.
+- **Jetons** : 200 dispositions non exclues, graine 20170514, 33 ou 34 par strate (lois,
+  projets initiaux, ordonnances, décrets, amendements AN, amendements Sénat), comptées avec
+  `messages.count_tokens` (gratuit). Rapport mesuré : 0,39 à 0,42 jeton par caractère
+  (R² ≥ 0,99), identique pour Haiku 5.5 et Sonnet 5.5. Détail : `analysis/jetons.json`.
+- **Estimation** : `docs/estimation_couts.md` (Batch API, codebook en cache, deux modèles,
+  scénarios central et haut, taux de 0,5, 1, 2 et 5 % pour les amendements, sans choisir). Les
+  trois tranches aléatoires (50, 150, 400) sont tirées dans la couche 1.
+- **Conséquences** : `src/analysis/saillance.py`, `statistiques.py`, `src/coding/jetons.py`,
+  `estimation.py` ; `config.yaml` (sections `saillance` et `estimation`) ; sorties non
+  versionnées `data/processed/saillance_*.parquet`, `longueurs.parquet`,
+  `jetons_echantillon.parquet`. À corriger plus tard dans `dispositions.py` : le lien projet
+  initial → loi par `loinumjo` (D-011) devrait utiliser `numero` ; 34 articles de projets
+  initiaux restent sans loi.
+- **Remplace** : néant.
+
 ## 2026-12-08 — Suppression de la couche « préférences révélées » et de l'avis du gouvernement (D-016)
 
 - **Session** : 04 (suite), sur décision explicite du chercheur.
