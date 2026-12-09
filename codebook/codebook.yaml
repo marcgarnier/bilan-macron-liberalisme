@@ -5,7 +5,7 @@
 # chercheur (DECISIONS D-020) et reportées ici comme dans `codebook_v0.md`.
 # `src/coding/codebook.py` rend ce fichier en message système (texte) et en schéma JSON.
 
-version: v0.5
+version: v1.0 # gelée le 9 décembre 2026 (D-036)
 source: codebook/codebook_v0.md
 
 consigne: |

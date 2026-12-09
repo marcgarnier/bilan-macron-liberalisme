@@ -19,6 +19,20 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Gel du codebook v1.0 (D-036)
+
+- **Session** : 10 (fin).
+- **Décision** (chercheur : « Fusionne et gèle ») : le codebook v0.5 est gelé sans changement
+  de règle sous le numéro v1.0 (`codebook/codebook.yaml`, § 15 de `codebook_v0.md`) ;
+  étiquette Git `codebook-v1.0` sur le commit de fusion dans `main`.
+- **Écart au protocole** : le § 12 prévoit de boucler jusqu'aux seuils. Après trois tours,
+  Haiku reste sous le seuil de 0,80 et au-dessus de 2 % d'erreurs graves (D-031, D-035).
+  Le chercheur choisit de geler quand même ; l'article et le site publieront les scores de
+  l'échantillon de test tels quels, avec cet écart, la comparaison Sonnet (D-032) et
+  l'analyse de robustesse sur les codes de confiance 3 (D-034).
+- **Suite** : l'échantillon de test (400) est tiré et codé avec la v1.0 ; aucune règle ne
+  change plus avant la fin du test.
+
 ## 2026-12-09 — Codebook v0.5 et recodage Haiku du troisième tour (D-035)
 
 - **Session** : 10 (suite).

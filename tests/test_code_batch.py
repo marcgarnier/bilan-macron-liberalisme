@@ -51,7 +51,7 @@ def variante(**chgt) -> dict:
 
 def test_codebook_yaml_complet():
     c = cb.charger()
-    assert c["version"] == "v0.5"
+    assert c["version"] == "v1.0"
     assert [e["valeur"] for e in c["echelles"]["confiance"]] == [1, 2, 3]
     assert "a_valider" not in cb.CHEMIN_CODEBOOK.read_text(encoding="utf-8")
     assert list(c["dimensions"]) == list(cb.DIMENSIONS)
@@ -397,7 +397,7 @@ def test_flux_reessai(tmp_path):
     assert set(finals) == {"jorf:A1", "jorf:A2"} and all(x["valide"] for x in finals.values())
     assert finals["jorf:A2"]["tentative"] == 2
     f = finals["jorf:A1"]
-    assert f["modele"] == "claude-haiku-5-5" and f["codebook_version"] == "v0.5"
+    assert f["modele"] == "claude-haiku-5-5" and f["codebook_version"] == "v1.0"
     assert (
         re.match(r"\d{4}-\d{2}-\d{2}", f["date_codage"]) and f["codebook_sha256"] == cb.empreinte()
     )

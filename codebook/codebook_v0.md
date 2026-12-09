@@ -404,6 +404,7 @@ Toute modification du codebook est consignée ici avec sa raison, puis reportée
 | v0.3 | 9 décembre 2026 | Code de la justice pénale des mineurs et textes mixtes codés ; décrets d'application d'une codification codés ; consigne des 50 mots renforcée ; citation possible du texte abrogé joint | Points ouverts de la v0.2, tranchés par le chercheur (D-026) |
 | v0.4 | 9 décembre 2026 | Pertinence définie par une liste fermée ; petits changements pertinents (intensité et saillance 1) ; domaines contestés et expérimentations jamais non pertinents | Désaccords de pertinence du 2e tour, tranchés par le chercheur (D-029) |
 | v0.5 | 9 décembre 2026 | Règle 11 étendue à l'organisation interne des administrations et à la gestion de leurs agents ; pouvoirs sur des personnes privées et extension d'une règle à de nouvelles personnes toujours pertinents ; obligations des entreprises codées en économique seulement | Erreurs de Haiku au 3e tour que Sonnet et le chercheur évitent, tranchées par le chercheur (D-035) |
+| v1.0 | 9 décembre 2026 | Gel : règles de la v0.5 inchangées, étiquette Git `codebook-v1.0`. Les seuils de la section 12 n'étant pas atteints après trois tours, le gel est décidé par le chercheur, et les scores obtenus seront publiés tels quels | Fin de la mise au point (D-036) |
 
 ## 16. Références
 
