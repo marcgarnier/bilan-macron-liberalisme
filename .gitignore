@@ -5,6 +5,9 @@ data/interim/*
 !data/interim/.gitkeep
 data/sample/*
 !data/sample/.gitkeep
+# Jeux traités : attachés aux releases GitHub, pas versionnés (CLAUDE.md)
+data/processed/*
+!data/processed/.gitkeep
 
 # Téléchargements manuels en attente d'enregistrement (src.collect.an enregistrer)
 fichiers manquants/

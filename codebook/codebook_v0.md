@@ -60,13 +60,12 @@ Ce codebook est enfin conçu pour un codage par LLM, ce qui impose une exigence 
 
 L'unité de codage est la disposition : un article de loi, d'ordonnance ou de décret, ou un amendement. Une loi entière ne peut pas servir d'unité, car un même texte mêle souvent des mesures de sens opposés ; c'est le cas typique des lois de finances, qui contiennent des centaines de dispositions fiscales hétérogènes. Coder au niveau de l'article préserve cette information, et l'agrégation par loi, par gouvernement ou par période se fait ensuite par le calcul.
 
-Le corpus est organisé en couches, parce que toutes les décisions ne disent pas la même chose du gouvernement. Les textes adoptés mesurent ce qui a été décidé. La comparaison entre le projet de loi initial et le texte promulgué mesure ce que le Parlement a modifié, sans qu'il soit nécessaire de coder tous les amendements. Les amendements du gouvernement et ses avis sur les amendements discutés révèlent ses préférences, y compris lorsqu'il perd le vote ; cette couche est particulièrement précieuse après 2024, quand l'écart entre ce que le gouvernement voulait et ce qu'il a obtenu se creuse.
+Le corpus est organisé en couches, parce que toutes les dispositions n'ont pas le même statut. Les textes adoptés mesurent ce qui a été décidé. La comparaison entre le projet de loi initial et le texte promulgué mesure ce que le Parlement a modifié, sans qu'il soit nécessaire de coder tous les amendements. Le projet mesure les politiques adoptées, non les intentions du gouvernement : les amendements adoptés figurent déjà dans les textes promulgués, et les autres amendements ne sont codés que sur un échantillon aléatoire, à titre descriptif (décision du 2026-12-08, DECISIONS D-016).
 
 | Couche | Contenu | Ce qu'elle mesure |
 | --- | --- | --- |
 | 1. Cœur | Projets de loi initiaux et textes finaux (lois promulguées, ordonnances, décrets réglementaires), par article | Ce qui a été décidé, et l'effet du Parlement (écart initial–final) |
-| 2. Préférences révélées | Amendements du gouvernement ; amendements discutés en séance, croisés avec l'avis du gouvernement ; amendements retenus dans les textes adoptés par 49.3 | Ce que le gouvernement voulait, y compris quand il perd |
-| 3. Description | Échantillon aléatoire des autres amendements | Le paysage des propositions, à titre descriptif seulement |
+| 2. Description | Échantillon aléatoire des amendements | Le paysage des propositions, à titre descriptif seulement |
 
 La période couvre les textes publiés à partir du 14 mai 2017. Chaque disposition est rattachée à un gouvernement (Philippe, Castex, Borne, Attal, Barnier, Bayrou, Lecornu) et à un régime majoritaire : majorité absolue (2017–2022), majorité relative (2022–2024), absence de majorité depuis la dissolution de 2024. Ce découpage est indispensable pour ne pas attribuer au président des compromis imposés par l'Assemblée.
 
@@ -105,7 +104,6 @@ Chaque disposition reçoit un filtre de pertinence, trois couples direction–in
 | Temporalité | permanente / temporaire / expérimentation | LLM | Sous-échantillon |
 | Justification et extrait cité | texte libre (≤ 50 mots) + citation exacte | LLM | Lue en arbitrage |
 | Thème (Comparative Agendas Project) | 21 grands thèmes | LLM, passe séparée | Sous-échantillon |
-| Avis du gouvernement (amendements) | favorable / défavorable / sagesse / sans avis | Extraction automatique | Contrôle ponctuel |
 
 Deux conventions s'appliquent partout. « NC » (non concernée) signifie que la disposition ne touche pas la dimension ; « 0 » signifie qu'elle la touche sans direction nette, parce que ses effets se compensent ou restent indéterminés. L'intensité vaut 0 lorsque la direction est 0 ou NC, et 1 à 3 sinon. Une disposition non pertinente n'est pas codée sur les dimensions.
 
@@ -370,7 +368,7 @@ Le dispositif ne voit que les décisions prises. Bachrach et Baratz (1962) ont m
 
 Coder le changement par rapport au statu quo rend les périodes difficiles à comparer lorsque les circonstances diffèrent fortement. Une crise sanitaire ou énergétique suscite des interventions que la plupart des gouvernements auraient adoptées, quelle que soit leur orientation. L'indice mesure des choix en partie contraints par le contexte ; la variable de temporalité et la comparaison avec d'autres pays, hors du périmètre de ce codebook, permettent seulement de le nuancer.
 
-L'attribution des décisions au pouvoir exécutif devient fragile après 2024. Sans majorité, de nombreux textes résultent de compromis, et certaines propositions de loi d'origine parlementaire sont soutenues ou combattues par le gouvernement sans qu'il en soit l'auteur. La distinction entre couches et la périodisation par régime majoritaire limitent ce problème sans le résoudre.
+L'attribution des décisions au pouvoir exécutif devient fragile après 2024. Sans majorité, de nombreux textes résultent de compromis, et certaines propositions de loi d'origine parlementaire sont soutenues ou combattues par le gouvernement sans qu'il en soit l'auteur. La comparaison entre projet initial et texte promulgué et la périodisation par régime majoritaire limitent ce problème sans le résoudre.
 
 La validation repose sur un codeur unique, ce qui interdit de mesurer la reproductibilité entre humains. Le codage par LLM ajoute ses propres risques. Les modèles évoluent et sont retirés, ce qui impose d'archiver toutes les réponses avec l'identifiant exact du modèle. Plusieurs études ont aussi relevé des orientations politiques dans les réponses des grands modèles de langage (par exemple Motoki, Pinho Neto et Rodrigues, 2024). La recherche de biais systématiques par période et par dimension vise directement ce risque.
 

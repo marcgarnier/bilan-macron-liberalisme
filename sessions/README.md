@@ -31,7 +31,7 @@ de mettre à jour `PROGRESS.md` et de committer : la suite se fera dans une nouv
 | 13 | 2 | Retest (60 textes, deux semaines plus tard) | Toi, puis Claude Code | 0 |
 | 14 | 3 | Codage des lois et ordonnances, année par année | Toi (commandes), Claude Code (contrôles) | selon estimation |
 | 15 | 3 | Codage des décrets | Idem | selon estimation |
-| 16 | 3 | Codage des amendements (préférences révélées) | Idem | selon estimation |
+| 16 | 3 | Codage de l'échantillon d'amendements (description) | Idem | selon estimation |
 | 17 | 3 | Audit de production (2 à 3 %) | Claude Code, puis toi | 0 |
 | 18 | 3 | Indices par dimension et analyses de robustesse | Claude Code | 0 |
 | 19 | 3 | Correction DSL et validation externe (OCDE, V-Dem) | Claude Code | 0 |

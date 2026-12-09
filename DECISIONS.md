@@ -19,6 +19,221 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-08 — Suppression de la couche « préférences révélées » et de l'avis du gouvernement (D-016)
+
+- **Session** : 04 (suite), sur décision explicite du chercheur.
+- **Décision** : le projet mesure les politiques adoptées, non ce que le gouvernement
+  voulait. La couche 2 du codebook v0 (« préférences révélées » : amendements du
+  gouvernement, amendements discutés en séance croisés avec l'avis du gouvernement,
+  amendements retenus au 49.3) est supprimée, ainsi que la variable « Avis du
+  gouvernement ».
+- **Nouvelles couches** : 1 = cœur (inchangée : projets initiaux et textes finaux, par
+  article) ; 2 = description, un échantillon aléatoire de tous les amendements (l'ancienne
+  couche 3), tiré sur `alea` (`normalisation.description` dans `config.yaml`, taux à fixer).
+- **Justification** : les amendements adoptés figurent déjà dans les textes promulgués,
+  codés en couche 1 ; l'effet du Parlement reste mesuré par l'écart entre projet initial
+  et loi promulguée. L'ancienne couche 2 (188 195 amendements) était le premier poste de
+  dépense API prévu.
+- **Modifications** :
+  - codebook v0 (section des couches, tableau des variables, limites), CLAUDE.md
+    (Corpus), `sessions/README.md` (session 16) ;
+  - `dispositions.py` : plus de colonnes `avis_gouvernement`, `source_avis`,
+    `motif_couche` ; tous les amendements en couche 2 ; le représentant d'un groupe
+    d'identiques est le plus petit numéro (union des auteurs inchangée) ;
+  - retrait de `avis_cr.py`, `avis_llm.py`, `avis_corrige.py`, de leurs tests et du
+    fichier de codage `validation/avis_gouvernement/avis_a_coder.xlsx` (restent dans
+    l'historique git). PR #12 (comptes rendus XV) fermée sans fusion.
+- **Remplace** : D-004 (avis), D-012, D-013 (PR #12), D-014, D-015. La colonne
+  `recours_49_3` reste, comme attribut descriptif des textes.
+- **Résultat** : 770 222 dispositions, 706 541 non exclues ; couche 1 = 102 171,
+  couche 2 = 604 370 amendements (fusions d'identiques inchangées : 266 371).
+- **Limite** : le site et l'article ne distinguent plus ce que le gouvernement voulait de
+  ce que le Parlement lui a imposé, sauf par l'écart projet initial / loi promulguée.
+
+## 2026-12-08 — Corrigé humain des avis du gouvernement, à l'aveugle (D-015)
+
+- **Session** : 04 (suite)
+- **Contexte** : D-014 montre que l'accord avec les règles ne permet pas de choisir la
+  méthode de classement des avis, puisque les règles se trompent elles aussi. Le chercheur
+  code donc un échantillon à l'aveugle.
+- **Échantillon** (`src/validation/avis_corrige.py`, graine 20171121) : 100 interventions,
+  238 amendements.
+  - 60 viennent de l'échantillon du test D-014 (15 par avis F/D/S/R des règles), pour
+    comparer règles, Haiku v1, Sonnet v1 et Haiku v2 sur les mêmes cas.
+  - 40 viennent des interventions que les règles n'ont pas classées (30 indéterminées,
+    10 mixtes), cible du lot complet. Les deux consignes LLM y seront appliquées après le
+    codage (≈ 0,02 $).
+  - Ordre mélangé, codes opaques A001–A100.
+- **Aveugle** : le fichier `validation/avis_gouvernement/avis_a_coder.xlsx` ne contient
+  que le texte de l'intervention, les numéros d'amendements et l'avis de la commission
+  repéré automatiquement (information aussi donnée au LLM, nécessaire pour les « même
+  avis »). Il ne contient ni réponse des règles ou du LLM, ni date, législature,
+  gouvernement ou orateur. La strate est dans un manifeste non versionné
+  (`data/interim/an/avis_llm/corrige_manifeste.parquet`).
+- **Codage** : un avis par intervention (favorable, defavorable, sagesse, retrait,
+  aucun_avis) ou « differencie » avec un avis par numéro. Le fichier codé rendu n'est
+  jamais modifié ; un arbitrage éventuel se fait dans un fichier séparé.
+- **Critère proposé** : retenir pour le lot complet la méthode la plus juste sur les 40
+  cas non classés, si elle atteint au moins 90 % ; les 60 cas du test mesurent l'erreur des
+  règles sur les avis qu'elles classent déjà.
+- **Limites** : codeur unique ; 40 cas cibles seulement (intervalle de confiance large).
+
+## 2026-12-08 — Test du classement des avis par LLM : non concluant sans corrigé humain (D-014)
+
+- **Session** : 04 (suite)
+- **Contexte** : D-012 laisse environ 7 100 amendements AN sans avis net (indéterminé ou
+  mixte). Option prévue : les faire classer par l'API Claude, après un test d'accord avec
+  les avis déjà classés par les règles.
+- **Méthode** : `src/normalize/avis_llm.py`. 200 interventions longues (≥ 250 caractères,
+  50 par avis F/D/S/R), tirées avec la graine 20170514, sorties structurées (schéma JSON),
+  effort `low`. Le script n'envoie rien sans `--envoyer`, contrôle le seuil de
+  `config.yaml` et journalise la consommation réelle par requête
+  (`data/interim/an/avis_llm/`).
+- **Résultats**, coût réel total 0,53 $ :
+  - **v1** (une étiquette par intervention, dont « mixte ») : Haiku 5.5 85,5 % d'accord
+    avec les règles, Sonnet 5.5 84,5 %, Haiku-Sonnet 92,5 %. Sur les interventions qui
+    portent sur un seul amendement : 92 à 93 %. Sur les 19 cas où les deux modèles
+    contredisent ensemble les règles, la plupart sont des erreurs des règles : « avis
+    favorable » visant un avis médical, « retirer » visant un contenu, « retrait, sinon
+    sagesse » codé sagesse, « même avis défavorable » codé sagesse. Les autres sont des avis
+    différenciés que l'étiquette « mixte » ne peut pas rendre.
+  - **v2** (une étiquette par amendement) : Haiku 79,3 % sur 469 amendements. Le modèle
+    devient trop prudent : 54 « aucun avis », dont plusieurs fautifs (« Avis favorable aux
+    deux amendements »), mais d'autres justes (avis visant un amendement non listé).
+- **Décision** : pas de lot complet pour l'instant. L'accord avec les règles n'est pas un
+  bon critère, puisque les règles se trompent elles aussi sur les interventions longues. Il
+  faut un corrigé humain, à l'aveugle, sur un échantillon d'avis avant de choisir entre
+  règles, Haiku v1 et Haiku v2. Haiku 5.5 suffit : il est aussi bon que Sonnet 5.5, pour un
+  vingtième du coût.
+- **Limites** : interventions longues seulement, donc les cas difficiles. Le test a tourné
+  après l'ajout des comptes rendus XV (D-013) : l'échantillon compte 110 interventions de
+  la XVe, 44 de la XVIe et 46 de la XVIIe ; les tests v1 et v2 portent sur les mêmes 200.
+- **Fichiers** : `src/normalize/avis_llm.py`, `tests/test_avis_llm.py`, `config.yaml`
+  (`api.tarifs`, `avis_llm`).
+
+## 2026-12-08 — Avis du gouvernement extrait des comptes rendus de l'AN par règles (D-012)
+
+- **Session** : 04
+- **Contexte** : D-004 (avis absent des données structurées de l'AN). Le Sénat le donne
+  dans Ameli (`avgid` : F, D, S, R ; « N » néant = sans avis).
+- **Options envisagées** : (A) règles textuelles sur les comptes rendus Syceron ;
+  (B) LLM sur toutes les interventions ; (C) A puis LLM sur le seul reliquat.
+- **Décision** : (A), sans appel à l'API (`src/normalize/avis_cr.py`). (C) reste possible
+  sur accord du chercheur (estimation ci-dessous).
+- **Méthode** : paragraphes lus dans l'ordre ; ceux qui portent `adt` (numéro) et `bibard`
+  (numéro du texte) ouvrent un groupe d'amendements discutés ensemble (numéros cités par le
+  président ajoutés) ; l'avis vient (1) de la **formule de vote** du compte rendu
+  (« repoussé par la commission et le gouvernement », « accepté par le gouvernement »,
+  « … s'en remet à la sagesse »), qui prime ; sinon (2) de l'**intervention d'un membre du
+  gouvernement** (balise `qualite`), de préférence celle qui suit « Quel est l'avis du
+  gouvernement ? », hors interruptions et présentation d'un amendement. Classement : formules
+  explicites (« avis défavorable », « demande de retrait »…) cherchées dans tout le texte,
+  sinon mots-clés dans la première et les deux dernières phrases ; « même avis » ou « je
+  rejoins la rapporteure » = avis de la commission ; R prime sur « sinon défavorable » ;
+  avis différenciés dans un groupe lus par numéro (« défavorable aux nos 49 et 391,
+  favorable au no 872 »). Codes de sortie : favorable, defavorable, sagesse, retrait,
+  `mixte`, `indetermine` ; `source_avis` = `compte_rendu_formule`, `compte_rendu_intervention`
+  ou `ameli`. Pas d'avis pour les amendements dont le gouvernement est l'auteur.
+- **Résultats** (comptes rendus XVIe et XVIIe, 976 séances, 29 s) : 45 825 amendements
+  discutés repérés ; avis net pour 79 % (D 23 951, F 5 800, R 4 749, S 1 849),
+  indéterminé 6 083, mixte 1 023, aucune intervention du gouvernement 2 370. Contrôle
+  ponctuel des extraits (`logs/s04_controle_avis*.txt`, non versionnés) : classements
+  cohérents ; les indéterminés sont surtout des réponses argumentées sans formule d'avis.
+- **Limites** : pas de comptes rendus de la XVe (D-005) : aucun avis AN de juin 2017 à
+  juin 2022 ; groupe en discussion commune parfois approximatif (un avis donné pour le
+  sous-amendement peut être appliqué à l'amendement) ; seul `taille_groupe` le signale.
+- **Option LLM (C), non lancée** : 2 406 interventions distinctes (7 106 amendements
+  indéterminés ou mixtes), ≈ 1,3 M jetons d'entrée : Claude Haiku 5.5 ≈ 0,16 $ (Batch
+  0,08 $) ; Sonnet 5.5 ≈ 3,3 $ (1,6 $) ; Opus 5.5 ≈ 6,6 $ (3,3 $). Tarifs au 2026-11-03.
+- **Conséquences** : `data/interim/an/avis_cr.parquet` (une ligne par compte rendu, texte
+  et amendement, avec l'intervention complète pour contrôle), colonnes `avis_gouvernement`
+  et `source_avis` de la table des dispositions.
+- **Remplace** : la décision en suspens de D-004.
+
+## 2026-12-08 — Table des dispositions : schéma, couches, exclusions, identiques (D-011)
+
+- **Session** : 04
+- **Sortie** : `data/processed/dispositions.parquet` (`src/normalize/dispositions.py`),
+  une ligne par disposition ; colonnes : `id`, `source` (an, senat, jorf),
+  `type_disposition` (article, amendement), `type_texte`, `version` (initiale, finale),
+  `stade` (séance, commission), `date`, `date_publication`, `legislature`, `gouvernement`,
+  `regime_majoritaire`, `initiative`, `auteurs`, `auteurs_libelle`, `nb_identiques`,
+  `ids_identiques`, `sort`, `avis_gouvernement`, `source_avis`, `recours_49_3`, `couche`,
+  `motif_couche`, `exclusion`, `texte_id`, `texte_titre`, `dossier_id`, `nor`,
+  `numero_article`, `ordre`, `article_vise`, `texte`, `expose`, `lien`,
+  `texte_promulgue_id`, `projet_initial_id`, `alea`.
+- **Dates et rattachements** : date = signature du texte (JORF ; à défaut publication),
+  dépôt (projet, amendement). Gouvernement, régime et législature d'après `config.yaml`,
+  intervalle `[début, fin)` ; ajout du numéro de législature aux régimes. Avant le
+  15 mai 2017 (gouvernement Cazeneuve) : `gouvernement` nul. Les amendements gardent la
+  législature de la source ; ceux du Sénat reçoivent celle de l'AN à leur date.
+- **Couche 1** : articles des lois, ordonnances et décrets du JORF (version finale) ;
+  articles des projets de loi **déposés au Sénat** (Akoma Ntoso, première étape « déposé au
+  Sénat », premier fichier de dépôt du dossier ; version initiale). Lien projet → loi :
+  signet du dossier → Dosleg (`loinumjo`, `date_loi` → « AAAA-N ») → JORF, sinon NOR ;
+  lien inverse sur les articles de la loi (`projet_initial_id`). Projets déposés à l'AN :
+  pas de version initiale (lacune D-008).
+- **Couche 2** : amendements du gouvernement (AN `est_gouvernement` ; Sénat `nomentid 5`,
+  D-010), commission comprise ; amendements de séance « discutés » : sort adopté, rejeté
+  ou retiré, avis du gouvernement connu, ou repérés dans un compte rendu (D-012).
+  **Couche 3** : tous les autres amendements ; aucun tirage ici : `alea` (SHA-256 de
+  l'identifiant et d'une graine, `normalisation.couche3.graine`) permet un tirage
+  reproductible au taux `normalisation.couche3.taux`, **à fixer par le chercheur**.
+- **49.3** : un dossier AN est marqué s'il porte une décision « considéré comme adopté…
+  article 49, alinéa 3 » ou une motion de censure hors dossiers « Engagement de la
+  responsabilité gouvernementale » (motions de l'article 49, alinéa 2) ; la marque passe aux
+  amendements du dossier et à la loi (par le NOR du dossier). Les amendements **retenus**
+  par le gouvernement dans le texte soumis au 49.3 ne sont pas identifiables dans les
+  données structurées : ils restent à repérer (comptes rendus, liste annexée).
+- **Exclusions marquées, jamais supprimées** (`exclusion`, premier motif dans l'ordre de
+  `src/normalize/exclusions.py`) : `hors_periode` (publié avant le 14 mai 2017 ou sans
+  date de publication, ex. textes anciens remontés par LEGI) ; `decret_individuel` (décret
+  sans numéro : nominations, naturalisations… ; couche 1 = décrets réglementaires) ;
+  `ratification_traite` (« autorisant la ratification / l'approbation / l'adhésion ») ;
+  `publication_traite` (décret « portant publication » d'un accord international,
+  **assimilé à la ratification de traité : à confirmer**) ; `loi_reglement` ;
+  `codification` (ordonnance ou décret « portant partie législative / réglementaire du
+  code ») ; `habilitation_ordonnance` (article d'habilitation, art. 38 C.) ;
+  `ratification_ordonnance` (article qui ne fait que ratifier) ; `entree_vigueur_execution`
+  (article d'exécution « … est chargé de l'exécution » ou d'entrée en vigueur pure, 400
+  caractères au plus ; les autres dispositions de coordination ou rédactionnelles restent
+  au codage, « non pertinent ») ; `texte_non_legislatif` (amendement à une proposition de
+  résolution, AN `PNRE`, Sénat PPR) ; `motion` (motions enregistrées dans Ameli). Les
+  amendements portant sur un texte exclu ne sont pas marqués. Ameli est filtré à la
+  lecture sur les dépôts depuis le 14 mai 2017 (base historique complète).
+- **Identiques** : même source, même organe d'examen (séance ou commission), même texte
+  amendé, même article visé, même alinéa et même dispositif (minuscules, sans accents ni
+  ponctuation) ; dispositifs vides jamais fusionnés. L'organe et l'alinéa ont été ajoutés
+  après contrôle : sans eux, des « L'alinéa est supprimé. » visant des alinéas différents
+  (réforme des retraites 2020) et des amendements de commission et de séance sur le même
+  texte (PLFRSS 2023) étaient fusionnés.
+  Représentant : amendement du gouvernement, puis couche la plus basse, avis connu, plus
+  petit numéro ; `auteurs` = union ordonnée, `ids_identiques` = les autres, avis repris
+  d'un identique si besoin. Auteurs AN = identifiants PA… (auteur et cosignataires), à
+  résoudre avec le référentiel AMO ; Sénat = noms (Ameli `amdsen`), commission ou
+  « Gouvernement ».
+- **Liens** : Légifrance (`/jorf/article_jo/<id>`), Sénat (`/leg/<fichier>.html`,
+  `/amendements/[commissions/]<session>/<texte>/Amdt_<num>.html`), AN
+  (`/dyn/<lég.>/amendements/<texte>/<organe>/<numéro>`) : formats AN et Sénat à vérifier
+  sur quelques cas.
+- **Résultats** (2026-12-08, 125 s) : 770 222 dispositions, 706 541 non exclues ; couche 1
+  102 171 (articles), couche 2 188 195 (175 446 discutés en séance, 12 749 du
+  gouvernement), couche 3 416 175 ; 266 371 amendements fusionnés avec un identique ;
+  exclusions : `decret_individuel` 32 240, `codification` 12 668 (34 textes),
+  `entree_vigueur_execution` 11 612, `texte_non_legislatif` 3 209, `publication_traite`
+  2 667, `habilitation_ordonnance` 364, `ratification_traite` 311, `motion` 284,
+  `ratification_ordonnance` 189, `hors_periode` 93, `loi_reglement` 44. Les données
+  traitées (`data/processed/`) ne sont plus versionnées (`.gitignore`) : elles iront dans
+  les releases.
+- **Appariement des avis AN** : sur (législature, numéro du texte, numéro), puis, à défaut,
+  sur (législature, dossier, numéro) avec la première séance postérieure au dépôt : le
+  compte rendu cite souvent le numéro du projet alors que les amendements de séance portent
+  sur le texte de la commission (ex. projet de loi agricole 2024). Premier passage seul :
+  67 % des amendements des comptes rendus retrouvés.
+- **Questions au chercheur** : taux de tirage de la couche 3 ; `publication_traite` ;
+  sort des décrets numérotés mais individuels (dissolutions, déclarations d'utilité
+  publique : gardés, codés « non pertinent » le cas échéant).
+
 ## 2026-12-08 — Collecte complète : durées, anomalies des sources, repères pour la normalisation (D-010)
 
 - **Session** : 03
