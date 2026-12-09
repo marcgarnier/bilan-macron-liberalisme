@@ -8,8 +8,8 @@
   premier coup, 0,032 $) ; classeur `validation/mise_au_point_2.xlsx` (non versionné).
 
 ## En suspens
-- Scores du 2e tour (D-028) : pas de progrès d'accord ; frontière de la pertinence à clarifier.
+- Scores du 2e tour (D-028) : pas de progrès ; pertinence par liste fermée, codebook v0.4 (D-029).
 - Arbitrage facultatif du premier tour : `validation/arbitrage_mise_au_point.xlsx`.
 
 ## Prochaine session
-Revue des désaccords de pertinence du 2e tour, règle à préciser, puis troisième tour ou gel.
+Troisième tour de mise au point avec le codebook v0.4 (tirage, Haiku avec accord, Excel).

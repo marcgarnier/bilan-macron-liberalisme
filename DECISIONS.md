@@ -19,6 +19,25 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Codebook v0.4 : pertinence par liste fermée (D-029)
+
+- **Session** : 10 (suite).
+- **Contexte** : désaccords de pertinence du deuxième tour (D-028).
+- **Décision** (choix du chercheur) :
+  - *Domaines contestés et expérimentations* : le codebook est appliqué tel quel (codage par
+    défaut du § 11 et signalement ; règle 7). La phrase « un domaine contesté ou une
+    expérimentation n'est pas un motif de non-pertinence » le rappelle, sans changer la règle.
+  - *Frontière de la pertinence* : liste fermée. Est pertinente toute disposition qui change
+    ce qu'un acteur peut, doit ou ne doit pas faire, même modestement (délai, définition,
+    procédure, critère d'accès) ; un changement modeste reçoit une saillance de 1 et, s'il a
+    une direction, une intensité de 1. Seules les catégories du § 4 et de la règle 11 sont non
+    pertinentes.
+- **Correction** : la règle de pertinence de `codebook.yaml` (v0.2) enchaînait « Une
+  disposition pertinente touche au moins une dimension » et « Dans ce cas : pertinent=false »,
+  ce qui prêtait à confusion ; réécrite.
+- **Conséquences** : `codebook/codebook_v0.md` (§ 5, § 15), `codebook/codebook.yaml`
+  (`version: v0.4`), tests. Les codes d'origine des deux premiers tours ne changent pas.
+
 ## 2026-12-09 — Scores du deuxième tour de mise au point (D-028)
 
 - **Session** : 10 (suite).
