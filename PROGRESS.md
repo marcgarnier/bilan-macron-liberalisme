@@ -4,8 +4,7 @@
 ## Fait
 - Premier tour (D-024) : erreurs graves 0,7 %, aucun alpha ≥ 0,80 ; codebook v0.2 puis v0.3
   (D-025, D-026). Couche 1 non exclue : 97 902 articles.
-- Deuxième tour (D-027) : 150 dispositions tirées, codées par Haiku (150 valides, 136 du
-  premier coup, 0,032 $) ; classeur `validation/mise_au_point_2.xlsx` (non versionné).
+- 2e tour (D-027) : 150 tirées, Haiku 150 valides (0,032 $), codé par le chercheur.
 
 ## En suspens
 - Scores du 2e tour (D-028) : pas de progrès ; pertinence par liste fermée, codebook v0.4 (D-029).
