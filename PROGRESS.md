@@ -1,15 +1,15 @@
 # PROGRESS — Note de passation entre sessions
-## Dernière session : 10 — Scores de la mise au point, codebook v0.2 puis v0.3 (2026-12-09)
+## Dernière session : 10 — Mise au point : scores, codebook v0.3, deuxième tour (2026-12-09)
 
 ## Fait
-- Scores (D-024) : erreurs graves 0,7 % (< 2 %), aucun alpha ≥ 0,80 (pertinence 0,70,
-  direction économique 0,53) ; rapport dans `validation/rapports/mise_au_point/`.
-- Codebook v0.2 (D-025) puis v0.3 (D-026) : codifications par le titre (justice des mineurs
-  et textes mixtes réintégrés), texte des articles abrogés, cohérence, règles d'économie,
-  consigne des 50 mots renforcée. Couche 1 non exclue : 97 902 articles.
+- Premier tour (D-024) : erreurs graves 0,7 %, aucun alpha ≥ 0,80 ; codebook v0.2 puis v0.3
+  (D-025, D-026). Couche 1 non exclue : 97 902 articles.
+- Deuxième tour (D-027) : 150 dispositions tirées, codées par Haiku (150 valides, 136 du
+  premier coup, 0,032 $) ; classeur `validation/mise_au_point_2.xlsx` (non versionné).
 
 ## En suspens
-- Arbitrage facultatif : `validation/arbitrage_mise_au_point.xlsx` (non versionné).
+- **Le chercheur code `validation/mise_au_point_2.xlsx`** à l'aveugle (copie de sauvegarde).
+- Arbitrage facultatif du premier tour : `validation/arbitrage_mise_au_point.xlsx`.
 
 ## Prochaine session
-Deuxième tour de mise au point : nouveau tirage, codage Haiku (accord requis), Excel à coder.
+Scores du deuxième tour (`score_validation score mise_au_point_2`), puis corrections ou gel.

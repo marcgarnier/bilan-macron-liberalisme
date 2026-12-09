@@ -19,6 +19,23 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Deuxième tour de mise au point (D-027)
+
+- **Session** : 10 (suite).
+- **Contexte** : vérifier l'effet du codebook v0.3 sur l'accord LLM–humain (codebook, § 12 :
+  boucle jusqu'aux seuils).
+- **Décision** : chaque tour de mise au point porte un nom et une graine propres
+  (`mise_au_point_2`, graine 20261214, `validation.graines`) ; tout échantillon déjà tiré
+  (`validation/*_ids.json`) est exclu des tirages suivants, test compris. 150 dispositions
+  (38 lois, 37 projets initiaux, 37 ordonnances, 38 décrets), aucune du premier tour.
+- **Codage** : Haiku 5.5, codebook v0.3, accord du chercheur sur 0,11 $ au plus. 150 réponses
+  valides sur 150, dont 136 au premier passage (contre 104 au premier tour) ; 6 justifications
+  trop longues au premier passage (contre 44). Extrait cité retrouvé : 143 sur 150. Coût
+  réel : 0,032 $. Codes non montrés au chercheur avant le retour de son fichier.
+- **Conséquences** : `src/validation/export_validation.py` (`ids_exclus`, graine par nom),
+  `config.yaml`, `tests/test_validation.py`, `validation/mise_au_point_2_ids.json` ;
+  classeur `validation/mise_au_point_2.xlsx` non versionné.
+
 ## 2026-12-09 — Codebook v0.3 : points ouverts de la v0.2 tranchés (D-026)
 
 - **Session** : 10 (suite).
