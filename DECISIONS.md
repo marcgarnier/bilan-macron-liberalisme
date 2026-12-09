@@ -19,6 +19,29 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Codebook v0.3 : points ouverts de la v0.2 tranchés (D-026)
+
+- **Session** : 10 (suite).
+- **Contexte** : trois points laissés ouverts par D-025.
+- **Décision** (choix du chercheur) :
+  - *Code de la justice pénale des mineurs* (2019, parties législative et réglementaire) :
+    réintégré et codé comme une réforme ordinaire, car il a réformé le fond.
+  - *Textes mixtes* : codés en entier quand le titre annonce, en plus de la codification,
+    des modifications ou une transposition (« et transposant », « et portant », « et
+    diverses modifications »…). Les « diverses mesures de coordination » restent des
+    codifications. Correction liée : un décret qui cite une ordonnance de codification
+    (« … d'application de l'ordonnance n° … portant partie législative du code … ») n'est
+    plus pris pour une codification ; seul le titre propre du texte compte.
+  - *Justification* : la limite de 50 mots est gardée ; la consigne au modèle est renforcée
+    (limite stricte, deux phrases courtes, réponse invalide au-delà). L'extrait cité peut
+    venir du texte abrogé joint (D-025).
+- **Effet** : 1 447 articles réintégrés (code de la justice pénale des mineurs, 634 ; partie
+  législative du code des impositions sur les biens et services, 728 ; décrets
+  d'application, 85). Couche 1 non exclue : 97 902 articles.
+- **Conséquences** : `src/normalize/exclusions.py` (`est_codification`), tests,
+  `codebook/codebook.yaml` (`version: v0.3`), `codebook/codebook_v0.md` (§ 4, § 13, § 15) ;
+  `data/processed/dispositions.parquet` régénéré.
+
 ## 2026-12-09 — Codebook v0.2 : règles tranchées après la mise au point (D-025)
 
 - **Session** : 10.

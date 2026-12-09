@@ -94,9 +94,31 @@ def motif_titre(titre, nature: str | None = None) -> str | None:
         return "publication_traite"
     if RE_LOI_REGLEMENT.search(t):
         return "loi_reglement"
-    if nature in ("ORDONNANCE", "DECRET") and RE_CODIFICATION.search(t):
+    if nature in ("ORDONNANCE", "DECRET") and est_codification(t):
         return "codification"
     return None
+
+
+# Codifications qui ont réformé le fond : codées comme des réformes ordinaires (D-026).
+RE_CODE_REFORME = re.compile(r"\bcode de la justice p[ée]nale des mineurs\b", re.I)
+# Textes mixtes : codification annoncée avec des changements de fond (D-026). Les
+# « diverses mesures de coordination » restent des codifications.
+RE_MIXTE = re.compile(
+    r"\bet (?:transposant|portant|modifiant|fixant|adaptant|compl[ée]tant"
+    r"|diverses? (?:modifications?|dispositions?))\b",
+    re.I,
+)
+# Référence à un autre texte : « … d'application de l'ordonnance n° … portant partie
+# législative du code … » ne fait pas du décret une codification (D-026).
+RE_REFERENCE = re.compile(r"\b(?:de l'ordonnance|du d[ée]cret|de la loi) n\s?[°o]", re.I)
+
+
+def est_codification(titre: str) -> bool:
+    """Le titre annonce-t-il une codification à droit constant (pour tout le texte) ?"""
+    t = RE_REFERENCE.split(titre, maxsplit=1)[0]
+    if not RE_CODIFICATION.search(t):
+        return False
+    return not (RE_CODE_REFORME.search(t) or RE_MIXTE.search(t))
 
 
 # --- Règles au niveau de l'article --------------------------------------------------------

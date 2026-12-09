@@ -1,10 +1,11 @@
 # Codebook opérationnel pour le LLM — conversion de `codebook_v0.md` (sections 5 à 11 et 13).
-# Les formulations sont raccourcies, sans justification théorique. Version v0.1 : les
+# Les formulations sont raccourcies, sans justification théorique. Versions v0.2 et v0.3 :
+# règles tranchées après la mise au point (D-025, D-026). Version v0.1 : les
 # ambiguïtés relevées au pilote (`docs/ambiguites_codebook.md`) sont tranchées par le
 # chercheur (DECISIONS D-020) et reportées ici comme dans `codebook_v0.md`.
 # `src/coding/codebook.py` rend ce fichier en message système (texte) et en schéma JSON.
 
-version: v0.2
+version: v0.3
 source: codebook/codebook_v0.md
 
 consigne: |
@@ -21,8 +22,11 @@ consigne: |
   Réponds uniquement par un objet JSON unique, sans texte avant ni après, conforme au format
   de sortie décrit en fin de codebook. Les clés `extrait_cite` et `justification` viennent en
   premier : cite d'abord, justifie ensuite, code enfin. L'extrait cité est une citation exacte
-  et continue du texte de la disposition (jamais de l'exposé sommaire, jamais de reformulation).
-  La justification est en français, 50 mots au plus, et renvoie aux règles du codebook.
+  et continue du texte de la disposition ou du texte abrogé qui lui est joint (jamais de
+  l'exposé sommaire, jamais de reformulation). La justification est en français et renvoie
+  aux règles du codebook. LIMITE STRICTE : 50 mots au plus, soit deux phrases courtes (la
+  règle appliquée, puis l'effet juridique) ; compte les mots avant de répondre. Une
+  justification de plus de 50 mots rend la réponse invalide.
 
 conventions:
   - "« NC » (non concernée) : la disposition ne touche pas la dimension."
@@ -241,7 +245,7 @@ format_sortie:
   exemple:
     id: "identifiant de la disposition (recopie l'identifiant du message)"
     extrait_cite: "citation exacte du passage décisif"
-    justification: "50 mots au plus, qui renvoient aux règles du codebook"
+    justification: "50 mots au plus (limite stricte) : la règle appliquée, puis l'effet juridique"
     pertinent: true
     motif_non_pertinent: null
     dimensions:
