@@ -46,7 +46,7 @@ JAMAIS toi-même les textes : le codage passe par l'API, en lots, depuis des scr
 
 ## GitHub
 
-Dépôt privé `marcgarnier/bilan-macron-liberalisme`, géré avec `gh` (session déjà
+Dépôt public `marcgarnier/bilan-macron-liberalisme`, géré avec `gh` (session déjà
 authentifiée : ne me demande jamais de mot de passe ni de jeton).
 
 - Une branche par session (`session-02/collecte-an`…), une pull request par branche. Tu ne
