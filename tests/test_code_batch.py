@@ -395,3 +395,11 @@ def test_reessai_epuise(tmp_path):
     cbt.recuperer(client, CFG, run, approuve=1.0, depasser=False)
     (final,) = cbt.lire_jsonl(run.resultats)
     assert final["valide"] is False and final["tentative"] == 2 and len(client.lots) == 2
+
+
+def test_rapport_tableau_markdown():
+    from src.coding.rapport_pilote import QUESTIONS, _md
+
+    df = pd.crosstab(pd.Series(["1", "0", "1"], name="d"), pd.Series([1, 0, 2], name="i"))
+    assert _md(df).splitlines()[0] == "| d | 0 | 1 | 2 |"
+    assert QUESTIONS.count("\n1. ") == 1 and "12. Pilote" in QUESTIONS

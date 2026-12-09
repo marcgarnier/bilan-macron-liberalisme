@@ -35,7 +35,9 @@ ajouter une nouvelle qui la remplace et y renvoyer.
   (`codage.reflexion`). (5) Pilote : 50 dispositions de la couche 1, non exclues, à parts égales
   entre lois, projets initiaux, ordonnances et décrets, graine 20261208
   (`validation/pilote_ids.json`), exclues de tous les échantillons de validation. (6) Aucun envoi
-  sans `--approuve-usd` au moins égal au coût estimé ; arrêt au-delà de `budget.seuil_lot_usd`.
+  sans `--approuve-usd` au moins égal au coût estimé ; arrêt au-delà de `budget.seuil_lot_usd`. (7) Le pilote est
+  codé par Haiku 5.5 seul, sur instruction du chercheur ; aucun lot Sonnet 5.5 n'a été créé (rien
+  de facturé pour ce modèle) et le rapport ne compare pas les deux modèles.
 - **Justification** : voir `docs/ambiguites_codebook.md` pour les points que le codebook v0 ne
   tranche pas ; les points (2), (4) et (5) sont des choix d'ingénierie à confirmer.
 - **Conséquences** : `config.yaml` (section `codage`) ; dépendance `jsonschema`.

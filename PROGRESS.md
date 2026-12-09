@@ -1,15 +1,14 @@
 # PROGRESS — Note de passation entre sessions
 
-## Dernière session : 05 — Saillance, statistiques, estimation des coûts (2026-12-08)
+## Dernière session : 06 — Codebook opérationnel, codage par lots, pilote (2026-12-09)
 
 ## Fait
-- `src/analysis/saillance.py` : indice de saillance objective par loi (D-017) → `data/processed/saillance_textes.parquet` (+ `saillance_dispositions.parquet`) ; 463 lois de référence, 462 avec indice ; décrets et ordonnances : non applicable.
-- `docs/statistiques_descriptives.md` (volumes, années, gouvernements, longueurs) et `docs/estimation_couts.md` (deux modèles, Batch API, codebook en cache, taux 0,5 / 1 / 2 / 5 %) : tous deux générés par script.
-- Jetons mesurés sur 200 dispositions (`analysis/jetons.json`, endpoint gratuit) : ≈ 0,40 jeton par caractère ; codebook v0 = 19 948 jetons. 118 tests.
+- `codebook/codebook.yaml` (v0, 7 769 jetons rendu en système), `src/coding/{codebook,code_batch,pilote,rapport_pilote}.py`, D-019 ; 148 tests.
+- Pilote : 50 dispositions de la couche 1 (graine 20261208, `validation/pilote_ids.json`), Haiku 5.5 seul : 49 valides (35 au premier essai), coût réel 0,013 $, 3,2 min ; rapport : `docs/rapport_pilote.md`.
 
 ## En suspens (à trancher par le chercheur)
-- Modèle de codage (après le pilote) ; taux des amendements fixé à 1 % (D-018) ; poids, seuils des classes et traitement des décrets dans l'indice (D-017) ; durée de débat = jours de séance faute d'horodatage.
-- Reste de la session 04 : `publication_traite`, auteurs AN en PA…, lien projet → loi par `loinumjo` (devrait être `numero`, 34 articles sans loi).
+- 12 questions du codebook (`docs/ambiguites_codebook.md`, en tête du rapport) et choix D-019 provisoires ; Sonnet 5.5 non testé ; confiance 3 jamais utilisée, 13 motifs « autre ».
+- La PR embarque les commits de la PR #13 (session 05), non fusionnée.
 
 ## Prochaine session
-Session 06 : codebook opérationnel, script de codage, pilote de 50 dispositions ; confirmer le coût de chaque lot au-delà de 25 $.
+Session 07 (outils de validation humaine), après réponses aux questions et fusion des PR.
