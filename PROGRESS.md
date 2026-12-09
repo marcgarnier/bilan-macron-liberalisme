@@ -9,7 +9,8 @@
 - Scores du 2e tour (D-028) : pas de progrès ; pertinence par liste fermée, codebook v0.4 (D-029).
 - 3e et dernier tour (D-030) : 150 tirées, Haiku 148 valides (0,031 $), fiche réflexe dans l'Excel.
 - Scores du 3e tour (D-031) : Haiku sous les seuils ; Sonnet bien meilleur (D-032, 0,49 $).
-- **À décider** : modèle de production (Haiku ≈ 20 $, Sonnet ≈ 320 $ la couche 1), puis gel.
+- Modèle de production : Haiku seul (D-034) ; cascade simulée mais écartée (D-033).
+- **À décider** : gel du codebook v1.0 (scores de Haiku publiés tels quels).
 
 ## Prochaine session
 Gel du codebook v1.0 (étiquette `codebook-v1.0`) selon la décision du chercheur, puis test.

@@ -391,7 +391,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("action", choices=["estimer", "soumettre", "recuperer", "systeme"])
     p.add_argument("--run", default="pilote")
-    p.add_argument("--modele", default=None)
+    p.add_argument("--modele", default=None, help="défaut : codage.modele_production")
     p.add_argument("--donnees", type=Path, default=RACINE, help="dossier contenant data/ et .env")
     p.add_argument("--approuve-usd", type=float, default=None, help="coût maximal approuvé")
     p.add_argument("--depasser-seuil", action="store_true")
@@ -401,6 +401,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.action == "systeme":
         print(cb.rendre_systeme())
         return 0
+    args.modele = args.modele or cfg["codage"].get("modele_production")
     if not args.modele:
         p.error("--modele est requis")
     if args.modele not in cfg["api"]["tarifs"]:

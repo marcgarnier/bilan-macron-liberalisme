@@ -19,6 +19,21 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Modèle de production : Haiku 5.5 seul (D-034)
+
+- **Session** : 10 (suite).
+- **Décision** (choix du chercheur, après D-032 et D-033) : tout le corpus est codé par
+  Haiku 5.5 (≈ 20 $ pour la couche 1). Ni Sonnet seul (≈ 320 $), ni cascade (≈ 195 $), ni
+  tirage des décrets. `codage.modele_production: claude-haiku-5-5` devient le modèle par
+  défaut de `code_batch`.
+- **Conséquences pour les résultats** : la fiabilité publiée est celle de Haiku au troisième
+  tour (D-031) — aucun alpha ≥ 0,80, erreurs graves 4,1 % (au-dessus du seuil de 2 %) —
+  puis celle de l'échantillon de test. L'article et le site le disent tels quels, avec la
+  comparaison Sonnet (D-032) en annexe de méthode. Analyse de robustesse prévue, sans coût :
+  résultats restreints aux codes de confiance 3 (accord de 0,98 avec le chercheur aux trois
+  tours).
+- **Fichiers** : `config.yaml`, `src/coding/code_batch.py`.
+
 ## 2026-12-09 — Cascade Haiku → Sonnet simulée sur le troisième tour (D-033)
 
 - **Session** : 10 (suite).

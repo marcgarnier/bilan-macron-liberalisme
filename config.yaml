@@ -208,6 +208,7 @@ estimation:
 
 # Codage par l'API Claude (session 06, voir DECISIONS D-019 et `src/coding/code_batch.py`).
 codage:
+  modele_production: claude-haiku-5-5 # choix du chercheur après le 3e tour (D-034)
   dossier: data/interim/codage # sous le dossier de données ; un sous-dossier par run
   max_tokens: 1500 # réponse JSON d'environ 400 jetons ; marge pour l'extrait cité
   essais_max: 2 # réponses invalides : un seul réessai automatique
