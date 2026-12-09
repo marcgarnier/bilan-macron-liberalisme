@@ -19,6 +19,29 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Scores de la mise au point (D-024)
+
+- **Session** : 10.
+- **Contexte** : fichier `validation/mise_au_point.xlsx` rendu complet (150 lignes, intégrité
+  vérifiée, copie figée hors Git dans `data/interim/validation/rendus/`). Le fichier n'a pas
+  été enregistré par Excel : selon le chercheur, il a lui-même décidé des codes et les a fait
+  saisir par un programme. Ce mode de saisie est à mentionner dans la méthode.
+- **Résultats** (147 dispositions codées des deux côtés, Haiku 5.5, codebook v0.1) : aucune
+  variable n'atteint l'alpha de 0,80 ; zone provisoire (0,667 à 0,80) pour la pertinence
+  (0,70), l'intensité et le score des libertés publiques et de la dimension sociétale, et la
+  saillance (0,67) ; en dessous pour la direction économique (0,53) et la direction des
+  libertés publiques (0,60). Erreurs graves : 1 sur 147 (0,7 %, seuil 2 %). Pas de biais
+  significatif par gouvernement, période ou type sur les groupes de taille utile. L'accord
+  croît avec la confiance déclarée du LLM (0,61 à 1, 0,98 à 3).
+- **Sources de désaccord repérées** : (1) le LLM juge pertinentes des codifications, des
+  abrogations dont le contenu n'est pas fourni et des coordinations, tout en ne leur donnant
+  aucune direction ; (2) la frontière NC / 0 / −1 en économie pour les mesures
+  d'organisation, de procédure et d'obligation d'information ; (3) l'allègement ciblé de
+  prélèvements (aide ou baisse de prélèvement), source de l'erreur grave ; (4) le choix de la
+  dimension pour des pouvoirs de contrôle administratif ou des règles d'égalité.
+- **Conséquences** : rapport `validation/rapports/mise_au_point/`, fichier d'arbitrage
+  `validation/arbitrage_mise_au_point.xlsx`. Corrections du codebook soumises au chercheur.
+
 ## 2026-12-09 — Mise au point : tirage, codage Haiku, dépôt public, site en dernier (D-023)
 
 - **Session** : 09.
