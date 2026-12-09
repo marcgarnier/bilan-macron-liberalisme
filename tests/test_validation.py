@@ -75,6 +75,8 @@ def _reponse(i: str, rng) -> dict:
         dirn = dirn if dirn == "NC" else int(dirn)
         dims[d] = {"direction": dirn, "intensite": int(rng.integers(1, 4)) if dirn in (1, -1)
                    else 0}  # fmt: skip
+    if pert and all(v["direction"] == "NC" for v in dims.values()):
+        dims["economique"] = {"direction": 0, "intensite": 0}  # cohérence v0.2 (D-025)
     return {
         "id": i, "extrait_cite": "disposition factice", "justification": f"{SECRET} {i}",
         "pertinent": bool(pert), "motif_non_pertinent": None if pert else "coordination",

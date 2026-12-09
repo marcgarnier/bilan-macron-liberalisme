@@ -77,9 +77,9 @@ Certaines dispositions sont exclues, parce qu'elles n'ont pas de contenu directi
 | Décrets portant publication d'un traité ou d'un accord | Même raison : ils rendent applicable en droit interne un engagement déjà pris (ajout v0.1) |
 | Habilitations à légiférer par ordonnance | La substance est codée sur l'ordonnance elle-même |
 | Ratifications d'ordonnances sans modification | Double compte de l'ordonnance |
-| Codifications à droit constant | Aucun changement du droit |
+| Codifications à droit constant, repérées par le titre du texte (« portant partie législative du code… », « portant réécriture du code… (partie législative) ») et écartées avant le codage (v0.2) | Aucun changement du droit |
 | Lois de règlement et d'approbation des comptes | Constat comptable, pas de décision de politique |
-| Dispositions d'entrée en vigueur, de coordination, rédactionnelles | Aucun effet propre ; codées « non pertinent » |
+| Dispositions d'entrée en vigueur, de coordination, rédactionnelles ; demandes de rapport au Parlement ; réorganisations entre acteurs publics (v0.2) | Aucun effet propre ; codées « non pertinent » |
 
 Pour un texte censuré en partie par le Conseil constitutionnel, on code la version promulguée. Pour un amendement, le statu quo de référence est le texte en discussion qu'il modifie, et non le droit en vigueur : on mesure ce que l'amendement aurait changé s'il avait été adopté.
 
@@ -138,6 +138,10 @@ Deux règles découlent des fondements posés plus haut. Conformément à la tra
 - Une norme environnementale contraignante est codée −1 et signalée en domaine contesté « environnement » (section 11).
 - Une dépense de crise temporaire est codée selon son effet, avec la temporalité « temporaire » ; on ne réduit pas son intensité pour autant.
 - Une mesure qui mêle baisse d'impôt et subvention est codée selon son effet dominant ; à défaut, 0 avec une confiance de 1.
+- Une obligation nouvelle pesant sur des acteurs privés, même limitée (transmettre une information, accomplir une formalité, respecter un délai), est −1 d'intensité 1 ; un allègement de même nature (délai prolongé, formalité supprimée, envoi électronique admis) est +1 d'intensité 1. Une obligation faite à l'administration elle-même est NC (v0.2).
+- Un allègement de prélèvement ou une aide réservé à un secteur, un territoire, une catégorie ou un événement est une aide publique ciblée : −1, intensité 1. Seule une baisse qui s'applique à tous est +1 (v0.2).
+- Les pouvoirs de contrôle d'une autorité publique sur des activités économiques (accès aux locaux professionnels, communication de documents) se codent en économique (−1) seulement ; la dimension libertés publiques est réservée aux mesures qui visent des personnes (v0.2).
+- Rappel : une mesure anti-discrimination qui impose des obligations aux employeurs est −1 en économique, en plus du +1 en sociétal (§ 8 et § 11).
 
 **Exemples d'ancrage** (formulations stylisées ; les textes réels correspondants sont exclus de l'échantillon de test)
 
@@ -234,15 +238,15 @@ Ces douze règles s'appliquent à toutes les dimensions et priment sur l'intuiti
 
 1. **Coder l'effet juridique, pas l'affichage.** Le titre, l'exposé des motifs ou l'exposé sommaire d'un amendement ne sont pas des preuves : seul compte ce que le dispositif permet, impose ou interdit.
 2. **Le statu quo est la référence.** Pour un texte adopté, c'est le droit en vigueur la veille ; pour un amendement, c'est le texte en discussion qu'il modifie.
-3. **Chaque dimension est codée séparément.** NC si la disposition ne la touche pas, 0 si elle la touche sans direction nette.
+3. **Chaque dimension est codée séparément.** NC si la disposition ne la touche pas, 0 si elle la touche sans direction nette. Une disposition pertinente touche au moins une dimension (+1, −1 ou 0) ; si les trois sont NC, elle est non pertinente (v0.2).
 4. **Effets opposés dans une même dimension.** On code l'effet dominant ; si aucun ne domine, 0 avec une confiance de 1 et un commentaire.
 5. **Amendement de suppression.** Sa direction est l'inverse de celle de la disposition qu'il supprime, ce qui suppose de lire l'article visé. Le texte de l'article supprimé n'étant pas fourni au codeur, on code 0 (intensité 0) sur la ou les dimensions que l'article visé semble toucher, NC sur les autres, avec une confiance de 1, et on le signale dans la justification (D-020).
-6. **Abrogation.** Supprimer un instrument est un changement à part entière, codé selon sa propre direction : supprimer un impôt est +1, supprimer une garantie procédurale est −1.
+6. **Abrogation.** Supprimer un instrument est un changement à part entière, codé selon sa propre direction : supprimer un impôt est +1, supprimer une garantie procédurale est −1. Le texte de l'article abrogé, tiré de la base LEGI, est fourni au codeur quand il existe (v0.2).
 7. **Mesures temporaires et expérimentations.** Direction et intensité sont codées normalement ; la temporalité est notée à part.
 8. **Contraintes externes.** Une transposition de directive ou une mise en conformité avec une décision de justice est codée normalement et signalée dans la variable « contrainte externe ».
 9. **Coder à l'aveugle.** Ni l'auteur, ni le groupe politique, ni le gouvernement, ni la date, ni ce que l'on sait du débat public autour du texte n'entrent dans le codage. Le titre montré au LLM est privé de son en-tête « Nature n° … du … » ; les dates citées dans le corps du texte restent.
 10. **Renvoi à un décret.** Une disposition qui pose un principe et renvoie ses modalités à un décret est codée sur ce qu'elle fixe elle-même ; le décret sera codé à part.
-11. **Application mécanique.** Une revalorisation par indexation, une mise à jour de référence ou une coordination est « non pertinente ».
+11. **Application mécanique.** Une revalorisation par indexation, une mise à jour de référence, une coordination, une demande de rapport au Parlement ou une réorganisation entre acteurs publics (transfert de compétences ou de biens entre administrations ou collectivités, gouvernance d'un organisme public) est « non pertinente » (v0.2 pour les deux derniers cas).
 12. **En cas de doute.** Confiance 1 et commentaire ; ne jamais compléter le texte par des suppositions sur ce qu'il « veut dire ».
 
 Une question reste ouverte pour la v1 : les états législatifs annexés aux lois de finances (répartition des crédits par mission) ne sont pas codés dans cette version. Seuls les articles de ces lois sont codés, notamment les mesures fiscales. Une mesure des variations de crédits pourrait être ajoutée à partir des données budgétaires, hors codage textuel.
@@ -393,6 +397,7 @@ Toute modification du codebook est consignée ici avec sa raison, puis reportée
 | v0 | 7 décembre 2026 | Première version : trois dimensions, échelles, règles, domaines contestés, protocole de validation | Rédaction initiale |
 | v0 | 8 décembre 2026 | Suppression de la couche « préférences révélées » et de l'avis du gouvernement | Le projet mesure les politiques adoptées (D-016) |
 | v0.1 | 9 décembre 2026 | Sanitaire en libertés publiques ; obligations des entreprises ; mineurs NC en libertés publiques ; amendements de suppression ; échelle de confiance ; instrument de Hood ; priorité entre domaines contestés ; titres sans en-tête ; pilote hors validation ; exclusion des décrets de publication des traités | Ambiguïtés relevées au pilote, tranchées par le chercheur (D-020) |
+| v0.2 | 9 décembre 2026 | Codifications repérées par le titre ; texte des articles abrogés fourni ; pertinence = au moins une dimension touchée ; demandes de rapport et réorganisations publiques non pertinentes ; petites obligations et allègements (intensité 1) ; aides ciblées −1 ; contrôles sur les entreprises en économique | Désaccords de la mise au point, tranchés par le chercheur (D-025) |
 
 ## 16. Références
 

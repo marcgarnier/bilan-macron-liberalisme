@@ -28,6 +28,7 @@ import pandas as pd
 
 from src.collect.an_parse import html_en_texte
 from src.normalize import exclusions as ex
+from src.normalize.abrogations import textes_abroges
 from src.normalize.commun import (
     RACINE,
     Periodes,
@@ -69,6 +70,7 @@ COLONNES = [
     "article_vise",
     "texte",
     "expose",
+    "texte_abroge",
     "lien",
     "texte_promulgue_id",
     "projet_initial_id",
@@ -168,13 +170,22 @@ def lois_jorf(ch: Chemins) -> pd.DataFrame:
 # --- Couche 1 : textes publiés (JORF) ------------------------------------------------------
 
 
-def articles_jorf(ch: Chemins, refs: dict, debut: str) -> pd.DataFrame:
+def articles_jorf(ch: Chemins, refs: dict, debut: str, max_abroge: int = 4000) -> pd.DataFrame:
     t = _lire(
         ch.jorf / "textes.parquet",
         ["cid", "nature", "nor", "num", "date_texte", "date_publi", "titre", "titre_complet"],
     )
     t = t.drop_duplicates("cid").rename(columns={"num": "num_texte"})
-    a = _lire(ch.jorf / "articles.parquet", ["id", "cid_texte", "num", "ordre", "texte"])
+    a = _lire(
+        ch.jorf / "articles.parquet", ["id", "cid_texte", "num", "ordre", "texte", "ids_legi"]
+    )
+    abroge = textes_abroges(
+        a,
+        _lire(ch.jorf / "legi_modifications.parquet",
+              ["typelien", "id_article_modificateur_legi", "id_version_avant"]),
+        _lire(ch.jorf / "legi_versions.parquet", ["id", "num", "titre_texte_legi", "texte"]),
+        max_abroge,
+    )  # fmt: skip
     df = a.merge(t, left_on="cid_texte", right_on="cid", how="inner")
 
     an = refs["an_nor"]
@@ -217,6 +228,7 @@ def articles_jorf(ch: Chemins, refs: dict, debut: str) -> pd.DataFrame:
             "numero_article": df.num,
             "ordre": df.ordre,
             "texte": df.texte,
+            "texte_abroge": df.id.map(abroge),
             "lien": "https://www.legifrance.gouv.fr/jorf/article_jo/" + df.id,
         }
     )
@@ -552,7 +564,8 @@ def assembler(cfg: dict, echantillon: bool, journal) -> pd.DataFrame:
         print(f"{nom} : {len(r)} lignes ({time.time() - t0:.0f} s)", file=journal, flush=True)
         return r
 
-    jorf = etape("JORF", lambda: articles_jorf(ch, refs, debut))
+    max_abroge = cfg["normalisation"].get("texte_abroge_max_car", 4000)
+    jorf = etape("JORF", lambda: articles_jorf(ch, refs, debut, max_abroge))
     pjl = etape("projets initiaux", lambda: projets_initiaux(ch, refs, cfg, debut))
     # Lien inverse : loi promulguée → projet initial.
     inv = pjl.dropna(subset=["texte_promulgue_id"]).drop_duplicates("texte_promulgue_id")

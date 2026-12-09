@@ -1,15 +1,15 @@
 # PROGRESS — Note de passation entre sessions
-## Dernière session : 09 — Mise au point : tirage, codage Haiku, Excel (2026-12-09)
+## Dernière session : 10 — Scores de la mise au point, codebook v0.2 (2026-12-09)
 
 ## Fait
-- 150 dispositions tirées (parts égales par type, sans amendement, graine 20261210) ;
-  classeur à l'aveugle `validation/mise_au_point.xlsx`, non versionné (D-023).
-- Codage Haiku 5.5 : 147 réponses valides sur 150, coût réel 0,038 $ ; codes non montrés.
+- Scores (D-024) : erreurs graves 0,7 % (< 2 %), aucun alpha ≥ 0,80 (pertinence 0,70,
+  direction économique 0,53) ; rapport dans `validation/rapports/mise_au_point/`.
+- Codebook v0.2 (D-025) : codifications écartées par le titre (−5 707 articles), texte des
+  articles abrogés fourni, cohérence pertinence/dimensions, règles d'économie précisées.
 
 ## En suspens
-- **Le chercheur code `validation/mise_au_point.xlsx`** (150 lignes), sans voir le LLM.
-- Justifications trop longues (44 des 46 réponses invalides) : consigne à revoir en session 10.
-- Dépôt public, site en fin de projet (D-023) ; projets initiaux de l'AN absents de la couche 1.
+- Points ouverts de D-025 : code de la justice pénale des mineurs, textes mixtes, 50 mots.
+- Arbitrage facultatif : `validation/arbitrage_mise_au_point.xlsx` (non versionné).
 
 ## Prochaine session
-Session 10, une fois le fichier codé : scores, désaccords, corrections du codebook.
+Deuxième tour de mise au point : nouveau tirage, codage Haiku (accord requis), Excel à coder.

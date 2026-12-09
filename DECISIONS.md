@@ -19,6 +19,64 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Codebook v0.2 : règles tranchées après la mise au point (D-025)
+
+- **Session** : 10.
+- **Contexte** : sources de désaccord relevées par D-024.
+- **Décision** (choix du chercheur, une règle à la fois) :
+  - *Codifications* : écartées avant codage d'après le titre. La règle `codification` couvre
+    aussi « portant <rang> partie réglementaire du code » et « portant réécriture du code …
+    (partie législative) » ; 5 707 articles de la couche 1 nouvellement exclus (réécriture du
+    code de procédure pénale, 4 247 ; sixième partie réglementaire du code des transports,
+    1 459). Couche 1 non exclue : 96 464 articles.
+  - *Abrogations* : le texte de l'article abrogé (version « avant » de LEGI, liens `ABROGE` et
+    `ABROGATION`) est joint au message du modèle et à la colonne « Contexte » du classeur
+    (`texte_abroge`, 4 000 caractères au plus, `normalisation.texte_abroge_max_car`) ; 4 518
+    articles de la couche 1 en bénéficient (`src/normalize/abrogations.py`).
+  - *Cohérence* : une disposition pertinente touche au moins une dimension (+1, −1 ou 0) ; le
+    contrôle des réponses refuse « pertinent » avec trois NC.
+  - *Non pertinentes* : demandes de rapport au Parlement et réorganisations entre acteurs
+    publics (règle 11).
+  - *Économie* : petites obligations pesant sur des acteurs privés −1 et allègements +1,
+    intensité 1 ; obligations de l'administration NC ; allègement ou aide réservé à un
+    secteur, un territoire, une catégorie ou un événement −1 ; pouvoirs de contrôle sur des
+    activités économiques en économique seulement.
+  - *Non-discrimination* : la règle existante est maintenue (+1 en sociétal, et −1 en
+    économique si des obligations pèsent sur les employeurs) ; elle est rappelée au § 6. La
+    première présentation de la question l'avait omise ; corrigée avant toute écriture.
+- **Conséquences** : `codebook/codebook_v0.md` (§ 4, § 6, § 9, § 15), `codebook/codebook.yaml`
+  (`version: v0.2`), `src/normalize/exclusions.py`, `src/normalize/dispositions.py`,
+  `src/coding/code_batch.py`, `src/coding/codebook.py`, `src/validation/export_validation.py`,
+  `config.yaml`, tests. `data/processed/dispositions.parquet` régénéré (copie de la version
+  précédente : `data/interim/dispositions_avant_D025.parquet`).
+- **Points ouverts pour le chercheur** : (1) le code de la justice pénale des mineurs (2019)
+  est exclu comme codification alors qu'il a réformé le fond ; (2) des textes mixtes
+  (« recodification … et diverses modifications ») restent codés ; (3) limite de 50 mots
+  de la justification, cause de la plupart des réponses invalides au premier passage.
+
+## 2026-12-09 — Scores de la mise au point (D-024)
+
+- **Session** : 10.
+- **Contexte** : fichier `validation/mise_au_point.xlsx` rendu complet (150 lignes, intégrité
+  vérifiée, copie figée hors Git dans `data/interim/validation/rendus/`). Le fichier n'a pas
+  été enregistré par Excel : selon le chercheur, il a lui-même décidé des codes et les a fait
+  saisir par un programme. Ce mode de saisie est à mentionner dans la méthode.
+- **Résultats** (147 dispositions codées des deux côtés, Haiku 5.5, codebook v0.1) : aucune
+  variable n'atteint l'alpha de 0,80 ; zone provisoire (0,667 à 0,80) pour la pertinence
+  (0,70), l'intensité et le score des libertés publiques et de la dimension sociétale, et la
+  saillance (0,67) ; en dessous pour la direction économique (0,53) et la direction des
+  libertés publiques (0,60). Erreurs graves : 1 sur 147 (0,7 %, seuil 2 %). Pas de biais
+  significatif par gouvernement, période ou type sur les groupes de taille utile. L'accord
+  croît avec la confiance déclarée du LLM (0,61 à 1, 0,98 à 3).
+- **Sources de désaccord repérées** : (1) le LLM juge pertinentes des codifications, des
+  abrogations dont le contenu n'est pas fourni et des coordinations, tout en ne leur donnant
+  aucune direction ; (2) la frontière NC / 0 / −1 en économie pour les mesures
+  d'organisation, de procédure et d'obligation d'information ; (3) l'allègement ciblé de
+  prélèvements (aide ou baisse de prélèvement), source de l'erreur grave ; (4) le choix de la
+  dimension pour des pouvoirs de contrôle administratif ou des règles d'égalité.
+- **Conséquences** : rapport `validation/rapports/mise_au_point/`, fichier d'arbitrage
+  `validation/arbitrage_mise_au_point.xlsx`. Corrections du codebook soumises au chercheur.
+
 ## 2026-12-09 — Mise au point : tirage, codage Haiku, dépôt public, site en dernier (D-023)
 
 - **Session** : 09.
