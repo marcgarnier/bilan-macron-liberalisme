@@ -1,15 +1,18 @@
 # PROGRESS — Note de passation entre sessions
 
-## Dernière session : 06 bis — Codebook v0.1, décisions du pilote (2026-12-09)
+## Dernière session : 07 — Outils de validation humaine (2026-12-09)
 
 ## Fait
-- PR #13 (saillance, coûts) et #14 (codebook opérationnel, pilote Haiku : 49/50 valides, 0,013 $) fusionnées.
-- Les 12 ambiguïtés du pilote tranchées par le chercheur (D-020) : `codebook_v0.md` et `codebook.yaml` en v0.1.
-- Textes d'ancrage écartés des tirages de validation (`codage.ancrage`, 440 dispositions) ; amendements : 1 %, stratifié par chambre et législature ; 150 tests.
+- `src/validation/` : export Excel à l'aveugle (mise au point, test, retest, audit), contrôle
+  d'intégrité et scores (alpha, kappa, confusion, erreurs graves, biais avec IC bootstrap,
+  rapport et graphiques, arbitrage séparé), correction DSL. Choix consignés (D-021).
+- 14 tests sur données factices (fichier rendu avec cellule vide, valeur interdite, texte
+  modifié) ; 164 tests verts. Coût API : 0.
 
 ## En suspens
-- Modèle retenu : Haiku 5.5 seul (choix du chercheur). 13 motifs « autre » de non-pertinence au pilote, à surveiller.
-- Codebook v1.0 (gel, étiquette `codebook-v1.0`) seulement après la mise au point.
+- À confirmer : part des amendements dans les échantillons (0 par défaut) et parts égales
+  entre types de texte (`validation.parts_types`).
 
 ## Prochaine session
-Session 07 (outils de validation humaine) : tirage de la mise au point (150, hors pilote et ancrage), export Excel à l'aveugle, puis codage Haiku de ces 150 (≈ 0,03 $, accord requis).
+Session 08 (squelettes du site et de l'article), puis 09 : tirage réel de la mise au point,
+codage Haiku des 150 (≈ 0,03 $, accord requis), export Excel à coder.
