@@ -19,6 +19,22 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Troisième et dernier tour de mise au point (D-030)
+
+- **Session** : 10 (suite).
+- **Contexte** : le chercheur fait de ce tour le dernier avant le gel du codebook.
+- **Décision** : tirage `mise_au_point_3` (graine 20261215) de 150 dispositions (38 lois,
+  37 projets initiaux, 37 ordonnances, 38 décrets), disjoint des tours 1 et 2. Le classeur
+  contient une « fiche réflexe » (onglet « Mode d'emploi ») : la procédure v0.4 en quatre
+  étapes, générée depuis `codebook.yaml` (aucune règle nouvelle).
+- **Codage** : Haiku 5.5, codebook v0.4, accord du chercheur sur 0,11 $ au plus. 148 réponses
+  valides sur 150 (131 au premier passage, 2 invalides après réessai, exclues des scores).
+  Extrait cité retrouvé : 144. Coût réel : 0,031 $. Codes non montrés au chercheur.
+- **Si les seuils ne sont pas atteints** : gel quand même, sur décision du chercheur, avec
+  les scores obtenus publiés tels quels ; à consigner au moment des scores.
+- **Conséquences** : `src/validation/export_validation.py` (`lignes_fiche`), `config.yaml`,
+  `tests/test_validation.py`, `validation/mise_au_point_3_ids.json`.
+
 ## 2026-12-09 — Codebook v0.4 : pertinence par liste fermée (D-029)
 
 - **Session** : 10 (suite).

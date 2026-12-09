@@ -9,7 +9,8 @@
 
 ## En suspens
 - Scores du 2e tour (D-028) : pas de progrès ; pertinence par liste fermée, codebook v0.4 (D-029).
-- Arbitrage facultatif du premier tour : `validation/arbitrage_mise_au_point.xlsx`.
+- 3e et dernier tour (D-030) : 150 tirées, Haiku 148 valides (0,031 $), fiche réflexe dans l'Excel.
+- **Le chercheur code `validation/mise_au_point_3.xlsx`** (fiche réflexe, liste fermée).
 
 ## Prochaine session
-Troisième tour de mise au point avec le codebook v0.4 (tirage, Haiku avec accord, Excel).
+Scores du 3e tour (`score_validation score mise_au_point_3`), puis gel du codebook v1.0.
