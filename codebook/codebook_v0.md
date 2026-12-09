@@ -77,7 +77,7 @@ Certaines dispositions sont exclues, parce qu'elles n'ont pas de contenu directi
 | Décrets portant publication d'un traité ou d'un accord | Même raison : ils rendent applicable en droit interne un engagement déjà pris (ajout v0.1) |
 | Habilitations à légiférer par ordonnance | La substance est codée sur l'ordonnance elle-même |
 | Ratifications d'ordonnances sans modification | Double compte de l'ordonnance |
-| Codifications à droit constant, repérées par le titre du texte (« portant partie législative du code… », « portant réécriture du code… (partie législative) ») et écartées avant le codage (v0.2) | Aucun changement du droit |
+| Codifications à droit constant, repérées par le titre du texte (« portant partie législative du code… », « portant réécriture du code… (partie législative) ») et écartées avant le codage (v0.2). Sont codés comme des réformes ordinaires : le code de la justice pénale des mineurs, qui a réformé le fond, et les textes mixtes dont le titre annonce aussi des modifications ou une transposition (v0.3) | Aucun changement du droit |
 | Lois de règlement et d'approbation des comptes | Constat comptable, pas de décision de politique |
 | Dispositions d'entrée en vigueur, de coordination, rédactionnelles ; demandes de rapport au Parlement ; réorganisations entre acteurs publics (v0.2) | Aucun effet propre ; codées « non pertinent » |
 
@@ -346,7 +346,7 @@ Le modèle répond par un objet JSON unique par disposition, validé par un sch�
 {
   "id": "identifiant de la disposition",
   "extrait_cite": "citation exacte du passage décisif",
-  "justification": "50 mots au plus, qui renvoient aux règles du codebook",
+  "justification": "50 mots au plus (limite stricte), qui renvoient aux règles du codebook",
   "pertinent": true,
   "motif_non_pertinent": null,
   "dimensions": {
@@ -398,6 +398,7 @@ Toute modification du codebook est consignée ici avec sa raison, puis reportée
 | v0 | 8 décembre 2026 | Suppression de la couche « préférences révélées » et de l'avis du gouvernement | Le projet mesure les politiques adoptées (D-016) |
 | v0.1 | 9 décembre 2026 | Sanitaire en libertés publiques ; obligations des entreprises ; mineurs NC en libertés publiques ; amendements de suppression ; échelle de confiance ; instrument de Hood ; priorité entre domaines contestés ; titres sans en-tête ; pilote hors validation ; exclusion des décrets de publication des traités | Ambiguïtés relevées au pilote, tranchées par le chercheur (D-020) |
 | v0.2 | 9 décembre 2026 | Codifications repérées par le titre ; texte des articles abrogés fourni ; pertinence = au moins une dimension touchée ; demandes de rapport et réorganisations publiques non pertinentes ; petites obligations et allègements (intensité 1) ; aides ciblées −1 ; contrôles sur les entreprises en économique | Désaccords de la mise au point, tranchés par le chercheur (D-025) |
+| v0.3 | 9 décembre 2026 | Code de la justice pénale des mineurs et textes mixtes codés ; décrets d'application d'une codification codés ; consigne des 50 mots renforcée ; citation possible du texte abrogé joint | Points ouverts de la v0.2, tranchés par le chercheur (D-026) |
 
 ## 16. Références
 

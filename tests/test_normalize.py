@@ -134,6 +134,36 @@ def test_normaliser_texte():
         ),
         ("Ordonnance n° 2020-2 portant réécriture des règles de construction", "ORDONNANCE", None),
         (
+            "Ordonnance n° 2019-950 portant partie législative du code de la justice pénale "
+            "des mineurs",
+            "ORDONNANCE",
+            None,
+        ),
+        (
+            "Ordonnance n° 2021-1843 portant partie législative du code des impositions sur "
+            "les biens et services et transposant diverses normes du droit de l'Union",
+            "ORDONNANCE",
+            None,
+        ),
+        (
+            "Décret n° 2024-610 portant partie réglementaire du code des impositions sur les "
+            "biens et services et diverses mesures de coordination",
+            "DECRET",
+            "codification",
+        ),
+        (
+            "Décret n° 2021-1914 portant diverses mesures d'application de l'ordonnance "
+            "n° 2021-1843 portant partie législative du code des impositions",
+            "DECRET",
+            None,
+        ),
+        (
+            "Ordonnance n° 2020-1733 portant partie législative du code de l'entrée et du "
+            "séjour des étrangers et du droit d'asile",
+            "ORDONNANCE",
+            "codification",
+        ),
+        (
             "Décret n° 2026-1 portant publication de l'accord entre la France et le Chili",
             "DECRET",
             "publication_traite",
