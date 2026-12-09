@@ -1,10 +1,10 @@
 # Codebook opérationnel pour le LLM — conversion de `codebook_v0.md` (sections 5 à 11 et 13).
-# Aucune règle n'est modifiée : seules les formulations sont raccourcies, sans justification
-# théorique. Les points non couverts par le codebook v0 sont signalés `statut: a_valider`
-# et listés dans `docs/ambiguites_codebook.md`.
+# Les formulations sont raccourcies, sans justification théorique. Version v0.1 : les
+# ambiguïtés relevées au pilote (`docs/ambiguites_codebook.md`) sont tranchées par le
+# chercheur (DECISIONS D-020) et reportées ici comme dans `codebook_v0.md`.
 # `src/coding/codebook.py` rend ce fichier en message système (texte) et en schéma JSON.
 
-version: v0
+version: v0.1
 source: codebook/codebook_v0.md
 
 consigne: |
@@ -28,7 +28,7 @@ conventions:
   - "« NC » (non concernée) : la disposition ne touche pas la dimension."
   - "« 0 » : la disposition touche la dimension sans direction nette (effets qui se compensent ou restent indéterminés)."
   - "Intensité : 0 si la direction est 0 ou NC ; 1 à 3 sinon."
-  - "Une disposition non pertinente n'est pas codée sur les dimensions (NC, intensité 0 partout)."
+  - "Une disposition non pertinente n'est pas codée sur les dimensions (NC, intensité 0 partout) et son instrument est une liste vide."
   - "Direction : +1 = sens libéral, −1 = sens non libéral, par rapport au statu quo."
 
 pertinence:
@@ -65,6 +65,8 @@ dimensions:
       - >
         Une baisse générale de prélèvement est +1 ; un avantage fiscal ciblé sur un secteur ou
         conditionné à un comportement est une intervention d'orientation, −1.
+      - >
+        Toute nouvelle obligation ou interdiction pesant sur les entreprises est −1 en économique, y compris une règle générale (consommation, sécurité, étiquetage, déclaration) ; seul le renforcement du droit de la concurrence fait exception (+1).
     tableau:
       - {libéral: "Baisse générale d'impôts ou de cotisations", non_libéral: "Hausse de prélèvements ; nouvel impôt"}
       - {libéral: "Réduction d'une dépense ou d'un transfert", non_libéral: "Nouvelle dépense, subvention ou aide sectorielle ; avantage fiscal ciblé"}
@@ -116,7 +118,8 @@ dimensions:
     pieges:
       - "Une infraction protégeant des tiers est NC, sauf si elle restreint une liberté civile ou des garanties."
       - "Les droits des personnes sous le contrôle de l'État, étrangers compris (rétention, recours, assignation), sont codés normalement. Seuls les critères d'admission sur le territoire relèvent du domaine contesté « immigration »."
-      - "Les mesures sanitaires restrictives sont −1 et signalées en domaine contesté « sanitaire », avec leur temporalité."
+      - "Les mesures sanitaires restrictives sont −1 sur cette dimension (NC en sociétal, sauf effet propre) et signalées en domaine contesté « sanitaire », avec leur temporalité."
+      - "Les mesures de protection visant spécifiquement les mineurs (par exemple une restriction d'accès à un service) sont NC aussi sur cette dimension et signalées en domaine contesté « mineurs »."
       - "Une mesure qui présente une restriction comme une protection (« pour la sécurité de tous ») est codée d'après ce qu'elle permet à l'État de faire, non d'après sa justification."
     ancrages:
       - {disposition: "Transfert dans le droit commun de mesures administratives réservées jusque-là à l'état d'urgence", direction: -1, intensite: 2, raison: "Nouveaux instruments permanents sans autorisation préalable du juge"}
@@ -172,7 +175,7 @@ regles_transversales:
   - "Le statu quo est la référence. Pour un texte adopté, c'est le droit en vigueur la veille ; pour un amendement, c'est le texte en discussion qu'il modifie."
   - "Chaque dimension est codée séparément. NC si la disposition ne la touche pas, 0 si elle la touche sans direction nette."
   - "Effets opposés dans une même dimension : on code l'effet dominant ; si aucun ne domine, 0 avec une confiance de 1 et un commentaire."
-  - "Amendement de suppression : sa direction est l'inverse de celle de la disposition qu'il supprime, ce qui suppose de lire l'article visé."
+  - "Amendement de suppression : sa direction est l'inverse de celle de la disposition qu'il supprime. Le texte de l'article supprimé n'étant pas fourni au codeur, on code 0 (intensité 0) sur la ou les dimensions que l'article visé semble toucher, NC sur les autres, avec une confiance de 1, et on le signale dans la justification."
   - "Abrogation : supprimer un instrument est un changement à part entière, codé selon sa propre direction (supprimer un impôt est +1, supprimer une garantie procédurale est −1)."
   - "Mesures temporaires et expérimentations : direction et intensité sont codées normalement ; la temporalité est notée à part."
   - "Contraintes externes : une transposition de directive ou une mise en conformité avec une décision de justice est codée normalement et signalée dans la variable « contrainte_externe »."
@@ -192,31 +195,32 @@ echelles:
     - {valeur: 2, critere: "Sectorielle : modification visible pour un secteur ou une catégorie importante de la population"}
     - {valeur: 3, critere: "Majeure : réforme structurante touchant une large partie de la population ou un principe fondamental"}
   confiance:
-    statut: a_valider
-    echelle: "1 à 3. Le codebook ne définit que le niveau 1 (doute, effets sans effet dominant, texte insuffisant). Niveaux 2 et 3 : voir docs/ambiguites_codebook.md."
-    niveaux:
-      - {valeur: 1, critere: "Doute sérieux ; effets opposés sans effet dominant ; texte insuffisant pour coder"}
+    - {valeur: 1, critere: "Doute sérieux ; effets opposés sans effet dominant ; texte insuffisant pour coder"}
+    - {valeur: 2, critere: "Application d'une règle qui demande une interprétation"}
+    - {valeur: 3, critere: "Texte clair, règle applicable sans hésitation"}
 
 domaines_contestes:
   regle: >
     Applique le codage par défaut ci-dessous ET signale le domaine dans `domaine_conteste`.
     Les variantes de robustesse sont appliquées plus tard, hors codage : ne les utilise pas.
+    Un seul domaine par disposition : si deux domaines se recouvrent, retiens le plus
+    spécifique (celui qui explique la direction du code) et cite l'autre dans la
+    justification.
   tableau:
     - {domaine: environnement, defaut: "Contrainte sur les entreprises : −1 en économique"}
     - {domaine: immigration, defaut: "Critères d'admission sur le territoire : restriction −1 en libertés publiques ; ouverture +1"}
-    - {domaine: sanitaire, defaut: "Restriction : −1 (libertés publiques ou sociétal)"}
+    - {domaine: sanitaire, defaut: "Restriction : −1 en libertés publiques ; NC en sociétal sauf effet propre"}
     - {domaine: religion_laicite, defaut: "Restriction de l'expression religieuse : −1 en libertés publiques"}
     - {domaine: anti_discrimination, defaut: "+1 en sociétal ; −1 en économique si obligations pour les employeurs"}
-    - {domaine: mineurs, defaut: "Protection : NC en sociétal"}
-  autre: "« autre » : domaine contesté non listé (statut a_valider, voir docs/ambiguites_codebook.md). « aucun » dans tous les autres cas."
+    - {domaine: mineurs, defaut: "Protection : NC en sociétal et en libertés publiques"}
+  autre: "« autre » : domaine contesté hors liste, à nommer dans la justification. « aucun » dans tous les autres cas."
 
 champs_secondaires:
   instrument:
-    statut: a_valider
     valeurs: [information, autorite, tresor, organisation]
     note: >
       Typologie de Hood. Une ou plusieurs valeurs ; liste vide si la disposition est non
-      pertinente. Gloses proposées (absentes du codebook v0) : information = communication,
+      pertinente. Définitions : information = communication,
       recommandation, publication, collecte de données ; autorite = règle, interdiction,
       autorisation, obligation, sanction ; tresor = impôt, subvention, prestation, dépense,
       exonération ; organisation = création ou modification de services, d'organismes,

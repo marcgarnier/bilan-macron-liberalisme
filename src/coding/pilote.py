@@ -6,8 +6,8 @@
 - `<donnees>/data/interim/codage/<nom>/dispositions.parquet` (non versionné) : champs utiles au
   message (sans auteur, date ni gouvernement).
 
-Les exemples d'ancrage du codebook sont des formulations stylisées : leurs textes réels, s'ils
-sont désignés, figurent dans `codage.pilote.exclure_ids` (config.yaml) et sont écartés du tirage.
+Les textes réels des exemples d'ancrage du codebook (`codage.ancrage`, D-020) et les
+identifiants de `codage.pilote.exclure_ids` sont écartés du tirage (`ids_ancrage`).
 
 Usage :
     uv run python -m src.coding.pilote [--nom pilote] [--donnees DOSSIER]
@@ -32,6 +32,13 @@ CHAMPS_MESSAGE = [
     "numero_article", "article_vise", "texte", "expose",
 ]  # fmt: skip
 STRATES_COUCHE_1 = ["loi", "projet_initial", "ordonnance", "decret"]
+
+
+def ids_ancrage(meta: pd.DataFrame, cfg: dict) -> list[str]:
+    """Dispositions à écarter des tirages de validation : textes et articles d'ancrage."""
+    a = cfg["codage"].get("ancrage") or {}
+    garde = meta.texte_id.isin(a.get("textes") or []) | meta.id.isin(a.get("articles") or [])
+    return sorted(set(meta.loc[garde, "id"]) | set(cfg["codage"]["pilote"]["exclure_ids"]))
 
 
 def tirer_pilote(
@@ -61,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
 
     chemin = args.donnees / cfg["normalisation"]["sortie"]
     meta = pd.read_parquet(chemin, columns=COLONNES_META)
-    tirage = tirer_pilote(meta, c["taille"], c["graine"], c["stratifie"], c["exclure_ids"])
+    tirage = tirer_pilote(meta, c["taille"], c["graine"], c["stratifie"], ids_ancrage(meta, cfg))
 
     textes = pq.read_table(
         chemin, columns=CHAMPS_MESSAGE, filters=[("id", "in", tirage.id.tolist())]
@@ -77,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
         "graine": c["graine"],
         "taille": c["taille"],
         "stratifie": c["stratifie"],
-        "population": "couche 1, non exclues, hors exclure_ids",
+        "population": "couche 1, non exclues, hors textes d'ancrage et exclure_ids",
         "repartition": tirage.strate.value_counts().to_dict(),
         "ids": tirage.id.tolist(),
     }

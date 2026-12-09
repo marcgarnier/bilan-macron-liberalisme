@@ -167,9 +167,8 @@ def rendre_systeme(cb: dict | None = None) -> str:
         out.append(f"| {e['valeur']} | {e['critere']} | {e.get('exemple', '—')} |")
     out += ["", "## Échelle de saillance codée", "", "| Saillance | Critère |", "| --- | --- |"]
     out += [f"| {e['valeur']} | {e['critere']} |" for e in ech["saillance"]]
-    conf = ech["confiance"]
-    out += ["", "## Confiance", _txt(conf["echelle"])]
-    out += _puces([f"{n['valeur']} : {n['critere']}" for n in conf["niveaux"]])
+    out += ["", "## Confiance (1 à 3)", "", "| Confiance | Critère |", "| --- | --- |"]
+    out += [f"| {e['valeur']} | {e['critere']} |" for e in ech["confiance"]]
     dom = cb["domaines_contestes"]
     out += ["", "## Domaines contestés", _txt(dom["regle"]), "", "| Domaine | Codage par défaut |"]
     out += ["| --- | --- |", *[f"| {r['domaine']} | {r['defaut']} |" for r in dom["tableau"]]]

@@ -151,6 +151,7 @@ normalisation:
   description:
     graine: 20170514 # graine du nombre pseudo-aléatoire `alea` de chaque amendement
     taux: 0.01 # part des amendements à tirer, fixée par le chercheur (D-018)
+    strates: [source, legislature] # tirage stratifié par chambre et législature (D-020)
 
 # API Claude : tarifs par million de jetons [entrée, sortie], relevés le 2026-11-03
 # (skill claude-api). Servent aux estimations préalables à tout envoi.
@@ -221,6 +222,25 @@ codage:
     taille: 50
     graine: 20261208
     stratifie: true # parts égales entre lois, projets initiaux, ordonnances, décrets
-    # Textes réels correspondant aux exemples d'ancrage du codebook (formulations stylisées,
-    # donc aucun identifiant désigné pour l'instant) : écartés du tirage.
-    exclure_ids: []
+    exclure_ids: [] # dispositions à écarter en plus des textes d'ancrage ci-dessous
+  # Textes réels des exemples d'ancrage du codebook (D-020), écartés de tous les tirages de
+  # validation ; ils restent codés normalement dans le codage complet.
+  ancrage:
+    textes:
+      - JORFTEXT000035607388 # ordonnance 2017-1387 : barème des indemnités prud'homales
+      - JORFTEXT000047445077 # LFRSS 2023 : report de l'âge de la retraite
+      - JORFTEXT000037111503 # loi 2018-515 : nouveau pacte ferroviaire
+      - JORFTEXT000035932811 # loi 2017-1510 (SILT) : mesures de l'état d'urgence
+      - JORFTEXT000045067923 # loi 2022-52 : drones des forces de l'ordre
+      - JORFTEXT000043964778 # loi 2021-1109 : contrat d'engagement républicain
+      - JORFTEXT000037381808 # loi 2018-778 : durée de rétention administrative
+      - JORFTEXT000037598355 # loi 2018-778 (rectificatif)
+      - JORFTEXT000043909676 # loi 2021-1040 : passe sanitaire
+      - JORFTEXT000043884384 # loi 2021-1017 : bioéthique, AMP
+      - JORFTEXT000045287560 # loi 2022-295 : délai d'IVG
+      - JORFTEXT000049251463 # loi constitutionnelle 2024-200 : IVG
+      - JORFTEXT000054706877 # loi 2026-794 : aide à mourir
+    articles: # LF 2018 : seuls les articles sur l'impôt sur la fortune immobilière
+      - jorf:JORFARTI000036339239
+      - jorf:JORFARTI000036339337
+      - jorf:JORFARTI000036339208
