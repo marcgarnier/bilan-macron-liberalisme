@@ -287,11 +287,14 @@ def enregistrer_fichier(
     chemin: Path,
     manifeste: dict,
     session: requests.Session | None = None,
+    origine: str = "téléchargement manuel",
 ) -> Resultat:
     """Inscrit un fichier téléchargé à la main, après contrôle, comme s'il venait du script.
 
     Le fichier doit avoir exactement la taille annoncée par le serveur et être un ZIP
     intègre (CRC de chaque membre). Il est copié vers `chemin` ; la source est laissée.
+    `origine` décrit sa provenance au manifeste (par exemple une copie d'Internet Archive
+    vérifiée contre l'archive officielle, D-013).
     """
     session = session or requests.Session()
     session.headers.setdefault("User-Agent", USER_AGENT)
@@ -316,9 +319,9 @@ def enregistrer_fichier(
             "sha256": _sha256(chemin),
             "telecharge_le": _maintenant(),
             "verifie_le": _maintenant(),
-            "origine": "téléchargement manuel",
+            "origine": origine,
         }
-        log.info("enregistre (manuel) %s depuis %s", url, source.name)
+        log.info("enregistre (%s) %s depuis %s", origine, url, source.name)
         return Resultat(url, chemin, "enregistre", octets)
     except (requests.RequestException, OSError, ValueError, zipfile.BadZipFile) as e:
         log.error("refus d'enregistrement %s : %s", source, e)
@@ -406,6 +409,7 @@ def main(argv: list[str] | None = None) -> int:
     en.add_argument("fichier", type=Path)
     en.add_argument("--legislature", type=int, required=True)
     en.add_argument("--jeu", choices=JEUX, required=True)
+    en.add_argument("--origine", default="téléchargement manuel", help="provenance au manifeste")
 
     im = sp.add_parser("importer-miroir", help="importe une archive d'amendements Tricoteuses")
     im.add_argument("fichier", type=Path)
@@ -430,7 +434,7 @@ def main(argv: list[str] | None = None) -> int:
         ((url, chemin),) = cibles(config, [args.legislature], [args.jeu])
         brut = RACINE / config["dossier_brut"]
         manifeste = lire_manifeste(brut)
-        r = enregistrer_fichier(url, args.fichier, chemin, manifeste)
+        r = enregistrer_fichier(url, args.fichier, chemin, manifeste, origine=args.origine)
         if r.statut == "enregistre":
             ecrire_manifeste(brut, manifeste)
         print(f"{r.statut} {r.chemin.relative_to(RACINE)} {r.message}")

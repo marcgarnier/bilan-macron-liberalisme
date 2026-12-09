@@ -7,7 +7,10 @@ récupère par règles, sans appel au LLM :
 1. les paragraphes sont lus dans l'ordre de la séance ; un paragraphe portant l'attribut
    `adt` (numéro d'amendement, avec `bibard`, numéro du texte) ouvre ou complète un
    « groupe » d'amendements discutés ensemble (amendement seul, identiques ou discussion
-   commune ; les numéros cités par le président s'ajoutent à ceux de `adt`) ;
+   commune ; les numéros cités par le président s'ajoutent à ceux de `adt`) ; dans
+   l'ancien format de la XVe (2017-2021 surtout), `adt` est aussi posé sur toutes les
+   interventions de la discussion (`DISC_ARTICLES_1_*`) : celles-ci restent des
+   interventions et n'ouvrent pas de groupe (D-013) ;
 2. la première intervention d'un membre du gouvernement (balise `qualite` : ministre,
    secrétaire d'État, garde des sceaux…) dans le groupe, hors présentation d'un
    amendement (`DISC_ARTICLES_3_4*`), donne l'avis du gouvernement ; la première du
@@ -25,7 +28,7 @@ nul) et un extrait de l'intervention du gouvernement pour contrôle.
 
 Usage :
     uv run python -m src.normalize.avis_cr --echantillon
-    uv run python -m src.normalize.avis_cr            # comptes rendus complets (XVIe, XVIIe)
+    uv run python -m src.normalize.avis_cr            # comptes rendus complets (XVe à XVIIe)
 """
 
 from __future__ import annotations
@@ -54,6 +57,11 @@ RE_COMMISSION = re.compile(
 )
 RE_VOTE_TEXTE = re.compile(r"\bje (?:mets|vais mettre) aux voix\b", re.I)
 CODES_VOTE = ("ADOP_ADT", "REJET_ADT", "SCRUT_PUB_ADT")
+# Interventions au cours de la discussion d'un amendement (« Quel est l'avis… ? », réponse
+# du rapporteur ou du ministre). Dans l'ancien format de la XVe, elles portent aussi `adt`.
+CODES_INTERVENTION = ("DISC_ARTICLES_1_",)
+# … sauf quand le président y annonce un amendement (cas rares, XVIe comprise).
+RE_ANNONCE = re.compile(r"\bpour soutenir\b|\bje suis saisie?\b|\b(?:est|sont) défendus?\b", re.I)
 RE_NUMEROS_CITES = re.compile(
     r"\b(?:sous-)?amendements?\s+n\s*os?\s*((?:\d+\s*(?:,|et|à)?\s*)+)", re.I
 )
@@ -175,17 +183,25 @@ def _orateur(p: ET.Element) -> str:
 
 
 # Formule de vote du compte rendu : « (L'amendement no 7, repoussé par la commission et le
-# gouvernement, n'est pas adopté.) », « (Les amendements nos 9 et 12, acceptés par le
-# gouvernement, sont successivement adoptés.) ». Seuls les numéros du sujet sont lus (pas
-# ceux qui suivent « en conséquence … tombe »).
+# gouvernement, n'est pas adopté.) », « (Les amendements identiques nos 9, 12 et 15,
+# acceptés par le gouvernement, sont adoptés.) ». Seuls les numéros du sujet sont lus (pas
+# ceux qui suivent « en conséquence … tombe ») : toute la liste, jusqu'à la virgule qui
+# précède la suite de la formule. D-013 : auparavant, seul le premier numéro d'une liste à
+# virgules était lu et « amendements identiques nos » n'était pas reconnu.
+_SUJET_FORMULE = (
+    r"^\(\s*(?:L\s*'\s*|Le |Les )(?:sous-)?amendements?\s+(?:identiques\s+)?n\s*os?\s*"
+    # `\d++` (possessif) : un nombre ne peut pas être redécoupé, sinon le retour arrière
+    # devient exponentiel sur les longues listes sans formule d'avis.
+    r"((?:\d++(?:\s+(?:\w+ième\s+)?rectifi\w*(?:\s+(?:bis|ter)\b)?)?(?:\s*(?:,|\bet\b)\s*)?)+)"
+    r"(?:\s*et\s+identiques)?\s*,"
+)
 RE_FORMULE = re.compile(
-    r"^\((?:L'|Le |Les )(?:sous-)?amendements?\s+n\s*os?\s*([^()]*?),([^()]*?)"
-    r"\b(repouss|accept)\w*\s+par\s+(?:la commission\s+et\s+)?le gouvernement\b",
+    _SUJET_FORMULE
+    + r"([^()]*?)\b(repouss|accept)\w*\s+par\s+(?:la commission\s+et\s+)?le gouvernement\b",
     re.I,
 )
 RE_FORMULE_SAGESSE = re.compile(
-    r"^\((?:L'|Le |Les )(?:sous-)?amendements?\s+n\s*os?\s*([^()]*?),[^()]*?"
-    r"\bgouvernement s'en (?:est |sont |étant )?remis\w*\s+à la sagesse",
+    _SUJET_FORMULE + r"[^()]*?\bgouvernement s'en (?:est |sont |étant )?remis\w*\s+à la sagesse",
     re.I,
 )
 
@@ -193,7 +209,7 @@ RE_FORMULE_SAGESSE = re.compile(
 def avis_formule(texte: str) -> tuple[list[str], str] | None:
     """(numéros, avis F/D/S) lus dans une formule de vote, ou None."""
     t = _norm(texte)
-    if not t.startswith("("):
+    if not t.startswith("(") or "gouvernement" not in t.lower():
         return None
     m = RE_FORMULE.search(t)
     if m:
@@ -306,6 +322,15 @@ def extraire_compte_rendu(contenu: bytes) -> list[dict]:
         code = p.get("code_grammaire") or ""
         adt = (p.get("adt") or "").strip()
         texte = _texte(p)
+        if adt and code.startswith(CODES_INTERVENTION):
+            # Ancien format XVe : `adt` répété sur les interventions (D-013). Seule une
+            # annonce du président (sans qualité de ministre ni de rapporteur) ouvre un groupe.
+            q = _qualite(p)
+            annonce = RE_ANNONCE.search(texte) and not (
+                q and (RE_GOUV.search(q) or RE_COMMISSION.search(q))
+            )
+            if not annonce:
+                adt = ""
         formule = avis_formule(texte)
         if formule:
             numeros, avis = formule

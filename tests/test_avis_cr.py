@@ -52,6 +52,33 @@ def test_avis_formule():
         "l’amendement no 8 tombe.)"
     ) == (["5"], "F")
     assert avis_formule("(L’amendement no 6 n’est pas adopté.)") is None
+    # Listes à virgules : tous les numéros du sujet (D-013).
+    assert avis_formule(
+        "(Les amendements nos 967, 968, 969, 971 et 972, acceptés par le Gouvernement, "
+        "sont successivement adoptés.)"
+    ) == (["967", "968", "969", "971", "972"], "F")
+    # « amendements identiques nos » (D-013).
+    assert avis_formule(
+        "(Les amendements identiques nos 194 et 922, repoussés par le Gouvernement, "
+        "ne sont pas adoptés.)"
+    ) == (["194", "922"], "D")
+    assert avis_formule(
+        "(Les amendements identiques nos 221, 348, 846 et 990, le Gouvernement s’en étant "
+        "remis à la sagesse de l’Assemblée, sont adoptés.)"
+    ) == (["221", "348", "846", "990"], "S")
+    assert avis_formule(
+        "(L ' amendement no 4645 rectifié, repoussé par la commission et le Gouvernement, "
+        "n'est pas adopté.)"
+    ) == (["4645"], "D")
+    assert avis_formule(
+        "(Les amendements nos 12 deuxième rectification, 13 rectifié bis et 14, acceptés par "
+        "le Gouvernement, sont successivement adoptés.)"
+    ) == (["12", "13", "14"], "F")
+    # « no X et identiques » : seul X est lu (les identiques ne sont pas énumérés).
+    assert avis_formule(
+        "(Les amendements no 36071 et identiques, repoussés par le Gouvernement, "
+        "ne sont pas adoptés.)"
+    ) == (["36071"], "D")
     assert avis_formule("Avis défavorable.") is None
 
 
@@ -144,3 +171,84 @@ def test_extraire_compte_rendu():
     assert lignes["13"]["avis_gouvernement"] == "D"
     assert lignes["12"]["taille_groupe"] == 2
     assert lignes["9"]["avis_gouvernement"] == "D" and lignes["9"]["source_avis"] == "formule"
+
+
+def test_ancien_format_xv_adt_sur_les_interventions():
+    """XVe (2017-2021) : `adt` figure aussi sur les interventions (`DISC_ARTICLES_1_*`).
+
+    La réponse du ministre ne doit pas ouvrir un nouveau groupe (D-013).
+    """
+    pres = "M. le président"
+    i = "DISC_ARTICLES_1_30_1"
+    paras = [
+        _p(
+            1,
+            "Je suis saisi de deux amendements identiques, nos 194 et 922.",
+            "DISC_ARTICLES_3_9_1",
+            president=True,
+            adt="194",
+            nom=pres,
+        ),
+        _p(2, "Il vise la suppression de l’alinéa 6.", "DISC_ARTICLES_3_9", adt="194"),
+        _p(
+            3,
+            "La parole est à Mme Ménard, pour soutenir l’amendement no 922.",
+            "DISC_ARTICLES_3_1",
+            president=True,
+            adt="922",
+            nom=pres,
+        ),
+        _p(4, "Je propose également de supprimer cet alinéa.", "DISC_ARTICLES_3_4_1", adt="922"),
+        _p(5, "Quel est l’avis de la commission ?", i, adt="922", nom=pres),
+        _p(6, "Avis défavorable.", i, qualite="rapporteure", adt="922"),
+        _p(7, "Quel est l’avis du Gouvernement ?", i, adt="922", nom=pres),
+        _p(8, "Même avis.", i, qualite="garde des sceaux", adt="922"),
+        _p(9, "La parole est à Mme Ménard.", i, adt="922", nom=pres),
+        _p(10, "Je maintiens mon amendement.", i, adt="922"),
+        _p(11, "(Les amendements identiques nos 194 et 922 ne sont pas adoptés.)", "REJET_ADT"),
+        _p(
+            12,
+            "La parole est à M. Terlier, pour soutenir l’amendement no 1446.",
+            "DISC_ARTICLES_3_1",
+            president=True,
+            adt="1446",
+            nom=pres,
+        ),
+        _p(13, "Quel est l’avis du Gouvernement ?", i, adt="1446", nom=pres),
+        _p(14, "Favorable : je l’ai moi-même défendu.", i, qualite="garde des sceaux", adt="1446"),
+        # Annonce du président sous un code d'intervention : ouvre bien un groupe.
+        _p(
+            15,
+            "La parole est à M. Bouloux, pour soutenir l’amendement no 81.",
+            i,
+            adt="81",
+            nom=pres,
+        ),
+        _p(16, "Quel est l’avis du Gouvernement ?", i, adt="81", nom=pres),
+        _p(17, "Défavorable.", i, qualite="ministre", adt="81"),
+    ]
+    lignes = {r["numero"]: r for r in extraire_compte_rendu(_cr(paras))}
+    assert set(lignes) == {"194", "922", "1446", "81"}
+    assert lignes["81"]["avis_gouvernement"] == "D" and lignes["1446"]["taille_groupe"] == 1
+    assert lignes["194"]["taille_groupe"] == 2
+    assert lignes["194"]["avis_gouvernement"] == "D"  # « même avis » que la commission
+    assert lignes["922"]["avis_gouvernement"] == "D"
+    assert lignes["922"]["source_avis"] == "intervention"
+    assert lignes["1446"]["avis_gouvernement"] == "F"
+
+
+def test_avis_formule_longue_liste_rapide():
+    """Pas de retour arrière exponentiel sur les longues listes (réforme des retraites, XVe)."""
+    import time
+
+    liste = ", ".join(str(n) for n in range(30000, 31500))
+    debut = time.perf_counter()
+    assert (
+        avis_formule(f"(Les amendements nos {liste} ne sont pas adoptés par le Gouvernement.)")
+        is None
+    )
+    assert avis_formule(
+        f"(Les amendements identiques nos {liste}, repoussés par le Gouvernement, "
+        "ne sont pas adoptés.)"
+    ) == ([str(n) for n in range(30000, 31500)], "D")
+    assert time.perf_counter() - debut < 2

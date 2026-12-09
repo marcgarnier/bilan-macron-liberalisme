@@ -1,17 +1,17 @@
 # PROGRESS — Note de passation entre sessions
 
-## Dernière session : 04 — Normalisation de la table des dispositions (2026-12-08)
+## Dernière session : 04 bis — Comptes rendus de séance XVe et avis du gouvernement (2026-12-08)
 
 ## Fait
-- `src/normalize/` : `dispositions.py` → `data/processed/dispositions.parquet` (770 222 lignes, 706 541 non exclues, 125 s) ; `exclusions.py` (motifs, jamais de suppression) ; `avis_cr.py` (avis du gouvernement tiré des comptes rendus AN, sans LLM, 29 s) ; DECISIONS D-011, D-012 ; 127 tests.
-- Couches (non exclues) : 1 = 102 171 articles (JORF + 282 projets initiaux du Sénat, 275 reliés à leur loi) ; 2 = 188 195 amendements ; 3 = 416 175 (`alea` pour le tirage).
-- Avis AN : 79 % des 45 825 amendements discutés (XVIe–XVIIe) classés ; Sénat via Ameli. Identiques fusionnés : 266 371.
+- Comptes rendus XVe : serveur AN toujours coupé ; copie Internet Archive vérifiée identique à l'officielle (taille, ETag, SHA-1, 12,6 Mo officiels identiques) et enregistrée (D-013).
+- `avis_cr.py` : ancien format XVe (`adt` sur les interventions) ; formules de vote à listes et « amendements identiques nos » lues ; tests ajoutés.
+- Avis AN XVe : 84 563 amendements discutés, avis net 82,4 % ; table reconstruite (couche 2 = 190 174 ; 40 806 avis AN XVe).
+- Session 04 : `dispositions.parquet` (770 222 lignes) ; Sénat via Ameli (D-011, D-012).
 
 ## En suspens (à trancher par le chercheur)
-- Taux de tirage de la couche 3 (`normalisation.couche3.taux`) ; exclusion `publication_traite` (décrets publiant un accord) à confirmer.
-- Passe LLM sur les 7 106 avis indéterminés ou mixtes : ≈ 0,16 $ (Haiku 5.5) à 6,6 $ (Opus 5.5), non lancée.
-- Pas d'avis AN pour la XVe (comptes rendus absents) ; amendements retenus au 49.3 non identifiés ; projets initiaux déposés à l'AN absents.
-- Auteurs AN en identifiants PA… (référentiel AMO à brancher) ; formats de liens AN et Sénat à vérifier.
+- Taux de tirage de la couche 3 ; exclusion `publication_traite` à confirmer.
+- Passe LLM sur les avis indéterminés ou mixtes (18 315 amendements XVe-XVIIe) : à réestimer avant tout envoi.
+- Amendements retenus au 49.3 non identifiés ; projets initiaux déposés à l'AN absents ; auteurs AN en identifiants PA….
 
 ## Prochaine session
-Session 05 (`sessions/`), après fusion de la PR de la session 04 et réponse aux points en suspens.
+Session 05 (`sessions/`), après fusion des PR de la session 04 et de la 04 bis.

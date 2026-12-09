@@ -226,6 +226,20 @@ def test_enregistrer_fichier_manuel(tmp_path):
 
 
 @responses.activate
+def test_enregistrer_fichier_avec_origine(tmp_path):
+    corps = zip_octets()
+    source = tmp_path / "copie.zip"
+    source.write_bytes(corps)
+    responses.head(URL, headers={"Last-Modified": LUNDI, "Content-Length": str(len(corps))})
+    manifeste = {}
+    chemin = tmp_path / "15" / "comptes_rendus.zip"
+    origine = "Internet Archive (capture du 2026-04-26), vérifiée"
+    r = an.enregistrer_fichier(URL, source, chemin, manifeste, origine=origine)
+    assert r.statut == "enregistre"
+    assert manifeste["15/comptes_rendus.zip"]["origine"] == origine
+
+
+@responses.activate
 def test_enregistrer_refuse_fichier_tronque(tmp_path):
     corps = zip_octets()
     source = tmp_path / "tronque.zip"

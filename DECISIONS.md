@@ -19,6 +19,50 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-08 — Comptes rendus XVe : copie Internet Archive vérifiée ; lecture de l'ancien format (D-013)
+
+- **Session** : 04 bis (comptes rendus XVe)
+- **Contexte** : sans comptes rendus XVe (D-005), aucun avis AN de juin 2017 à juin 2022.
+  Nouvel essai le 2026-12-08 : le serveur de l'AN coupe toujours
+  `15/vp/syceronbrut/syseron.xml.zip` (148 954 869 octets) à 12 582 912 octets, et les
+  requêtes partielles au-delà renvoient une réponse vide. Le miroir Tricoteuses ne
+  republie que les comptes rendus de la XVIIe.
+- **Source retenue** : la copie d'Internet Archive
+  (`web.archive.org/web/20260426231751id_/` + URL officielle), enregistrée par
+  `src.collect.an enregistrer --origine …` (nouvelle option ; provenance au manifeste).
+- **Vérifications de fidélité** : taille identique à celle annoncée par le serveur officiel
+  (`Content-Length` et taille codée dans l'ETag `8e0def5-…`) ; les 12 582 912 octets reçus
+  du serveur officiel sont identiques, octet pour octet, au début de la copie ; même
+  empreinte SHA-1 dans les captures du 2025-07-07 et du 2026-04-26 ; archive figée depuis
+  le 2022-06-09 (`Last-Modified`) ; 1 562 comptes rendus, CRC tous valides. La copie est
+  donc l'archive officielle elle-même, pas une republication retraitée.
+- **Ancien format XVe** : même XML (mêmes attributs `adt`, `bibard`, balise `qualite`,
+  mêmes formules de vote), mais jusqu'en 2020 surtout, `adt` figure aussi sur toutes les
+  interventions de la discussion (codes `DISC_ARTICLES_1_*`), réponse du ministre
+  comprise. Le parseur y voyait l'ouverture d'un nouveau groupe et perdait l'avis
+  (46 % d'amendements sans avis sur 129 séances tests). Règle ajoutée : sur ces codes,
+  `adt` est ignoré, sauf annonce du président (« pour soutenir », « je suis saisi »,
+  « est défendu », sans qualité de ministre ni de rapporteur). Contrôle : tous les
+  numéros cités dans ces interventions figurent aussi dans une annonce.
+- **Correction des formules de vote (toutes législatures)** : seul le premier numéro
+  d'une liste à virgules était lu (« nos 967, 968 et 972, acceptés… »), et « amendements
+  identiques nos … » n'était pas reconnu (2 720 formules en XVe, 338 en XVIe). La liste
+  entière est désormais lue, rectifications comprises. Limite : « no X et identiques »
+  (10 cas en XVe) ne s'applique qu'à X.
+- **Résultats** (`avis_cr` : 2 152 séances, 72 s) : XVe 84 563 amendements discutés
+  repérés, avis net 82,4 % (D 49 730, F 11 396, R 7 513, S 1 064 ; I 10 043, M 1 182,
+  aucun 3 635), stable d'une année à l'autre (81 à 85 %) ; mentions rattachées
+  directement à un amendement de séance : 66 % (XVIe 72 %, XVIIe 63 %). Effet sur
+  XVIe-XVIIe : avis net 76,4 → 79,1 % et 82,1 → 83,6 % (773 avis gagnés par les formules,
+  107 modifiés car la formule prime, 9 perdus quand un amendement retiré ne reçoit plus
+  l'avis du groupe suivant, 26 mentions parasites disparues).
+  Table des dispositions : couche 2 = 190 174 ; amendements AN XVe de couche 2 avec avis :
+  40 806 sur 74 165. Contrôle ponctuel de 40 extraits XVe : `logs/s05_controle_avis_xv.txt`.
+- **Conséquences** : `data/raw/an/15/comptes_rendus.zip` (non versionné) ; `avis_cr.py`,
+  `an.py` et leurs tests ; D-012 reste valable pour la méthode. Si le serveur de l'AN sert
+  un jour l'archive entière, `telecharger` la considérera inchangée (même ETag).
+- **Complète** : D-005, D-012.
+
 ## 2026-12-08 — Avis du gouvernement extrait des comptes rendus de l'AN par règles (D-012)
 
 - **Session** : 04
