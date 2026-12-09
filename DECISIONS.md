@@ -19,6 +19,33 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Scores de l'échantillon de test (D-038)
+
+- **Session** : 12.
+- **Contexte** : `validation/test.xlsx` rendu complet (intégrité vérifiée ; copies figées,
+  vierge et rendue, dans `data/interim/validation/rendus/`), saisi comme aux tours de mise
+  au point (codes décidés par le chercheur dans un autre fichier puis saisis par un
+  programme, D-028) ; rendu environ 20 minutes après l'export.
+- **Résultats** (399 dispositions, Haiku 5.5, codebook v1.0 ; chiffres de référence pour
+  l'article et le site) : alpha pertinence 0,54 (accord brut 0,78) ; direction économique
+  0,45 (signe 0,43) ; direction libertés publiques 0,60 (signe 0,63) ; direction sociétale
+  0,25 (signe 0,40 ; dimension presque toujours NC, alpha instable) ; saillance 0,55
+  (n = 116). Aucun alpha ≥ 0,80 ni ≥ 0,667. Erreurs graves : 10 sur 399 (2,5 %, seuil
+  < 2 %). Accord de 0,985 quand le LLM déclare une confiance de 3, 0,81 à 2, 0,63 à 1.
+- **Pertinence** : 69 dispositions non pertinentes pour le chercheur et pertinentes pour le
+  LLM, 20 dans l'autre sens (le chercheur juge 263 sur 399 non pertinentes).
+- **Biais** : écart signé (LLM − humain) significatif pour Lecornu II (−0,11 ; LLM plus
+  sévère, c'est-à-dire codant moins libéral) et pour la XVe législature (−0,04) ; accord de
+  direction significativement plus haut pour Castex et plus bas pour Philippe II. À
+  signaler dans toute comparaison entre gouvernements.
+- **Erreurs graves, lecture rapide** : environ 3 où le LLM contredit une règle du codebook
+  (baisse ou durcissement d'une prestation, aide ciblée), 2 où le chercheur la contredit
+  (avantage fiscal ciblé, nouvelles obligations de prestataires régulés), les autres
+  discutables. Arbitrage dans `validation/arbitrage_test.xlsx` (non versionné, 129
+  désaccords).
+- **Conséquences** : `validation/rapports/test/`. Les conclusions de fond devront reposer
+  aussi sur l'analyse de robustesse limitée aux codes de confiance 3 (D-034).
+
 ## 2026-12-09 — Échantillon de test : tirage et codage Haiku (D-037)
 
 - **Session** : 11.
