@@ -19,6 +19,26 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Cascade Haiku → Sonnet simulée sur le troisième tour (D-033)
+
+- **Session** : 10 (suite).
+- **Contexte** : réduire le coût du codage avec Sonnet (≈ 320 $ pour la couche 1, D-032).
+  Sonnet coûte ≈ 0,0033 $ par disposition, dont environ 60 % pour les jetons de sortie ; le
+  message système (codebook) est déjà mis en cache et le lot déjà remisé de 50 %.
+- **Simulation** (sans appel à l'API, réponses déjà payées) : on garde la réponse de Haiku
+  quand il déclare une confiance de 3 (67 dispositions sur 150), Sonnet sinon (83). Contre
+  les codes du chercheur : pertinence 0,77 ; direction économique 0,72 ; signe économique
+  0,79 ; signe libertés publiques 0,81 ; signe sociétal 1,00 ; saillance 0,65 ; erreurs
+  graves 1,3 % — au niveau de Sonnet seul. Variante (Haiku gardé seulement s'il est sûr et
+  non pertinent, 55 sur 150) : identique à Sonnet seul, saillance comprise.
+- **Limite** : mesure sur l'échantillon qui a servi à choisir la règle (150 dispositions) ;
+  le seuil « confiance 3 » était déjà le plus fiable aux tours 1 et 2 (0,98 et 0,99). À
+  confirmer sur l'échantillon de test.
+- **Ordre de grandeur, couche 1** (97 902 articles, dont 75 350 de décrets) : Sonnet seul
+  ≈ 320 $ ; cascade ≈ 195 $ (Haiku partout ≈ 20 $ + Sonnet sur ≈ 55 %). Choix en attente.
+- **Conséquences** : `data/interim/codage/mise_au_point_3/cascade/` (hors Git),
+  `validation/rapports/mise_au_point_3_cascade*/`.
+
 ## 2026-12-09 — Troisième tour recodé par Sonnet 5.5 (D-032)
 
 - **Session** : 10 (suite).
