@@ -254,7 +254,8 @@ validation:
   dossier_cles: data/interim/validation
   journaux: logs # liste des problèmes d'un fichier rendu
   tailles: {mise_au_point: 150, test: 400, retest: 60}
-  graines: {mise_au_point: 20261210, test: 20261211, retest: 20261212, audit: 20261213}
+  graines: {mise_au_point: 20261210, test: 20261211, retest: 20261212, audit: 20261213,
+            mise_au_point_2: 20261214} # un tour de mise au point = un nom et une graine (D-027)
   # Parts des types de texte dans les échantillons (couche 1, parts égales comme au pilote) ;
   # « amendement » : part réservée aux amendements de l'échantillon descriptif (0 = aucun).
   parts_types: {loi: 0.25, projet_initial: 0.25, ordonnance: 0.25, decret: 0.25, amendement: 0}
