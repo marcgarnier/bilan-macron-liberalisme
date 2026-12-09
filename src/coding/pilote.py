@@ -59,6 +59,7 @@ def tirer_pilote(
 
 
 def main(argv: list[str] | None = None) -> int:
+    sys.stdout.reconfigure(encoding="utf-8")  # console Windows (cp1252)
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--nom", default="pilote")
     p.add_argument("--donnees", type=Path, default=RACINE, help="dossier contenant data/")

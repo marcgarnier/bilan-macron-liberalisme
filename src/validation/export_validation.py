@@ -427,6 +427,7 @@ def exporter(
 
 
 def main(argv: list[str] | None = None) -> int:
+    sys.stdout.reconfigure(encoding="utf-8")  # console Windows (cp1252)
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("echantillon", choices=[*ECHANTILLONS, "retest", "audit"])
     p.add_argument("--resultats", type=Path, help="resultats.jsonl du LLM (strate ou audit)")
