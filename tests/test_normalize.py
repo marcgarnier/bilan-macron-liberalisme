@@ -168,6 +168,37 @@ def test_normaliser_texte():
             "DECRET",
             "publication_traite",
         ),
+        (
+            "Décret n° 2024-962 portant publication des résolutions 2023-II-11 et 2023-II-12 "
+            "de la Commission centrale pour la navigation du Rhin",
+            "DECRET",
+            "publication_traite",
+        ),
+        (
+            "Décret n° 2024-141 modifiant le statut particulier des greffiers des services "
+            "judiciaires",
+            "DECRET",
+            "statut_agents_publics",
+        ),
+        (
+            "Décret n° 2021-1874 modifiant le décret n° 2010-309 fixant l'échelonnement "
+            "indiciaire des corps civils",
+            "DECRET",
+            "statut_agents_publics",
+        ),
+        (
+            "Décret n° 2017-1152 relatif aux attributions du secrétaire d'Etat auprès du "
+            "ministre de l'économie",
+            "DECRET",
+            "organisation_ministeres",
+        ),
+        (
+            "Décret n° 2022-752 portant création d'un service à compétence nationale dénommé "
+            "« Agence nationale des données de voyage »",
+            "DECRET",
+            None,
+        ),
+        ("LOI n° 2026-9 relative au statut particulier de la ville de Paris", "LOI", None),
         ("LOI n° 2023-270 de financement rectificative de la sécurité sociale", "LOI", None),
         ("Décret n° 2026-2 relatif au code minier", "DECRET", None),
     ],
