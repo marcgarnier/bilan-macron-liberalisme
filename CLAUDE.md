@@ -64,9 +64,8 @@ authentifiée : ne me demande jamais de mot de passe ni de jeton).
 
 - Cœur : projets de loi initiaux et textes finaux (lois, ordonnances, décrets
   réglementaires), par article.
-- Préférences révélées : amendements du gouvernement ; amendements discutés en séance avec
-  l'avis du gouvernement ; amendements retenus dans les textes adoptés par 49.3.
-- Description : échantillon aléatoire des autres amendements.
+- Description : échantillon aléatoire des amendements (pas de couche « préférences
+  révélées » ni d'avis du gouvernement : DECISIONS D-016).
 - Exclusions : codebook, section 4.
 
 ## Validation humaine (principes non négociables)

@@ -214,36 +214,19 @@ def _amendements():
             "auteurs": [["PA1"], ["PA2", "PA1"], ["Gouvernement"], ["PA4"], ["PA5"], ["PA6"]],
             "auteurs_libelle": [[], [], [], [], [], []],
             "sort": ["rejete", "non_renseigne", "non_renseigne", "tombe", "rejete", "rejete"],
-            "avis_gouvernement": [None, "defavorable", None, None, None, None],
-            "source_avis": [None, "compte_rendu_formule", None, None, None, None],
-            "_discute_cr": [False] * 6,
-            "_gouvernement": [False, False, True, False, False, False],
-            "_seance": [True, True, True, True, False, True],
+            "couche": [2] * 6,
             "_ordre": [1, 2, 3, 4, 5, 6],
         }
     )
 
 
-def test_couches_amendements():
-    df = D.couches_amendements(_amendements())
-    assert df.couche.tolist() == [2, 2, 2, 3, 3, 2]
-    assert df.motif_couche.tolist()[:3] == [
-        "discute_seance",
-        "discute_seance",
-        "amendement_gouvernement",
-    ]
-
-
 def test_dedoublonner_garde_tous_les_auteurs():
-    df = D.dedoublonner(D.couches_amendements(_amendements()))
+    df = D.dedoublonner(_amendements())
     assert len(df) == 4  # an:1, an:2, an:3 fusionnés ; an:4 (autre article), an:5, an:6
     rep = df[df.nb_identiques == 3].iloc[0]
-    assert rep.id == "an:3"  # l'amendement du gouvernement représente le groupe
-    # ordre : représentant, puis identiques par priorité (an:2 a un avis, an:1 non)
-    assert rep.auteurs == ["Gouvernement", "PA2", "PA1"]
-    assert sorted(rep.ids_identiques) == ["an:1", "an:2"]
-    assert rep.avis_gouvernement == "defavorable"  # repris chez un identique
-    assert rep.couche == 2
+    assert rep.id == "an:1"  # le plus petit numéro représente le groupe
+    assert rep.auteurs == ["PA1", "PA2", "Gouvernement"]  # union, dans l'ordre des numéros
+    assert sorted(rep.ids_identiques) == ["an:2", "an:3"]
     seul = df[df.id == "an:6"].iloc[0]  # dispositif vide : jamais fusionné
     assert seul.nb_identiques == 1 and seul.ids_identiques == []
 
@@ -258,69 +241,13 @@ def test_num_loi_et_initiative():
     assert D.initiative_texte_an("PIONANR5L17B1655") == "parlementaire"
 
 
-def test_avis_an_plusieurs_bibards_et_seances(tmp_path):
-    """Un amendement vu dans deux séances : la dernière mention avec avis l'emporte."""
-    chemin = tmp_path / "avis_cr.parquet"
-    pd.DataFrame(
-        {
-            "legislature": [17, 17, 17],
-            "bibards": [["273", "292"], ["0273"], ["273"]],
-            "numero": ["5", "5", "5"],
-            "avis_gouvernement": ["D", "F", None],
-            "source_avis": ["intervention", "formule", None],
-            "date_seance": ["2026-01-10", "2026-01-12", "2026-01-15"],
-        }
-    ).to_parquet(chemin)
-
-    class Ch:
-        avis_cr = chemin
-
-    av = D.avis_an(Ch())
-    ligne = av[(av.bibard == "273") & (av.numero == "5")]
-    assert len(ligne) == 1 and ligne.avis_gouvernement.iloc[0] == "F"
-    assert set(av.bibard) == {"273", "292"}
-
-
-def test_apparier_avis_direct_puis_par_dossier():
-    av = pd.DataFrame(
-        {
-            "legislature": [16, 16, 16],
-            "bibard": ["2436", "2436", "100"],
-            "numero": ["5", "7", "5"],
-            "avis_gouvernement": ["D", "F", "S"],
-            "source_avis": ["intervention", "formule", "intervention"],
-            "date_seance": ["2024-05-16", "2024-05-16", "2023-01-10"],
-        }
-    )
-    dossiers = pd.DataFrame(
-        {"legislature": [16, 16], "bibard": ["2436", "2600"], "dossier_ref": ["DLA", "DLA"]}
-    )
-    cle = pd.DataFrame(
-        {
-            "legislature": [16, 16, 16, 16],
-            "bibard": ["100", "2600", "2600", "2600"],
-            "numero": ["5", "5", "7", "9"],
-            "dossier_ref": ["DLB", "DLA", "DLA", "DLA"],
-            "date_depot": ["2023-01-02", "2024-05-01", "2024-06-01", "2024-05-01"],
-        },
-        index=[10, 11, 12, 13],
-    )
-    out = D.apparier_avis(cle, av, dossiers)
-    assert out.loc[10, "avis_gouvernement"] == "S" and out.loc[10, "appariement"] == "texte"
-    # Texte de la commission (2600) : retrouvé par le dossier du projet (2436).
-    assert out.loc[11, "avis_gouvernement"] == "D" and out.loc[11, "appariement"] == "dossier"
-    # Séance antérieure au dépôt : pas d'appariement (autre lecture).
-    assert pd.isna(out.loc[12, "appariement"])
-    assert pd.isna(out.loc[13, "appariement"])  # numéro absent du compte rendu
-
-
 def test_identiques_ni_entre_organes_ni_entre_alineas():
     df = _amendements().iloc[:2].copy()
     df["_organe"] = ["AN", "CION-SOC"]  # même texte, séance et commission
     df["_alinea"] = ["", ""]
-    assert len(D.dedoublonner(D.couches_amendements(df))) == 2
+    assert len(D.dedoublonner(df)) == 2
     df["_organe"] = ["AN", "AN"]
     df["_alinea"] = ["Alinéa 2", "Alinéa 3"]  # « L'alinéa est supprimé. » sur deux alinéas
-    assert len(D.dedoublonner(D.couches_amendements(df))) == 2
+    assert len(D.dedoublonner(df)) == 2
     df["_alinea"] = ["Alinéa 2", "alinea 2"]
-    assert len(D.dedoublonner(D.couches_amendements(df))) == 1
+    assert len(D.dedoublonner(df)) == 1

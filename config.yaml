@@ -142,17 +142,15 @@ collecte:
 normalisation:
   sortie: data/processed/dispositions.parquet
   sortie_echantillon: data/processed/echantillon/dispositions.parquet
-  # Avis du gouvernement extraits des comptes rendus de séance de l'AN (D-012).
-  avis_cr: data/interim/an/avis_cr.parquet
-  avis_cr_echantillon: data/interim/an/echantillon/avis_cr.parquet
   journal: logs/normalisation.log
   an_organe_seance: AN # valeur de `organe_examen` des amendements de séance
   senat_entite_gouvernement: 5 # Ameli : `nomentid` de l'auteur « Gouvernement » (D-010)
   # Natures Akoma Ntoso des projets de loi (initiative du gouvernement).
   natures_projets: [pjl, pjlo, pjlc, plf, plfr, plfss, plfrss]
-  couche3:
+  # Couche 2 « description » : échantillon aléatoire des amendements (D-016).
+  description:
     graine: 20170514 # graine du nombre pseudo-aléatoire `alea` de chaque amendement
-    taux: null # part des amendements de la couche 3 à tirer (à fixer par le chercheur)
+    taux: null # part des amendements à tirer (à fixer par le chercheur)
 
 # API Claude : tarifs par million de jetons [entrée, sortie], relevés le 2026-11-03
 # (skill claude-api). Servent aux estimations préalables à tout envoi.
@@ -161,23 +159,3 @@ api:
     claude-haiku-5-5: [0.10, 0.50]
     claude-sonnet-5-5: [2.00, 10.00]
     claude-opus-5-5: [4.00, 20.00]
-
-# Classement par LLM des avis du gouvernement non résolus par les règles (D-014).
-avis_llm:
-  dossier: data/interim/an/avis_llm
-  test_taille: 200 # interventions classées par les règles, tirées pour mesurer l'accord
-  test_longueur_min: 250 # caractères : on teste sur les interventions longues (cas difficiles)
-  graine: 20170514
-  effort: low
-  max_tokens: 2048
-  sortie_estimee: 300 # jetons de sortie par requête (réflexion comprise), pour l'estimation
-  paralleles: 4
-
-# Corrigé humain des avis du gouvernement (D-015) : échantillon codé à l'aveugle.
-validation_avis:
-  graine: 20171121
-  depuis_test: 15 # interventions par avis F/D/S/R, prises dans l'échantillon du test D-014
-  indetermines: 30 # interventions que les règles n'ont pas su classer (I)
-  mixtes: 10 # interventions à avis mixte selon les règles (M)
-  fichier: validation/avis_gouvernement/avis_a_coder.xlsx
-  manifeste: data/interim/an/avis_llm/corrige_manifeste.parquet

@@ -4,13 +4,12 @@ Une ligne par disposition (codebook, section 4) :
 - couche 1 : articles des textes publiés au JORF (lois, ordonnances, décrets ; version
   « finale ») et articles des projets de loi initiaux déposés au Sénat (Akoma Ntoso,
   version « initiale »), chaque projet étant relié à la loi promulguée ;
-- couche 2 : amendements du gouvernement ; amendements discutés en séance (avis du
-  gouvernement : Ameli pour le Sénat, comptes rendus pour l'AN, D-012) ;
-- couche 3 : autres amendements (le tirage aléatoire se fera sur `alea`).
+- couche 2 : amendements de l'AN et du Sénat, codés sur un échantillon aléatoire à
+  titre descriptif (tirage sur `alea`). Pas d'avis du gouvernement (D-016).
 
 Les exclusions du codebook sont marquées dans `exclusion` (jamais supprimées) ; les
 amendements identiques (même texte, même article visé, même dispositif) sont fusionnés en
-gardant tous leurs auteurs. Choix détaillés : DECISIONS D-011.
+gardant tous leurs auteurs. Choix détaillés : DECISIONS D-011 et D-016.
 
 Usage :
     uv run python -m src.normalize.dispositions --echantillon
@@ -58,11 +57,8 @@ COLONNES = [
     "nb_identiques",
     "ids_identiques",
     "sort",
-    "avis_gouvernement",
-    "source_avis",
     "recours_49_3",
     "couche",
-    "motif_couche",
     "exclusion",
     "texte_id",
     "texte_titre",
@@ -95,16 +91,6 @@ TYPES_PROJETS = {
     "plfss": "projet_de_loi_de_financement_de_la_securite_sociale",
     "plfrss": "projet_de_loi_de_financement_rectificative_de_la_securite_sociale",
 }
-AVIS = {
-    "F": "favorable",
-    "D": "defavorable",
-    "S": "sagesse",
-    "R": "retrait",
-    "M": "mixte",
-    "I": "indetermine",
-}
-AVIS_NETS = {"favorable", "defavorable", "sagesse", "retrait"}
-SORTS_DISCUTES = {"adopte", "rejete", "retire"}
 
 
 class Chemins:
@@ -115,7 +101,6 @@ class Chemins:
         self.jorf = RACINE / c["jorf"]["dossier_interim"] / sous
         self.senat = RACINE / c["senat"]["dossier_interim"] / sous
         n = cfg["normalisation"]
-        self.avis_cr = RACINE / n["avis_cr_echantillon" if echantillon else "avis_cr"]
         self.sortie = RACINE / n["sortie_echantillon" if echantillon else "sortie"]
 
 
@@ -317,75 +302,6 @@ def _chiffres(s: pd.Series, motif: str) -> pd.Series:
     return s.str.extract(motif, expand=False)
 
 
-def avis_an(ch: Chemins) -> pd.DataFrame | None:
-    """Avis extraits des comptes rendus, une ligne par (législature, texte, numéro)."""
-    if not ch.avis_cr.exists():
-        return None
-    av = _lire(
-        ch.avis_cr,
-        ["legislature", "bibards", "numero", "avis_gouvernement", "source_avis", "date_seance"],
-    )
-    av = av.explode("bibards").rename(columns={"bibards": "bibard"})
-    av = av.dropna(subset=["bibard"]).reset_index(drop=True)
-    av["bibard"] = av.bibard.astype(str).str.lstrip("0")
-    # Si un amendement est discuté plusieurs fois (deuxième délibération…), la dernière
-    # mention l'emporte, sauf si elle est sans avis.
-    av["_a"] = av.avis_gouvernement.notna()
-    av = av.sort_values(["_a", "date_seance"], kind="stable").drop_duplicates(
-        ["legislature", "bibard", "numero"], keep="last"
-    )
-    return av.drop(columns=["_a"]).reset_index(drop=True)
-
-
-def dossiers_par_bibard(ch: Chemins) -> pd.DataFrame:
-    """(législature, numéro de texte) → dossier, d'après les documents de l'AN."""
-    t = _lire(ch.an / "textes.parquet", ["uid", "legislature", "dossier_ref"])
-    t = t.dropna(subset=["dossier_ref", "legislature"])
-    t["bibard"] = _chiffres(t.uid, r"B(?:TC|TA)?0*(\d+)$")
-    t["legislature"] = t.legislature.astype("int64")
-    return t.dropna(subset=["bibard"]).drop_duplicates(["legislature", "bibard"])[
-        ["legislature", "bibard", "dossier_ref"]
-    ]
-
-
-def apparier_avis(cle: pd.DataFrame, av: pd.DataFrame, dossiers: pd.DataFrame) -> pd.DataFrame:
-    """Rattache les avis des comptes rendus aux amendements de séance (D-012).
-
-    `cle` : une ligne par amendement de séance (législature, bibard, numéro, dossier_ref,
-    date_depot). (1) Jointure directe sur (législature, numéro du texte, numéro) ; (2) à
-    défaut, le compte rendu cite souvent le numéro du projet alors que les amendements
-    portent sur le texte de la commission : jointure sur (législature, dossier, numéro),
-    en retenant la première séance postérieure au dépôt.
-    Renvoie, indexé comme `cle` : avis_gouvernement, source_avis, appariement.
-    """
-    k = ["legislature", "bibard", "numero"]
-    direct = cle[k].merge(av, on=k, how="left")
-    direct.index = cle.index
-    out = pd.DataFrame(
-        {
-            "avis_gouvernement": direct.avis_gouvernement,
-            "source_avis": direct.source_avis,
-            "appariement": direct.date_seance.notna().map({True: "texte", False: None}),
-        },
-        index=cle.index,
-    )
-    reste = cle[out.appariement.isna() & cle.dossier_ref.notna()]
-    if len(reste):
-        fb = av.merge(dossiers, on=["legislature", "bibard"], how="inner")
-        c = (
-            reste[["legislature", "dossier_ref", "numero", "date_depot"]]
-            .reset_index(names="_i")
-            .merge(fb, on=["legislature", "dossier_ref", "numero"], how="inner")
-        )
-        c = c[c.date_seance >= c.date_depot.fillna("")]
-        c = c.sort_values(["_i", "date_seance"]).drop_duplicates("_i").set_index("_i")
-        out.loc[c.index, ["avis_gouvernement", "source_avis"]] = c[
-            ["avis_gouvernement", "source_avis"]
-        ].values
-        out.loc[c.index, "appariement"] = "dossier"
-    return out
-
-
 def amendements_an(ch: Chemins, refs: dict, cfg: dict) -> pd.DataFrame:
     cols = [
         "uid",
@@ -413,32 +329,7 @@ def amendements_an(ch: Chemins, refs: dict, cfg: dict) -> pd.DataFrame:
     numero = _chiffres(a.numero_long.fillna(""), r"(\d+)")
     bibard = _chiffres(a.texte_ref.fillna(""), r"B(?:TC|TA)?0*(\d+)$")
 
-    avis = pd.Series(None, index=a.index, dtype=object)
-    source_avis = pd.Series(None, index=a.index, dtype=object)
-    vu_cr = pd.Series(False, index=a.index)
-    av = avis_an(ch)
-    if av is not None:
-        cle = pd.DataFrame(
-            {
-                "legislature": a.legislature,
-                "bibard": bibard,
-                "numero": numero,
-                "dossier_ref": a.dossier_ref,
-                "date_depot": colonne_jour(a.date_depot),
-            }
-        )[seance]
-        j = apparier_avis(cle, av, dossiers_par_bibard(ch)).reindex(a.index)
-        vu_cr = j.appariement.notna() & seance  # discuté en séance d'après le compte rendu
-        avis = j.avis_gouvernement.map(AVIS).where(vu_cr)
-        source_avis = j.source_avis.map(
-            lambda s: f"compte_rendu_{s}" if isinstance(s, str) else None
-        ).where(vu_cr & avis.notna())
-
     gouv = a.est_gouvernement.fillna(False).astype(bool)
-    # Le gouvernement présente ses propres amendements : l'intervention du ministre n'est
-    # pas un avis (D-012).
-    avis = avis.where(~gouv)
-    source_avis = source_avis.where(~gouv)
 
     def auteurs(row) -> list[str]:
         if row.est_gouvernement:
@@ -475,9 +366,6 @@ def amendements_an(ch: Chemins, refs: dict, cfg: dict) -> pd.DataFrame:
                 lambda s: [s.strip()] if isinstance(s, str) and s.strip() else []
             ),
             "sort": sorts,
-            "avis_gouvernement": avis,
-            "source_avis": source_avis,
-            "_discute_cr": vu_cr,
             "recours_49_3": a.dossier_ref.isin(refs["dossiers_493"]),
             "exclusion": non_legislatif.map({True: "texte_non_legislatif", False: None}),
             "texte_id": a.texte_ref,
@@ -486,8 +374,6 @@ def amendements_an(ch: Chemins, refs: dict, cfg: dict) -> pd.DataFrame:
             "texte": a.dispositif,
             "expose": a.expose_sommaire,
             "lien": lien,
-            "_gouvernement": gouv,
-            "_seance": seance,
             "_ordre": pd.to_numeric(numero, errors="coerce"),
             "_alinea": a.alinea,
             "_organe": a.organe_examen,
@@ -509,7 +395,6 @@ def amendements_senat(ch: Chemins, cfg: dict, debut: str) -> pd.DataFrame:
         "subid",
         "nomentid",
         "sorid",
-        "avgid",
         "irrid",
         "txtid",
         "num",
@@ -549,7 +434,6 @@ def amendements_senat(ch: Chemins, cfg: dict, debut: str) -> pd.DataFrame:
         lib = com.get(nomentid)
         return [lib] if isinstance(lib, str) else []
 
-    avis = a.avgid.fillna("").str.strip().map(AVIS)
     sorts = [sort_senat(s, i) for s, i in zip(a.sorid, a.irrid, strict=True)]
     nature = a.nature.fillna("")
     non_leg = nature.eq("PPR") | (a.nature.isna() & a.txtid.map(t.natid).eq(9))
@@ -581,9 +465,6 @@ def amendements_senat(ch: Chemins, cfg: dict, debut: str) -> pd.DataFrame:
             "auteurs": [auteurs(i, n, g) for i, n, g in zip(a.id, a.nomentid, gouv, strict=True)],
             "auteurs_libelle": [[] for _ in range(len(a))],
             "sort": sorts,
-            "avis_gouvernement": avis,
-            "source_avis": avis.map(lambda x: "ameli" if isinstance(x, str) else None),
-            "_discute_cr": False,
             "recours_49_3": False,
             "exclusion": exclusion,
             "texte_id": "ameli:" + a.txtid.astype(str),
@@ -592,8 +473,6 @@ def amendements_senat(ch: Chemins, cfg: dict, debut: str) -> pd.DataFrame:
             "texte": a.dis.map(_html),
             "expose": a.obj.map(_html),
             "lien": lien,
-            "_gouvernement": gouv,
-            "_seance": ~commission,
             "_ordre": pd.to_numeric(a.num.str.extract(r"(\d+)", expand=False), errors="coerce"),
             "_alinea": a.alinea.map(lambda x: "" if pd.isna(x) or x == 0 else str(int(x))),
             "_organe": commission.map({True: "commission", False: "seance"}),
@@ -602,17 +481,6 @@ def amendements_senat(ch: Chemins, cfg: dict, debut: str) -> pd.DataFrame:
 
 
 # --- Couches, dédoublonnage, assemblage ----------------------------------------------------
-
-
-def couches_amendements(df: pd.DataFrame) -> pd.DataFrame:
-    discute = df._seance & (
-        df.sort.isin(SORTS_DISCUTES) | df.avis_gouvernement.notna() | df._discute_cr
-    )
-    df["couche"] = 3
-    df["motif_couche"] = None
-    df.loc[discute, ["couche", "motif_couche"]] = [2, "discute_seance"]
-    df.loc[df._gouvernement, ["couche", "motif_couche"]] = [2, "amendement_gouvernement"]
-    return df
 
 
 def _cle_identiques(df: pd.DataFrame) -> pd.Series:
@@ -641,15 +509,10 @@ def _cle_identiques(df: pd.DataFrame) -> pd.Series:
 def dedoublonner(df: pd.DataFrame) -> pd.DataFrame:
     """Fusionne les amendements identiques en gardant tous les auteurs (D-011).
 
-    Représentant : amendement du gouvernement d'abord, puis couche la plus basse, puis avis
-    connu, puis numéro le plus petit. L'avis manquant du représentant est pris chez un
-    identique ; `ids_identiques` liste les autres identifiants.
+    Représentant : numéro le plus petit ; `ids_identiques` liste les autres identifiants.
     """
-    df = df.assign(_cle=_cle_identiques(df), _a_avis=df.avis_gouvernement.notna())
-    df = df.sort_values(
-        ["_cle", "_gouvernement", "couche", "_a_avis", "_ordre", "id"],
-        ascending=[True, False, True, False, True, True],
-    )
+    df = df.assign(_cle=_cle_identiques(df))
+    df = df.sort_values(["_cle", "_ordre", "id"])
     g = df.groupby("_cle", sort=False)
     rep = g.head(1).set_index("_cle")
     multi = g.size()
@@ -669,16 +532,11 @@ def dedoublonner(df: pd.DataFrame) -> pd.DataFrame:
         rep.loc[multi, "auteurs"] = gs.auteurs.agg(union)
         rep.loc[multi, "auteurs_libelle"] = gs.auteurs_libelle.agg(union)
         rep.loc[multi, "ids_identiques"] = gs.id.agg(lambda s: list(s.iloc[1:]))
-        premier_avis = gs[["avis_gouvernement", "source_avis"]].first()
-        manque = rep.loc[multi, "avis_gouvernement"].isna()
-        manque = manque[manque].index
-        rep.loc[manque, ["avis_gouvernement", "source_avis"]] = premier_avis.loc[manque].values
-        rep.loc[multi, "couche"] = gs.couche.min()
     taille = g.size()
     rep["nb_identiques"] = taille.reindex(rep.index).values
     rep["ids_identiques"] = rep.get("ids_identiques", pd.Series(index=rep.index, dtype=object))
     rep["ids_identiques"] = rep.ids_identiques.map(lambda x: x if isinstance(x, list) else [])
-    return rep.reset_index(drop=True).drop(columns=["_a_avis"])
+    return rep.reset_index(drop=True)
 
 
 def assembler(cfg: dict, echantillon: bool, journal) -> pd.DataFrame:
@@ -708,7 +566,7 @@ def assembler(cfg: dict, echantillon: bool, journal) -> pd.DataFrame:
         ],
         ignore_index=True,
     )
-    am = couches_amendements(am)
+    am["couche"] = 2
     n_avant = len(am)
     am = etape("dédoublonnage", lambda: dedoublonner(am))
     print(f"amendements fusionnés (identiques) : {n_avant - len(am)}", file=journal)
@@ -722,7 +580,7 @@ def assembler(cfg: dict, echantillon: bool, journal) -> pd.DataFrame:
     df["ids_identiques"] = df.ids_identiques.map(lambda x: x if isinstance(x, list) else [])
     for c in ("auteurs", "auteurs_libelle"):
         df[c] = df[c].map(lambda x: list(x) if isinstance(x, list) else [])
-    graine = cfg["normalisation"]["couche3"]["graine"]
+    graine = cfg["normalisation"]["description"]["graine"]
     df["alea"] = df.id.map(lambda i: alea(i, graine))
     df["recours_49_3"] = df.recours_49_3.fillna(False).astype(bool)
     df["couche"] = df.couche.astype("Int64")
@@ -748,13 +606,7 @@ def resume(df: pd.DataFrame) -> list[str]:
     r.append(ligne("exclusions", df.exclusion.value_counts()))
     am = garde[garde.type_disposition.eq("amendement")]
     if len(am):
-        r.append(ligne("couche 2 par motif", am.motif_couche.value_counts()))
-        r.append(
-            ligne(
-                "avis du gouvernement (amendements)",
-                am.avis_gouvernement.fillna("aucun").value_counts(),
-            )
-        )
+        r.append(ligne("amendements par source et stade", am.groupby(["source", "stade"]).size()))
         r.append(f"amendements fusionnés avec des identiques : {int((am.nb_identiques - 1).sum())}")
     pjl = df[df.version.eq("initiale")].drop_duplicates("texte_id")
     if len(pjl):

@@ -19,6 +19,37 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-08 — Suppression de la couche « préférences révélées » et de l'avis du gouvernement (D-016)
+
+- **Session** : 04 (suite), sur décision explicite du chercheur.
+- **Décision** : le projet mesure les politiques adoptées, non ce que le gouvernement
+  voulait. La couche 2 du codebook v0 (« préférences révélées » : amendements du
+  gouvernement, amendements discutés en séance croisés avec l'avis du gouvernement,
+  amendements retenus au 49.3) est supprimée, ainsi que la variable « Avis du
+  gouvernement ».
+- **Nouvelles couches** : 1 = cœur (inchangée : projets initiaux et textes finaux, par
+  article) ; 2 = description, un échantillon aléatoire de tous les amendements (l'ancienne
+  couche 3), tiré sur `alea` (`normalisation.description` dans `config.yaml`, taux à fixer).
+- **Justification** : les amendements adoptés figurent déjà dans les textes promulgués,
+  codés en couche 1 ; l'effet du Parlement reste mesuré par l'écart entre projet initial
+  et loi promulguée. L'ancienne couche 2 (188 195 amendements) était le premier poste de
+  dépense API prévu.
+- **Modifications** :
+  - codebook v0 (section des couches, tableau des variables, limites), CLAUDE.md
+    (Corpus), `sessions/README.md` (session 16) ;
+  - `dispositions.py` : plus de colonnes `avis_gouvernement`, `source_avis`,
+    `motif_couche` ; tous les amendements en couche 2 ; le représentant d'un groupe
+    d'identiques est le plus petit numéro (union des auteurs inchangée) ;
+  - retrait de `avis_cr.py`, `avis_llm.py`, `avis_corrige.py`, de leurs tests et du
+    fichier de codage `validation/avis_gouvernement/avis_a_coder.xlsx` (restent dans
+    l'historique git). PR #12 (comptes rendus XV) fermée sans fusion.
+- **Remplace** : D-004 (avis), D-012, D-013 (PR #12), D-014, D-015. La colonne
+  `recours_49_3` reste, comme attribut descriptif des textes.
+- **Résultat** : 770 222 dispositions, 706 541 non exclues ; couche 1 = 102 171,
+  couche 2 = 604 370 amendements (fusions d'identiques inchangées : 266 371).
+- **Limite** : le site et l'article ne distinguent plus ce que le gouvernement voulait de
+  ce que le Parlement lui a imposé, sauf par l'écart projet initial / loi promulguée.
+
 ## 2026-12-08 — Corrigé humain des avis du gouvernement, à l'aveugle (D-015)
 
 - **Session** : 04 (suite)
