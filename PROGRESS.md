@@ -1,15 +1,15 @@
 # PROGRESS — Note de passation entre sessions
-## Dernière session : 11 — Échantillon de test (2026-12-09)
+## Dernière session : 12 — Scores de l'échantillon de test (2026-12-09)
 
 ## Fait
-- Mise au point en trois tours ; codebook gelé v1.0, étiquette `codebook-v1.0` (D-036).
-- Modèle de production : Haiku seul (D-034).
-- Test (D-037) : 400 dispositions tirées (100 par type), codées par Haiku v1.0 (399 valides,
-  0,085 $) ; classeur `validation/test.xlsx` (non versionné).
+- Codebook gelé v1.0 (D-036) ; modèle de production : Haiku seul (D-034).
+- Test : 400 tirées, Haiku 399 valides (D-037) ; scores (D-038) : alpha pertinence 0,54,
+  économie 0,45, libertés publiques 0,60 ; erreurs graves 2,5 % ; 0,985 à confiance 3.
+- Biais signé significatif pour Lecornu II (LLM moins libéral que le chercheur).
 
 ## En suspens
-- **Le chercheur code `validation/test.xlsx`** à l'aveugle (fiche réflexe, sauvegarde).
-- Arbitrages facultatifs : `validation/arbitrage_mise_au_point*.xlsx` (non versionnés).
+- Arbitrage facultatif : `validation/arbitrage_test.xlsx` (129 désaccords, non versionné).
+- Retest (60) : export possible au plus tôt le 2026-12-23 (14 jours après le test).
 
 ## Prochaine session
-12 : contrôle du fichier rendu, scores du test, fichier d'arbitrage.
+13 : retest (export le 23 décembre au plus tôt) ; ou, en attendant, codage du corpus.
