@@ -8,7 +8,7 @@
 - Jetons mesurés sur 200 dispositions (`analysis/jetons.json`, endpoint gratuit) : ≈ 0,40 jeton par caractère ; codebook v0 = 19 948 jetons. 118 tests.
 
 ## En suspens (à trancher par le chercheur)
-- Taux de tirage des amendements (`normalisation.description.taux`) et modèle ; poids, seuils des classes et traitement des décrets dans l'indice (D-017) ; durée de débat = jours de séance faute d'horodatage.
+- Modèle de codage (après le pilote) ; taux des amendements fixé à 1 % (D-018) ; poids, seuils des classes et traitement des décrets dans l'indice (D-017) ; durée de débat = jours de séance faute d'horodatage.
 - Reste de la session 04 : `publication_traite`, auteurs AN en PA…, lien projet → loi par `loinumjo` (devrait être `numero`, 34 articles sans loi).
 
 ## Prochaine session

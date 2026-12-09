@@ -19,6 +19,18 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-08 — Taux de tirage des amendements : 1 % (D-018)
+
+- **Session** : 05 (suite), sur décision explicite du chercheur.
+- **Contexte** : `normalisation.description.taux` était nul ; `docs/estimation_couts.md` chiffre
+  les taux de 0,5, 1, 2 et 5 %.
+- **Décision** : la couche 2 (description) est codée sur 1 % des amendements à coder, soit
+  environ 6 044 amendements, tirés sur `alea` (graine 20170514). Elle reste secondaire et sans
+  effet sur l'indice principal (D-016). Le modèle n'est pas encore choisi (après le pilote).
+- **Conséquences** : `config.yaml` (`taux: 0.01`) ; coût estimé de cette couche : 1,32 $ avec
+  Haiku 5.5, 20,09 $ avec Sonnet 5.5 (scénario central).
+- **Remplace** : néant.
+
 ## 2026-12-08 — Saillance objective des textes, mesure des jetons, estimation des coûts (D-017)
 
 - **Session** : 05

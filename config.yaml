@@ -150,7 +150,7 @@ normalisation:
   # Couche 2 « description » : échantillon aléatoire des amendements (D-016).
   description:
     graine: 20170514 # graine du nombre pseudo-aléatoire `alea` de chaque amendement
-    taux: null # part des amendements à tirer (à fixer par le chercheur)
+    taux: 0.01 # part des amendements à tirer, fixée par le chercheur (D-018)
 
 # API Claude : tarifs par million de jetons [entrée, sortie], relevés le 2026-11-03
 # (skill claude-api). Servent aux estimations préalables à tout envoi.
