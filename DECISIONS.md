@@ -19,6 +19,21 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Échantillon de test : tirage et codage Haiku (D-037)
+
+- **Session** : 11.
+- **Décision** : tirage `test` (graine 20261211, `validation.graines.test`) de 400
+  dispositions, 100 par type (loi, projet initial, ordonnance, décret ; pas d'amendement,
+  D-023), stratifiées comme la mise au point ; aucune du pilote, de l'ancrage ni des trois
+  tours. Classeur `validation/test.xlsx` avec la fiche réflexe v1.0 ; clé hors Git.
+- **Codage** : Haiku 5.5, codebook gelé v1.0, accord du chercheur sur 0,2847 $ au plus.
+  399 réponses valides sur 400 (359 au premier passage, 1 invalide après réessai, exclue des
+  scores) ; extrait cité retrouvé 393 fois ; coût réel 0,085 $. Codes non montrés au
+  chercheur avant le retour de son fichier.
+- **Suite** : session 12 (scores du test, arbitrage) ; retest de 60 au plus tôt 14 jours
+  après l'export (session 13).
+- **Conséquences** : `validation/test_ids.json`.
+
 ## 2026-12-09 — Gel du codebook v1.0 (D-036)
 
 - **Session** : 10 (fin).
