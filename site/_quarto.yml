@@ -1,0 +1,55 @@
+# Site grand public (session 08, DECISIONS D-022). Construit par Quarto ; les graphiques
+# interactifs utilisent Observable Plot (OJS, intégré à Quarto), sans Python à la construction :
+# les fichiers de `donnees/` sont produits avant par `uv run python -m src.site.donnees`.
+project:
+  type: website
+  output-dir: _site
+
+lang: fr
+
+website:
+  title: "Bilan libéral des présidences Macron"
+  description: "Les politiques adoptées en France depuis 2017 vont-elles dans un sens libéral ou non libéral ?"
+  page-navigation: true
+  reader-mode: false
+  navbar:
+    background: light
+    left:
+      - href: index.qmd
+        text: Accueil
+      - href: methode.qmd
+        text: La méthode
+      - text: Dimensions
+        menu:
+          - href: dimensions/economique.qmd
+            text: Économique
+          - href: dimensions/libertes-publiques.qmd
+            text: Libertés publiques
+          - href: dimensions/societale.qmd
+            text: Sociétale
+      - href: gouvernements.qmd
+        text: Gouvernements
+      - href: explorateur.qmd
+        text: Explorateur
+      - href: jeu.qmd
+        text: À vous de coder
+      - href: fiabilite.qmd
+        text: Fiabilité
+    right:
+      - href: glossaire.qmd
+        text: Glossaire
+      - href: donnees.qmd
+        text: Données et code
+      - href: demo.qmd
+        text: Démo
+  page-footer:
+    left: "Projet de recherche · code MIT · textes et données CC BY 4.0"
+    right: "Codage assisté par IA, validé par un codeur humain unique"
+
+format:
+  html:
+    theme: [cosmo, theme.scss]
+    toc: true
+    toc-title: "Sur cette page"
+    smooth-scroll: true
+    link-external-newwindow: true

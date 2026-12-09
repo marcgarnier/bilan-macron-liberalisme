@@ -264,3 +264,22 @@ validation:
   texte_max_cellule: 32000 # au-delà, suite du texte dans la feuille « Textes longs »
   bootstrap: {repetitions: 2000, graine: 20170514}
   seuils: {alpha: 0.80, alpha_provisoire: 0.667, erreurs_graves: 0.02}
+
+# Site grand public (session 08, voir DECISIONS D-022 et `docs/livrables.md`). Palette
+# lisible par les daltoniens (Okabe et Ito) ; contrastes vérifiés par `tests/test_site.py`
+# (texte : 4,5:1 au moins, éléments graphiques : 3:1 au moins, WCAG 2.1 AA).
+site:
+  dossier: site
+  dossier_donnees: site/donnees # fichiers produits par `src.site.donnees`, non versionnés
+  graine_demo: 20170514
+  palette:
+    fond: "#ffffff"
+    texte: "#1f1f1f"
+    lien: "#0b5394"
+    dimensions:
+      economique: "#0072B2" # bleu
+      libertes_publiques: "#D55E00" # vermillon
+      societale: "#009E73" # vert bleuté
+    directions:
+      liberal: "#0072B2"
+      non_liberal: "#D55E00"

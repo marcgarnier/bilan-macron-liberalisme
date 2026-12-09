@@ -1,18 +1,18 @@
 # PROGRESS — Note de passation entre sessions
 
-## Dernière session : 07 — Outils de validation humaine (2026-12-09)
+## Dernière session : 08 — Squelettes du site et de l'article (2026-12-09)
 
 ## Fait
-- `src/validation/` : export Excel à l'aveugle (mise au point, test, retest, audit), contrôle
-  d'intégrité et scores (alpha, kappa, confusion, erreurs graves, biais avec IC bootstrap,
-  rapport et graphiques, arbitrage séparé), correction DSL. Choix consignés (D-021).
-- 14 tests sur données factices (fichier rendu avec cellule vide, valeur interdite, texte
-  modifié) ; 164 tests verts. Coût API : 0.
+- PR #17 (outils de validation, D-021) fusionnée à la demande du chercheur.
+- `site/` (Quarto) : 12 pages navigables en français, page de démo interactive sur données
+  fictives (`src/site/donnees.py`), palette daltonienne et contrastes AA testés (D-022).
+- `.github/workflows/site.yml` : construction à chaque PR, publication sur Pages à la fusion.
+- `article/` : manuscrit Quarto (PDF par Typst, Word), `references.bib` (codebook, § 16).
 
 ## En suspens
-- À confirmer : part des amendements dans les échantillons (0 par défaut) et parts égales
-  entre types de texte (`validation.parts_types`).
+- Activer Pages (Settings → Pages → Source : GitHub Actions) ; dépôt privé : compte payant requis.
+- Part des amendements dans les échantillons de validation (D-021) à confirmer.
 
 ## Prochaine session
-Session 08 (squelettes du site et de l'article), puis 09 : tirage réel de la mise au point,
-codage Haiku des 150 (≈ 0,03 $, accord requis), export Excel à coder.
+Session 09 : tirage réel de la mise au point (150), codage Haiku (≈ 0,03 $, accord requis),
+export Excel à coder.

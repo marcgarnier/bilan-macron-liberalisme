@@ -1,0 +1,13 @@
+---
+title: "À vous de coder"
+description: "Devinez la direction d'une mesure"
+---
+
+::: {.callout-note}
+Page en construction : le contenu sera calculé à partir des données codées.
+:::
+
+## Contenu prévu
+
+- Une mesure tirée au hasard.
+- Votre réponse, puis le code retenu et la règle appliquée.

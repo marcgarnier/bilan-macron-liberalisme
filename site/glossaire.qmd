@@ -1,0 +1,16 @@
+---
+title: "Glossaire"
+description: "Les mots de la fabrique de la loi"
+---
+
+::: {.callout-note}
+Page en construction : le contenu sera calculé à partir des données codées.
+:::
+
+## Contenu prévu
+
+- 49.3
+- Amendement
+- Décret
+- Ordonnance
+- Projet et proposition de loi

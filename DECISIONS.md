@@ -19,6 +19,24 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Outils du site et de l'article (D-022)
+
+- **Session** : 08.
+- **Contexte** : choisir l'outil du site grand public et du manuscrit (`docs/livrables.md`).
+- **Options envisagées** : Quarto ; générateur statique dédié (Astro, Eleventy) ; Shiny.
+- **Décision** : Quarto pour les deux. Site : graphiques interactifs en Observable Plot
+  (OJS, intégré à Quarto), qui lisent des fichiers produits par `src.site.donnees` ; aucun
+  Python ni Jupyter à la construction. Palette Okabe-Ito (bleu, vermillon, vert bleuté)
+  dans `config.yaml` (`site.palette`), contrastes WCAG AA et lisibilité sous trois formes de
+  daltonisme vérifiés par les tests. Publication par GitHub Actions sur GitHub Pages à
+  chaque fusion dans `main` ; construction vérifiée à chaque PR. Article : PDF par Typst
+  (fourni avec Quarto, sans installation de LaTeX) et Word.
+- **Justification** : un seul outil, en français, pour le site et l'article ; rendu
+  statique hébergeable gratuitement ; interactivité côté navigateur sans serveur.
+- **Conséquences** : `site/`, `article/`, `src/site/`, `.github/workflows/site.yml`,
+  `tests/test_site.py`. Quarto n'est pas installé sur le poste local : la construction est
+  vérifiée en CI. GitHub Pages sur un dépôt privé exige un compte payant (Pro ou Team).
+
 ## 2026-12-09 — Outils de validation humaine : tirage, aveugle, mesures (D-021)
 
 - **Session** : 07 (outils seulement, testés sur données factices ; aucun code réel du LLM).

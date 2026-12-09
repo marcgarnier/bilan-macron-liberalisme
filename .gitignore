@@ -38,3 +38,10 @@ __pycache__/
 # Systèmes
 .DS_Store
 Thumbs.db
+
+# Site et article : sorties de Quarto et données générées (reconstruites en CI)
+site/_site/
+site/.quarto/
+site/donnees/
+article/_output/
+article/.quarto/

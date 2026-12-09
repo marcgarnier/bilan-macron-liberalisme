@@ -1,0 +1,26 @@
+/*-- scss:defaults --*/
+// Couleurs reprises de `site.palette` dans config.yaml (vérifiées par tests/test_site.py).
+$body-bg: #ffffff;
+$body-color: #1f1f1f;
+$link-color: #0b5394;
+$primary: #0b5394;
+$font-size-base: 1.0625rem;
+$line-height-base: 1.6;
+
+/*-- scss:rules --*/
+// Lisibilité sur téléphone : marges et graphiques qui ne débordent pas.
+main.content { padding-left: 1rem; padding-right: 1rem; }
+figure, .cell-output-display, svg { max-width: 100%; height: auto; }
+.callout { font-size: 0.95rem; }
+.donnees-fictives {
+  display: inline-block;
+  border: 2px solid #1f1f1f;
+  padding: 0.1rem 0.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #0b5394;
+  outline-offset: 2px;
+}

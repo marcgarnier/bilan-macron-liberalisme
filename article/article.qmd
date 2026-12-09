@@ -1,0 +1,59 @@
+---
+title: "Le libéralisme des politiques publiques sous Emmanuel Macron (2017– )"
+subtitle: "Un codage assisté par grand modèle de langue, validé par un codeur humain"
+author: "Auteur à compléter"
+date: last-modified
+abstract: |
+  Résumé à rédiger. Tous les chiffres de l'article sont recalculés à partir des données ;
+  aucun n'est saisi à la main.
+keywords: [libéralisme, politiques publiques, France, grands modèles de langue, validation]
+---
+
+# Introduction
+
+<!-- Question de recherche, apport, plan. -->
+
+# Le libéralisme comme concept multidimensionnel
+
+<!-- Dimensions économique, libertés publiques et sociétale [@freeden1996; @croce1957]. -->
+
+# Coder le changement des politiques publiques
+
+<!-- Direction, intensité et saillance [@hall1993; @bauer2012; @knill2012]. -->
+
+# Données et corpus
+
+<!-- Lois, ordonnances, décrets, projets initiaux ; échantillon d'amendements. -->
+
+# Méthode
+
+## Le codebook
+
+## Le codage par grand modèle de langue
+
+<!-- [@halterman2026] -->
+
+## Validation à codeur unique
+
+<!-- Mise au point, test, retest, arbitrage [@krippendorff2018] ; correction des
+estimations [@egami2023]. -->
+
+# Résultats
+
+<!-- Figures et tableaux produits par le code d'analyse. -->
+
+# Robustesse
+
+# Discussion et limites
+
+# Conclusion
+
+# Déclaration sur l'usage de l'intelligence artificielle générative {.unnumbered}
+
+<!-- Sur le modèle de l'avant-propos du codebook : rôle de l'outil, choix qui restent ceux
+de l'auteur, codage des dispositions par l'API Claude et validation humaine. -->
+
+# Références {.unnumbered}
+
+::: {#refs}
+:::

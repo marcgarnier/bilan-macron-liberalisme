@@ -1,0 +1,77 @@
+---
+title: "Démonstration : un graphique interactif"
+description: "Page de test de la chaîne données → graphique → page, sur données fictives"
+---
+
+<p><span class="donnees-fictives">Données fictives</span></p>
+
+::: {.callout-warning}
+## Données fictives
+Ce graphique ne montre **aucun résultat réel**. Les valeurs sont tirées au hasard par
+`src/site/donnees.py` pour vérifier que les données, le graphique et la page s'enchaînent
+correctement.
+:::
+
+```{ojs}
+//| echo: false
+donnees = FileAttachment("donnees/demo.csv").csv({ typed: true })
+palette = FileAttachment("donnees/palette.json").json()
+annees = d3.extent(donnees, (d) => d.date.getUTCFullYear())
+```
+
+```{ojs}
+//| echo: false
+viewof dimensions = Inputs.checkbox(
+  Object.keys(palette.libelles),
+  { label: "Dimensions", value: Object.keys(palette.libelles),
+    format: (k) => palette.libelles[k] }
+)
+viewof depuis = Inputs.range(annees, { label: "Depuis l'année", step: 1, value: annees[0] })
+```
+
+```{ojs}
+//| echo: false
+filtre = donnees.filter(
+  (d) => dimensions.includes(d.dimension) && d.date.getUTCFullYear() >= depuis
+)
+couleurs = ({
+  domain: Object.keys(palette.dimensions).map((k) => palette.libelles[k]),
+  range: Object.values(palette.dimensions)
+})
+Plot.plot({
+  width: Math.min(width, 900),
+  height: 380,
+  marginLeft: 50,
+  y: { domain: [-1, 1], label: "Indice (fictif)", grid: true },
+  x: { label: null },
+  color: { ...couleurs, legend: true },
+  marks: [
+    Plot.ruleY([0], { stroke: palette.texte }),
+    Plot.areaY(filtre, {
+      x: "date", y1: "bas", y2: "haut", fill: "dimension_libelle", fillOpacity: 0.15
+    }),
+    Plot.lineY(filtre, { x: "date", y: "indice", stroke: "dimension_libelle", strokeWidth: 2.5 }),
+    Plot.dot(filtre, Plot.pointerX({ x: "date", y: "indice", fill: "dimension_libelle", r: 5 })),
+    Plot.tip(filtre, Plot.pointerX({
+      x: "date", y: "indice",
+      title: (d) => `${d.dimension_libelle} · ${d.gouvernement}\n` +
+        `${d.date.toLocaleDateString("fr-FR")} : ${d.indice} (fictif)\n` +
+        `intervalle : ${d.bas} à ${d.haut} · ${d.dispositions} dispositions`
+    }))
+  ]
+})
+```
+
+**Ce que montre ce graphique** : un indice fictif par trimestre et par dimension, entre −1
+(tout dans le sens non libéral) et +1 (tout dans le sens libéral).
+
+::: {.callout-tip collapse="true"}
+## Comment lire ce graphique
+Chaque ligne suit une dimension dans le temps ; la bande colorée autour de la ligne donne
+l'incertitude. Au-dessus de zéro, le sens libéral l'emporte ; en dessous, le sens non
+libéral. Survolez la courbe pour lire les valeurs ; cochez ou décochez une dimension et
+choisissez l'année de départ pour zoomer sur une période.
+:::
+
+*Source* : données fictives générées par `src/site/donnees.py` (graine fixée dans
+`config.yaml`). *Incertitude* : intervalle fictif, pour montrer comment elle sera affichée.

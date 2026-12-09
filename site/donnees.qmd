@@ -1,0 +1,15 @@
+---
+title: "Données et code"
+description: "Télécharger les données, lire le code, citer le projet"
+---
+
+::: {.callout-note}
+Page en construction : le contenu sera calculé à partir des données codées.
+:::
+
+## Contenu prévu
+
+- Téléchargement des données codées et des réponses de l'IA.
+- Lien vers le dépôt du code.
+- Comment citer.
+- Usage de l'intelligence artificielle générative dans ce projet.
