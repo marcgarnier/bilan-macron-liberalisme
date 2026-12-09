@@ -232,6 +232,15 @@ def test_second_tour_disjoint_et_test_exclut_les_deux(env):
     assert not set(_cle(env, "test").id) & (set(a.id) | set(b.id))
 
 
+def test_fiche_reflexe_dans_le_mode_d_emploi(env):
+    c = exporter(env["cfg"], env["dir"], "mise_au_point")
+    ws = load_workbook(c["xlsx"])["Mode d'emploi"]
+    texte = " ".join(str(r[0]) for r in ws.iter_rows(values_only=True) if r[0])
+    for attendu in ("Fiche réflexe", "Étape 1 — Pertinence", "Liste fermée", "mineurs",
+                    "saillance 1"):  # fmt: skip
+        assert attendu in texte, attendu
+
+
 def test_texte_long_reconstitue(env):
     env["cfg"]["validation"]["parts_types"] = {"loi": 1, "projet_initial": 0, "ordonnance": 0,
                                                "decret": 0, "amendement": 0}  # fmt: skip
