@@ -203,3 +203,24 @@ estimation:
   cache_lecture:
     claude-haiku-5-5: 0.1
     claude-sonnet-5-5: 0.05
+
+# Codage par l'API Claude (session 06, voir DECISIONS D-019 et `src/coding/code_batch.py`).
+codage:
+  dossier: data/interim/codage # sous le dossier de données ; un sous-dossier par run
+  max_tokens: 1500 # réponse JSON d'environ 400 jetons ; marge pour l'extrait cité
+  essais_max: 2 # réponses invalides : un seul réessai automatique
+  marge_estimation: 1.2 # majoration du coût estimé (réessais, sorties plus longues)
+  jetons_raisonnement_estimes: 0
+  # Réflexion désactivée (la justification citée joue le rôle de raisonnement). Haiku 5.5
+  # accepte `disabled` ; Sonnet 5.5 le refuse : `between_tools` (effort `high` ou moins).
+  # À vérifier à l'estimation (count_tokens valide le paramètre).
+  reflexion:
+    claude-haiku-5-5: {type: disabled}
+    claude-sonnet-5-5: {type: between_tools}
+  pilote:
+    taille: 50
+    graine: 20261208
+    stratifie: true # parts égales entre lois, projets initiaux, ordonnances, décrets
+    # Textes réels correspondant aux exemples d'ancrage du codebook (formulations stylisées,
+    # donc aucun identifiant désigné pour l'instant) : écartés du tirage.
+    exclure_ids: []

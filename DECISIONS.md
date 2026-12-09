@@ -19,6 +19,28 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Codebook opérationnel, message envoyé au modèle et pilote (D-019)
+
+- **Session** : 06.
+- **Contexte** : le codebook v0 (Markdown, avec ses fondements théoriques) ne peut pas servir
+  tel quel de prompt ; le codage passe par l'API en lots (CLAUDE.md).
+- **Décision** : (1) `codebook/codebook.yaml` convertit les sections 5 à 11 et 13 sans changer
+  aucune règle ; le message système en est un rendu déterministe (`src/coding/codebook.py`),
+  mis en cache. (2) Le message utilisateur ne contient ni auteur, ni date, ni législature, ni
+  gouvernement ; l'en-tête « Nature n° AAAA-NNN du JJ mois AAAA » est retiré des titres
+  (règle 9 : le numéro porte l'année). (3) Réponse en JSON validée par schéma (section 13) et
+  par des contrôles de cohérence (direction 0 ou NC ⇒ intensité 0, non pertinent ⇒ NC partout,
+  50 mots au plus) ; un seul réessai automatique avec la liste des erreurs ; l'extrait cité est
+  vérifié contre le texte (`extrait_trouve`), sans rejet. (4) Réflexion désactivée
+  (`codage.reflexion`). (5) Pilote : 50 dispositions de la couche 1, non exclues, à parts égales
+  entre lois, projets initiaux, ordonnances et décrets, graine 20261208
+  (`validation/pilote_ids.json`), exclues de tous les échantillons de validation. (6) Aucun envoi
+  sans `--approuve-usd` au moins égal au coût estimé ; arrêt au-delà de `budget.seuil_lot_usd`.
+- **Justification** : voir `docs/ambiguites_codebook.md` pour les points que le codebook v0 ne
+  tranche pas ; les points (2), (4) et (5) sont des choix d'ingénierie à confirmer.
+- **Conséquences** : `config.yaml` (section `codage`) ; dépendance `jsonschema`.
+- **Remplace** : néant.
+
 ## 2026-12-08 — Taux de tirage des amendements : 1 % (D-018)
 
 - **Session** : 05 (suite), sur décision explicite du chercheur.
