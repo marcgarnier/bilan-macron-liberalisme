@@ -19,6 +19,39 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-10 — Comparaison aux indices externes (D-047)
+
+- **Session** : 19 (suite ; codebook, § 11, analyse de robustesse 6), téléchargement
+  autorisé par le chercheur.
+- **Sources** (brutes, hors Git, `data/raw/externes/`) : OCDE, protection de l'emploi
+  (EPL_OV, version 4, API SDMX `OECD.ELS.JAI,DSD_EPL@DF_EPL`) ; OCDE, réglementation des
+  marchés de produits (PMR, 2018 et 2023, `OECD.ECO.GCRD,DSD_PMR@DF_PMR`) ; V-Dem,
+  libertés civiles (v2x_civlib, republié par Our World in Data, `civil-liberties-index-vdem`).
+- **Méthode** : notre indice annuel (un flux) est comparé à la variation annuelle de
+  l'indice externe (un niveau), orientée « plus libéral = positif » ; cas témoin : les
+  ordonnances « travail » de septembre 2017 et leur loi de ratification (seule baisse de
+  l'EPL sur la période). `src/analysis/externes.py`, `tests/test_externes.py`.
+- **Résultats** (`analysis/indices/rapport_externes.md`) :
+  - EPL : une seule variation (2017 → 2018, −0,17, libéralisation), puis stable ; PMR :
+    1,26 → 1,23 (légère libéralisation). Notre indice économique est négatif toutes les
+    années ; les tendances externes ne le confirment pas en niveau.
+  - Cas témoin : indice économique du LLM −0,05 sur les 103 articles (23 à +1, 28 à −1) ;
+    +0,18 pour l'ordonnance 2017-1387 (barème prud'homal, ruptures conventionnelles
+    collectives), qui est la principale source de la baisse de l'EPL. Le LLM ne voit pas
+    cette réforme comme nettement libérale : il code −1 les obligations nouvelles qu'elle
+    contient, conformément au codebook, ce qui compense les assouplissements.
+  - V-Dem : plus forte baisse en 2020 (−0,025, état d'urgence sanitaire), année où notre
+    indice des libertés publiques baisse aussi (−0,25 en 2019, −0,67 en 2020) ; sinon
+    V-Dem varie très peu.
+  - Corrélations sur 9 années : +0,32 (économie / EPL), −0,21 (libertés / V-Dem) ; sans
+    portée statistique.
+- **Conséquence** : limite majeure à exposer dans l'article et sur le site : l'indice
+  compte les articles sans peser leur portée, si bien qu'une réforme libérale importante
+  mais assortie d'obligations nouvelles ressort neutre ; le niveau négatif de l'indice
+  économique doit être présenté comme « la plupart des articles ajoutent des règles »,
+  non comme « la politique économique a été anti-libérale ». Aucune modification du
+  codebook (gelé, D-036).
+
 ## 2026-12-10 — Indices corrigés par l'échantillon humain : DSL (D-046)
 
 - **Session** : 19 (codebook, § 11, analyse de robustesse 5).
