@@ -19,6 +19,35 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-10 — Amendements non codés (D-043)
+
+- **Session** : 15 (suite).
+- **Contexte** : la couche 2 « description » prévoyait un échantillon aléatoire de 1 % des
+  604 370 amendements (≈ 6 000, ≈ 1,30 $ avec Haiku ; D-016, D-018), pour décrire le débat
+  parlementaire, hors indice principal.
+- **Décision** (chercheur : « pas les débats ») : aucun amendement n'est codé ; la couche 2
+  reste collectée et normalisée, hors codage. Le bilan porte sur les textes adoptés et les
+  projets initiaux.
+- **Conséquences** : CLAUDE.md (ordre des tranches, corpus) et `sessions/README.md`
+  (session 16) mis à jour ; l'article et le site ne décrivent pas le débat parlementaire.
+
+## 2026-12-10 — Décrets non codés : bilan limité au niveau législatif (D-042)
+
+- **Session** : 15.
+- **Contexte** : les 67 353 articles de décrets de couche 1 (10 tranches annuelles préparées
+  par `src.coding.tranches decrets`) étaient estimés à 13,34 $ (haut : 46,82 $). Le
+  chercheur juge ce coût trop élevé ; un échantillon pondéré de décrets (10 à 33 %) lui a été
+  proposé.
+- **Décision** (choix du chercheur) : aucun décret n'est codé. Le bilan porte sur les lois,
+  lois organiques et constitutionnelles, ordonnances et projets de loi initiaux (D-041). Les
+  décrets restent collectés et normalisés, mais hors codage.
+- **Conséquences** : la question de recherche est traitée au niveau législatif et
+  quasi législatif (ordonnances) ; l'article et le site le disent explicitement. Les scores de
+  fiabilité du test (D-038) portent sur un échantillon dont un quart est fait de décrets :
+  ils seront recalculés sur les seules lois, ordonnances et projets pour la publication
+  (session d'analyse). CLAUDE.md (corpus, ordre des tranches) et `sessions/README.md`
+  (session 15) mis à jour.
+
 ## 2026-12-10 — Codage de production : lois et ordonnances, 2017–2026 (D-041)
 
 - **Session** : 14.
