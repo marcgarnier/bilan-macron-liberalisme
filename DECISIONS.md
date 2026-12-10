@@ -19,6 +19,23 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-10 — Codage de production : lois et ordonnances, 2017–2026 (D-041)
+
+- **Session** : 14.
+- **Méthode** : `src/coding/tranches.py` prépare une tranche par année (colonne `date` :
+  signature, ou dépôt pour un projet) pour les lois, lois organiques et constitutionnelles,
+  projets de loi initiaux et ordonnances de couche 1 non exclus (22 552 articles). Haiku 5.5,
+  codebook gelé v1.0, API Batch (remise de 50 %, codebook en cache).
+- **Coût** : estimation 4,80 $ (haut : 16,01 $). Accord du chercheur sur 2,67 $ au plus par
+  tranche ; envoi lancé par Claude Code à la demande explicite du chercheur. Coût réel :
+  4,70 $, relances comprises.
+- **Résultats** : 22 412 réponses valides sur 22 552 (99,4 %) ; 140 restent invalides après
+  le réessai automatique (format de la dimension économique 46, extrait cité 40, absence de
+  JSON 14…) et sont traitées comme manquantes. Extrait cité retrouvé dans 96 à 98 % des
+  réponses selon l'année ; confiance 3 : 31 % à 52 % selon l'année.
+- **Conséquences** : réponses dans `data/interim/codage/lois_<année>/` (hors Git ; à joindre à
+  une release `data-v1`) ; `src/coding/tranches.py`, `tests/test_tranches.py`.
+
 ## 2026-12-09 — Exclusion par le titre des textes administratifs internes (D-040)
 
 - **Session** : 12 (suite).
