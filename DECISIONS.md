@@ -19,6 +19,18 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-10 — Amendements non codés (D-043)
+
+- **Session** : 15 (suite).
+- **Contexte** : la couche 2 « description » prévoyait un échantillon aléatoire de 1 % des
+  604 370 amendements (≈ 6 000, ≈ 1,30 $ avec Haiku ; D-016, D-018), pour décrire le débat
+  parlementaire, hors indice principal.
+- **Décision** (chercheur : « pas les débats ») : aucun amendement n'est codé ; la couche 2
+  reste collectée et normalisée, hors codage. Le bilan porte sur les textes adoptés et les
+  projets initiaux.
+- **Conséquences** : CLAUDE.md (ordre des tranches, corpus) et `sessions/README.md`
+  (session 16) mis à jour ; l'article et le site ne décrivent pas le débat parlementaire.
+
 ## 2026-12-10 — Décrets non codés : bilan limité au niveau législatif (D-042)
 
 - **Session** : 15.

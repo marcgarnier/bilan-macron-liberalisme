@@ -42,7 +42,7 @@ JAMAIS toi-même les textes : le codage passe par l'API, en lots, depuis des scr
 - Aucun envoi sans estimation préalable du coût. Au-delà de `budget.seuil_lot_usd` dans
   `config.yaml` (25 $ par défaut), le script s'arrête et demande ma confirmation.
 - Ordre des tranches : pilote (50) → mise au point (150) → test (400) → lois et
-  ordonnances année par année → amendements (décrets non codés : DECISIONS D-042).
+  ordonnances année par année (ni décrets ni amendements codés : DECISIONS D-042, D-043).
 
 ## GitHub
 
@@ -64,8 +64,8 @@ authentifiée : ne me demande jamais de mot de passe ni de jeton).
 
 - Cœur : projets de loi initiaux et textes finaux (lois, ordonnances), par article. Les
   décrets réglementaires sont collectés mais non codés (coût ; DECISIONS D-042).
-- Description : échantillon aléatoire des amendements (pas de couche « préférences
-  révélées » ni d'avis du gouvernement : DECISIONS D-016).
+- Amendements : collectés mais non codés, pas d'échantillon descriptif (DECISIONS D-043 ;
+  ni couche « préférences révélées » ni avis du gouvernement : D-016).
 - Exclusions : codebook, section 4.
 
 ## Validation humaine (principes non négociables)
