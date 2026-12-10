@@ -19,6 +19,43 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-10 — Indices de libéralisme : méthode et premiers résultats (D-045)
+
+- **Session** : 18.
+- **Décisions du chercheur** (le codebook, § 10, ne fixait ni le poids ni le dénominateur) :
+  indice de base **sans pondération** ; moyenne de direction × intensité (−3 à +3) sur les
+  seuls articles qui **touchent la dimension** (+1, 0 ou −1 ; NC et non pertinents exclus),
+  effectif publié à côté ; **la saillance n'est utilisée nulle part**, ni dans l'indice de
+  base ni dans les variantes (les variantes « saillance codée » et « saillance objective »
+  du § 11 sont abandonnées ; les codes de saillance restent dans les données, inutilisés).
+- **Périmètre** : textes adoptés (lois, lois organiques et constitutionnelles,
+  ordonnances), 20 859 articles codés valides, dont 10 441 pertinents ; projets de loi
+  initiaux hors indice (comparaison projet / texte adopté à faire à part).
+- **Variantes** : confiance 3 (avec couverture, D-039), direction seule, hors domaines
+  contestés, hors contraintes externes ; périodes : gouvernement, année, régime majoritaire.
+- **Premiers résultats** (`analysis/indices/rapport.md`) : économie et libertés publiques
+  négatives pour tous les gouvernements (économie de −0,52 à −0,82 ; libertés publiques de
+  −0,47 à −1,62) ; sociétal plutôt positif mais sur de petits effectifs. Les variantes vont
+  dans le même sens. **Précaution d'interprétation** : le codebook code −1 toute nouvelle
+  obligation ou interdiction, si bien que légiférer tire mécaniquement l'indice vers le bas ;
+  le niveau absolu se lit donc moins bien que les écarts entre périodes. Biais signé du LLM
+  pour Lecornu II (D-038) à rappeler.
+- **Fiabilité sur le périmètre retenu** : scores du test recalculés sans les 100 décrets
+  (299 dispositions) : alpha pertinence 0,53, direction économique 0,46, libertés
+  publiques 0,62, sociétale 0,24 ; erreurs graves 3,0 % ; accord 0,986 à confiance 3
+  (`validation/rapports/test_sans_decrets/`).
+- **Conséquences** : `src/analysis/indices.py`, `tests/test_indices.py`, `analysis/indices/`,
+  `data/processed/codes_lois.parquet` (hors Git).
+
+## 2026-12-10 — Pas d'audit de production (D-044)
+
+- **Session** : 17.
+- **Décision** (choix du chercheur) : l'audit de production prévu par le § 12 (2,5 % des
+  codes, soit 560 articles, plus les divergences entre deux passages) n'est pas réalisé.
+  La fiabilité publiée repose sur le seul échantillon de test (D-038), recalculé sur le
+  périmètre retenu (D-045), et sur le retest du chercheur. Écart au protocole à signaler
+  dans l'article.
+
 ## 2026-12-10 — Amendements non codés (D-043)
 
 - **Session** : 15 (suite).

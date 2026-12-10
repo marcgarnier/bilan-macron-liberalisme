@@ -1,0 +1,314 @@
+variante,periode,valeur,dimension,n,indice,ic_bas,ic_haut,part_plus,part_zero,part_moins
+base,gouvernement,Attal,economique,177,-0.678,-0.8743,-0.4816,0.2316,0.1073,0.661
+base,gouvernement,Barnier,economique,60,-0.8167,-1.1019,-0.5314,0.15,0.0833,0.7667
+base,gouvernement,Bayrou,economique,481,-0.6362,-0.7466,-0.5257,0.2183,0.1435,0.6383
+base,gouvernement,Borne,economique,1286,-0.6345,-0.7044,-0.5646,0.2154,0.1547,0.6299
+base,gouvernement,Castex,economique,2351,-0.6912,-0.7373,-0.6451,0.1629,0.1965,0.6406
+base,gouvernement,Lecornu II,economique,1379,-0.5562,-0.6147,-0.4977,0.1835,0.2357,0.5809
+base,gouvernement,Philippe I,economique,5,0.0,-1.3859,1.3859,0.4,0.2,0.4
+base,gouvernement,Philippe II,economique,2565,-0.5212,-0.5719,-0.4706,0.2394,0.1684,0.5922
+base,gouvernement,Attal,libertes_publiques,153,-0.8954,-1.1182,-0.6727,0.183,0.1111,0.7059
+base,gouvernement,Barnier,libertes_publiques,8,-1.625,-2.1406,-1.1094,0.0,0.125,0.875
+base,gouvernement,Bayrou,libertes_publiques,190,-1.2737,-1.4371,-1.1102,0.1053,0.0842,0.8105
+base,gouvernement,Borne,libertes_publiques,224,-1.0402,-1.2081,-0.8723,0.1652,0.1027,0.7321
+base,gouvernement,Castex,libertes_publiques,750,-0.744,-0.8425,-0.6455,0.2267,0.1347,0.6387
+base,gouvernement,Lecornu II,libertes_publiques,254,-0.9134,-1.0792,-0.7475,0.1969,0.1181,0.685
+base,gouvernement,Philippe II,libertes_publiques,941,-0.4676,-0.5615,-0.3736,0.2912,0.1679,0.5409
+base,gouvernement,Attal,societale,23,-0.5217,-1.0126,-0.0309,0.2174,0.2609,0.5217
+base,gouvernement,Barnier,societale,15,0.8667,0.5428,1.1905,0.8667,0.0667,0.0667
+base,gouvernement,Bayrou,societale,16,-0.3125,-0.8703,0.2453,0.3125,0.25,0.4375
+base,gouvernement,Borne,societale,56,0.8214,0.5384,1.1044,0.6607,0.1964,0.1429
+base,gouvernement,Castex,societale,196,0.2398,0.0496,0.4299,0.4745,0.2398,0.2857
+base,gouvernement,Lecornu II,societale,65,0.4308,0.1036,0.758,0.4769,0.2615,0.2615
+base,gouvernement,Philippe II,societale,139,0.1655,-0.0302,0.3611,0.4748,0.2446,0.2806
+confiance3,gouvernement,Attal,economique,29,-1.5862,-1.8863,-1.2861,0.069,0.0,0.931
+confiance3,gouvernement,Barnier,economique,9,-1.2222,-1.5103,-0.9341,0.0,0.0,1.0
+confiance3,gouvernement,Bayrou,economique,92,-1.2065,-1.448,-0.965,0.1304,0.0109,0.8587
+confiance3,gouvernement,Borne,economique,230,-1.2087,-1.36,-1.0574,0.1261,0.0043,0.8696
+confiance3,gouvernement,Castex,economique,420,-1.3024,-1.4067,-1.1981,0.1095,0.0,0.8905
+confiance3,gouvernement,Lecornu II,economique,158,-1.3671,-1.5038,-1.2304,0.057,0.0,0.943
+confiance3,gouvernement,Philippe II,economique,471,-1.0382,-1.1664,-0.91,0.1911,0.0,0.8089
+confiance3,gouvernement,Attal,libertes_publiques,30,-1.5667,-2.0787,-1.0547,0.1333,0.0,0.8667
+confiance3,gouvernement,Bayrou,libertes_publiques,51,-1.7843,-2.0377,-1.5309,0.0588,0.0,0.9412
+confiance3,gouvernement,Borne,libertes_publiques,32,-1.4375,-1.9937,-0.8813,0.1562,0.0,0.8438
+confiance3,gouvernement,Castex,libertes_publiques,114,-1.4035,-1.687,-1.12,0.1579,0.0,0.8421
+confiance3,gouvernement,Lecornu II,libertes_publiques,48,-1.5625,-1.917,-1.208,0.1042,0.0,0.8958
+confiance3,gouvernement,Philippe II,libertes_publiques,156,-0.7821,-1.0685,-0.4956,0.3013,0.0064,0.6923
+confiance3,gouvernement,Attal,societale,4,-0.5,-2.1974,1.1974,0.5,0.0,0.5
+confiance3,gouvernement,Barnier,societale,4,1.0,1.0,1.0,1.0,0.0,0.0
+confiance3,gouvernement,Bayrou,societale,2,-0.5,-3.44,2.44,0.5,0.0,0.5
+confiance3,gouvernement,Borne,societale,10,1.7,1.2817,2.1183,0.9,0.1,0.0
+confiance3,gouvernement,Castex,societale,22,0.6818,-0.0291,1.3927,0.7273,0.0,0.2727
+confiance3,gouvernement,Lecornu II,societale,6,1.6667,0.0932,3.2401,0.8333,0.0,0.1667
+confiance3,gouvernement,Philippe II,societale,11,0.3636,-0.4411,1.1684,0.7273,0.0,0.2727
+direction,gouvernement,Attal,economique,177,-0.4294,-0.5537,-0.305,0.2316,0.1073,0.661
+direction,gouvernement,Barnier,economique,60,-0.6167,-0.8035,-0.4298,0.15,0.0833,0.7667
+direction,gouvernement,Bayrou,economique,481,-0.42,-0.4937,-0.3462,0.2183,0.1435,0.6383
+direction,gouvernement,Borne,economique,1286,-0.4145,-0.4593,-0.3696,0.2154,0.1547,0.6299
+direction,gouvernement,Castex,economique,2351,-0.4777,-0.5083,-0.447,0.1629,0.1965,0.6406
+direction,gouvernement,Lecornu II,economique,1379,-0.3974,-0.4385,-0.3563,0.1835,0.2357,0.5809
+direction,gouvernement,Philippe I,economique,5,0.0,-0.8765,0.8765,0.4,0.2,0.4
+direction,gouvernement,Philippe II,economique,2565,-0.3528,-0.3854,-0.3203,0.2394,0.1684,0.5922
+direction,gouvernement,Attal,libertes_publiques,153,-0.5229,-0.6476,-0.3982,0.183,0.1111,0.7059
+direction,gouvernement,Barnier,libertes_publiques,8,-0.875,-1.12,-0.63,0.0,0.125,0.875
+direction,gouvernement,Bayrou,libertes_publiques,190,-0.7053,-0.7975,-0.613,0.1053,0.0842,0.8105
+direction,gouvernement,Borne,libertes_publiques,224,-0.567,-0.6666,-0.4674,0.1652,0.1027,0.7321
+direction,gouvernement,Castex,libertes_publiques,750,-0.412,-0.4717,-0.3523,0.2267,0.1347,0.6387
+direction,gouvernement,Lecornu II,libertes_publiques,254,-0.4882,-0.587,-0.3893,0.1969,0.1181,0.685
+direction,gouvernement,Philippe II,libertes_publiques,941,-0.2497,-0.3058,-0.1936,0.2912,0.1679,0.5409
+direction,gouvernement,Attal,societale,23,-0.3043,-0.6403,0.0316,0.2174,0.2609,0.5217
+direction,gouvernement,Barnier,societale,15,0.8,0.5163,1.0837,0.8667,0.0667,0.0667
+direction,gouvernement,Bayrou,societale,16,-0.125,-0.5587,0.3087,0.3125,0.25,0.4375
+direction,gouvernement,Borne,societale,56,0.5179,0.3245,0.7112,0.6607,0.1964,0.1429
+direction,gouvernement,Castex,societale,196,0.1888,0.0693,0.3083,0.4745,0.2398,0.2857
+direction,gouvernement,Lecornu II,societale,65,0.2154,0.0116,0.4192,0.4769,0.2615,0.2615
+direction,gouvernement,Philippe II,societale,139,0.1942,0.0529,0.3356,0.4748,0.2446,0.2806
+hors_conteste,gouvernement,Attal,economique,140,-0.5429,-0.7636,-0.3222,0.2571,0.1214,0.6214
+hors_conteste,gouvernement,Barnier,economique,39,-0.7179,-1.1375,-0.2984,0.2308,0.0513,0.7179
+hors_conteste,gouvernement,Bayrou,economique,401,-0.5761,-0.6939,-0.4582,0.2244,0.1596,0.616
+hors_conteste,gouvernement,Borne,economique,983,-0.6216,-0.7009,-0.5422,0.2116,0.1628,0.6256
+hors_conteste,gouvernement,Castex,economique,1766,-0.6002,-0.6537,-0.5468,0.1789,0.218,0.6031
+hors_conteste,gouvernement,Lecornu II,economique,1210,-0.5545,-0.6153,-0.4938,0.1744,0.2488,0.5769
+hors_conteste,gouvernement,Philippe I,economique,4,-0.25,-1.9237,1.4237,0.25,0.25,0.5
+hors_conteste,gouvernement,Philippe II,economique,2003,-0.4548,-0.5132,-0.3965,0.2576,0.1692,0.5731
+hors_conteste,gouvernement,Attal,libertes_publiques,88,-0.6364,-0.9235,-0.3492,0.2273,0.1364,0.6364
+hors_conteste,gouvernement,Barnier,libertes_publiques,7,-1.5714,-2.1543,-0.9886,0.0,0.1429,0.8571
+hors_conteste,gouvernement,Bayrou,libertes_publiques,134,-1.2687,-1.4557,-1.0816,0.097,0.0821,0.8209
+hors_conteste,gouvernement,Borne,libertes_publiques,185,-1.0919,-1.2656,-0.9182,0.1568,0.0919,0.7514
+hors_conteste,gouvernement,Castex,libertes_publiques,510,-0.6039,-0.7237,-0.4841,0.2569,0.1451,0.598
+hors_conteste,gouvernement,Lecornu II,libertes_publiques,223,-0.9327,-1.1058,-0.7597,0.1839,0.13,0.6861
+hors_conteste,gouvernement,Philippe II,libertes_publiques,576,-0.5712,-0.6865,-0.4558,0.2587,0.1701,0.5712
+hors_conteste,gouvernement,Attal,societale,9,0.1111,-0.5776,0.7998,0.4444,0.3333,0.2222
+hors_conteste,gouvernement,Barnier,societale,1,0.0,,,0.0,1.0,0.0
+hors_conteste,gouvernement,Bayrou,societale,7,0.0,-0.6049,0.6049,0.2857,0.4286,0.2857
+hors_conteste,gouvernement,Borne,societale,33,0.8485,0.506,1.191,0.6667,0.2121,0.1212
+hors_conteste,gouvernement,Castex,societale,109,0.3028,0.0379,0.5676,0.4862,0.2385,0.2752
+hors_conteste,gouvernement,Lecornu II,societale,47,0.617,0.2327,1.0013,0.5106,0.2979,0.1915
+hors_conteste,gouvernement,Philippe II,societale,78,0.1154,-0.14,0.3708,0.3974,0.3333,0.2692
+hors_contrainte,gouvernement,Attal,economique,143,-0.4755,-0.6893,-0.2617,0.2657,0.1329,0.6014
+hors_contrainte,gouvernement,Barnier,economique,22,-1.0909,-1.5542,-0.6276,0.0909,0.1364,0.7727
+hors_contrainte,gouvernement,Bayrou,economique,426,-0.6244,-0.7402,-0.5086,0.2136,0.1573,0.6291
+hors_contrainte,gouvernement,Borne,economique,1168,-0.6062,-0.6797,-0.5326,0.22,0.161,0.619
+hors_contrainte,gouvernement,Castex,economique,1893,-0.6778,-0.7288,-0.6267,0.1632,0.1981,0.6387
+hors_contrainte,gouvernement,Lecornu II,economique,1241,-0.5488,-0.6107,-0.4868,0.1869,0.2305,0.5826
+hors_contrainte,gouvernement,Philippe I,economique,5,0.0,-1.3859,1.3859,0.4,0.2,0.4
+hors_contrainte,gouvernement,Philippe II,economique,2355,-0.4989,-0.5516,-0.4463,0.2454,0.1707,0.5839
+hors_contrainte,gouvernement,Attal,libertes_publiques,139,-0.8849,-1.1158,-0.654,0.1871,0.1007,0.7122
+hors_contrainte,gouvernement,Barnier,libertes_publiques,6,-1.5,-2.1695,-0.8305,0.0,0.1667,0.8333
+hors_contrainte,gouvernement,Bayrou,libertes_publiques,176,-1.2955,-1.4643,-1.1266,0.1023,0.0852,0.8125
+hors_contrainte,gouvernement,Borne,libertes_publiques,203,-1.0049,-1.1816,-0.8283,0.1724,0.1084,0.7192
+hors_contrainte,gouvernement,Castex,libertes_publiques,666,-0.7568,-0.8613,-0.6522,0.2297,0.1321,0.6381
+hors_contrainte,gouvernement,Lecornu II,libertes_publiques,241,-0.9378,-1.1091,-0.7664,0.195,0.1079,0.6971
+hors_contrainte,gouvernement,Philippe II,libertes_publiques,870,-0.4713,-0.5689,-0.3736,0.2908,0.1701,0.5391
+hors_contrainte,gouvernement,Attal,societale,22,-0.4545,-0.9494,0.0403,0.2273,0.2727,0.5
+hors_contrainte,gouvernement,Barnier,societale,2,0.5,-0.48,1.48,0.5,0.5,0.0
+hors_contrainte,gouvernement,Bayrou,societale,15,-0.3333,-0.928,0.2614,0.3333,0.2,0.4667
+hors_contrainte,gouvernement,Borne,societale,54,0.8519,0.5661,1.1376,0.6667,0.2037,0.1296
+hors_contrainte,gouvernement,Castex,societale,192,0.2448,0.0518,0.4378,0.474,0.2448,0.2812
+hors_contrainte,gouvernement,Lecornu II,societale,63,0.4444,0.1103,0.7786,0.4762,0.2698,0.254
+hors_contrainte,gouvernement,Philippe II,societale,139,0.1655,-0.0302,0.3611,0.4748,0.2446,0.2806
+base,annee,2017,economique,409,-0.4817,-0.6206,-0.3428,0.2714,0.1247,0.6039
+base,annee,2018,economique,793,-0.5309,-0.6231,-0.4387,0.2459,0.169,0.5851
+base,annee,2019,economique,916,-0.44,-0.5239,-0.356,0.2445,0.2085,0.5469
+base,annee,2020,economique,1041,-0.6916,-0.7636,-0.6197,0.1912,0.146,0.6628
+base,annee,2021,economique,1434,-0.7148,-0.7723,-0.6573,0.1499,0.2015,0.6485
+base,annee,2022,economique,654,-0.6789,-0.7739,-0.5839,0.1835,0.1881,0.6284
+base,annee,2023,economique,960,-0.5917,-0.6717,-0.5117,0.2208,0.1604,0.6188
+base,annee,2024,economique,238,-0.7143,-0.877,-0.5516,0.2101,0.1008,0.6891
+base,annee,2025,economique,766,-0.6005,-0.6852,-0.5158,0.2102,0.171,0.6188
+base,annee,2026,economique,1093,-0.5599,-0.6254,-0.4944,0.1802,0.2406,0.5791
+base,annee,2017,libertes_publiques,65,-0.9077,-1.2508,-0.5646,0.2154,0.0769,0.7077
+base,annee,2018,libertes_publiques,276,-0.5543,-0.7346,-0.3741,0.2935,0.1123,0.5942
+base,annee,2019,libertes_publiques,427,-0.2459,-0.3857,-0.1061,0.3302,0.2108,0.459
+base,annee,2020,libertes_publiques,312,-0.6731,-0.8199,-0.5262,0.2404,0.1635,0.5962
+base,annee,2021,libertes_publiques,444,-0.8581,-0.9837,-0.7325,0.1892,0.1374,0.6734
+base,annee,2022,libertes_publiques,219,-0.5845,-0.7759,-0.3931,0.2877,0.1096,0.6027
+base,annee,2023,libertes_publiques,172,-1.1337,-1.3144,-0.953,0.1337,0.1163,0.75
+base,annee,2024,libertes_publiques,161,-0.9317,-1.1461,-0.7173,0.1739,0.1118,0.7143
+base,annee,2025,libertes_publiques,215,-1.1302,-1.2922,-0.9682,0.1442,0.0884,0.7674
+base,annee,2026,libertes_publiques,229,-1.0087,-1.182,-0.8355,0.1703,0.1179,0.7118
+base,annee,2017,societale,11,0.0909,-0.7217,0.9035,0.4545,0.0909,0.4545
+base,annee,2018,societale,37,0.2162,-0.1569,0.5893,0.5135,0.2162,0.2703
+base,annee,2019,societale,62,0.3065,0.0229,0.59,0.5323,0.2581,0.2097
+base,annee,2020,societale,53,0.1132,-0.2276,0.454,0.4151,0.2642,0.3208
+base,annee,2021,societale,116,0.0776,-0.1822,0.3373,0.4397,0.2155,0.3448
+base,annee,2022,societale,76,0.6579,0.3818,0.934,0.5789,0.2632,0.1579
+base,annee,2023,societale,36,0.6389,0.3155,0.9623,0.6111,0.2222,0.1667
+base,annee,2024,societale,38,0.0263,-0.3612,0.4139,0.4737,0.1842,0.3421
+base,annee,2025,societale,27,-0.2222,-0.6702,0.2257,0.3704,0.1481,0.4815
+base,annee,2026,societale,54,0.537,0.1791,0.8949,0.4815,0.3148,0.2037
+confiance3,annee,2017,economique,89,-0.4382,-0.8034,-0.073,0.3708,0.0,0.6292
+confiance3,annee,2018,economique,147,-1.102,-1.3241,-0.88,0.1769,0.0,0.8231
+confiance3,annee,2019,economique,113,-1.1504,-1.4079,-0.8929,0.177,0.0,0.823
+confiance3,annee,2020,economique,243,-1.2428,-1.3875,-1.0981,0.1152,0.0,0.8848
+confiance3,annee,2021,economique,268,-1.3545,-1.4734,-1.2356,0.0933,0.0,0.9067
+confiance3,annee,2022,economique,113,-1.1681,-1.4132,-0.9231,0.1681,0.0088,0.823
+confiance3,annee,2023,economique,148,-1.2568,-1.4291,-1.0844,0.0946,0.0,0.9054
+confiance3,annee,2024,economique,38,-1.5,-1.7424,-1.2576,0.0526,0.0,0.9474
+confiance3,annee,2025,economique,120,-1.2083,-1.417,-0.9997,0.1333,0.0083,0.8583
+confiance3,annee,2026,economique,130,-1.4,-1.5397,-1.2603,0.0385,0.0,0.9615
+confiance3,annee,2017,libertes_publiques,11,-2.2727,-2.6549,-1.8906,0.0,0.0,1.0
+confiance3,annee,2018,libertes_publiques,45,-1.2222,-1.6442,-0.8002,0.1778,0.0,0.8222
+confiance3,annee,2019,libertes_publiques,73,0.0548,-0.3974,0.507,0.5068,0.0137,0.4795
+confiance3,annee,2020,libertes_publiques,43,-1.3256,-1.7855,-0.8657,0.186,0.0,0.814
+confiance3,annee,2021,libertes_publiques,77,-1.5325,-1.8617,-1.2032,0.1169,0.0,0.8831
+confiance3,annee,2022,libertes_publiques,28,-1.1429,-1.7861,-0.4996,0.2143,0.0,0.7857
+confiance3,annee,2023,libertes_publiques,25,-1.8,-2.2526,-1.3474,0.08,0.0,0.92
+confiance3,annee,2024,libertes_publiques,30,-1.5667,-2.0787,-1.0547,0.1333,0.0,0.8667
+confiance3,annee,2025,libertes_publiques,54,-1.7037,-1.966,-1.4414,0.0741,0.0,0.9259
+confiance3,annee,2026,libertes_publiques,45,-1.6444,-2.0031,-1.2858,0.0889,0.0,0.9111
+confiance3,annee,2017,societale,1,-1.0,,,0.0,0.0,1.0
+confiance3,annee,2018,societale,3,1.0,1.0,1.0,1.0,0.0,0.0
+confiance3,annee,2019,societale,7,0.2857,-0.9022,1.4737,0.7143,0.0,0.2857
+confiance3,annee,2020,societale,3,1.6667,1.0133,2.32,1.0,0.0,0.0
+confiance3,annee,2021,societale,12,-0.0833,-1.2009,1.0343,0.5,0.0,0.5
+confiance3,annee,2022,societale,13,1.7692,1.5308,2.0076,1.0,0.0,0.0
+confiance3,annee,2023,societale,4,1.25,0.3117,2.1883,0.75,0.25,0.0
+confiance3,annee,2024,societale,8,0.25,-0.7123,1.2123,0.75,0.0,0.25
+confiance3,annee,2025,societale,3,0.0,-1.96,1.96,0.6667,0.0,0.3333
+confiance3,annee,2026,societale,5,1.8,-0.1003,3.7003,0.8,0.0,0.2
+direction,annee,2017,economique,409,-0.3325,-0.4174,-0.2477,0.2714,0.1247,0.6039
+direction,annee,2018,economique,793,-0.3392,-0.3981,-0.2803,0.2459,0.169,0.5851
+direction,annee,2019,economique,916,-0.3024,-0.3566,-0.2482,0.2445,0.2085,0.5469
+direction,annee,2020,economique,1041,-0.4717,-0.52,-0.4234,0.1912,0.146,0.6628
+direction,annee,2021,economique,1434,-0.4986,-0.537,-0.4602,0.1499,0.2015,0.6485
+direction,annee,2022,economique,654,-0.445,-0.5051,-0.3849,0.1835,0.1881,0.6284
+direction,annee,2023,economique,960,-0.3979,-0.4502,-0.3457,0.2208,0.1604,0.6188
+direction,annee,2024,economique,238,-0.479,-0.5832,-0.3748,0.2101,0.1008,0.6891
+direction,annee,2025,economique,766,-0.4086,-0.4663,-0.351,0.2102,0.171,0.6188
+direction,annee,2026,economique,1093,-0.3989,-0.4449,-0.3529,0.1802,0.2406,0.5791
+direction,annee,2017,libertes_publiques,65,-0.4923,-0.6944,-0.2902,0.2154,0.0769,0.7077
+direction,annee,2018,libertes_publiques,276,-0.3007,-0.4063,-0.1952,0.2935,0.1123,0.5942
+direction,annee,2019,libertes_publiques,427,-0.1288,-0.2123,-0.0453,0.3302,0.2108,0.459
+direction,annee,2020,libertes_publiques,312,-0.3558,-0.4494,-0.2621,0.2404,0.1635,0.5962
+direction,annee,2021,libertes_publiques,444,-0.4842,-0.558,-0.4104,0.1892,0.1374,0.6734
+direction,annee,2022,libertes_publiques,219,-0.3151,-0.4331,-0.197,0.2877,0.1096,0.6027
+direction,annee,2023,libertes_publiques,172,-0.6163,-0.7227,-0.5099,0.1337,0.1163,0.75
+direction,annee,2024,libertes_publiques,161,-0.5404,-0.66,-0.4207,0.1739,0.1118,0.7143
+direction,annee,2025,libertes_publiques,215,-0.6233,-0.7202,-0.5263,0.1442,0.0884,0.7674
+direction,annee,2026,libertes_publiques,229,-0.5415,-0.6411,-0.4419,0.1703,0.1179,0.7118
+direction,annee,2017,societale,11,0.0,-0.591,0.591,0.4545,0.0909,0.4545
+direction,annee,2018,societale,37,0.2432,-0.0348,0.5213,0.5135,0.2162,0.2703
+direction,annee,2019,societale,62,0.3226,0.1222,0.523,0.5323,0.2581,0.2097
+direction,annee,2020,societale,53,0.0943,-0.1374,0.3261,0.4151,0.2642,0.3208
+direction,annee,2021,societale,116,0.0948,-0.0661,0.2558,0.4397,0.2155,0.3448
+direction,annee,2022,societale,76,0.4211,0.2518,0.5903,0.5789,0.2632,0.1579
+direction,annee,2023,societale,36,0.4444,0.1921,0.6968,0.6111,0.2222,0.1667
+direction,annee,2024,societale,38,0.1316,-0.1564,0.4195,0.4737,0.1842,0.3421
+direction,annee,2025,societale,27,-0.1111,-0.4633,0.2411,0.3704,0.1481,0.4815
+direction,annee,2026,societale,54,0.2778,0.0678,0.4877,0.4815,0.3148,0.2037
+hors_conteste,annee,2017,economique,357,-0.409,-0.5573,-0.2606,0.2857,0.1317,0.5826
+hors_conteste,annee,2018,economique,667,-0.4828,-0.5852,-0.3804,0.2564,0.1724,0.5712
+hors_conteste,annee,2019,economique,729,-0.3786,-0.4733,-0.2839,0.2634,0.2112,0.5254
+hors_conteste,annee,2020,economique,726,-0.6515,-0.7382,-0.5649,0.197,0.1488,0.6543
+hors_conteste,annee,2021,economique,1038,-0.6002,-0.6689,-0.5315,0.1734,0.2235,0.6031
+hors_conteste,annee,2022,economique,533,-0.6248,-0.7292,-0.5203,0.1876,0.2083,0.6041
+hors_conteste,annee,2023,economique,706,-0.5807,-0.6731,-0.4883,0.2167,0.1671,0.6161
+hors_conteste,annee,2024,economique,180,-0.5833,-0.7774,-0.3893,0.25,0.1056,0.6444
+hors_conteste,annee,2025,economique,665,-0.5624,-0.6511,-0.4737,0.212,0.188,0.6
+hors_conteste,annee,2026,economique,945,-0.5577,-0.6259,-0.4894,0.1693,0.254,0.5767
+hors_conteste,annee,2017,libertes_publiques,57,-0.8596,-1.2315,-0.4878,0.2281,0.0702,0.7018
+hors_conteste,annee,2018,libertes_publiques,191,-0.5026,-0.7139,-0.2913,0.2984,0.1309,0.5707
+hors_conteste,annee,2019,libertes_publiques,238,-0.5168,-0.6956,-0.338,0.2479,0.2185,0.5336
+hors_conteste,annee,2020,libertes_publiques,188,-0.5585,-0.7427,-0.3744,0.2606,0.1702,0.5691
+hors_conteste,annee,2021,libertes_publiques,297,-0.6768,-0.8328,-0.5208,0.2357,0.1448,0.6195
+hors_conteste,annee,2022,libertes_publiques,158,-0.6646,-0.882,-0.4471,0.2595,0.1203,0.6203
+hors_conteste,annee,2023,libertes_publiques,142,-1.1268,-1.3235,-0.93,0.1408,0.0986,0.7606
+hors_conteste,annee,2024,libertes_publiques,95,-0.7053,-0.9787,-0.4319,0.2105,0.1368,0.6526
+hors_conteste,annee,2025,libertes_publiques,155,-1.0903,-1.2788,-0.9018,0.1484,0.0903,0.7613
+hors_conteste,annee,2026,libertes_publiques,202,-1.0347,-1.2132,-0.8562,0.1535,0.1287,0.7178
+hors_conteste,annee,2017,societale,5,0.8,-0.1602,1.7602,0.8,0.0,0.2
+hors_conteste,annee,2018,societale,17,0.0588,-0.5104,0.628,0.3529,0.3529,0.2941
+hors_conteste,annee,2019,societale,30,0.3667,0.009,0.7243,0.4667,0.4,0.1333
+hors_conteste,annee,2020,societale,43,0.1163,-0.2762,0.5088,0.3953,0.2791,0.3256
+hors_conteste,annee,2021,societale,59,0.1186,-0.2547,0.492,0.4068,0.2712,0.322
+hors_conteste,annee,2022,societale,47,0.6809,0.3033,1.0584,0.6383,0.1702,0.1915
+hors_conteste,annee,2023,societale,19,0.5263,0.1195,0.9332,0.5789,0.2632,0.1579
+hors_conteste,annee,2024,societale,10,0.1,-0.5164,0.7164,0.4,0.4,0.2
+hors_conteste,annee,2025,societale,13,0.0769,-0.4872,0.641,0.3846,0.2308,0.3846
+hors_conteste,annee,2026,societale,41,0.6829,0.2698,1.0961,0.5122,0.3415,0.1463
+hors_contrainte,annee,2017,economique,364,-0.4286,-0.5773,-0.2798,0.2857,0.1236,0.5907
+hors_contrainte,annee,2018,economique,722,-0.5083,-0.6045,-0.4121,0.2535,0.1731,0.5734
+hors_contrainte,annee,2019,economique,845,-0.4355,-0.5224,-0.3486,0.2462,0.2095,0.5444
+hors_contrainte,annee,2020,economique,943,-0.649,-0.725,-0.573,0.2015,0.1463,0.6522
+hors_contrainte,annee,2021,economique,1075,-0.7256,-0.7904,-0.6608,0.1414,0.2019,0.6567
+hors_contrainte,annee,2022,economique,612,-0.652,-0.7505,-0.5534,0.1895,0.1977,0.6127
+hors_contrainte,annee,2023,economique,860,-0.5628,-0.6473,-0.4783,0.2244,0.1663,0.6093
+hors_contrainte,annee,2024,economique,166,-0.5602,-0.7566,-0.3639,0.241,0.1325,0.6265
+hors_contrainte,annee,2025,economique,682,-0.5806,-0.67,-0.4913,0.2126,0.176,0.6114
+hors_contrainte,annee,2026,economique,984,-0.5589,-0.6281,-0.4898,0.1809,0.2368,0.5823
+hors_contrainte,annee,2017,libertes_publiques,62,-0.9677,-1.3079,-0.6275,0.1935,0.0806,0.7258
+hors_contrainte,annee,2018,libertes_publiques,227,-0.5639,-0.7634,-0.3643,0.2952,0.1057,0.5991
+hors_contrainte,annee,2019,libertes_publiques,415,-0.253,-0.3947,-0.1113,0.3301,0.2096,0.4602
+hors_contrainte,annee,2020,libertes_publiques,291,-0.6426,-0.7963,-0.4889,0.2509,0.1649,0.5842
+hors_contrainte,annee,2021,libertes_publiques,389,-0.8663,-1.0029,-0.7297,0.1979,0.1311,0.671
+hors_contrainte,annee,2022,libertes_publiques,196,-0.6327,-0.8275,-0.4378,0.2704,0.1224,0.6071
+hors_contrainte,annee,2023,libertes_publiques,159,-1.1132,-1.3015,-0.9249,0.1384,0.1195,0.7421
+hors_contrainte,annee,2024,libertes_publiques,145,-0.9103,-1.134,-0.6867,0.1793,0.1034,0.7172
+hors_contrainte,annee,2025,libertes_publiques,201,-1.1393,-1.3069,-0.9717,0.1443,0.0896,0.7662
+hors_contrainte,annee,2026,libertes_publiques,216,-1.0417,-1.221,-0.8624,0.1667,0.1065,0.7269
+hors_contrainte,annee,2017,societale,11,0.0909,-0.7217,0.9035,0.4545,0.0909,0.4545
+hors_contrainte,annee,2018,societale,37,0.2162,-0.1569,0.5893,0.5135,0.2162,0.2703
+hors_contrainte,annee,2019,societale,62,0.3065,0.0229,0.59,0.5323,0.2581,0.2097
+hors_contrainte,annee,2020,societale,53,0.1132,-0.2276,0.454,0.4151,0.2642,0.3208
+hors_contrainte,annee,2021,societale,113,0.0885,-0.1764,0.3534,0.4425,0.2212,0.3363
+hors_contrainte,annee,2022,societale,75,0.6533,0.3737,0.933,0.5733,0.2667,0.16
+hors_contrainte,annee,2023,societale,34,0.6765,0.3484,1.0046,0.6176,0.2353,0.1471
+hors_contrainte,annee,2024,societale,24,-0.375,-0.8441,0.0941,0.25,0.2917,0.4583
+hors_contrainte,annee,2025,societale,26,-0.2308,-0.696,0.2344,0.3846,0.1154,0.5
+hors_contrainte,annee,2026,societale,52,0.5577,0.191,0.9244,0.4808,0.3269,0.1923
+base,regime_majoritaire,majorite_absolue,economique,4924,-0.6034,-0.6378,-0.5689,0.2027,0.1818,0.6156
+base,regime_majoritaire,majorite_relative,economique,1420,-0.6606,-0.727,-0.5942,0.212,0.1472,0.6408
+base,regime_majoritaire,sans_assemblee,economique,32,0.4688,0.0289,0.9086,0.5,0.25,0.25
+base,regime_majoritaire,sans_majorite,economique,1923,-0.5855,-0.6366,-0.5345,0.1908,0.2075,0.6017
+base,regime_majoritaire,majorite_absolue,libertes_publiques,1698,-0.5948,-0.6631,-0.5266,0.2615,0.1525,0.586
+base,regime_majoritaire,majorite_relative,libertes_publiques,346,-0.9711,-1.1141,-0.8281,0.1792,0.1069,0.7139
+base,regime_majoritaire,sans_assemblee,libertes_publiques,19,-0.6842,-1.1825,-0.1859,0.1579,0.1579,0.6842
+base,regime_majoritaire,sans_majorite,libertes_publiques,457,-1.0853,-1.2016,-0.969,0.1532,0.1028,0.744
+base,regime_majoritaire,majorite_absolue,societale,335,0.209,0.0714,0.3465,0.4746,0.2418,0.2836
+base,regime_majoritaire,majorite_relative,societale,79,0.4304,0.1508,0.7099,0.5316,0.2152,0.2532
+base,regime_majoritaire,sans_majorite,societale,96,0.375,0.1215,0.6285,0.5104,0.2292,0.2604
+confiance3,regime_majoritaire,majorite_absolue,economique,892,-1.1637,-1.2477,-1.0796,0.1525,0.0,0.8475
+confiance3,regime_majoritaire,majorite_relative,economique,254,-1.2638,-1.4032,-1.1243,0.1142,0.0039,0.8819
+confiance3,regime_majoritaire,sans_assemblee,economique,4,-0.25,-1.72,1.22,0.5,0.0,0.5
+confiance3,regime_majoritaire,sans_majorite,economique,259,-1.305,-1.4251,-1.1849,0.0811,0.0039,0.9151
+confiance3,regime_majoritaire,majorite_absolue,libertes_publiques,272,-1.0515,-1.2573,-0.8456,0.239,0.0037,0.7574
+confiance3,regime_majoritaire,majorite_relative,libertes_publiques,57,-1.4737,-1.8815,-1.0658,0.1579,0.0,0.8421
+confiance3,regime_majoritaire,sans_assemblee,libertes_publiques,3,-1.6667,-2.32,-1.0133,0.0,0.0,1.0
+confiance3,regime_majoritaire,sans_majorite,libertes_publiques,99,-1.6768,-1.8926,-1.4609,0.0808,0.0,0.9192
+confiance3,regime_majoritaire,majorite_absolue,societale,33,0.5758,0.0361,1.1154,0.7273,0.0,0.2727
+confiance3,regime_majoritaire,majorite_relative,societale,14,1.0714,0.3175,1.8254,0.7857,0.0714,0.1429
+confiance3,regime_majoritaire,sans_majorite,societale,12,1.0833,0.1348,2.0319,0.8333,0.0,0.1667
+direction,regime_majoritaire,majorite_absolue,economique,4924,-0.4129,-0.4354,-0.3904,0.2027,0.1818,0.6156
+direction,regime_majoritaire,majorite_relative,economique,1420,-0.4289,-0.4714,-0.3863,0.212,0.1472,0.6408
+direction,regime_majoritaire,sans_assemblee,economique,32,0.25,-0.0419,0.5419,0.5,0.25,0.25
+direction,regime_majoritaire,sans_majorite,economique,1923,-0.4108,-0.4461,-0.3755,0.1908,0.2075,0.6017
+direction,regime_majoritaire,majorite_absolue,libertes_publiques,1698,-0.3245,-0.3655,-0.2835,0.2615,0.1525,0.586
+direction,regime_majoritaire,majorite_relative,libertes_publiques,346,-0.5347,-0.6169,-0.4525,0.1792,0.1069,0.7139
+direction,regime_majoritaire,sans_assemblee,libertes_publiques,19,-0.5263,-0.8736,-0.179,0.1579,0.1579,0.6842
+direction,regime_majoritaire,sans_majorite,libertes_publiques,457,-0.5908,-0.6588,-0.5229,0.1532,0.1028,0.744
+direction,regime_majoritaire,majorite_absolue,societale,335,0.191,0.0999,0.2822,0.4746,0.2418,0.2836
+direction,regime_majoritaire,majorite_relative,societale,79,0.2785,0.0918,0.4651,0.5316,0.2152,0.2532
+direction,regime_majoritaire,sans_majorite,societale,96,0.25,0.0808,0.4192,0.5104,0.2292,0.2604
+hors_conteste,regime_majoritaire,majorite_absolue,economique,3775,-0.5234,-0.5633,-0.4836,0.2207,0.1921,0.5873
+hors_conteste,regime_majoritaire,majorite_relative,economique,1085,-0.6406,-0.7159,-0.5653,0.2101,0.1548,0.635
+hors_conteste,regime_majoritaire,sans_assemblee,economique,31,0.4516,-0.0014,0.9046,0.4839,0.2581,0.2581
+hors_conteste,regime_majoritaire,sans_majorite,economique,1651,-0.5639,-0.6177,-0.5101,0.1878,0.2223,0.5899
+hors_conteste,regime_majoritaire,majorite_absolue,libertes_publiques,1093,-0.5938,-0.6765,-0.511,0.2562,0.1574,0.5865
+hors_conteste,regime_majoritaire,majorite_relative,libertes_publiques,245,-0.9347,-1.0976,-0.7718,0.1878,0.1061,0.7061
+hors_conteste,regime_majoritaire,sans_assemblee,libertes_publiques,19,-0.6842,-1.1825,-0.1859,0.1579,0.1579,0.6842
+hors_conteste,regime_majoritaire,sans_majorite,libertes_publiques,366,-1.0738,-1.2012,-0.9463,0.1475,0.112,0.7404
+hors_conteste,regime_majoritaire,majorite_absolue,societale,187,0.2246,0.037,0.4122,0.4492,0.2781,0.2727
+hors_conteste,regime_majoritaire,majorite_relative,societale,42,0.6905,0.3737,1.0072,0.619,0.2381,0.1429
+hors_conteste,regime_majoritaire,sans_majorite,societale,55,0.5273,0.1866,0.8679,0.4727,0.3273,0.2
+hors_contrainte,regime_majoritaire,majorite_absolue,economique,4256,-0.5797,-0.6167,-0.5426,0.2086,0.1828,0.6086
+hors_contrainte,regime_majoritaire,majorite_relative,economique,1270,-0.6102,-0.6805,-0.54,0.2205,0.1559,0.6236
+hors_contrainte,regime_majoritaire,sans_assemblee,economique,30,0.4,-0.0565,0.8565,0.4667,0.2667,0.2667
+hors_contrainte,regime_majoritaire,sans_majorite,economique,1692,-0.5762,-0.6306,-0.5219,0.1921,0.2104,0.5975
+hors_contrainte,regime_majoritaire,majorite_absolue,libertes_publiques,1543,-0.6001,-0.6718,-0.5285,0.2631,0.1529,0.5839
+hors_contrainte,regime_majoritaire,majorite_relative,libertes_publiques,311,-0.9421,-1.0924,-0.7918,0.1865,0.1061,0.7074
+hors_contrainte,regime_majoritaire,sans_assemblee,libertes_publiques,19,-0.6842,-1.1825,-0.1859,0.1579,0.1579,0.6842
+hors_contrainte,regime_majoritaire,sans_majorite,libertes_publiques,428,-1.1028,-1.2234,-0.9822,0.1519,0.0981,0.75
+hors_contrainte,regime_majoritaire,majorite_absolue,societale,331,0.2115,0.0728,0.3502,0.4743,0.2447,0.281
+hors_contrainte,regime_majoritaire,majorite_relative,societale,76,0.4737,0.1929,0.7544,0.5395,0.2237,0.2368
+hors_contrainte,regime_majoritaire,sans_majorite,societale,80,0.3,0.0075,0.5925,0.45,0.2625,0.2875
