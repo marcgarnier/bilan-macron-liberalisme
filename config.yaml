@@ -278,6 +278,7 @@ analyse:
   robustesse:
     confiance_min: 3
     publier_couverture: true
+  dsl_min_humain: 30 # articles humains touchant la dimension pour publier un indice corrigé (D-046)
 
 site:
   dossier: site
