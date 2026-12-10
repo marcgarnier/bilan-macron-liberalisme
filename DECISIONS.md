@@ -19,6 +19,26 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-10 — Article : premier jet et chiffres générés (D-048)
+
+- **Session** : 20.
+- **Chiffres** : aucun nombre saisi à la main. `src/analysis/article.py` écrit
+  `article/_variables.yml` (appelé par `{{< var … >}}`), trois figures PNG
+  (`article/figures/`) et trois tableaux Markdown (`article/tableaux/`, inclus par
+  `{{< include … >}}`) ; format français (virgule décimale, vrai signe moins).
+  `tests/test_article.py` vérifie que chaque variable, inclusion, figure et citation
+  existe, et qu'aucun nombre décimal n'est tapé dans les résultats.
+- **Figures** : points et IC 95 % par gouvernement (Philippe I, un mois, omis ; point creux
+  sous 20 articles) ; séries annuelles ; base contre confiance 3. Palette de référence
+  (bleu `#257de0`, orange `#f47230`, validée pour le daltonisme).
+- **Texte** : premier jet rédigé avec Claude Code, à relire et réécrire par l'auteur ;
+  il présente l'indice économique négatif comme « la plupart des articles ajoutent des
+  règles » (D-047) et restreint les conclusions solides à l'économie d'ensemble (D-046).
+  Mot « thèse » proscrit (projet annexe, test existant). Bibliographie : seules des clés
+  de `references.bib` sont citées ; les notices restent à vérifier avant soumission.
+- **Rendu** : Quarto n'est pas installé sur le poste ; PDF (Typst) et Word non produits
+  dans cette session.
+
 ## 2026-12-10 — Comparaison aux indices externes (D-047)
 
 - **Session** : 19 (suite ; codebook, § 11, analyse de robustesse 6), téléchargement

@@ -1,0 +1,65 @@
+# Écrit par src/analysis/article.py : ne pas modifier à la main.
+corpus:
+  codes: 22 412
+  adoptes: 20 859
+  pertinents: 10 441
+  part_pertinents: 50 %
+  textes: '946'
+  cout_usd: 4,69
+  modele: claude-haiku-5-5
+  annee_debut: '2017'
+  annee_fin: '2026'
+  touches_economique: 8 304
+  conf3_economique: 17 %
+  moins_economique: 62 %
+  plus_economique: 20 %
+  touches_libertes_publiques: 2 520
+  conf3_libertes_publiques: 17 %
+  moins_libertes_publiques: 63 %
+  plus_libertes_publiques: 23 %
+  touches_societale: '510'
+  conf3_societale: 12 %
+  moins_societale: 27 %
+  plus_societale: 49 %
+fiabilite:
+  n_test: '299'
+  graves: 3,0 %
+  alpha_pertinent: 0,53
+  alpha_dir_economique: 0,46
+  alpha_dir_libertes_publiques: 0,62
+  alpha_dir_societale: 0,24
+  alpha_saillance: 0,52
+indices:
+  economique:
+    min: −0,82
+    max: −0,52
+    gouv_min: Barnier
+    gouv_max: Philippe II
+  libertes_publiques:
+    min: −1,27
+    max: −0,47
+    gouv_min: Bayrou
+    gouv_max: Philippe II
+  societale:
+    min: −0,52
+    max: +0,82
+    gouv_min: Attal
+    gouv_max: Borne
+dsl:
+  llm: −0,60
+  corrige: −0,59
+  ic_bas: −0,90
+  ic_haut: −0,27
+  n_humain_touche: '51'
+  seuil: '30'
+externes:
+  epl_2017: 2,85
+  epl_2018: 2,68
+  vdem_2019: 0,942
+  vdem_2020: 0,917
+  lib_2019: −0,25
+  lib_2020: −0,67
+  cas_articles: '103'
+  cas_plus: '23'
+  cas_moins: '28'
+  cas_indice: −0,05

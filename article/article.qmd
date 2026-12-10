@@ -1,57 +1,260 @@
 ---
-title: "Le libéralisme des politiques publiques sous Emmanuel Macron (2017– )"
+title: "Le libéralisme des politiques publiques sous Emmanuel Macron (2017–2026)"
 subtitle: "Un codage assisté par grand modèle de langue, validé par un codeur humain"
 author: "Auteur à compléter"
 date: last-modified
 abstract: |
-  Résumé à rédiger. Tous les chiffres de l'article sont recalculés à partir des données ;
-  aucun n'est saisi à la main.
+  Les politiques adoptées en France depuis mai 2017 vont-elles dans un sens libéral ? Nous
+  codons, article par article, les {{< var corpus.adoptes >}} articles des lois et
+  ordonnances adoptées de {{< var corpus.annee_debut >}} à {{< var corpus.annee_fin >}},
+  sur trois dimensions distinctes du libéralisme : économique, libertés publiques et
+  sociétale. Le codage est réalisé par un grand modèle de langue à partir d'un codebook
+  public, puis confronté à un échantillon codé à l'aveugle par un codeur humain unique.
+  Dans les deux premières dimensions, près des deux tiers des articles concernés sont codés
+  dans le sens non libéral : l'indice économique est négatif pour tous les gouvernements,
+  et celui des libertés publiques se dégrade après 2022. La dimension sociétale penche dans le sens libéral, sur
+  de faibles effectifs. L'accord entre le modèle et le codeur humain reste modéré, et
+  l'indice, qui compte les articles sans peser leur portée, rend mal compte des grandes
+  réformes libérales assorties d'obligations nouvelles : nous en tirons les limites.
 keywords: [libéralisme, politiques publiques, France, grands modèles de langue, validation]
 ---
 
 # Introduction
 
-<!-- Question de recherche, apport, plan. -->
+Emmanuel Macron s'est présenté en 2017 comme un candidat à la fois libéral en économie et
+progressiste sur les questions de société. Ses adversaires lui ont reproché, selon les
+moments, un libéralisme économique brutal ou une dérive autoritaire dans le maintien de
+l'ordre et la lutte contre le terrorisme. Ces jugements portent rarement sur l'ensemble de
+ce qui a été décidé : ils retiennent quelques réformes saillantes. Cet article propose un
+bilan systématique. Nous codons chaque article des lois et ordonnances adoptées depuis le
+14 mai 2017 selon la direction du changement qu'il introduit par rapport au droit
+antérieur, sur trois dimensions du libéralisme.
+
+L'apport est double. Sur le fond, l'article mesure séparément le libéralisme économique,
+le libéralisme politique et le libéralisme moral, que le débat public confond souvent.
+Sur la méthode, il illustre ce que permet un codage par grand modèle de langue (LLM) d'un
+corpus de plusieurs dizaines de milliers de dispositions, et ce qu'il ne permet pas,
+lorsque la validation repose sur un seul codeur humain.
 
 # Le libéralisme comme concept multidimensionnel
 
-<!-- Dimensions économique, libertés publiques et sociétale [@freeden1996; @croce1957]. -->
+Le libéralisme ne désigne pas une position unique mais une famille de doctrines dont les
+composantes ne varient pas nécessairement ensemble [@freeden1996]. La distinction entre
+libéralisme politique et libéralisme économique est ancienne [@croce1957], et la science
+politique comparée décrit l'espace politique européen par au moins deux axes, économique
+et socioculturel [@kitschelt1994; @hooghe2002].
+
+Nous retenons trois dimensions. La dimension **économique** porte sur le partage entre
+l'État et le marché ; une disposition y est libérale lorsqu'elle étend le rôle du marché,
+de la concurrence et de la liberté contractuelle, ou réduit prélèvements et dépenses
+[@werner2015; @espingandersen1990]. La dimension **libertés publiques** porte sur le
+pouvoir de contrainte de l'État (police, justice pénale, surveillance) et les garanties qui
+l'encadrent [@montesquieu1748; @constant1819]. La dimension **sociétale** porte sur
+l'autonomie morale des individus dans leurs choix de vie [@mill1859; @rawls1993]. Séparer
+les deux dernières, que l'axe GAL–TAN réunit, permet de confronter aux données l'idée
+d'un « libéralisme autoritaire », libéral en économie et restrictif en matière de
+libertés [@heller1933; @chamayou2018].
 
 # Coder le changement des politiques publiques
 
-<!-- Direction, intensité et saillance [@hall1993; @bauer2012; @knill2012]. -->
+L'unité d'observation est une décision publique, non ses effets [@knill2012]. Nous codons
+la **direction** du changement par rapport au statu quo (+1 libéral, 0 neutre, −1 non
+libéral, ou « non concerné ») et son **intensité**, de 1 à 3, selon les trois ordres de
+changement de @hall1993 : recalibrage d'un instrument, création ou suppression d'un
+instrument, transformation des objectifs d'un domaine. Le codebook prévoyait aussi une
+saillance codée et une saillance objective, tirée des débats parlementaires
+[@mayhew1991] ; elles ne sont pas utilisées dans les résultats présentés ici (voir la
+section Méthode).
 
 # Données et corpus
 
-<!-- Lois, ordonnances, décrets, projets initiaux ; échantillon d'amendements. -->
+Le corpus réunit les lois (ordinaires, organiques et constitutionnelles) et les
+ordonnances publiées au *Journal officiel* depuis le 14 mai 2017, découpées en articles,
+ainsi que les projets de loi initiaux. Les dispositions sans contenu normatif propre ont
+été exclues avant codage : codification à droit constant, publication de traités, statuts
+d'agents publics et organisation interne des ministères. Les décrets et les amendements
+ont été collectés mais ne sont pas codés, pour des raisons de coût : le bilan porte sur le
+niveau législatif, ordonnances comprises.
+
+Au total, {{< var corpus.codes >}} articles ont reçu un code valide, dont
+{{< var corpus.adoptes >}} articles de textes adoptés, issus de
+{{< var corpus.textes >}} textes. Les indices ne portent que sur ces textes adoptés ; les
+projets de loi initiaux, qui permettraient de comparer l'intention et le résultat, sont
+laissés à un travail ultérieur.
 
 # Méthode
 
 ## Le codebook
 
+Le codebook définit les trois dimensions, les règles de pertinence, les échelles et des
+règles de décision pour les domaines contestés (immigration, laïcité, anti-discrimination,
+etc.). Il a été mis au point sur un pilote de 50 dispositions puis trois tours de mise au
+point de 150 dispositions, avant d'être gelé (version 1.0). Une règle pèse lourd sur les
+résultats : toute obligation ou interdiction nouvelle est codée −1 dans la dimension
+qu'elle touche, sauf lorsqu'elle protège des tiers contre un tort [@mill1859] ou crée un
+marché concurrentiel.
+
 ## Le codage par grand modèle de langue
 
-<!-- [@halterman2026] -->
+Chaque article est envoyé au modèle `{{< var corpus.modele >}}` avec le codebook en
+instruction système, par l'API de traitement par lots d'Anthropic. Le modèle renvoie un
+objet structuré : pertinence, direction et intensité par dimension, saillance, instrument
+[@hood1983], contrainte externe, domaine contesté, confiance (1 à 3), justification et
+extrait cité. Le codage complet a coûté {{< var corpus.cout_usd >}} dollars. Le risque
+qu'un LLM substitue sa propre définition du concept à celle du codebook
+[@halterman2026] justifie la validation qui suit.
 
 ## Validation à codeur unique
 
-<!-- Mise au point, test, retest, arbitrage [@krippendorff2018] ; correction des
-estimations [@egami2023]. -->
+Un échantillon de test, tiré au hasard par type de texte et stratifié, a été codé à
+l'aveugle par l'auteur : fichiers sans aucune réponse du modèle, sans date, auteur ni
+gouvernement. Sur le périmètre retenu (décrets retirés), {{< var fiabilite.n_test >}}
+dispositions sont comparables. L'accord est mesuré par l'alpha de @krippendorff2018
+(@tbl-fiabilite).
+
+{{< include tableaux/fiabilite.md >}}
+
+: Accord entre le modèle et le codeur humain sur l'échantillon de test (hors décrets). {#tbl-fiabilite}
+
+L'accord est modéré : il reste en deçà du seuil de 0,667 généralement requis pour des
+conclusions même provisoires, sauf pour la direction en libertés publiques, qui s'en
+approche. Les erreurs graves, où l'un code +1 et l'autre −1, concernent
+{{< var fiabilite.graves >}} des dispositions. Le faible alpha de la dimension sociétale
+tient surtout à la rareté des dispositions concernées : l'accord brut y est élevé. Les
+désaccords viennent d'abord de la pertinence : le modèle juge plus de dispositions
+pertinentes que le codeur humain. L'audit de production initialement prévu n'a pas été
+réalisé ; la validation repose sur ce seul échantillon, avec un seul codeur, ce qui
+interdit de mesurer l'accord entre humains.
+
+## Construction des indices
+
+L'indice d'une dimension sur une période est la moyenne, sur les articles qui touchent
+cette dimension (direction +1, 0 ou −1), du produit de la direction par l'intensité. Il va
+de −3 (changements tous très illibéraux) à +3. L'indice n'est pas pondéré : chaque article
+compte autant. Les intervalles de confiance à 95 % reposent sur l'approximation normale et
+ne tiennent compte que de la variabilité d'échantillonnage, non de l'erreur de codage.
 
 # Résultats
 
-<!-- Figures et tableaux produits par le code d'analyse. -->
+{{< include tableaux/gouvernements.md >}}
+
+: Indice de base par gouvernement et nombre d'articles touchant la dimension. {#tbl-gouvernements}
+
+![Indice de base par gouvernement, avec intervalle de confiance à 95 %. Point creux : moins de 20 articles. Philippe I (un mois) n'est pas représenté.](figures/gouvernements.png){#fig-gouvernements}
+
+**Économie.** L'indice économique est négatif pour tous les gouvernements, de
+{{< var indices.economique.min >}} ({{< var indices.economique.gouv_min >}}) à
+{{< var indices.economique.max >}} ({{< var indices.economique.gouv_max >}}), sur
+{{< var corpus.touches_economique >}} articles (@tbl-gouvernements, @fig-gouvernements) ;
+{{< var corpus.moins_economique >}} de ces articles sont codés −1 et
+{{< var corpus.plus_economique >}} +1.
+Les écarts entre gouvernements sont faibles. La lecture de ce niveau appelle une
+précaution développée plus bas : il traduit d'abord le fait que la plupart des articles
+ajoutent des règles.
+
+**Libertés publiques.** L'indice est négatif pour tous les gouvernements, de
+{{< var indices.libertes_publiques.max >}}
+({{< var indices.libertes_publiques.gouv_max >}}) à
+{{< var indices.libertes_publiques.min >}}
+({{< var indices.libertes_publiques.gouv_min >}}), avec
+{{< var corpus.moins_libertes_publiques >}} d'articles codés −1. Il se dégrade nettement après la perte
+de la majorité absolue en 2022 (@tbl-regimes).
+
+**Sociétal.** La dimension sociétale est rarement touchée
+({{< var corpus.touches_societale >}} articles). L'indice y est le plus souvent positif,
+jusqu'à {{< var indices.societale.max >}} ({{< var indices.societale.gouv_max >}}), mais
+les effectifs par gouvernement sont faibles.
+
+{{< include tableaux/regimes.md >}}
+
+: Indice de base par régime majoritaire, avec intervalle de confiance à 95 %. {#tbl-regimes}
+
+![Indice de base par année. Années à moins de 20 articles omises. Bande : intervalle de confiance à 95 %.](figures/annees.png){#fig-annees}
+
+L'évolution annuelle (@fig-annees) confirme ces tendances : stabilité de l'indice
+économique, baisse de l'indice des libertés publiques à partir de 2020, variations
+sociétales de faible ampleur. La configuration observée correspond donc moins à un
+« libéralisme autoritaire », qui supposerait un indice économique positif, qu'à une
+production normative qui ajoute des contraintes dans les deux premières dimensions.
 
 # Robustesse
 
+En économie et en libertés publiques, quatre variantes de l'indice vont dans le même sens
+que l'indice de base pour tous les gouvernements : la direction
+seule (sans l'intensité), l'exclusion des domaines contestés, l'exclusion des
+dispositions soumises à une contrainte externe (droit de l'Union, décisions de justice),
+et la restriction aux seuls codes de confiance 3. Cette dernière ne retient qu'une faible
+part des articles ({{< var corpus.conf3_economique >}} en économie) et donne des indices
+plus négatifs encore (@fig-robustesse). Dans la dimension sociétale, les petits effectifs
+rendent les variantes instables : le signe change pour certains gouvernements lorsqu'on
+exclut les domaines contestés.
+
+![Indice de base et indice restreint aux codes de confiance 3, par gouvernement (au moins 20 articles).](figures/robustesse.png){#fig-robustesse}
+
+**Correction par l'échantillon humain.** L'estimateur DSL [@egami2023] corrige l'erreur
+moyenne du modèle à l'aide des dispositions codées par l'humain et de leurs probabilités
+d'inclusion. Il n'est informatif que si assez de dispositions humaines touchent la
+dimension (au moins {{< var dsl.seuil >}}). C'est le cas pour l'indice économique sur
+l'ensemble de la période : {{< var dsl.llm >}} pour le modèle, {{< var dsl.corrige >}}
+après correction (IC 95 % : {{< var dsl.ic_bas >}} à {{< var dsl.ic_haut >}}). Pour les
+libertés publiques et la dimension sociétale, ou par gouvernement, l'échantillon humain
+est trop petit pour corriger les estimations.
+
+**Indices externes.** L'indice de protection de l'emploi de l'OCDE passe de
+{{< var externes.epl_2017 >}} à {{< var externes.epl_2018 >}} entre 2017 et 2018, sous
+l'effet des ordonnances « travail », puis reste stable. Or ces ordonnances et leur loi de
+ratification ressortent quasi neutres dans nos codes : sur
+{{< var externes.cas_articles >}} articles, {{< var externes.cas_plus >}} sont codés +1 et
+{{< var externes.cas_moins >}} −1 en économie, pour un indice de
+{{< var externes.cas_indice >}}. Le modèle applique le codebook : chaque obligation
+nouvelle compte −1, et elles compensent les assouplissements. L'indice des libertés
+civiles de V-Dem baisse surtout en 2020 ({{< var externes.vdem_2019 >}} puis
+{{< var externes.vdem_2020 >}}), année où notre indice des libertés publiques baisse aussi
+({{< var externes.lib_2019 >}} puis {{< var externes.lib_2020 >}}).
+
 # Discussion et limites
+
+Trois limites conditionnent la lecture des résultats.
+
+La première tient à la mesure. Un indice non pondéré compte des articles, pas des
+réformes. Une réforme libérale majeure, comme celle du droit du licenciement en 2017, se
+dilue dans les obligations procédurales qu'elle crée. Le niveau négatif de l'indice
+économique dit donc que la plupart des articles ajoutent des règles, non que la politique
+économique a été anti-libérale dans son orientation. Les écarts entre périodes se lisent
+mieux que les niveaux.
+
+La deuxième tient à la fiabilité. L'accord entre le modèle et le codeur humain est
+modéré, et la validation repose sur un seul codeur, sans audit de production. Seule la
+conclusion économique d'ensemble est confirmée par la correction fondée sur l'échantillon
+humain ; les écarts entre gouvernements et les dimensions libertés publiques et sociétale
+reposent sur les codes du modèle et sur leur robustesse interne. Sur l'échantillon de
+test, le modèle est plus sévère que le codeur humain en libertés publiques.
+
+La troisième tient au périmètre. Sans les décrets, le bilan ignore une large part de la
+production normative du pouvoir exécutif ; sans les amendements, il ignore le débat
+parlementaire ; sans les effets, il ne dit rien des conséquences des politiques.
 
 # Conclusion
 
+Mesuré article par article, le bilan législatif des gouvernements d'Emmanuel Macron
+n'est pas celui d'un libéralisme économique : dans les deux premières dimensions, les
+textes adoptés ajoutent surtout des contraintes, et ce mouvement s'accentue en matière de
+libertés publiques après 2022. La dimension sociétale, peu touchée, penche dans le sens
+libéral. Ces conclusions dépendent d'un choix de mesure, celui de compter les articles,
+et d'une validation à codeur unique : nous les présentons comme une description
+systématique et reproductible, dont le code et les données sont publics, plutôt que comme
+un verdict.
+
 # Déclaration sur l'usage de l'intelligence artificielle générative {.unnumbered}
 
-<!-- Sur le modèle de l'avant-propos du codebook : rôle de l'outil, choix qui restent ceux
-de l'auteur, codage des dispositions par l'API Claude et validation humaine. -->
+Le codage des dispositions a été réalisé par le modèle `{{< var corpus.modele >}}`
+(Anthropic), par l'API, à partir du codebook rédigé par l'auteur ; un échantillon a été
+codé à l'aveugle par l'auteur pour valider ce codage. Le code de collecte, de codage et
+d'analyse, ainsi qu'un premier jet de ce manuscrit, ont été écrits avec l'assistance de
+Claude Code (Anthropic). Les choix de conception, les règles du codebook, les décisions
+d'analyse, consignées dans le journal des décisions du dépôt, et la responsabilité du
+texte sont ceux de l'auteur. Tous les chiffres de l'article sont recalculés à partir des
+données ; aucun n'est saisi à la main.
 
 # Références {.unnumbered}
 
