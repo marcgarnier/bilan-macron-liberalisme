@@ -19,6 +19,30 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-09 — Exclusion par le titre des textes administratifs internes (D-040)
+
+- **Session** : 12 (suite).
+- **Contexte** : le chercheur demande de retirer du corpus ce qui ne sert à rien. Trois
+  familles de décrets sont non pertinentes selon le codebook gelé v1.0 (règle 11 v0.5 :
+  gestion interne de l'administration et de ses agents ; § 4 : publication d'accords
+  internationaux, analogue de la ratification) et sont reconnaissables à leur titre.
+- **Décision** (accord du chercheur) : nouveaux motifs `statut_agents_publics` (statut
+  particulier, corps, cadre d'emplois, emplois de direction, échelonnement ou classement
+  indiciaire) et `organisation_ministeres` (attributions d'un ministre, organisation de
+  l'administration centrale), décrets seulement ; `publication_traite` étendu aux actes
+  d'organisations internationales (résolutions, mesures, listes officielles,
+  recommandations). Aucune règle du codebook ne change : c'est l'application automatique
+  de règles existantes, comme pour la codification (D-025). Restent codées : création
+  d'organismes et de commissions (pouvoirs possibles sur des personnes privées), outre-mer,
+  élections, primes et indemnités.
+- **Effet** : 7 997 articles de couche 1 exclus (statut 5 891, organisation 1 727,
+  publication 379), aucun réintégré ; couche 1 non exclue : 89 905 articles (contre
+  97 902). Contrôle : les 10 dispositions concernées déjà codées dans le test et le 3e tour
+  avaient été jugées non pertinentes à la fois par le chercheur et par le LLM. Les
+  échantillons de validation ne sont pas retirés.
+- **Conséquences** : `src/normalize/exclusions.py`, `tests/test_normalize.py`,
+  `data/processed/dispositions.parquet` (sauvegarde : `data/interim/dispositions_avant_D040.parquet`).
+
 ## 2026-12-09 — Analyse de robustesse sur les codes sûrs (D-039)
 
 - **Session** : 12 (suite).

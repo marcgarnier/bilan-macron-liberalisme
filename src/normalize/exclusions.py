@@ -20,8 +20,15 @@ Motifs de périmètre (codebook, section 4, définition des couches et de la pé
     hors_periode               publié (ou déposé) avant le 14 mai 2017 ;
     decret_individuel          décret non numéroté (nominations, naturalisations…) : seuls
                                les décrets réglementaires font partie de la couche 1 ;
-    publication_traite         décret portant publication d'un accord international
-                               (analogue de la ratification ; à confirmer, D-011) ;
+    publication_traite         décret portant publication d'un accord international ou d'un
+                               acte d'une organisation internationale (résolution, mesure,
+                               liste officielle) (analogue de la ratification ; D-011, D-040) ;
+
+Motifs tirés de la règle 11 (v0.5, gestion interne de l'administration ; D-040), décrets :
+    statut_agents_publics      statut particulier, corps, cadre d'emplois, emplois de
+                               direction, échelonnement ou classement indiciaire ;
+    organisation_ministeres    attributions d'un ministre, organisation de l'administration
+                               centrale.
     texte_non_legislatif       amendement à une proposition de résolution ou au règlement ;
     motion                     motion de procédure enregistrée parmi les amendements (Sénat).
 """
@@ -39,6 +46,8 @@ MOTIFS = [
     "publication_traite",
     "loi_reglement",
     "codification",
+    "statut_agents_publics",
+    "organisation_ministeres",
     "habilitation_ordonnance",
     "ratification_ordonnance",
     "entree_vigueur_execution",
@@ -78,7 +87,20 @@ RE_CODIFICATION = re.compile(
 RE_PUBLICATION_TRAITE = re.compile(
     r"\bportant publication (?:de l'|du |des |de la )"
     r"(?:accord|convention|trait[ée]|protocole|amendement|avenant|arrangement|[ée]change"
-    r"|d[ée]cision|r[èe]glement|statuts|m[ée]morandum|charte|acte)",
+    r"|d[ée]cision|r[èe]glement|statuts|m[ée]morandum|charte|acte"
+    # actes d'organisations internationales (D-040)
+    r"|r[ée]solution|mesure|liste officielle|recommandation)",
+    re.I,
+)
+RE_STATUT_AGENTS = re.compile(
+    r"\b(?:statuts? particuliers?|dispositions statutaires|[ée]chelonnement indiciaire"
+    r"|classement indiciaire|grille indiciaire|cadres? d'emplois|emplois? de direction"
+    r"|corps (?:des|de l'|de la|du) )",
+    re.I,
+)
+RE_ORGANISATION_MINISTERES = re.compile(
+    r"\b(?:relatif aux attributions d"
+    r"|(?:portant|relatif [àa] l') ?organisation de l'administration centrale)",
     re.I,
 )
 
@@ -96,6 +118,10 @@ def motif_titre(titre, nature: str | None = None) -> str | None:
         return "loi_reglement"
     if nature in ("ORDONNANCE", "DECRET") and est_codification(t):
         return "codification"
+    if nature == "DECRET" and RE_STATUT_AGENTS.search(t):
+        return "statut_agents_publics"
+    if nature == "DECRET" and RE_ORGANISATION_MINISTERES.search(t):
+        return "organisation_ministeres"
     return None
 
 
