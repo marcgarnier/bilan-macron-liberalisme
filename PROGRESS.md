@@ -1,15 +1,16 @@
 # PROGRESS — Note de passation entre sessions
-## Dernière session : 18 — Indices de libéralisme (2026-12-10)
+## Dernière session : 19 — Correction par l'échantillon humain (2026-12-10)
 
 ## Fait
 - Codage : lois et ordonnances 2017–2026, 22 412 valides (D-041) ; ni décrets ni amendements.
-- Pas d'audit de production (D-044). Test recalculé sans décrets : erreurs graves 3,0 %.
-- Indices (D-045) : sans pondération, sans saillance ; `analysis/indices/rapport.md`.
-  Économie et libertés publiques négatives pour tous les gouvernements ; variantes concordantes.
+- Indices (D-045) : sans pondération ni saillance ; `analysis/indices/rapport.md`.
+- DSL (D-046) : économie confirmée (corrigé −0,59 contre −0,60) ; autres cases « n.e. »
+  (trop peu d'articles humains) ; `analysis/indices/rapport_dsl.md`.
 
 ## En suspens
+- Indices externes (OCDE protection de l'emploi et marchés de produits, V-Dem) : à décider.
 - Retest (60) : export possible au plus tôt le 2026-12-23 ; arbitrage du test facultatif.
 - Comparaison projets initiaux / textes adoptés (non faite).
 
 ## Prochaine session
-19 : correction des estimations par l'échantillon humain (DSL) et indices externes.
+20 : article (Quarto) ; puis site (21 à 25).

@@ -19,6 +19,30 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-10 — Indices corrigés par l'échantillon humain : DSL (D-046)
+
+- **Session** : 19 (codebook, § 11, analyse de robustesse 5).
+- **Méthode** : estimateur DSL (Egami et al., 2023). Les codes du LLM couvrent les 20 859
+  articles adoptés ; les 198 articles adoptés de l'échantillon de test, codés à l'aveugle
+  par le chercheur, corrigent leur erreur moyenne, avec les probabilités d'inclusion du
+  tirage (100 par type sur la base d'avant D-040 : 11 608 articles de lois, 9 348
+  d'ordonnances). Numérateur et dénominateur de l'indice (D-045) corrigés séparément ; IC
+  95 % par linéarisation du ratio. `src/analysis/dsl.py`, `tests/test_dsl.py`.
+- **Seuil de publication** : une estimation corrigée n'est publiée que si au moins 30
+  articles codés par l'humain touchent la dimension dans la période
+  (`analyse.dsl_min_humain`) ; en dessous, le ratio est instable (valeurs hors de [−3, +3]
+  observées) et la case vaut « n.e. ».
+- **Résultats** (`analysis/indices/rapport_dsl.md`) : seul l'indice économique est
+  estimable, sur l'ensemble (LLM −0,60 ; corrigé −0,59 [−0,90 ; −0,27]) et en majorité
+  absolue (−0,60 ; −0,67). Sur les articles du test, l'indice économique du LLM (−0,75)
+  et celui du chercheur (−0,80) concordent ; en libertés publiques, le LLM est plus négatif
+  (−0,97 contre −0,47, 15 articles humains seulement) ; en sociétal, aucun article humain.
+  Le LLM juge plus d'articles touchés que le chercheur (73 contre 51 en économie).
+- **Conséquences** : la conclusion économique est confirmée par la correction ; les
+  écarts entre gouvernements et les dimensions libertés publiques et sociétale reposent
+  sur les seuls codes du LLM (avec la robustesse D-045), à dire dans l'article et sur le
+  site. Comparaison aux indices externes (OCDE, V-Dem) non faite à ce stade.
+
 ## 2026-12-10 — Indices de libéralisme : méthode et premiers résultats (D-045)
 
 - **Session** : 18.

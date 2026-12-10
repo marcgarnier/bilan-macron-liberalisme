@@ -1,0 +1,40 @@
+periode,valeur,dimension,indice_llm,indice_dsl,ic_bas,ic_haut,n_articles,n_humain,n_humain_touche,estimable
+ensemble,2017–2026,economique,-0.6045,-0.5857,-0.904,-0.2674,8304,198,51,True
+ensemble,2017–2026,libertes_publiques,-0.7361,0.4308,-1.4667,2.3283,2520,198,15,False
+ensemble,2017–2026,societale,0.2745,-0.3317,-1.8771,1.2137,510,198,0,False
+regime_majoritaire,majorite_absolue,economique,-0.6034,-0.6683,-1.0982,-0.2384,4924,120,37,True
+regime_majoritaire,majorite_absolue,libertes_publiques,-0.5948,1.6528,-2.3597,5.6654,1698,120,12,False
+regime_majoritaire,majorite_absolue,societale,0.209,-0.2105,-1.4771,1.0562,335,120,0,False
+regime_majoritaire,majorite_relative,economique,-0.6606,-0.679,-1.1252,-0.2329,1420,29,10,False
+regime_majoritaire,majorite_relative,libertes_publiques,-0.9711,-3.9712,-15.6503,7.7079,346,29,1,False
+regime_majoritaire,majorite_relative,societale,0.4304,,,,79,29,0,False
+regime_majoritaire,sans_assemblee,economique,0.4688,0.4688,0.0337,0.9038,32,2,0,False
+regime_majoritaire,sans_assemblee,libertes_publiques,-0.6842,-0.6842,-1.1716,-0.1968,19,2,0,False
+regime_majoritaire,sans_assemblee,societale,,,,,0,2,0,False
+regime_majoritaire,sans_majorite,economique,-0.5855,-0.0946,-1.2261,1.037,1923,47,4,False
+regime_majoritaire,sans_majorite,libertes_publiques,-1.0853,-0.6572,-3.4783,2.164,457,47,2,False
+regime_majoritaire,sans_majorite,societale,0.375,0.375,0.1228,0.6272,96,47,0,False
+gouvernement,Attal,economique,-0.678,-0.678,-0.874,-0.482,177,7,2,False
+gouvernement,Attal,libertes_publiques,-0.8954,-0.8954,-2.9758,1.1849,153,7,2,False
+gouvernement,Attal,societale,-0.5217,-0.5217,-1.0023,-0.0412,23,7,0,False
+gouvernement,Barnier,economique,-0.8167,-0.8167,-1.1005,-0.5328,60,1,0,False
+gouvernement,Barnier,libertes_publiques,-1.625,-1.625,-2.109,-1.141,8,1,0,False
+gouvernement,Barnier,societale,0.8667,0.8667,0.5527,1.1807,15,1,0,False
+gouvernement,Bayrou,economique,-0.6362,-0.7228,-1.2333,-0.2122,481,11,2,False
+gouvernement,Bayrou,libertes_publiques,-1.2737,-0.0518,-2.4292,2.3256,190,11,1,False
+gouvernement,Bayrou,societale,-0.3125,-0.3125,-0.8528,0.2278,16,11,0,False
+gouvernement,Borne,economique,-0.6345,-0.6502,-1.1493,-0.1511,1286,26,8,False
+gouvernement,Borne,libertes_publiques,-1.0402,,,,224,26,0,False
+gouvernement,Borne,societale,0.8214,,,,56,26,0,False
+gouvernement,Castex,economique,-0.6912,-1.0503,-1.6387,-0.4618,2351,53,15,False
+gouvernement,Castex,libertes_publiques,-0.744,-0.5199,-1.7267,0.6869,750,53,5,False
+gouvernement,Castex,societale,0.2398,-0.8644,-6.1605,4.4317,196,53,0,False
+gouvernement,Lecornu II,economique,-0.5562,0.3987,-2.1177,2.915,1379,34,2,False
+gouvernement,Lecornu II,libertes_publiques,-0.9134,-10.6227,-167.1045,145.8591,254,34,0,False
+gouvernement,Lecornu II,societale,0.4308,0.4308,0.106,0.7555,65,34,0,False
+gouvernement,Philippe I,economique,0.0,0.0,-1.3252,1.3252,5,0,0,False
+gouvernement,Philippe I,libertes_publiques,,,,,0,0,0,False
+gouvernement,Philippe I,societale,,,,,0,0,0,False
+gouvernement,Philippe II,economique,-0.5212,-0.3758,-0.9816,0.2299,2565,66,22,False
+gouvernement,Philippe II,libertes_publiques,-0.4676,7.3812,-31.5488,46.3113,941,66,7,False
+gouvernement,Philippe II,societale,0.1655,0.1655,-0.0295,0.3605,139,66,0,False
