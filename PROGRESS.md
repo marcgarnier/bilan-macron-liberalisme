@@ -1,14 +1,15 @@
 # PROGRESS — Note de passation entre sessions
-## Dernière session : 15 — Décrets et amendements non codés (2026-12-10)
+## Dernière session : 18 — Indices de libéralisme (2026-12-10)
 
 ## Fait
-- Codebook gelé v1.0 (D-036) ; Haiku seul (D-034) ; test (D-038) ; robustesse (D-039).
-- Lois et ordonnances (D-041) : 22 552 articles, 22 412 valides, 4,70 $ réels (API Batch).
-- Décrets (D-042) et amendements (D-043) non codés : bilan des lois, ordonnances, projets.
+- Codage : lois et ordonnances 2017–2026, 22 412 valides (D-041) ; ni décrets ni amendements.
+- Pas d'audit de production (D-044). Test recalculé sans décrets : erreurs graves 3,0 %.
+- Indices (D-045) : sans pondération, sans saillance ; `analysis/indices/rapport.md`.
+  Économie et libertés publiques négatives pour tous les gouvernements ; variantes concordantes.
 
 ## En suspens
 - Retest (60) : export possible au plus tôt le 2026-12-23 ; arbitrage du test facultatif.
-- Scores du test à recalculer sans les décrets (session d'analyse).
+- Comparaison projets initiaux / textes adoptés (non faite).
 
 ## Prochaine session
-17 : audit de production (2 à 3 % des 22 412 codes) ; retest dès le 23 décembre.
+19 : correction des estimations par l'échantillon humain (DSL) et indices externes.

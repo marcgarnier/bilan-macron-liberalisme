@@ -1,0 +1,64 @@
+periode,valeur,dimension,part_confiance3
+gouvernement,Attal,economique,0.1638
+gouvernement,Barnier,economique,0.15
+gouvernement,Bayrou,economique,0.1913
+gouvernement,Borne,economique,0.1788
+gouvernement,Castex,economique,0.1786
+gouvernement,Lecornu II,economique,0.1146
+gouvernement,Philippe I,economique,0.0
+gouvernement,Philippe II,economique,0.1836
+gouvernement,Attal,libertes_publiques,0.1961
+gouvernement,Barnier,libertes_publiques,0.0
+gouvernement,Bayrou,libertes_publiques,0.2684
+gouvernement,Borne,libertes_publiques,0.1429
+gouvernement,Castex,libertes_publiques,0.152
+gouvernement,Lecornu II,libertes_publiques,0.189
+gouvernement,Philippe II,libertes_publiques,0.1658
+gouvernement,Attal,societale,0.1739
+gouvernement,Barnier,societale,0.2667
+gouvernement,Bayrou,societale,0.125
+gouvernement,Borne,societale,0.1786
+gouvernement,Castex,societale,0.1122
+gouvernement,Lecornu II,societale,0.0923
+gouvernement,Philippe II,societale,0.0791
+annee,2017,economique,0.2176
+annee,2018,economique,0.1854
+annee,2019,economique,0.1234
+annee,2020,economique,0.2334
+annee,2021,economique,0.1869
+annee,2022,economique,0.1728
+annee,2023,economique,0.1542
+annee,2024,economique,0.1597
+annee,2025,economique,0.1567
+annee,2026,economique,0.1189
+annee,2017,libertes_publiques,0.1692
+annee,2018,libertes_publiques,0.163
+annee,2019,libertes_publiques,0.171
+annee,2020,libertes_publiques,0.1378
+annee,2021,libertes_publiques,0.1734
+annee,2022,libertes_publiques,0.1279
+annee,2023,libertes_publiques,0.1453
+annee,2024,libertes_publiques,0.1863
+annee,2025,libertes_publiques,0.2512
+annee,2026,libertes_publiques,0.1965
+annee,2017,societale,0.0909
+annee,2018,societale,0.0811
+annee,2019,societale,0.1129
+annee,2020,societale,0.0566
+annee,2021,societale,0.1034
+annee,2022,societale,0.1711
+annee,2023,societale,0.1111
+annee,2024,societale,0.2105
+annee,2025,societale,0.1111
+annee,2026,societale,0.0926
+regime_majoritaire,majorite_absolue,economique,0.1812
+regime_majoritaire,majorite_relative,economique,0.1789
+regime_majoritaire,sans_assemblee,economique,0.125
+regime_majoritaire,sans_majorite,economique,0.1347
+regime_majoritaire,majorite_absolue,libertes_publiques,0.1602
+regime_majoritaire,majorite_relative,libertes_publiques,0.1647
+regime_majoritaire,sans_assemblee,libertes_publiques,0.1579
+regime_majoritaire,sans_majorite,libertes_publiques,0.2166
+regime_majoritaire,majorite_absolue,societale,0.0985
+regime_majoritaire,majorite_relative,societale,0.1772
+regime_majoritaire,sans_majorite,societale,0.125
