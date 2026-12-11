@@ -5,7 +5,7 @@ toc: false
 echo: false
 ---
 
-<!-- Aucun chiffre n'est tapé à la main : les {{< var … >}} viennent de site/_variables.yml,
+<!-- Aucun chiffre n'est tapé à la main : les variables Quarto viennent de site/_variables.yml,
 écrit par `uv run python -m src.site.donnees` (DECISIONS D-049). -->
 
 ::: {.hero}
