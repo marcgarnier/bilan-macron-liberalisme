@@ -3,16 +3,18 @@ accessibilité de la palette (WCAG 2.1 AA, daltonisme), bibliographie."""
 
 from __future__ import annotations
 
+import json
 import re
 from copy import deepcopy
 from itertools import combinations
 
 import numpy as np
+import pandas as pd
 import pytest
 import yaml
 
 from src.normalize.commun import RACINE, charger_config
-from src.site import donnees
+from src.site import donnees, exemple
 
 SITE = RACINE / "site"
 ARTICLE = RACINE / "article"
@@ -59,8 +61,174 @@ def test_demo_donnees_fictives():
 
 def test_ecriture_donnees(tmp_path):
     cfg = charger_config()
-    dossier = donnees.ecrire(cfg, tmp_path)
-    assert (dossier / "demo.csv").exists() and (dossier / "palette.json").exists()
+    dossier = donnees.ecrire(cfg, RACINE, sortie=tmp_path)
+    for f in ("demo.csv", "palette.json", "boussole.csv"):
+        assert (dossier / f).exists(), f
+    assert (tmp_path / "site/_variables.yml").exists()
+
+
+# --- accueil et méthode (session 21, D-049) -----------------------------------------------------
+
+
+def _articles(rng, n, moyenne):
+    return np.clip(np.round(rng.normal(moyenne, 1.2, n)), -3, 3)
+
+
+def test_ensemble_agrege_exactement():
+    """L'indice et l'IC d'ensemble, tirés des seuls agrégats par gouvernement, égalent ceux
+    calculés directement sur les articles."""
+    rng = np.random.default_rng(0)
+    groupes = {
+        "A": _articles(rng, 50, -0.5),
+        "B": _articles(rng, 7, 0.4),
+        "C": _articles(rng, 1, 2),
+    }
+    lignes = []
+    for g, v in groupes.items():
+        et = v.std(ddof=1) / np.sqrt(len(v)) if len(v) > 1 else np.nan
+        lignes.append(
+            {
+                "valeur": g,
+                "dimension": "economique",
+                "n": len(v),
+                "indice": v.mean(),
+                "ic_bas": v.mean() - 1.96 * et,
+                "ic_haut": v.mean() + 1.96 * et,
+                "part_plus": (v > 0).mean(),
+                "part_zero": (v == 0).mean(),
+                "part_moins": (v < 0).mean(),
+            }
+        )
+    gouv = pd.DataFrame(lignes)
+    gouv = pd.concat([gouv.assign(dimension=d) for d in donnees.DIMENSIONS], ignore_index=True)
+    e = donnees.ensemble(gouv).set_index("dimension").loc["economique"]
+    tout = np.concatenate(list(groupes.values()))
+    demi = 1.96 * tout.std(ddof=1) / np.sqrt(len(tout))
+    assert e.n == len(tout)
+    assert e.indice == pytest.approx(tout.mean())
+    assert e.ic_bas == pytest.approx(tout.mean() - demi)
+    assert e.part_moins == pytest.approx((tout < 0).mean())
+
+
+def _ens(**ic):
+    return pd.DataFrame(
+        [{"dimension": d, "n": n, "ic_bas": b, "ic_haut": h} for d, (n, b, h) in ic.items()]
+    )
+
+
+def test_reponse_suit_les_signes():
+    v, p = donnees.reponse(
+        _ens(
+            economique=(800, -0.6, -0.5),
+            libertes_publiques=(300, -0.8, -0.6),
+            societale=(50, 0.1, 0.4),
+        ),
+        1000,
+        0.1,
+    )
+    assert v == "Plutôt non libéral"
+    assert p.startswith(
+        "Les articles qui touchent l'économie et les libertés publiques vont "
+        "surtout dans le sens non libéral ; ceux qui touchent les questions de "
+        "société penchent plutôt dans le sens libéral, sur un petit nombre"
+    )
+    v, p = donnees.reponse(
+        _ens(
+            economique=(800, 0.1, 0.3),
+            libertes_publiques=(300, -0.2, 0.1),
+            societale=(200, 0.2, 0.4),
+        ),
+        1000,
+        0.1,
+    )
+    assert v == "Contrasté" and "aucune direction nette" in p and "petit nombre" not in p
+
+
+def test_boussole_ordre_et_effectifs():
+    cfg = charger_config()
+    gouv = donnees.lire_indices()
+    b = donnees.boussole(cfg, gouv)
+    ens = b[b.niveau == "ensemble"]
+    assert list(ens.dimension) == donnees.DIMENSIONS
+    for d, n in ens.set_index("dimension").n.items():
+        assert n == gouv[gouv.dimension == d].n.sum()
+    ordre = [g["nom"] for g in cfg["gouvernements"]]
+    vus = list(dict.fromkeys(b[b.niveau == "gouvernement"].valeur))
+    assert vus == [g for g in ordre if g in vus]
+    assert (b.effectif_faible == (b.n < cfg["site"]["effectif_min"])).all()
+
+
+def test_variables_du_site_a_jour():
+    """`site/_variables.yml` (versionné) correspond aux fichiers d'indices actuels."""
+    attendu = donnees.variables(charger_config())
+    fichier = yaml.safe_load((SITE / "_variables.yml").read_text(encoding="utf-8"))
+    assert fichier == attendu
+    art = yaml.safe_load((ARTICLE / "_variables.yml").read_text(encoding="utf-8"))
+    for d in donnees.DIMENSIONS:  # mêmes effectifs et parts que l'article
+        assert fichier[d]["n"].replace("\u202f", " ") == art["corpus"][f"touches_{d}"].replace(
+            "\u202f", " "
+        )
+        assert fichier[d]["part_moins"].replace("\u00a0", " ") == art["corpus"][
+            f"moins_{d}"
+        ].replace("\u00a0", " ")
+
+
+def _cles(noeud, prefixe=""):
+    if isinstance(noeud, dict):
+        return {c for k, v in noeud.items() for c in _cles(v, f"{prefixe}{k}.")}
+    return {prefixe[:-1]}
+
+
+@pytest.mark.parametrize("page", ["index.qmd", "methode.qmd"])
+def test_pages_sans_chiffre_tape(page):
+    """Les chiffres de résultat viennent de `_variables.yml` : chaque variable appelée
+    existe, et aucun pourcentage n'est écrit en dur."""
+    texte = (SITE / page).read_text(encoding="utf-8")
+    cles = _cles(yaml.safe_load((SITE / "_variables.yml").read_text(encoding="utf-8")))
+    appels = set(re.findall(r"\{\{< var ([\w.]+) >\}\}", texte))
+    assert appels and appels <= cles, appels - cles
+    sans_var = re.sub(r"\{\{<.*?>\}\}|confiance à 95\s?%", "", texte)  # 95 % : niveau fixe
+    assert not re.search(r"\d+(,\d+)?\s?%", sans_var)
+    assert "thèse" not in texte.lower()
+
+
+def test_exemple_methode():
+    cfg = charger_config()
+    ident = cfg["site"]["exemple_methode"]
+    # hors pilote et échantillons de validation (les textes et dossiers sont vérifiés par
+    # src.site.exemple, qui a besoin des données brutes)
+    for f in (RACINE / cfg["validation"]["dossier"]).glob("*_ids.json"):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        assert ident not in set(d.get("ids") or [x["id"] for x in d.get("items", [])]), f
+    md = (SITE / "exemples/_methode.md").read_text(encoding="utf-8")
+    assert ident.split(":")[1] in md and "Extrait cité" in md and "Justification" in md
+    assert "{{< include exemples/_methode.md >}}" in (SITE / "methode.qmd").read_text("utf-8")
+
+
+def test_rediger_exemple():
+    meta = {
+        "texte_titre": "LOI n° 1 du 2 janvier 2020 relative aux essais (1)",
+        "numero_article": "3",
+        "texte": "1° Le *montant* est doublé ;\n2° # fin",
+        "lien": "https://example.org/a",
+    }
+    rep = {
+        "pertinent": True,
+        "confiance": 2,
+        "extrait_cite": "le montant",
+        "justification": "Hausse.",
+        "dimensions": {
+            "economique": {"direction": -1, "intensite": 1},
+            "libertes_publiques": {"direction": "NC", "intensite": 0},
+            "societale": {"direction": 0, "intensite": 0},
+        },
+    }
+    md = exemple.rediger(meta, rep)
+    assert "relative aux essais]" in md and "(1)" not in md
+    assert "\\*montant\\*" in md  # syntaxe Markdown neutralisée
+    assert "| Économique | −1 (intensité 1) |" in md and "| Libertés publiques | NC |" in md
+    assert "| Sociétale | 0 |" in md and "sens non libéral" in md and "Confiance de l'IA : 2" in md
+    assert all(x.endswith("{.unlisted}") for x in md.splitlines() if x.startswith("### "))
 
 
 # --- accessibilité ---------------------------------------------------------------------------

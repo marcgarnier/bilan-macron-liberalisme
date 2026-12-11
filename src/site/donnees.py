@@ -1,11 +1,19 @@
-"""Données du site : fichiers lus par les pages (session 08 : démonstration seulement).
+"""Données du site : fichiers lus par les pages.
 
-La démonstration valide la chaîne données → graphique → page avec des données FICTIVES :
-un indice trimestriel par dimension (−1 = non libéral, +1 = libéral) et son intervalle
-d'incertitude, tiré d'une marche aléatoire à graine fixe. Aucune donnée réelle n'est utilisée.
+Deux sources, toutes deux versionnées, pour que la CI reconstruise le site sans les données
+brutes :
+- `analysis/indices/indices.csv` (session 18) : indices par gouvernement, d'où l'on tire
+  l'indice d'ensemble de chaque dimension, sans approximation (agrégation exacte des
+  moyennes et des variances par gouvernement) ;
+- `article/_variables.yml` (session 20) : taille du corpus, coût, accords IA–humain.
 
-Écrit dans `site.dossier_donnees` : `demo.csv` et `palette.json` (palette de `config.yaml`,
-seule source des couleurs des graphiques).
+Sorties :
+- `site/_variables.yml` (versionné) : chiffres appelés dans les pages par `{{< var … >}}` ;
+- dans `site.dossier_donnees` (non versionné) : `boussole.csv` (accueil), `demo.csv`
+  (données FICTIVES de la session 08) et `palette.json` (seule source des couleurs des
+  graphiques).
+
+Aucun chiffre n'est tapé à la main dans les pages (DECISIONS D-049).
 
 Usage :
     uv run python -m src.site.donnees
@@ -14,11 +22,13 @@ Usage :
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 
 from src.normalize.commun import RACINE, charger_config
 
@@ -27,6 +37,35 @@ LIBELLES = {
     "libertes_publiques": "Libertés publiques",
     "societale": "Sociétale",
 }
+DIMENSIONS = list(LIBELLES)
+# Ce que touche chaque dimension, en mots simples (accueil).
+SUJETS = {
+    "economique": "l'économie",
+    "libertes_publiques": "les libertés publiques",
+    "societale": "les questions de société",
+}
+SENS = {1: "libéral", -1: "non libéral", 0: "sans direction nette"}
+Z = 1.96
+
+
+# --- mise en forme française -----------------------------------------------------------------
+
+
+def nb(x, k: int = 2, signe: bool = False) -> str:
+    """Nombre à la française : virgule décimale, espace fine insécable pour les milliers, vrai
+    signe moins."""
+    if x is None or pd.isna(x):
+        return "—"
+    x = round(float(x), k) + 0.0
+    s = f"{x:+,.{k}f}" if signe else f"{x:,.{k}f}"
+    return s.replace(",", "\u202f").replace(".", ",").replace("-", "\u2212")
+
+
+def pct(x) -> str:
+    return f"{nb(100 * x, 0)}\u00a0%"
+
+
+# --- gouvernements et démonstration --------------------------------------------------------
 
 
 def gouvernement(dates: pd.Series, gouvernements: list[dict]) -> pd.Series:
@@ -68,20 +107,169 @@ def demo(cfg: dict) -> pd.DataFrame:
     return pd.concat(lignes, ignore_index=True)
 
 
-def ecrire(cfg: dict, racine: Path = RACINE) -> Path:
-    dossier = racine / cfg["site"]["dossier_donnees"]
+# --- indices réels ---------------------------------------------------------------------------
+
+
+def lire_indices(racine: Path = RACINE) -> pd.DataFrame:
+    """Indices de base par gouvernement (`analysis/indices/indices.csv`)."""
+    ind = pd.read_csv(racine / "analysis/indices/indices.csv")
+    return ind[(ind.variante == "base") & (ind.periode == "gouvernement")].reset_index(drop=True)
+
+
+def ensemble(gouv: pd.DataFrame) -> pd.DataFrame:
+    """Indice d'ensemble par dimension, agrégé exactement à partir des gouvernements.
+
+    Chaque article appartient à un seul gouvernement : la moyenne d'ensemble est la moyenne
+    des indices pondérée par les effectifs, et la variance d'ensemble se reconstitue à partir
+    de l'écart type de chaque gouvernement, tiré de la demi-largeur de son IC à 95 %."""
+    lignes = []
+    for d, g in gouv.groupby("dimension", sort=False):
+        n = g.n.to_numpy(float)
+        m = g.indice.to_numpy(float)
+        et = ((g.ic_haut - g.ic_bas) / (2 * Z)).fillna(0).to_numpy(float)
+        sd2 = np.where(n > 1, et**2 * n, 0.0)  # variance (ddof = 1) de chaque gouvernement
+        N = n.sum()
+        moy = (n * m).sum() / N
+        sc = ((n - 1) * sd2 + n * m**2).sum()  # somme des carrés
+        var = (sc - N * moy**2) / (N - 1)
+        demi = Z * np.sqrt(var / N)
+        x = {"dimension": d, "n": int(N), "indice": moy, "ic_bas": moy - demi,
+             "ic_haut": moy + demi}  # fmt: skip
+        for p in ("part_plus", "part_zero", "part_moins"):
+            x[p] = (n * g[p]).sum() / N
+        lignes.append(x)
+    return pd.DataFrame(lignes).set_index("dimension").loc[DIMENSIONS].reset_index()
+
+
+def sens(ic_bas: float, ic_haut: float) -> int:
+    """+1 si tout l'IC est positif, −1 s'il est tout négatif, 0 sinon."""
+    return 1 if ic_bas > 0 else -1 if ic_haut < 0 else 0
+
+
+def boussole(cfg: dict, gouv: pd.DataFrame) -> pd.DataFrame:
+    """Une ligne par dimension pour l'ensemble, puis pour chaque gouvernement (ordre
+    chronologique de `config.yaml`)."""
+    ens = ensemble(gouv).assign(niveau="ensemble", valeur="Ensemble 2017–2026")
+    ordre = [g["nom"] for g in cfg["gouvernements"]]
+    g = gouv.assign(niveau="gouvernement", rang=gouv.valeur.map(ordre.index))
+    g = g.sort_values(["rang", "dimension"]).drop(columns="rang")
+    cols = ["niveau", "valeur", "dimension", "n", "indice", "ic_bas", "ic_haut", "part_plus",
+            "part_zero", "part_moins"]  # fmt: skip
+    t = pd.concat([ens[cols], g[cols]], ignore_index=True)
+    t["dimension_libelle"] = t.dimension.map(LIBELLES)
+    t["effectif_faible"] = t.n < cfg["site"]["effectif_min"]
+    for c in ("indice", "ic_bas", "ic_haut", "part_plus", "part_zero", "part_moins"):
+        t[c] = t[c].round(4)
+    return t
+
+
+def _liste(mots: list[str]) -> str:
+    return mots[0] if len(mots) == 1 else ", ".join(mots[:-1]) + " et " + mots[-1]
+
+
+def reponse(ens: pd.DataFrame, n_pertinents: int, part_peu: float) -> tuple[str, str]:
+    """Verdict court et réponse en une phrase, construits à partir des signes des indices.
+
+    Une dimension n'a de sens que si son IC à 95 % exclut zéro ; une dimension qui touche
+    moins de `part_peu` des articles pertinents est dite « peu touchée »."""
+    e = ens.set_index("dimension")
+    s = {d: sens(e.loc[d, "ic_bas"], e.loc[d, "ic_haut"]) for d in DIMENSIONS}
+    peu = {d: e.loc[d, "n"] < part_peu * n_pertinents for d in DIMENSIONS}
+    # verdict : sens des dimensions bien fournies, s'il est unanime
+    poids = [s[d] for d in DIMENSIONS if not peu[d]] or list(s.values())
+    verdict = ("Plutôt non libéral" if all(x == -1 for x in poids)
+               else "Plutôt libéral" if all(x == 1 for x in poids) else "Contrasté")  # fmt: skip
+    morceaux = []
+    for v in (-1, 1, 0):
+        ds = [d for d in DIMENSIONS if s[d] == v]
+        if not ds:
+            continue
+        sujet = _liste([SUJETS[d] for d in ds])
+        if v == 0:
+            txt = f"pour {sujet}, aucune direction nette ne se dégage"
+        else:
+            qui, verbe = (
+                ("les articles", "vont surtout") if not morceaux else ("ceux", "penchent plutôt")
+            )
+            txt = f"{qui} qui touchent {sujet} {verbe} dans le sens {SENS[v]}"
+        if all(peu[d] for d in ds):
+            txt += ", sur un petit nombre d'articles"
+        morceaux.append(txt)
+    phrase = " ; ".join(morceaux) + "."
+    return verdict, phrase[0].upper() + phrase[1:]
+
+
+def variables(cfg: dict, racine: Path = RACINE) -> dict:
+    """Chiffres de `site/_variables.yml`."""
+    art = yaml.safe_load((racine / "article/_variables.yml").read_text(encoding="utf-8"))
+    gouv = lire_indices(racine)
+    ens = ensemble(gouv)
+    n_pert = int(re.sub(r"\D", "", str(art["corpus"]["pertinents"])))
+    verdict, phrase = reponse(ens, n_pert, cfg["site"]["part_peu_touchee"])
+    c = art["corpus"]
+    seuils = cfg["validation"]["seuils"]
+    v: dict = {
+        "verdict": verdict,
+        "reponse": phrase,
+        "corpus": {k: str(c[k]) for k in
+                   ("adoptes", "pertinents", "part_pertinents", "textes", "cout_usd",
+                    "annee_debut", "annee_fin")},
+        "modele": "Claude Haiku" if "haiku" in c["modele"] else c["modele"],
+        "gouvernements": str(gouv.valeur.nunique()),
+        "effectif_min": str(cfg["site"]["effectif_min"]),
+        "fiabilite": {k: str(x) for k, x in art["fiabilite"].items()},
+        "seuils": {"alpha": nb(seuils["alpha"], 2),
+                   "alpha_provisoire": nb(seuils["alpha_provisoire"], 2),
+                   "erreurs_graves": pct(seuils["erreurs_graves"])},
+    }  # fmt: skip
+    for _, r in ens.iterrows():
+        s = sens(r.ic_bas, r.ic_haut)
+        dominant = "moins" if r.part_moins >= r.part_plus else "plus"
+        autre = "plus" if dominant == "moins" else "moins"
+        v[r.dimension] = {
+            "n": nb(r.n, 0),
+            "indice": nb(r.indice, 2, True),
+            "ic_bas": nb(r.ic_bas, 2, True),
+            "ic_haut": nb(r.ic_haut, 2, True),
+            "part_plus": pct(r.part_plus),
+            "part_moins": pct(r.part_moins),
+            "part_zero": pct(r.part_zero),
+            "sens": SENS[s],
+            "part_dominante": pct(r[f"part_{dominant}"]),
+            "sens_dominant": SENS[1 if dominant == "plus" else -1],
+            "autres": f"{pct(r[f'part_{autre}'])} dans le sens "
+            f"{SENS[1 if autre == 'plus' else -1]} et {pct(r.part_zero)} sans direction nette",
+        }
+    return v
+
+
+# --- écriture --------------------------------------------------------------------------------
+
+
+def ecrire(cfg: dict, racine: Path = RACINE, sortie: Path | None = None) -> Path:
+    """Écrit les fichiers du site ; `racine` est lue, `sortie` (par défaut `racine`) écrite."""
+    sortie = sortie or racine
+    dossier = sortie / cfg["site"]["dossier_donnees"]
     dossier.mkdir(parents=True, exist_ok=True)
     demo(cfg).to_csv(dossier / "demo.csv", index=False, encoding="utf-8")
+    boussole(cfg, lire_indices(racine)).to_csv(dossier / "boussole.csv", index=False,
+                                               encoding="utf-8")  # fmt: skip
     palette = {**cfg["site"]["palette"], "libelles": LIBELLES}
     (dossier / "palette.json").write_text(
         json.dumps(palette, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
+    texte = "# Écrit par src/site/donnees.py : ne pas modifier à la main.\n" + yaml.safe_dump(
+        variables(cfg, racine), allow_unicode=True, sort_keys=False, width=1000
+    )
+    (sortie / cfg["site"]["dossier"] / "_variables.yml").write_text(texte, encoding="utf-8")
     return dossier
 
 
 def main() -> int:
-    dossier = ecrire(charger_config())
-    print(f"écrit : {dossier / 'demo.csv'}, {dossier / 'palette.json'}")
+    cfg = charger_config()
+    dossier = ecrire(cfg)
+    print(f"écrit : {cfg['site']['dossier']}/_variables.yml ; dans {dossier} : "
+          "boussole.csv, demo.csv, palette.json")  # fmt: skip
     return 0
 
 

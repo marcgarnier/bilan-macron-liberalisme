@@ -1,30 +1,195 @@
 ---
-title: "Bilan libéral des présidences Macron"
-subtitle: "Les politiques adoptées depuis le 14 mai 2017 vont-elles dans un sens libéral ou non libéral ?"
+pagetitle: "Bilan libéral des présidences Macron"
+description: "Les lois et ordonnances adoptées en France depuis 2017 vont-elles dans un sens libéral ou non libéral ? Réponse article par article, sur trois dimensions."
 toc: false
+echo: false
 ---
 
-::: {.callout-note}
-Site en construction : les résultats ne sont pas encore calculés. La page
-[Démo](demo.qmd) montre un graphique construit sur des **données fictives**.
+<!-- Aucun chiffre n'est tapé à la main : les {{< var … >}} viennent de site/_variables.yml,
+écrit par `uv run python -m src.site.donnees` (DECISIONS D-049). -->
+
+::: {.hero}
+::: {.hero-sur-titre}
+Bilan des présidences Macron · {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}
 :::
+
+::: {.hero-question}
+Les lois adoptées depuis 2017 vont-elles dans un sens libéral ?
+:::
+
+::: {.hero-verdict}
+{{< var verdict >}}
+:::
+
+::: {.hero-reponse}
+{{< var reponse >}}
+:::
+:::
+
+Une intelligence artificielle a codé, un par un, les **{{< var corpus.adoptes >}} articles**
+des {{< var corpus.textes >}} lois et ordonnances adoptées de {{< var corpus.annee_debut >}}
+à {{< var corpus.annee_fin >}}, en suivant des règles écrites à l'avance et publiques. Un
+chercheur a vérifié son travail sur un échantillon. [Comment ça marche ?](methode.qmd)
+
+## Trois chiffres pour commencer
+
+::: {.chiffres}
+::: {.chiffre .economique}
+[Économique]{.chiffre-dimension}
+[{{< var economique.part_dominante >}}]{.chiffre-valeur}
+[des {{< var economique.n >}} articles qui touchent l'économie vont dans le sens
+**{{< var economique.sens_dominant >}}**.]{.chiffre-legende}
+[Les autres : {{< var economique.autres >}}. Source : codage des textes [1].]{.chiffre-source}
+:::
+
+::: {.chiffre .libertes_publiques}
+[Libertés publiques]{.chiffre-dimension}
+[{{< var libertes_publiques.part_dominante >}}]{.chiffre-valeur}
+[des {{< var libertes_publiques.n >}} articles qui touchent les libertés publiques vont dans
+le sens **{{< var libertes_publiques.sens_dominant >}}**.]{.chiffre-legende}
+[Les autres : {{< var libertes_publiques.autres >}}. Source : codage des textes [1].]{.chiffre-source}
+:::
+
+::: {.chiffre .societale}
+[Sociétale]{.chiffre-dimension}
+[{{< var societale.part_dominante >}}]{.chiffre-valeur}
+[des {{< var societale.n >}} articles qui touchent les questions de société vont dans le
+sens **{{< var societale.sens_dominant >}}**.]{.chiffre-legende}
+[Les autres : {{< var societale.autres >}}. Source : codage des textes [1].]{.chiffre-source}
+:::
+:::
+
+Seuls {{< var corpus.part_pertinents >}} des articles changent vraiment le droit dans l'une des trois dimensions ; les autres sont techniques (coordination entre
+textes, dates d'entrée en vigueur, organisation des administrations) et ne sont pas comptés.
 
 ## « Libéral » : ni compliment, ni critique
 
-Ici, « libéral » décrit une **direction** et non un jugement. Une mesure va dans un sens
-libéral lorsqu'elle laisse plus de place au marché, aux libertés individuelles face à
-l'État ou aux choix de vie de chacun ; elle va dans un sens non libéral lorsqu'elle étend le
-rôle de la puissance publique sur ces mêmes terrains. Le site ne dit pas si c'est bien ou
-mal : il mesure.
+Ici, « libéral » décrit une **direction**, pas un jugement. Une mesure va dans le sens
+libéral lorsqu'elle laisse plus de place au marché, aux libertés individuelles face à l'État
+ou aux choix de vie de chacun. Elle va dans le sens non libéral lorsqu'elle étend le rôle de
+la puissance publique sur ces mêmes terrains.
 
-## Trois dimensions
+Protéger les consommateurs, punir plus sévèrement une fraude ou créer une aide sociale, c'est
+aller dans le sens non libéral ; baisser un impôt ou alléger un contrôle, c'est aller dans le
+sens libéral. Le site ne dit pas si c'est bien ou mal : **il mesure**.
 
-- **Économique** : le partage entre l'État et le marché.
-- **Libertés publiques** : les droits des individus face à la puissance publique.
-- **Sociétale** : les choix de mode de vie et de mœurs.
+## La boussole des trois dimensions
 
-## À venir sur cette page
+Chaque dimension a son propre indice, qui va de −3 (tous les articles très non libéraux) à
++3 (tous très libéraux) ; 0 signifie que les deux sens s'équilibrent. Les trois indices ne
+s'additionnent pas : un gouvernement peut être libéral sur les mœurs et non libéral en
+économie.
 
-- La réponse en une phrase.
-- Trois chiffres clés, recalculés à partir des données.
-- Une « boussole » des trois dimensions.
+```{ojs}
+palette = FileAttachment("donnees/palette.json").json()
+boussole = FileAttachment("donnees/boussole.csv").csv({typed: true})
+fr = (x, k = 2) => x.toLocaleString("fr-FR", {minimumFractionDigits: k,
+  maximumFractionDigits: k, signDisplay: "exceptZero"}).replace("-", "−")
+viewof choix = Inputs.checkbox(
+  ["Montrer chaque gouvernement", "Échelle complète (de −3 à +3)"],
+  {value: ["Montrer chaque gouvernement"], label: "Affichage"}
+)
+```
+
+```{ojs}
+//| fig-cap: "Indice de chaque dimension, 2017–2026 : point plein pour l'ensemble, avec son intervalle de confiance à 95 % ; points creux pour chaque gouvernement (pâles quand l'effectif est faible)."
+{
+  const cles = Object.keys(palette.libelles);
+  const libelles = cles.map(k => palette.libelles[k]);
+  const couleurs = cles.map(k => palette.dimensions[k]);
+  const ens = boussole.filter(d => d.niveau === "ensemble");
+  const gouv = boussole.filter(d => d.niveau === "gouvernement");
+  const parGouv = choix.includes("Montrer chaque gouvernement");
+  const borne = choix.includes("Échelle complète (de −3 à +3)") ? 3 : 1.5;
+  const niveaux = parGouv ? ["ensemble", "gouvernement"] : ["ensemble"];
+  const bulle = d => `${d.valeur} · ${d.dimension_libelle}\n` +
+    `Indice : ${fr(d.indice)} (de ${fr(d.ic_bas)} à ${fr(d.ic_haut)})\n` +
+    `${d.n.toLocaleString("fr-FR")} articles` + (d.effectif_faible ? " · effectif faible" : "");
+  return Plot.plot({
+    width: Math.min(width, 760),
+    height: libelles.length * (parGouv ? 90 : 60) + 50,
+    marginLeft: 105, marginRight: 15, marginTop: 30,
+    x: {domain: [-borne, borne], grid: true, tickFormat: d => fr(d, borne === 3 ? 0 : 1),
+        label: "← sens non libéral        sens libéral →", labelAnchor: "center"},
+    y: {domain: niveaux, label: null,
+        tickFormat: d => d === "ensemble" ? "2017–2026" : "Gouvernements"},
+    fy: {domain: libelles, label: null, axis: null},
+    color: {domain: libelles, range: couleurs},
+    marks: [
+      Plot.ruleX([0], {stroke: palette.texte, strokeOpacity: 0.7}),
+      Plot.text(ens, {fy: "dimension_libelle", text: "dimension_libelle",
+        frameAnchor: "top-left", dx: -100, dy: -14, fontWeight: "bold", fontSize: 13,
+        fill: palette.texte}),
+      parGouv ? Plot.dot(gouv, {fy: "dimension_libelle", y: "niveau", x: "indice", r: 5,
+        fill: "white", stroke: "dimension_libelle", strokeWidth: 2,
+        strokeOpacity: d => d.effectif_faible ? 0.35 : 1, title: bulle, tip: true,
+        clip: true}) : null,
+      Plot.ruleY(ens, {fy: "dimension_libelle", y: "niveau", x1: "ic_bas", x2: "ic_haut",
+        stroke: "dimension_libelle", strokeWidth: 5, clip: true}),
+      Plot.dot(ens, {fy: "dimension_libelle", y: "niveau", x: "indice", r: 9,
+        fill: "dimension_libelle", stroke: "white", strokeWidth: 2, title: bulle, tip: true,
+        clip: true})
+    ]
+  });
+}
+```
+
+::: {.callout-tip collapse="true"}
+## Comment lire ce graphique
+
+Chaque bande correspond à une dimension. Le **point plein** est l'indice de toute la période
+{{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}} ; plus il est à gauche de la
+ligne 0, plus les articles vont dans le sens non libéral. Le trait qui l'entoure est
+l'**intervalle de confiance à 95 %**. Les **points creux** sont les gouvernements, de
+Philippe à Lecornu : survolez-les (ou touchez-les sur téléphone) pour voir leur nom et leur
+nombre d'articles. Un point pâle repose sur moins de {{< var effectif_min >}} articles et doit être lu avec
+prudence. Par défaut, l'axe est resserré sur la zone utile ; cochez « Échelle complète »
+pour voir toute l'étendue, de −3 à +3.
+:::
+
+[**Incertitude.** L'intervalle de confiance ne mesure que le hasard lié au nombre
+d'articles, pas les erreurs de codage de l'IA, qui sont discutées dans la page
+[Fiabilité](fiabilite.qmd). La dimension sociétale repose sur peu d'articles et sur un accord
+IA–humain faible : c'est la plus fragile des trois. **Source :** codage des textes [1],
+calculs [2].]{.source}
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Les chiffres de la boussole
+
+| Dimension | Articles concernés | Indice 2017–2026 | Intervalle de confiance à 95 % |
+| --- | --: | --: | --: |
+| Économique | {{< var economique.n >}} | {{< var economique.indice >}} | {{< var economique.ic_bas >}} à {{< var economique.ic_haut >}} |
+| Libertés publiques | {{< var libertes_publiques.n >}} | {{< var libertes_publiques.indice >}} | {{< var libertes_publiques.ic_bas >}} à {{< var libertes_publiques.ic_haut >}} |
+| Sociétale | {{< var societale.n >}} | {{< var societale.indice >}} | {{< var societale.ic_bas >}} à {{< var societale.ic_haut >}} |
+:::
+
+## Trois dimensions, trois questions
+
+- **Économique** : l'État prend-il plus ou moins de place face au marché ? Impôts, dépenses,
+  aides, règles imposées aux entreprises, droit du travail, concurrence.
+- **Libertés publiques** : le pouvoir de contrainte de l'État grandit-il ou recule-t-il ?
+  Police, justice pénale, surveillance, garanties des personnes.
+- **Sociétale** : chacun est-il plus ou moins libre de ses choix de vie ? Famille,
+  procréation, fin de vie, mœurs, consommation personnelle.
+
+## Pour aller plus loin
+
+- [La méthode, simplement](methode.qmd) : ce que fait l'IA, ce que fait l'humain, et un
+  article de loi codé pas à pas.
+- [Fiabilité et limites](fiabilite.qmd) : jusqu'où faire confiance à ces chiffres.
+- [Données et code](donnees.qmd) : tout est public et peut être refait.
+
+## Sources {.unlisted}
+
+::: {.sources-liste}
+1. Lois, lois organiques et constitutionnelles, et ordonnances publiées au *Journal
+   officiel* de {{< var corpus.annee_debut >}} à {{< var corpus.annee_fin >}} (Légifrance),
+   découpées en articles ; chaque article codé par {{< var modele >}} selon le
+   [codebook](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/codebook/codebook_v0.md)
+   du projet. Ni décrets ni amendements. Codage vérifié à l'aveugle sur
+   {{< var fiabilite.n_test >}} articles par un **codeur humain unique** (le chercheur) : il
+   n'y a pas eu de second codeur indépendant.
+2. Indices : moyenne, sur les articles qui touchent la dimension, de la direction (+1, 0
+   ou −1) multipliée par l'intensité (1 à 3) ; chaque article compte autant.
+   [Fichier des indices](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/indices.csv).
+:::

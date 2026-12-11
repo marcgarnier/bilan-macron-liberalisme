@@ -1,0 +1,62 @@
+# Écrit par src/site/donnees.py : ne pas modifier à la main.
+verdict: Plutôt non libéral
+reponse: Les articles qui touchent l'économie et les libertés publiques vont surtout dans le sens non libéral ; ceux qui touchent les questions de société penchent plutôt dans le sens libéral, sur un petit nombre d'articles.
+corpus:
+  adoptes: 20 859
+  pertinents: 10 441
+  part_pertinents: 50 %
+  textes: '946'
+  cout_usd: 4,69
+  annee_debut: '2017'
+  annee_fin: '2026'
+modele: Claude Haiku
+gouvernements: '8'
+effectif_min: '20'
+fiabilite:
+  n_test: '299'
+  graves: 3,0 %
+  alpha_pertinent: 0,53
+  alpha_dir_economique: 0,46
+  alpha_dir_libertes_publiques: 0,62
+  alpha_dir_societale: 0,24
+  alpha_saillance: 0,52
+seuils:
+  alpha: 0,80
+  alpha_provisoire: 0,67
+  erreurs_graves: 2 %
+economique:
+  n: 8 304
+  indice: −0,60
+  ic_bas: −0,63
+  ic_haut: −0,58
+  part_plus: 20 %
+  part_moins: 62 %
+  part_zero: 18 %
+  sens: non libéral
+  part_dominante: 62 %
+  sens_dominant: non libéral
+  autres: 20 % dans le sens libéral et 18 % sans direction nette
+libertes_publiques:
+  n: 2 520
+  indice: −0,74
+  ic_bas: −0,79
+  ic_haut: −0,68
+  part_plus: 23 %
+  part_moins: 63 %
+  part_zero: 14 %
+  sens: non libéral
+  part_dominante: 63 %
+  sens_dominant: non libéral
+  autres: 23 % dans le sens libéral et 14 % sans direction nette
+societale:
+  n: '510'
+  indice: +0,27
+  ic_bas: +0,16
+  ic_haut: +0,39
+  part_plus: 49 %
+  part_moins: 27 %
+  part_zero: 24 %
+  sens: libéral
+  part_dominante: 49 %
+  sens_dominant: libéral
+  autres: 27 % dans le sens non libéral et 24 % sans direction nette

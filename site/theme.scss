@@ -6,6 +6,14 @@ $link-color: #0b5394;
 $primary: #0b5394;
 $font-size-base: 1.0625rem;
 $line-height-base: 1.6;
+// Polices du système : aucune police chargée depuis un serveur tiers (vie privée, vitesse).
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-weight: 750;
+$gris-doux: #f4f6f8;
+$gris-texte: #555b61; // contraste 6,9:1 sur blanc
+$eco: #0072B2;
+$lib: #D55E00;
+$soc: #009E73;
 
 /*-- scss:rules --*/
 // Lisibilité sur téléphone : marges et graphiques qui ne débordent pas.
@@ -23,4 +31,82 @@ figure, .cell-output-display, svg { max-width: 100%; height: auto; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
   outline: 3px solid #0b5394;
   outline-offset: 2px;
+}
+
+// --- Style éditorial (session 21) : un grand chiffre par idée, des phrases courtes,
+// la source sous chaque chiffre.
+h2 { margin-top: 3.5rem; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); letter-spacing: -0.01em; }
+h2.anchored { border-bottom: none; }
+.lead-texte { font-size: 1.2rem; color: $gris-texte; }
+
+.hero {
+  margin: 1rem 0 2.5rem;
+  .hero-sur-titre {
+    text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; font-weight: 700;
+    color: $gris-texte;
+  }
+  .hero-question {
+    font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.1rem); line-height: 1.12; font-weight: 800;
+    letter-spacing: -0.02em; margin: 0.4rem 0 1.5rem;
+  }
+  .hero-verdict {
+    display: inline-block; font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); font-weight: 800;
+    border-bottom: 4px solid $body-color; margin-bottom: 0.6rem;
+  }
+  .hero-reponse { font-size: 1.25rem; max-width: 42rem; }
+}
+
+// Chiffres clés : trois cartes, une par dimension.
+.chiffres {
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin: 1.5rem 0 1rem;
+}
+.chiffre {
+  background: $gris-doux; border-radius: 0.5rem; padding: 1.1rem 1.2rem 1rem;
+  border-top: 6px solid $body-color;
+  &.economique { border-top-color: $eco; }
+  &.libertes_publiques { border-top-color: $lib; }
+  &.societale { border-top-color: $soc; }
+  .chiffre-dimension {
+    font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .chiffre-valeur {
+    display: block; font-size: clamp(2.6rem, 2rem + 2vw, 3.4rem); font-weight: 800;
+    line-height: 1.05; font-variant-numeric: tabular-nums; margin: 0.3rem 0;
+  }
+  .chiffre-legende { display: block; font-size: 1rem; }
+  .chiffre-source { display: block; font-size: 0.8rem; color: $gris-texte; margin-top: 0.6rem; }
+}
+
+// Étapes de la méthode : cartes numérotées.
+.parcours {
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  margin: 1.5rem 0;
+  > div { background: $gris-doux; border-radius: 0.5rem; padding: 1rem 1.2rem; }
+  .parcours-num { font-size: 2.2rem; font-weight: 800; line-height: 1; color: $primary; }
+  .parcours-titre { display: block; font-weight: 750; font-size: 1.1rem; margin: 0.3rem 0; }
+}
+
+// Article de loi présenté comme un extrait du Journal officiel, sans en imiter la maquette.
+.article-loi {
+  border-left: 6px solid $body-color; background: $gris-doux; padding: 1rem 1.25rem;
+  margin: 1.5rem 0; font-family: Georgia, "Times New Roman", serif;
+  .article-loi-titre {
+    display: block; font-family: $font-family-sans-serif; font-size: 0.9rem; font-weight: 700;
+    color: $gris-texte; margin-bottom: 0.5rem;
+  }
+  a { font-family: $font-family-sans-serif; font-size: 0.9rem; }
+}
+.etape {
+  border-left: 3px solid #d0d5da; padding: 0.2rem 0 0.2rem 1.1rem; margin: 1.5rem 0;
+  h3 { font-size: 1.15rem; margin-top: 0.6rem; }
+  blockquote { border-left: 4px solid $primary; color: $body-color; font-size: 1rem; }
+}
+
+.source { font-size: 0.85rem; color: $gris-texte; }
+.sources-liste { font-size: 0.9rem; color: $gris-texte; }
+
+@media (max-width: 576px) {
+  .hero .hero-reponse { font-size: 1.1rem; }
+  h2 { margin-top: 2.5rem; }
 }
