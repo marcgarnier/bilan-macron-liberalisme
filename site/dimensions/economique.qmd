@@ -1,14 +1,80 @@
 ---
 title: "Dimension économique"
-description: "Le partage entre l'État et le marché"
+description: "L'État prend-il plus ou moins de place face au marché ?"
+echo: false
 ---
 
-::: {.callout-note}
-Page en construction : le contenu sera calculé à partir des données codées.
+<!-- Aucun chiffre n'est tapé à la main : variables de site/_variables.yml et fichiers de
+site/donnees/, écrits par `uv run python -m src.site.donnees` ; mesures marquantes écrites
+par `uv run python -m src.site.mesures` (DECISIONS D-049, D-050). -->
+
+```{ojs}
+dim = "economique"
+```
+
+{{< include _donnees.qmd >}}
+
+::: {.hero}
+::: {.hero-question}
+L'État prend-il plus ou moins de place face au marché ?
 :::
 
-## Contenu prévu
+::: {.hero-reponse}
+{{< var economique.bilan >}}
+:::
+:::
 
-- Évolution dans le temps.
-- Comparaison par gouvernement.
-- Mesures marquantes, avec l'extrait cité de chaque texte.
+::: {.chiffres}
+::: {.chiffre .economique}
+[Part des articles]{.chiffre-dimension}
+[{{< var economique.part_dominante >}}]{.chiffre-valeur}
+[des {{< var economique.n >}} articles qui touchent l'économie vont dans le sens
+**{{< var economique.sens_dominant >}}**.]{.chiffre-legende}
+[Les autres : {{< var economique.autres >}}. Source : codage des textes.]{.chiffre-source}
+:::
+
+::: {.chiffre .economique}
+[Indice {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.chiffre-dimension}
+[{{< var economique.indice >}}]{.chiffre-valeur}
+[sur une échelle de −3 (tout très non libéral) à +3 (tout très libéral).]{.chiffre-legende}
+[Intervalle de confiance à 95 % : de {{< var economique.ic_bas >}} à {{< var economique.ic_haut >}}.
+Source : calculs des indices.]{.chiffre-source}
+:::
+:::
+
+[**Fiabilité.** Sur le sens de cette dimension, l'accord entre l'IA et le chercheur atteint
+un alpha de {{< var fiabilite.alpha_dir_economique >}} (1 = accord parfait ; seuil visé :
+{{< var seuils.alpha >}}). Détails dans la page [Fiabilité](../fiabilite.qmd).]{.source}
+
+## Ce que mesure cette dimension
+
+Impôts et dépenses publiques, aides, règles imposées aux entreprises, droit du travail, concurrence, propriété publique.
+
+Selon les règles du [codebook](../methode.qmd), un article va dans le **sens libéral**
+lorsqu'il laisse plus de place au marché, à la concurrence et à la liberté des contrats, ou réduit les prélèvements et la dépense publics. Il va dans le **sens non libéral** lorsqu'il étend l'allocation, la propriété ou l'encadrement publics : nouvelle aide, nouvelle obligation pour les entreprises, impôt créé ou relevé, prix réglementé. Ni l'un ni
+l'autre n'est un jugement : le site mesure une direction.
+
+## Année par année
+
+{{< var economique.annees >}} L'indice le plus élevé est celui de {{< var economique.annee_haute >}} ; le
+plus bas, celui de {{< var economique.annee_basse >}}.
+
+{{< include _evolution.qmd >}}
+
+## Gouvernement par gouvernement
+
+{{< var economique.gouvernements >}}
+
+{{< include _gouvernements.qmd >}}
+
+## Mesures marquantes
+
+{{< include _mesures.qmd >}}
+
+{{< include ../exemples/_mesures_economique.md >}}
+
+## Pour aller plus loin {.unlisted}
+
+- [La méthode, simplement](../methode.qmd) : comment un article est codé.
+- [Fiabilité et limites](../fiabilite.qmd) : jusqu'où faire confiance à ces chiffres.
+- [Explorateur des textes](../explorateur.qmd) : tous les articles, un par un.

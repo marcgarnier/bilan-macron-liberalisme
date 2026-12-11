@@ -1,0 +1,62 @@
+```{ojs}
+viewof affichageAnnees = Inputs.checkbox(
+  ["Comparer avec les deux autres dimensions", "Échelle complète (de −3 à +3)"],
+  {value: [], label: "Affichage"}
+)
+```
+
+```{ojs}
+//| fig-cap: "Indice de la dimension pour chaque année civile, avec son intervalle de confiance à 95 % (bande). Point creux : moins d'articles que le seuil de prudence."
+{
+  const cles = Object.keys(palette.libelles);
+  const libelles = cles.map(k => palette.libelles[k]);
+  const a = evolution.filter(d => d.dimension === dim);
+  const autres = evolution.filter(d => d.dimension !== dim);
+  const comparer = affichageAnnees.includes("Comparer avec les deux autres dimensions");
+  const borne = affichageAnnees.includes("Échelle complète (de −3 à +3)") ? 3
+    : borneAuto(comparer ? evolution : a);
+  return Plot.plot({
+    width: Math.min(width, 760), height: 360, marginLeft: 55, marginRight: 30,
+    x: {label: null, ticks: a.map(d => d.annee), tickFormat: d => String(d)},
+    y: {domain: [-borne, borne], grid: true, tickFormat: d => fr(d, borne >= 2 ? 0 : 1),
+        label: "↑ sens libéral · sens non libéral ↓"},
+    color: {domain: libelles, range: cles.map(k => palette.dimensions[k]), legend: comparer},
+    marks: [
+      Plot.ruleY([0], {stroke: palette.texte, strokeOpacity: 0.7}),
+      comparer ? Plot.line(autres, {x: "annee", y: "indice", z: "dimension",
+        stroke: "dimension_libelle", strokeWidth: 1.5, strokeDasharray: "5 3", clip: true})
+        : null,
+      comparer ? Plot.dot(autres, {x: "annee", y: "indice", fill: "dimension_libelle", r: 3,
+        title: d => bulle(d, d.annee), tip: true, clip: true}) : null,
+      Plot.areaY(a, {x: "annee", y1: "ic_bas", y2: "ic_haut", fill: couleur,
+        fillOpacity: 0.18, clip: true}),
+      Plot.line(a, {x: "annee", y: "indice", stroke: couleur, strokeWidth: 3, clip: true}),
+      // deux séries plutôt qu'une couleur calculée, qui passerait par l'échelle de couleur
+      ...[[false, couleur], [true, "white"]].map(([faible, fond]) =>
+        Plot.dot(a.filter(d => d.effectif_faible === faible), {x: "annee", y: "indice", r: 6,
+          stroke: couleur, strokeWidth: 2, fill: fond, title: d => bulle(d, d.annee),
+          tip: true, clip: true}))
+    ]
+  });
+}
+```
+
+::: {.callout-tip collapse="true"}
+## Comment lire ce graphique
+
+Chaque point est une **année civile** : il donne l'indice des articles adoptés cette
+année-là qui touchent la dimension. Au-dessus de la ligne 0, ces articles vont plutôt dans le
+sens libéral ; en dessous, plutôt dans le sens non libéral. La **bande colorée** est
+l'intervalle de confiance à 95 % : une année n'a un sens net que si toute la bande est du même
+côté de 0. Un **point creux** repose sur moins de {{< var effectif_min >}} articles. Survolez
+un point (ou touchez-le sur téléphone) pour voir son nombre d'articles. La première année
+commence le {{< var periode_debut >}} ; la dernière s'arrête à la date de collecte des
+textes : toutes deux sont incomplètes. Cochez « Comparer » pour afficher, en pointillés, les
+deux autres dimensions.
+:::
+
+[**Incertitude.** La bande ne mesure que le hasard lié au nombre d'articles, pas les erreurs
+de codage de l'IA (voir [Fiabilité](../fiabilite.qmd)). Une année compte peu ou beaucoup de
+textes selon le calendrier parlementaire : une grande loi peut, à elle seule, déplacer
+l'indice d'une année. **Source :** codage des textes, indices par année
+([fichier des indices](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/indices.csv)).]{.source}

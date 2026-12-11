@@ -290,6 +290,11 @@ site:
   effectif_min: 20 # en dessous, l'indice d'un gouvernement est signalé « effectif faible »
   part_peu_touchee: 0.10 # dimension « peu touchée » si elle concerne moins de 10 % des articles pertinents
   exemple_methode: "jorf:JORFARTI000042148127" # article codé pas à pas ; hors pilote, ancrage et validation
+  # Mesures marquantes des pages par dimension (session 22, D-050), choisies par
+  # `src.site.mesures` : confiance 3, intensité puis saillance objective, un article par texte.
+  mesures:
+    par_sens: 3 # autant d'articles dans chaque sens, pour ne privilégier aucun sens
+    longueur_extrait: 400 # caractères de l'extrait cité au-delà desquels il est coupé (…)
   palette:
     fond: "#ffffff"
     texte: "#1f1f1f"

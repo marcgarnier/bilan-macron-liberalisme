@@ -14,7 +14,7 @@ import pytest
 import yaml
 
 from src.normalize.commun import RACINE, charger_config
-from src.site import donnees, exemple
+from src.site import donnees, exemple, mesures
 
 SITE = RACINE / "site"
 ARTICLE = RACINE / "article"
@@ -32,7 +32,9 @@ def test_navigation_complete():
     cfg = yaml.safe_load((SITE / "_quarto.yml").read_text(encoding="utf-8"))
     assert cfg["lang"] == "fr"
     liens = _hrefs(cfg["website"]["navbar"])
-    pages = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.qmd"))
+    pages = sorted(
+        p.relative_to(SITE).as_posix() for p in SITE.rglob("*.qmd") if not p.name.startswith("_")
+    )  # les fichiers « _ » sont des blocs inclus, pas des pages
     assert sorted(liens) == pages  # chaque page est dans le menu, chaque lien a sa page
     # les neuf pages de docs/livrables.md (la page 3 se décline par dimension), plus la démo
     assert len(pages) == 9 + 2 + 1
@@ -62,8 +64,12 @@ def test_demo_donnees_fictives():
 def test_ecriture_donnees(tmp_path):
     cfg = charger_config()
     dossier = donnees.ecrire(cfg, RACINE, sortie=tmp_path)
-    for f in ("demo.csv", "palette.json", "boussole.csv"):
+    for f in ("demo.csv", "palette.json", "boussole.csv", "evolution.csv"):
         assert (dossier / f).exists(), f
+    # booléens lisibles par d3.autoType (sinon « False » serait une chaîne, donc vraie)
+    for f in ("boussole.csv", "evolution.csv"):
+        valeurs = set(pd.read_csv(dossier / f, dtype=str).effectif_faible)
+        assert valeurs <= {"true", "false"}, (f, valeurs)
     assert (tmp_path / "site/_variables.yml").exists()
 
 
@@ -179,7 +185,11 @@ def _cles(noeud, prefixe=""):
     return {prefixe[:-1]}
 
 
-@pytest.mark.parametrize("page", ["index.qmd", "methode.qmd"])
+@pytest.mark.parametrize(
+    "page",
+    ["index.qmd", "methode.qmd", "dimensions/economique.qmd",
+     "dimensions/libertes-publiques.qmd", "dimensions/societale.qmd"],
+)  # fmt: skip
 def test_pages_sans_chiffre_tape(page):
     """Les chiffres de résultat viennent de `_variables.yml` : chaque variable appelée
     existe, et aucun pourcentage n'est écrit en dur."""
@@ -229,6 +239,134 @@ def test_rediger_exemple():
     assert "| Économique | −1 (intensité 1) |" in md and "| Libertés publiques | NC |" in md
     assert "| Sociétale | 0 |" in md and "sens non libéral" in md and "Confiance de l'IA : 2" in md
     assert all(x.endswith("{.unlisted}") for x in md.splitlines() if x.startswith("### "))
+
+
+# --- pages par dimension (session 22, D-050) ------------------------------------------------
+
+
+def _periodes(lignes):
+    return pd.DataFrame(lignes, columns=["valeur", "n", "indice", "ic_bas", "ic_haut"])
+
+
+def test_annees_fr():
+    assert donnees._annees_fr([2018]) == "2018"
+    assert donnees._annees_fr([2021, 2018, 2019]) == "2018, 2019 et 2021"
+    assert donnees._annees_fr([2018, 2019, 2020, 2022]) == "de 2018 à 2020 et 2022"
+
+
+def test_resume_classe_les_periodes():
+    neg = (40, -0.5, -0.7, -0.3)
+    t = _periodes([("A", *neg), ("B", *neg)])
+    assert donnees.resume(t, "gouvernement", 20) == (
+        "L'indice est nettement non libéral sous chaque gouvernement."
+    )
+    t = _periodes([("A", 5, 0.0, -1, 1), ("B", *neg), ("C", *neg)])
+    r = donnees.resume(t, "gouvernement", 20)
+    assert r.startswith("A (5 articles) compte trop peu d'articles pour être classé.")
+    assert r.endswith("nettement non libéral sous chacun des autres gouvernements.")
+    t = _periodes([(2017, 11, 0.1, -0.7, 0.9), (2018, 40, 0.3, 0.1, 0.5),
+                   (2019, 40, 0.1, -0.2, 0.4), (2020, 40, -0.4, -0.6, -0.1)])  # fmt: skip
+    r = donnees.resume(t, "annee", 20)
+    assert "2017 (11 articles) compte trop peu d'articles pour être classée." in r
+    assert "nettement non libéral en 2020, nettement libéral en 2018 et sans direction " \
+        "nette en 2019." in r  # fmt: skip
+    assert donnees.extremes(t, 20) == ("2018 (+0,30)", "2020 (−0,40)")
+
+
+def test_evolution_par_annee():
+    cfg = charger_config()
+    ev = donnees.evolution(cfg, donnees.lire_annees())
+    assert list(dict.fromkeys(ev.dimension)) == donnees.DIMENSIONS
+    for _, g in ev.groupby("dimension"):
+        assert g.annee.is_monotonic_increasing and g.annee.is_unique
+    assert ((ev.ic_bas <= ev.indice) & (ev.indice <= ev.ic_haut)).all()
+    attendu = [donnees.sens(a, b) for a, b in zip(ev.ic_bas, ev.ic_haut, strict=True)]
+    assert ev.sens.tolist() == attendu
+    assert (ev.effectif_faible == (ev.n < cfg["site"]["effectif_min"])).all()
+    ann = int(yaml.safe_load((SITE / "_variables.yml").read_text("utf-8"))["corpus"]["annee_fin"])
+    assert ev.annee.max() == ann
+
+
+def _codes(**kw):
+    base = {"id": "a", "texte_id": "T1", "adopte": True, "pertinent": True, "confiance": 3,
+            "exclu": False, "extrait_trouve": True, "dir_economique": -1.0,
+            "int_economique": 1, "saillance": 0.1, "date": "2020-01-01"}  # fmt: skip
+    return {**base, **kw}
+
+
+def test_selection_des_mesures():
+    c = pd.DataFrame([
+        _codes(id="faible", confiance=2, int_economique=3),
+        _codes(id="exclu", exclu=True, int_economique=3),
+        _codes(id="sans_extrait", extrait_trouve=False, int_economique=3),
+        _codes(id="non_adopte", adopte=False, int_economique=3),
+        _codes(id="liberal", dir_economique=1.0, int_economique=3),
+        _codes(id="i2_peu_saillant", texte_id="T2", int_economique=2, saillance=0.1),
+        _codes(id="i2_saillant", texte_id="T3", int_economique=2, saillance=0.9),
+        _codes(id="i2_meme_texte", texte_id="T3", int_economique=2, saillance=0.9,
+               date="2019-01-01"),
+        _codes(id="i2_ordonnance", texte_id="T4", int_economique=2, saillance=None),
+        _codes(id="i1", texte_id="T5"),
+    ])  # fmt: skip
+    choix = mesures.selectionner(c, "economique", -1, 3)
+    # intensité, puis saillance (ordonnance après les lois), un article par texte (le plus ancien)
+    assert choix.id.tolist() == ["i2_meme_texte", "i2_peu_saillant", "i2_ordonnance"]
+    assert mesures.selectionner(c, "economique", 1, 3).id.tolist() == ["liberal"]
+    assert mesures.numero_loi("LOI n° 2020-901 du 24 juillet 2020") == "2020-901"
+
+
+def _ids_validation(cfg) -> set[str]:
+    ids = set(cfg["codage"]["pilote"]["exclure_ids"])
+    for f in (RACINE / cfg["validation"]["dossier"]).glob("*_ids.json"):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        ids |= set(d.get("ids") or [x["id"] for x in d.get("items", [])])
+    return ids
+
+
+@pytest.mark.parametrize("dim", donnees.DIMENSIONS)
+def test_mesures_marquantes_ecrites(dim):
+    """Fichiers versionnés écrits par src.site.mesures : autant d'articles dans chaque sens,
+    aucun du pilote ni d'un échantillon de validation (textes et dossiers vérifiés par le
+    script, qui a besoin des données brutes)."""
+    cfg = charger_config()
+    md = (SITE / f"exemples/_mesures_{dim}.md").read_text(encoding="utf-8")
+    ids = re.findall(r"<!-- (\S+:\S+) -->", md)
+    k = cfg["site"]["mesures"]["par_sens"]
+    assert md.count("{.mesure .liberal}") == md.count("{.mesure .non-liberal}") == k
+    assert len(ids) == len(set(ids)) == 2 * k
+    assert not set(ids) & _ids_validation(cfg)
+    assert all(x.endswith("{.unlisted}") for x in md.splitlines() if x.startswith("### "))
+    assert md.count("Lire l'article sur Légifrance") == 2 * k
+
+
+@pytest.mark.parametrize(
+    ("page", "dim"),
+    [("economique", "economique"), ("libertes-publiques", "libertes_publiques"),
+     ("societale", "societale")],
+)  # fmt: skip
+def test_page_dimension(page, dim):
+    texte = (SITE / f"dimensions/{page}.qmd").read_text(encoding="utf-8")
+    assert f'dim = "{dim}"' in texte and dim in charger_config()["site"]["palette"]["dimensions"]
+    for bloc in ("_donnees.qmd", "_evolution.qmd", "_gouvernements.qmd", "_mesures.qmd",
+                 f"../exemples/_mesures_{dim}.md"):  # fmt: skip
+        assert f"{{{{< include {bloc} >}}}}" in texte, bloc
+    assert texte.index("_donnees.qmd") < texte.index("_evolution.qmd")
+
+
+@pytest.mark.parametrize("bloc", ["_donnees.qmd", "_evolution.qmd", "_gouvernements.qmd",
+                                  "_mesures.qmd"])  # fmt: skip
+def test_blocs_dimension(bloc):
+    texte = (SITE / f"dimensions/{bloc}").read_text(encoding="utf-8")
+    cles = _cles(yaml.safe_load((SITE / "_variables.yml").read_text(encoding="utf-8")))
+    assert set(re.findall(r"\{\{< var ([\w.]+) >\}\}", texte)) <= cles
+    sans_var = re.sub(r"\{\{<.*?>\}\}|confiance à 95\s?%", "", texte)
+    assert not re.search(r"\d+(,\d+)?\s?%", sans_var)
+    if bloc in ("_evolution.qmd", "_gouvernements.qmd"):
+        assert "Comment lire ce graphique" in texte and "**Incertitude.**" in texte
+        assert "**Source :**" in texte and "fig-cap" in texte
+    if bloc == "_donnees.qmd":
+        for f in ("palette.json", "evolution.csv", "boussole.csv"):
+            assert f'FileAttachment("../donnees/{f}")' in texte
 
 
 # --- accessibilité ---------------------------------------------------------------------------

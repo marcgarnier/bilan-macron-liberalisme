@@ -1,14 +1,80 @@
 ---
 title: "Dimension sociétale"
-description: "Les choix de mode de vie et de mœurs"
+description: "Chacun est-il plus ou moins libre de ses choix de vie ?"
+echo: false
 ---
 
-::: {.callout-note}
-Page en construction : le contenu sera calculé à partir des données codées.
+<!-- Aucun chiffre n'est tapé à la main : variables de site/_variables.yml et fichiers de
+site/donnees/, écrits par `uv run python -m src.site.donnees` ; mesures marquantes écrites
+par `uv run python -m src.site.mesures` (DECISIONS D-049, D-050). -->
+
+```{ojs}
+dim = "societale"
+```
+
+{{< include _donnees.qmd >}}
+
+::: {.hero}
+::: {.hero-question}
+Chacun est-il plus ou moins libre de ses choix de vie ?
 :::
 
-## Contenu prévu
+::: {.hero-reponse}
+{{< var societale.bilan >}}
+:::
+:::
 
-- Évolution dans le temps.
-- Comparaison par gouvernement.
-- Mesures marquantes, avec l'extrait cité de chaque texte.
+::: {.chiffres}
+::: {.chiffre .societale}
+[Part des articles]{.chiffre-dimension}
+[{{< var societale.part_dominante >}}]{.chiffre-valeur}
+[des {{< var societale.n >}} articles qui touchent les questions de société vont dans le sens
+**{{< var societale.sens_dominant >}}**.]{.chiffre-legende}
+[Les autres : {{< var societale.autres >}}. Source : codage des textes.]{.chiffre-source}
+:::
+
+::: {.chiffre .societale}
+[Indice {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.chiffre-dimension}
+[{{< var societale.indice >}}]{.chiffre-valeur}
+[sur une échelle de −3 (tout très non libéral) à +3 (tout très libéral).]{.chiffre-legende}
+[Intervalle de confiance à 95 % : de {{< var societale.ic_bas >}} à {{< var societale.ic_haut >}}.
+Source : calculs des indices.]{.chiffre-source}
+:::
+:::
+
+[**Fiabilité.** Sur le sens de cette dimension, l'accord entre l'IA et le chercheur atteint
+un alpha de {{< var fiabilite.alpha_dir_societale >}} (1 = accord parfait ; seuil visé :
+{{< var seuils.alpha >}}). Détails dans la page [Fiabilité](../fiabilite.qmd).]{.source}
+
+## Ce que mesure cette dimension
+
+Famille, procréation, fin de vie, mœurs, consommation personnelle (tabac, alcool, drogues), reconnaissance des modes de vie.
+
+Selon les règles du [codebook](../methode.qmd), un article va dans le **sens libéral**
+lorsqu'il élargit l'éventail des choix de vie permis ou reconnaît également des modes de vie différents. Il va dans le **sens non libéral** lorsqu'il impose ou privilégie une conception particulière de la vie bonne, ou interdit un comportement qui ne nuit qu'à son auteur. Ni l'un ni
+l'autre n'est un jugement : le site mesure une direction.
+
+## Année par année
+
+{{< var societale.annees >}} L'indice le plus élevé est celui de {{< var societale.annee_haute >}} ; le
+plus bas, celui de {{< var societale.annee_basse >}}.
+
+{{< include _evolution.qmd >}}
+
+## Gouvernement par gouvernement
+
+{{< var societale.gouvernements >}}
+
+{{< include _gouvernements.qmd >}}
+
+## Mesures marquantes
+
+{{< include _mesures.qmd >}}
+
+{{< include ../exemples/_mesures_societale.md >}}
+
+## Pour aller plus loin {.unlisted}
+
+- [La méthode, simplement](../methode.qmd) : comment un article est codé.
+- [Fiabilité et limites](../fiabilite.qmd) : jusqu'où faire confiance à ces chiffres.
+- [Explorateur des textes](../explorateur.qmd) : tous les articles, un par un.
