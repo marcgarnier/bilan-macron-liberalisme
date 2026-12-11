@@ -8,6 +8,10 @@ project:
   resources:
     - donnees/*.csv
     - donnees/*.json
+    # explorateur et jeu (session 24, D-052) : fichiers versionnés écrits par src.site.explorateur
+    - corpus/*.json
+    - corpus/textes/*.json
+    - js/*.js
 
 lang: fr
 
