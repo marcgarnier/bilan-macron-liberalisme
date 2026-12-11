@@ -5,14 +5,16 @@ brutes :
 - `analysis/indices/indices.csv` (session 18) : indices par gouvernement, d'où l'on tire
   l'indice d'ensemble de chaque dimension, sans approximation (agrégation exacte des
   moyennes et des variances par gouvernement) ;
-- `article/_variables.yml` (session 20) : taille du corpus, coût, accords IA–humain.
+- `article/_variables.yml` (session 20) : taille du corpus, coût, accords IA–humain ;
+- `site/fiabilite/` (session 25) : agrégats de validation écrits par `src.site.fiabilite`,
+  et `analysis/indices/dsl.csv`, `externes.csv`, `CITATION.cff` (page « Données et code »).
 
 Sorties :
 - `site/_variables.yml` (versionné) : chiffres appelés dans les pages par `{{< var … >}}` ;
 - dans `site.dossier_donnees` (non versionné) : `boussole.csv` (accueil et pages par
   dimension), `evolution.csv` (indices par année, pages par dimension), `demo.csv`
-  (données FICTIVES de la session 08) et `palette.json` (seule source des couleurs des
-  graphiques).
+  (données FICTIVES de la session 08), `robustesse.csv` (indices d'ensemble selon chaque
+  variante, page « Fiabilité ») et `palette.json` (seule source des couleurs des graphiques).
 
 Aucun chiffre n'est tapé à la main dans les pages (DECISIONS D-049).
 
@@ -483,6 +485,296 @@ def variables(cfg: dict, racine: Path = RACINE) -> dict:
     reg = regimes(cfg, lire_regimes(racine))
     v["gouvernements_config"] = str(len(cfg["gouvernements"]))
     v["regimes"] = {d: compare_regimes(reg[reg.dimension == d], emin) for d in DIMENSIONS}
+    # fiabilité et limites, données et code (session 25, D-053)
+    v["fiab"] = variables_fiabilite(cfg, racine)
+    v["citation"] = citation(racine)
+    v["modele_id"] = c["modele"]
+    return v
+
+
+# --- fiabilité et limites (session 25, D-053) ------------------------------------------------
+
+VARIANTES = {
+    "base": "Indice de base",
+    "confiance3": "Codes les plus sûrs seulement (confiance 3)",
+    "hors_conteste": "Sans les domaines contestés",
+    "hors_contrainte": "Sans les mesures imposées de l'extérieur",
+    "direction": "Sens seul, sans l'intensité",
+}
+# Variantes sur la même échelle (−3 à +3) que l'indice de base, donc tracées ensemble.
+VARIANTES_GRAPHIQUE = ["base", "confiance3", "hors_conteste", "hors_contrainte"]
+NOMS_DIM = {"economique": "économique", "libertes_publiques": "des libertés publiques",
+            "societale": "sociétale"}  # fmt: skip
+
+
+def robustesse(cfg: dict, racine: Path = RACINE) -> pd.DataFrame:
+    """Indice d'ensemble de chaque dimension selon chaque variante (`indices.csv`), agrégé
+    exactement à partir des gouvernements comme l'indice de base."""
+    ind = pd.read_csv(racine / "analysis/indices/indices.csv")
+    lignes = []
+    for v, lib in VARIANTES.items():
+        g = ind[(ind.variante == v) & (ind.periode == "gouvernement") & (ind.n > 0)]
+        e = ensemble(g.reset_index(drop=True))
+        e.insert(0, "variante", v)
+        e.insert(1, "variante_libelle", lib)
+        e["dimension_libelle"] = e.dimension.map(LIBELLES)
+        e["sens"] = [sens(b, h) for b, h in zip(e.ic_bas, e.ic_haut, strict=True)]
+        e["graphique"] = v in VARIANTES_GRAPHIQUE
+        lignes.append(e)
+    t = pd.concat(lignes, ignore_index=True)
+    return t[["variante", "variante_libelle", "dimension", "dimension_libelle", "n", "indice",
+              "ic_bas", "ic_haut", "sens", "graphique"]].round(4)  # fmt: skip
+
+
+def _la_dimension(noms: list[str]) -> str:
+    """« la dimension sociétale », « les dimensions économique et sociétale »."""
+    return f"{'la dimension' if len(noms) == 1 else 'les dimensions'} {_liste(noms)}"
+
+
+def phrase_robustesse(rob: pd.DataFrame) -> str:
+    """Pour chaque dimension, les variantes qui gardent le sens de l'indice de base."""
+    stables, fragiles = [], []
+    for d in DIMENSIONS:
+        r = rob[rob.dimension == d].set_index("variante")
+        s0 = r.loc["base", "sens"]
+        autres = [v for v in VARIANTES if v != "base" and v in r.index]
+        ecarts = [VARIANTES[v].lower() for v in autres if r.loc[v, "sens"] != s0]
+        if s0 != 0 and not ecarts:
+            stables.append(f"{NOMS_DIM[d]} (sens {SENS[s0]})")
+        else:
+            dim = f"pour la dimension {NOMS_DIM[d]}"
+            if not ecarts:  # aucune direction nette, quelle que soit la variante
+                fragiles.append(f"{dim}, aucune variante ne dégage de direction nette")
+            else:
+                quoi = (f"le sens {SENS[s0]} de l'indice de base" if s0
+                        else "l'absence de direction nette")  # fmt: skip
+                fragiles.append(f"{dim}, {quoi} ne tient pas dans toutes les variantes "
+                                f"({_liste(ecarts)})")  # fmt: skip
+    phr = []
+    if stables:
+        dims = _liste(stables)
+        phr.append(f"La conclusion ne dépend d'aucune de ces variantes pour la dimension "
+                   f"{dims} : toutes vont dans le même sens que l'indice de base."
+                   if len(stables) == 1 else
+                   f"La conclusion ne dépend d'aucune de ces variantes pour les dimensions "
+                   f"{dims} : toutes vont dans le même sens que l'indice de base.")  # fmt: skip
+    for f in fragiles:
+        phr.append(f[0].upper() + f[1:] + ".")
+    return " ".join(phr)
+
+
+def _lire_fiabilite(racine: Path) -> tuple[dict, pd.DataFrame, pd.DataFrame, pd.DataFrame,
+                                            pd.DataFrame]:  # fmt: skip
+    d = racine / "site" / "fiabilite"
+    ch = json.loads((d / "chiffres.json").read_text(encoding="utf-8"))
+    lire = lambda f: pd.read_csv(d / f)  # noqa: E731
+    return ch, lire("accord.csv"), lire("biais.csv"), lire("comparaison.csv"), lire("confiance.csv")
+
+
+def phrase_biais(b: pd.DataFrame) -> tuple[str, str]:
+    """Biais par dimension et par gouvernement, d'après le signe et l'IC de l'écart IA − humain."""
+    dim = b[b.groupe == "dimension"]
+    neg = dim[dim.biais_systematique & (dim.ecart_signe < 0)]
+    pos = dim[dim.biais_systematique & (dim.ecart_signe > 0)]
+    noms = lambda t: _liste([x.lower() for x in t.modalite])  # noqa: E731
+    morceaux = []
+    for t, s in ((neg, "non libéral"), (pos, "libéral")):
+        if len(t):
+            vals = [nb(x, 2, True) for x in t.ecart_signe]
+            ecarts = (
+                f"{vals[0]} point" + (" dans chaque cas" if len(vals) > 1 else "")
+                if len(set(vals)) == 1
+                else f"{_liste(vals)} point"
+            )
+            dims = f"la dimension {noms(t)}" if len(t) == 1 else f"les dimensions {noms(t)}"
+            morceaux.append(f"Sur {dims}, l'IA code en moyenne un peu plus dans le sens {s} que "
+                            f"le chercheur (écart moyen de {ecarts}, sur une échelle de "
+                            "−3 à +3, un écart qui ne s'explique pas par le hasard).")  # fmt: skip
+    sans = dim[~dim.biais_systematique]
+    if len(sans):
+        morceaux.append(f"Aucun écart net pour la dimension {noms(sans)}." if len(sans) == 1
+                        else f"Aucun écart net pour les dimensions {noms(sans)}.")  # fmt: skip
+    if not len(neg) and not len(pos):
+        morceaux = ["Aucune dimension ne montre d'écart net entre l'IA et le chercheur."]
+    gv = b[b.groupe == "gouvernement"]
+    sys_g = gv[gv.biais_systematique]
+    if len(sys_g):
+        s = "non libéral" if (sys_g.ecart_signe < 0).all() else "libéral"
+        g = (
+            f"L'écart est net pour {_liste(list(sys_g.modalite))} (dans le sens {s}) ; pour les "
+            "autres gouvernements, il ne se distingue pas de zéro. Les différences entre "
+            "gouvernements sont à lire avec cette marge en tête."
+        )
+        if (sys_g.ecart_signe > 0).any() and (sys_g.ecart_signe < 0).any():
+            g = (
+                f"L'écart est net pour {_liste(list(sys_g.modalite))}, mais pas dans le même "
+                "sens : la comparaison entre ces gouvernements est à lire avec prudence."
+            )
+    else:
+        g = "Aucun gouvernement ne montre d'écart net entre l'IA et le chercheur."
+    return " ".join(morceaux), g
+
+
+def phrase_alpha(acc: pd.DataFrame, ch: dict) -> str:
+    n_suff = int((acc.niveau == "suffisant").sum())
+    n_prov = int((acc.niveau == "provisoire").sum())
+    seuil, prov = nb(ch["seuil_alpha"], 2), nb(ch["seuil_alpha_provisoire"], 2)
+    if n_suff == len(acc):
+        return f"Toutes les variables atteignent le seuil de {seuil} fixé par le protocole."
+    if n_suff == 0 and n_prov == 0:
+        return (
+            f"Aucune variable n'atteint le seuil de {seuil} fixé par le protocole, ni même "
+            f"le seuil de {prov} qui autoriserait des conclusions provisoires : l'accord "
+            "entre l'IA et le chercheur est modéré."
+        )
+    return (
+        f"{n_suff} variable(s) sur {len(acc)} atteignent le seuil de {seuil} et {n_prov} "
+        f"le seuil provisoire de {prov}."
+    )
+
+
+def phrase_externes(racine: Path) -> dict:
+    ext = pd.read_csv(racine / "analysis/indices/externes.csv")
+    out = {}
+    for nom, a, b in (("epl", "economique", "delta_epl_liberal"),
+                      ("vdem", "libertes_publiques", "delta_vdem_liberal")):  # fmt: skip
+        x = ext[[a, b]].dropna()
+        out[f"correlation_{nom}"] = nb(x[a].corr(x[b]), 2, True)
+        out[f"annees_{nom}"] = str(len(x))
+    return out
+
+
+def citation(racine: Path) -> dict:
+    """Référence à citer, tirée de `CITATION.cff`."""
+    c = yaml.safe_load((racine / "CITATION.cff").read_text(encoding="utf-8"))
+    a = c["authors"][0]
+    annee = str(c["date-released"])[:4] if c.get("date-released") else "s. d."
+    depot = c["repository-code"]
+    return {
+        "texte": f"{a['family-names']}, {a['given-names']} ({annee}). {c['title']}, version "
+        f"{c['version']} [code et données]. {a['affiliation']}. {depot}",
+        "depot": depot,
+        "releases": f"{depot}/releases",
+        "version": str(c["version"]),
+    }
+
+
+def variables_fiabilite(cfg: dict, racine: Path = RACINE) -> dict:
+    """Chiffres et phrases des pages « Fiabilité et limites » et « Données et code »."""
+    ch, acc, b, comp, conf = _lire_fiabilite(racine)
+    a = acc.set_index("variable")
+    v: dict = {
+        "n": nb(ch["n"], 0),
+        "n_echantillon": nb(ch["n_echantillon"], 0),
+        "graves_n": nb(ch["graves"], 0),
+        "graves": f"{nb(100 * ch['part_graves'], 1)} %",
+        "mineures": pct(ch["part_mineures"]),
+        "repetitions": nb(ch["repetitions"], 0),
+        "phrase_alpha": phrase_alpha(acc, ch),
+        "graves_au_dessus": "au-dessus"
+        if ch["part_graves"] >= ch["seuil_graves"]
+        else "en dessous",
+    }
+    for var, r in a.iterrows():
+        v[f"alpha_{var}"] = nb(r.alpha, 2)
+        v[f"accord_{var}"] = pct(r.accord_brut)
+    v["biais_dimensions"], v["biais_gouvernements"] = phrase_biais(b)
+    c = comp.set_index("dimension")
+    for d in DIMENSIONS:
+        v[f"ia_{d}"] = nb(c.loc[d, "indice_ia"], 2, True)
+        v[f"humain_{d}"] = nb(c.loc[d, "indice_humain"], 2, True)
+        v[f"n_ia_{d}"] = nb(c.loc[d, "n_ia"], 0)
+        v[f"n_humain_{d}"] = nb(c.loc[d, "n_humain"], 0)
+    peu = [LIBELLES[d].lower() for d in DIMENSIONS
+           if c.loc[d, "n_humain"] < cfg["site"]["effectif_min"]]  # fmt: skip
+    v["comparaison_peu"] = (
+        f"Pour {'la dimension' if len(peu) == 1 else 'les dimensions'} {_liste(peu)}, trop peu "
+        "d'articles de l'échantillon sont concernés pour comparer." if peu else "")  # fmt: skip
+    k = conf.set_index("confiance")
+    v["accord_conf3"] = pct(k.loc[3, "accord"])
+    v["accord_conf_moins"] = pct(
+        (k.loc[k.index < 3, "accord"] * k.loc[k.index < 3, "n"]).sum()
+        / k.loc[k.index < 3, "n"].sum()
+    )
+    rob = robustesse(cfg, racine)
+    v["robustesse"] = phrase_robustesse(rob)
+    # même sens de l'indice avec les codes de l'IA et du chercheur (dimensions assez fournies)
+    assez = [d for d in DIMENSIONS if c.loc[d, "n_humain"] >= cfg["site"]["effectif_min"]]
+    meme = [
+        LIBELLES[d].lower()
+        for d in assez
+        if np.sign(c.loc[d, "indice_ia"]) == np.sign(c.loc[d, "indice_humain"])
+    ]
+    autre = [LIBELLES[d].lower() for d in assez if LIBELLES[d].lower() not in meme]
+    v["meme_sens"] = " ".join(
+        (
+            [
+                "Avec les codes de l'IA comme avec ceux du chercheur, l'indice va dans le même "
+                f"sens pour {_la_dimension(meme)}."
+            ]
+            if meme
+            else []
+        )
+        + (
+            [
+                f"Pour {'la dimension' if len(autre) == 1 else 'les dimensions'} {_liste(autre)}, "
+                "l'IA et le chercheur ne donnent pas le même sens à l'indice."
+            ]
+            if autre
+            else []
+        )
+    )
+    # chapeau de la page, construit à partir des mêmes résultats
+    dim_b = b[b.groupe == "dimension"]
+    neg = (dim_b.biais_systematique & (dim_b.ecart_signe < 0)).any()
+    pos = (dim_b.biais_systematique & (dim_b.ecart_signe > 0)).any()
+    stable = all(
+        (r := rob[rob.dimension == d].set_index("variante")).loc["base", "sens"] != 0
+        and (r.sens == r.loc["base", "sens"]).all() for d in DIMENSIONS)  # fmt: skip
+    n_suff = int((acc.niveau == "suffisant").sum())
+    v["chapeau"] = " ".join([
+        "En partie, et cette page dit pourquoi sans détour.",
+        "L'IA et le chercheur s'accordent au niveau fixé à l'avance." if n_suff == len(acc) else
+        "L'IA et le chercheur s'accordent souvent, mais pas assez pour atteindre le seuil fixé "
+        "à l'avance." if n_suff == 0 else
+        "L'accord entre l'IA et le chercheur n'atteint le seuil fixé à l'avance que pour une "
+        "partie des questions.",
+        "L'IA penche légèrement plus que le chercheur vers le sens non libéral." if neg and not pos
+        else "L'IA penche légèrement plus que le chercheur vers le sens libéral." if pos and not neg
+        else "L'IA s'écarte du chercheur dans des sens différents selon la dimension." if pos
+        else "Aucun penchant net de l'IA n'apparaît.",
+        ("Les grandes conclusions résistent pourtant à tous les tests de robustesse."
+         if neg or pos else "Les grandes conclusions résistent à tous les tests de robustesse.")
+        if stable else "Certaines conclusions dépendent des choix de calcul.",
+    ])  # fmt: skip
+    dsl = pd.read_csv(racine / "analysis/indices/dsl.csv")
+    e = dsl[dsl.periode == "ensemble"].set_index("dimension")
+    v["dsl_seuil"] = str(cfg["analyse"]["dsl_min_humain"])
+    v["dsl_eco"] = nb(e.loc["economique", "indice_dsl"], 2, True)
+    v["dsl_eco_llm"] = nb(e.loc["economique", "indice_llm"], 2, True)
+    v["dsl_eco_bas"] = nb(e.loc["economique", "ic_bas"], 2, True)
+    v["dsl_eco_haut"] = nb(e.loc["economique", "ic_haut"], 2, True)
+    ecart = abs(e.loc["economique", "indice_dsl"] - e.loc["economique", "indice_llm"])
+    base_eco = rob[(rob.variante == "base") & (rob.dimension == "economique")].iloc[0]
+    plus_large = (e.loc["economique", "ic_haut"] - e.loc["economique", "ic_bas"]) > (
+        base_eco.ic_haut - base_eco.ic_bas
+    )
+    v["dsl_phrase"] = (
+        ("la correction change peu l'indice" if ecart < 0.1 else "la correction modifie l'indice")
+        + (", mais l'incertitude réelle est bien plus large que ne le laisse croire le grand "
+           "nombre d'articles." if plus_large else "."))  # fmt: skip
+    non_est = [LIBELLES[d].lower() for d in DIMENSIONS if not e.loc[d, "estimable"]]
+    v["dsl_non_estimables"] = (
+        f"Pour {'la dimension' if len(non_est) == 1 else 'les dimensions'} {_liste(non_est)}, "
+        "trop peu d'articles codés par le chercheur sont concernés : la correction n'est pas "
+        "estimable." if non_est else "")  # fmt: skip
+    v |= phrase_externes(racine)
+    val = cfg["validation"]
+    v["retest_n"] = str(val["tailles"]["retest"])
+    v["retest_jours"] = str(val["retest_delai_jours"])
+    v["retest"] = ("Le retest est fait : ses résultats figurent dans le rapport de validation."
+                   if cfg["site"]["explorateur"]["retest_fait"] else
+                   "Le retest est en cours : ses résultats seront ajoutés ici.")  # fmt: skip
     return v
 
 
@@ -509,6 +801,7 @@ def ecrire(cfg: dict, racine: Path = RACINE, sortie: Path | None = None) -> Path
     annee_fin = int(lire_annees(racine).valeur.max())
     csv(frise(cfg, annee_fin), dossier / "frise.csv")
     csv(regimes(cfg, lire_regimes(racine)), dossier / "regimes.csv")
+    csv(robustesse(cfg, racine), dossier / "robustesse.csv")
     exemples = sortie / cfg["site"]["dossier"] / "exemples"
     exemples.mkdir(parents=True, exist_ok=True)
     (exemples / "_gouvernements.md").write_text(fiches(cfg, lire_indices(racine)),
@@ -528,7 +821,8 @@ def main() -> int:
     cfg = charger_config()
     dossier = ecrire(cfg)
     print(f"écrit : {cfg['site']['dossier']}/_variables.yml ; dans {dossier} : "
-          "boussole.csv, evolution.csv, frise.csv, regimes.csv, demo.csv, palette.json ; "
+          "boussole.csv, evolution.csv, frise.csv, regimes.csv, robustesse.csv, demo.csv, "
+          "palette.json ; "
           f"{cfg['site']['dossier']}/exemples/_gouvernements.md")  # fmt: skip
     return 0
 

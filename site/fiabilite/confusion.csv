@@ -1,0 +1,49 @@
+dimension,dimension_libelle,humain,ia,n,accord
+economique,Économique,libéral,libéral,6,true
+economique,Économique,libéral,sans direction nette,4,false
+economique,Économique,libéral,non libéral,5,false
+economique,Économique,libéral,non touchée,5,false
+economique,Économique,sans direction nette,libéral,1,false
+economique,Économique,sans direction nette,sans direction nette,0,true
+economique,Économique,sans direction nette,non libéral,2,false
+economique,Économique,sans direction nette,non touchée,0,false
+economique,Économique,non libéral,libéral,4,false
+economique,Économique,non libéral,sans direction nette,2,false
+economique,Économique,non libéral,non libéral,45,true
+economique,Économique,non libéral,non touchée,11,false
+economique,Économique,non touchée,libéral,8,false
+economique,Économique,non touchée,sans direction nette,13,false
+economique,Économique,non touchée,non libéral,26,false
+economique,Économique,non touchée,non touchée,167,true
+libertes_publiques,Libertés publiques,libéral,libéral,1,true
+libertes_publiques,Libertés publiques,libéral,sans direction nette,0,false
+libertes_publiques,Libertés publiques,libéral,non libéral,0,false
+libertes_publiques,Libertés publiques,libéral,non touchée,1,false
+libertes_publiques,Libertés publiques,sans direction nette,libéral,3,false
+libertes_publiques,Libertés publiques,sans direction nette,sans direction nette,0,true
+libertes_publiques,Libertés publiques,sans direction nette,non libéral,2,false
+libertes_publiques,Libertés publiques,sans direction nette,non touchée,0,false
+libertes_publiques,Libertés publiques,non libéral,libéral,0,false
+libertes_publiques,Libertés publiques,non libéral,sans direction nette,0,false
+libertes_publiques,Libertés publiques,non libéral,non libéral,26,true
+libertes_publiques,Libertés publiques,non libéral,non touchée,2,false
+libertes_publiques,Libertés publiques,non touchée,libéral,4,false
+libertes_publiques,Libertés publiques,non touchée,sans direction nette,6,false
+libertes_publiques,Libertés publiques,non touchée,non libéral,12,false
+libertes_publiques,Libertés publiques,non touchée,non touchée,242,true
+societale,Sociétale,libéral,libéral,1,true
+societale,Sociétale,libéral,sans direction nette,0,false
+societale,Sociétale,libéral,non libéral,0,false
+societale,Sociétale,libéral,non touchée,1,false
+societale,Sociétale,sans direction nette,libéral,0,false
+societale,Sociétale,sans direction nette,sans direction nette,0,true
+societale,Sociétale,sans direction nette,non libéral,0,false
+societale,Sociétale,sans direction nette,non touchée,0,false
+societale,Sociétale,non libéral,libéral,0,false
+societale,Sociétale,non libéral,sans direction nette,0,false
+societale,Sociétale,non libéral,non libéral,0,true
+societale,Sociétale,non libéral,non touchée,0,false
+societale,Sociétale,non touchée,libéral,2,false
+societale,Sociétale,non touchée,sans direction nette,1,false
+societale,Sociétale,non touchée,non libéral,2,false
+societale,Sociétale,non touchée,non touchée,292,true

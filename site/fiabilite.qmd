@@ -1,15 +1,349 @@
 ---
 title: "Fiabilité et limites"
-description: "Accord entre l'IA et le codage humain, biais repérés, robustesse"
+description: "Jusqu'où faire confiance aux résultats : accord entre l'IA et le chercheur, biais repérés, tests de robustesse, et ce que la méthode ne voit pas"
+echo: false
 ---
 
-::: {.callout-note}
-Page en construction : le contenu sera calculé à partir des données codées.
+<!-- Aucun chiffre n'est tapé à la main : variables de site/_variables.yml et
+site/donnees/robustesse.csv (src.site.donnees), agrégats de validation de site/fiabilite/
+(src.site.fiabilite, données locales). DECISIONS D-053. -->
+
+```{ojs}
+palette = FileAttachment("donnees/palette.json").json()
+accord = FileAttachment("fiabilite/accord.csv").csv({typed: true})
+biais = FileAttachment("fiabilite/biais.csv").csv({typed: true})
+confusion = FileAttachment("fiabilite/confusion.csv").csv({typed: true})
+robustesse = FileAttachment("donnees/robustesse.csv").csv({typed: true})
+chiffres = FileAttachment("fiabilite/chiffres.json").json()
+fr = (x, k = 2, signe = false) => x.toLocaleString("fr-FR", {minimumFractionDigits: k,
+  maximumFractionDigits: k, signDisplay: signe ? "exceptZero" : "auto"}).replace("-", "−")
+pc = x => x.toLocaleString("fr-FR", {style: "percent", maximumFractionDigits: 0})
+libelles = Object.keys(palette.libelles).map(k => palette.libelles[k])
+couleurs = Object.keys(palette.libelles).map(k => palette.dimensions[k])
+gris = "#5f6b76"
+```
+
+::: {.hero}
+::: {.hero-question}
+Peut-on faire confiance à ces résultats ?
 :::
 
-## Contenu prévu
+::: {.hero-reponse}
+{{< var fiab.chapeau >}}
+:::
+:::
 
-- Accord entre l'IA et le codeur humain, avec son incertitude.
-- Biais repérés par gouvernement, période et dimension.
-- Analyses de robustesse.
-- Limite principale : la validation repose sur un seul codeur humain.
+## L'IA et le chercheur sont-ils d'accord ?
+
+Le chercheur a codé lui-même, **à l'aveugle**, un échantillon de
+{{< var fiab.n_echantillon >}} articles tirés au hasard. Hors décrets, que l'étude ne code
+finalement pas, {{< var fiab.n >}} ont été codés à la fois par lui et par l'IA. On mesure leur accord avec l'**alpha
+de Krippendorff** : 1 signifie un accord parfait, 0 un accord pas meilleur que le hasard.
+
+**{{< var fiab.phrase_alpha >}}**
+
+```{ojs}
+//| fig-cap: "Accord entre l'IA et le chercheur, variable par variable (alpha de Krippendorff)."
+{
+  const seuils = [
+    // les deux seuils sont proches : étiquette à gauche du premier, à droite du second
+    {x: chiffres.seuil_alpha_provisoire, texte: `provisoire (${fr(chiffres.seuil_alpha_provisoire)})`,
+     ancre: "end", dx: -4},
+    {x: chiffres.seuil_alpha, texte: `objectif (${fr(chiffres.seuil_alpha)})`, ancre: "start", dx: 4}
+  ];
+  const w = Math.min(width, 900), etroit = w < 560;
+  const nom = d => etroit ? d.libelle.replace(/ \(.*\)$/, "") : d.libelle;
+  return Plot.plot({
+    width: w, height: accord.length * 48 + 70,
+    marginLeft: etroit ? 150 : 330, marginRight: etroit ? 45 : 20, marginTop: 30,
+    x: {domain: [-0.1, 1], grid: true, ticks: 6, tickFormat: d => fr(d, 1),
+        label: "Alpha de Krippendorff (0 : hasard · 1 : accord parfait)", labelAnchor: "center"},
+    y: {domain: accord.map(nom), label: null},
+    marks: [
+      Plot.ruleX([0], {stroke: palette.texte, strokeOpacity: 0.5}),
+      Plot.ruleX(seuils, {x: "x", stroke: palette.texte, strokeDasharray: "4 4"}),
+      ...seuils.map(s => Plot.text([s], {x: "x", text: "texte", frameAnchor: "top", dy: -18,
+        dx: s.dx, textAnchor: s.ancre, fontSize: 11, fill: palette.texte})),
+      Plot.ruleY(accord, {y: nom, x1: "alpha_bas", x2: "alpha_haut", stroke: gris,
+        strokeWidth: 4, strokeOpacity: 0.6}),
+      Plot.dot(accord, {y: nom, x: "alpha", r: 6, fill: palette.texte, tip: true,
+        title: d => `${d.libelle}\nAlpha : ${fr(d.alpha)} (de ${fr(d.alpha_bas)} à ` +
+          `${fr(d.alpha_haut)})\nAccord brut : ${pc(d.accord_brut)} · ${d.n} articles`})
+    ]
+  });
+}
+```
+
+::: {.callout-tip collapse="true"}
+## Comment lire ce graphique
+
+Chaque ligne est une question posée à la fois à l'IA et au chercheur. Le point donne
+l'alpha ; le trait gris, son intervalle de confiance à 95 %. Les deux lignes pointillées
+sont les seuils fixés avant le codage : au-delà de « objectif », l'accord est jugé
+suffisant ; entre les deux, il autorise des conclusions provisoires. Survolez un point pour
+lire aussi l'**accord brut**, la part des articles où les deux codes sont identiques : il
+est plus flatteur, car il compte les accords dus au hasard. Pour la dimension sociétale,
+l'accord brut atteint {{< var fiab.accord_dir_societale >}} parce que presque aucun article
+ne la touche ; l'alpha, qui retire ce hasard, n'est que de
+{{< var fiab.alpha_dir_societale >}}.
+:::
+
+[**Incertitude.** L'intervalle vient d'un rééchantillonnage des articles
+({{< var fiab.repetitions >}} tirages) ; il ne dit rien de la constance du chercheur
+lui-même (voir plus bas). **Source :** validation sur l'échantillon de test, codes de l'IA
+sans décrets ([rapport de validation](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/validation/rapports/test_sans_decrets/rapport.md)).]{.source}
+
+### Les désaccords les plus graves
+
+Une **erreur grave** survient quand l'un code un article dans le sens libéral et l'autre
+dans le sens non libéral, sur la même dimension. C'est le cas de
+{{< var fiab.graves_n >}} articles, soit {{< var fiab.graves >}} : c'est
+{{< var fiab.graves_au_dessus >}} de l'objectif fixé à l'avance
+({{< var seuils.erreurs_graves >}} au plus). Les autres désaccords
+({{< var fiab.mineures >}} des articles) sont moins lourds : l'un juge l'article sans
+effet sur une dimension, l'autre lui donne une direction.
+
+```{ojs}
+viewof dimConfusion = Inputs.radio(libelles, {label: "Dimension", value: libelles[0]})
+```
+
+```{ojs}
+//| fig-cap: "Sens donné par le chercheur (lignes) et par l'IA (colonnes), sur les mêmes articles."
+{
+  const ordre = ["libéral", "sans direction nette", "non libéral", "non touchée"];
+  const c = confusion.filter(d => d.dimension_libelle === dimConfusion);
+  const max = Math.max(...c.map(d => d.n));
+  const w = Math.min(width, 640), etroit = w < 560;
+  return Plot.plot({
+    width: w, height: etroit ? 330 : 300, marginLeft: etroit ? 120 : 150,
+    marginTop: etroit ? 80 : 50, marginBottom: 20,
+    x: {domain: ordre, axis: "top", label: "Code de l'IA →",
+        tickFormat: d => etroit ? d.replaceAll(" ", "\n") : d},
+    y: {domain: ordre, label: "Code du chercheur ↓"},
+    color: {type: "linear", domain: [0, max], range: ["#ffffff", "#5f6b76"]},
+    marks: [
+      Plot.cell(c, {x: "ia", y: "humain", fill: "n", inset: 1, stroke: "#c3ccd4",
+        title: d => `Chercheur : ${d.humain}\nIA : ${d.ia}\n${d.n} articles`, tip: true}),
+      Plot.cell(c.filter(d => d.accord), {x: "ia", y: "humain", fill: null,
+        stroke: palette.texte, strokeWidth: 2.5, inset: 2}),
+      Plot.text(c, {x: "ia", y: "humain", text: d => d.n,
+        fill: d => d.n > max / 2 ? "white" : palette.texte, fontWeight: d => d.accord ? 700 : 400})
+    ]
+  });
+}
+```
+
+::: {.callout-tip collapse="true"}
+## Comment lire ce graphique
+
+Chaque case compte les articles qui ont reçu un code donné du chercheur (ligne) et un code
+donné de l'IA (colonne). Les cases encadrées, sur la diagonale, sont les accords. Les
+erreurs graves sont dans les deux coins « libéral / non libéral ». Une case plus foncée
+contient plus d'articles. Choisissez une dimension au-dessus du tableau.
+:::
+
+[**Source :** validation sur l'échantillon de test ; un article compte dans les trois
+dimensions, le plus souvent comme « non touchée ».]{.source}
+
+### Quand l'IA se dit sûre d'elle
+
+Pour chaque article, l'IA indique sa **confiance**, de 1 à 3. Quand elle se dit très sûre
+(confiance 3), elle donne le même sens que le chercheur dans
+{{< var fiab.accord_conf3 >}} des cas où l'un des deux juge la dimension touchée ; quand
+elle hésite (confiance 1 ou 2), dans {{< var fiab.accord_conf_moins >}} seulement. C'est
+pourquoi les résultats sont aussi recalculés sur les seuls codes de confiance 3 (voir
+[robustesse](#les-conclusions-tiennent-elles)).
+
+## L'IA penche-t-elle d'un côté ?
+
+C'est la question la plus importante : une IA qui pencherait systématiquement d'un côté
+fausserait toute l'étude. Sur les mêmes articles, on compare donc l'indice calculé avec les
+codes de l'IA et avec ceux du chercheur.
+
+| Dimension | Indice avec les codes de l'IA | Indice avec les codes du chercheur |
+| --- | --: | --: |
+| Économique | {{< var fiab.ia_economique >}} ({{< var fiab.n_ia_economique >}} articles) | {{< var fiab.humain_economique >}} ({{< var fiab.n_humain_economique >}} articles) |
+| Libertés publiques | {{< var fiab.ia_libertes_publiques >}} ({{< var fiab.n_ia_libertes_publiques >}} articles) | {{< var fiab.humain_libertes_publiques >}} ({{< var fiab.n_humain_libertes_publiques >}} articles) |
+| Sociétale | {{< var fiab.ia_societale >}} ({{< var fiab.n_ia_societale >}} articles) | {{< var fiab.humain_societale >}} ({{< var fiab.n_humain_societale >}} articles) |
+
+: Indice sur l'échantillon de test (de −3 à +3), selon qui code. {{< var fiab.comparaison_peu >}}
+
+{{< var fiab.meme_sens >}} **{{< var fiab.biais_dimensions >}}**
+
+```{ojs}
+viewof groupeBiais = Inputs.radio(new Map([["Par dimension", "dimension"],
+  ["Par gouvernement", "gouvernement"], ["Par type de texte", "type"]]),
+  {label: "Comparer", value: "dimension"})
+```
+
+```{ojs}
+//| fig-cap: "Écart moyen entre le code de l'IA et celui du chercheur (direction × intensité), avec son intervalle de confiance."
+{
+  const b = biais.filter(d => d.groupe === groupeBiais);
+  const borne = Math.max(0.3, ...b.flatMap(d => [Math.abs(d.ecart_bas), Math.abs(d.ecart_haut)]));
+  const forme = d => d.biais_systematique ? "écart net" : "pas d'écart net";
+  const etroit = width < 560;
+  return Plot.plot({
+    width: Math.min(width, 900), height: b.length * 40 + 80,
+    marginLeft: etroit ? 115 : 150, marginRight: etroit ? 90 : 20, marginTop: 20,
+    x: {domain: [-borne, borne], grid: true, ticks: 6, tickFormat: d => fr(d, 1, true),
+        label: "← l'IA code plus non libéral · l'IA code plus libéral →", labelAnchor: "center"},
+    y: {domain: b.map(d => d.modalite), label: null},
+    symbol: {domain: ["écart net", "pas d'écart net"], range: ["circle", "circle"]},
+    marks: [
+      Plot.ruleX([0], {stroke: palette.texte}),
+      Plot.ruleY(b, {y: "modalite", x1: "ecart_bas", x2: "ecart_haut", stroke: gris,
+        strokeWidth: 4, strokeOpacity: 0.6}),
+      Plot.dot(b, {y: "modalite", x: "ecart_signe", r: 6, stroke: palette.texte,
+        strokeWidth: 2, fill: d => d.biais_systematique ? palette.texte : "white", tip: true,
+        title: d => `${d.modalite} · ${forme(d)}\nÉcart IA − chercheur : ${fr(d.ecart_signe, 2, true)}` +
+          ` (de ${fr(d.ecart_bas, 2, true)} à ${fr(d.ecart_haut, 2, true)})\n` +
+          `${d.dispositions} articles · même sens dans ${pc(d.accord)} des cas`}),
+      Plot.text(b, {y: "modalite", x: d => Math.max(d.ecart_haut, 0), text: d => forme(d), dx: 8,
+        textAnchor: "start", fontSize: etroit ? 10 : 11, fill: palette.texte})
+    ]
+  });
+}
+```
+
+::: {.callout-tip collapse="true"}
+## Comment lire ce graphique
+
+Pour chaque groupe d'articles, le point donne l'écart moyen entre le code de l'IA et celui
+du chercheur, sur l'échelle de −3 à +3 ; le trait, son intervalle de confiance à 95 %. Un
+point à gauche de 0 signifie que l'IA code plus souvent ou plus fortement dans le sens non
+libéral. Un **point plein** marque un écart net, dont l'intervalle ne touche pas 0 ; un
+**point creux**, un écart qui peut tenir au hasard. Les groupes de quelques articles ont un
+intervalle très large.
+:::
+
+{{< var fiab.biais_gouvernements >}}
+
+[**Incertitude.** Intervalles par rééchantillonnage des articles
+({{< var fiab.repetitions >}} tirages). La moyenne porte sur tous les articles de
+l'échantillon, y compris ceux qui ne touchent pas la dimension, d'où des écarts petits en
+apparence. **Source :** validation sur l'échantillon de test
+([rapport de validation](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/validation/rapports/test_sans_decrets/rapport.md)).]{.source}
+
+## Les conclusions tiennent-elles ?
+
+Une conclusion n'est retenue que si elle résiste à des **variantes** du calcul, prévues
+avant le codage : ne garder que les codes dont l'IA est la plus sûre ; retirer les
+**domaines contestés**, où les penseurs libéraux eux-mêmes se divisent (environnement,
+immigration, santé publique, laïcité…) ; retirer les mesures **imposées de l'extérieur**
+(transposition d'une directive européenne, application d'une décision de justice) ; ne
+compter que le sens, sans l'intensité.
+
+**{{< var fiab.robustesse >}}**
+
+```{ojs}
+viewof dimRobustesse = Inputs.radio(["Les trois", ...libelles], {label: "Dimension", value: "Les trois"})
+```
+
+```{ojs}
+//| fig-cap: "Indice de toute la période selon chaque variante du calcul."
+{
+  const dims = dimRobustesse === "Les trois" ? libelles : [dimRobustesse];
+  const r = robustesse.filter(d => d.graphique && dims.includes(d.dimension_libelle));
+  const ordre = [...new Set(robustesse.filter(d => d.graphique).map(d => d.variante_libelle))];
+  const etroit = width < 560;
+  const courts = {"Indice de base": "Base", "Codes les plus sûrs seulement (confiance 3)":
+    "Confiance 3", "Sans les domaines contestés": "Sans contestés",
+    "Sans les mesures imposées de l'extérieur": "Sans imposées"};
+  const nom = s => etroit ? (courts[s] ?? s) : s;
+  return Plot.plot({
+    width: Math.min(width, 900), height: ordre.length * 46 + 90,
+    marginLeft: etroit ? 95 : 300, marginRight: 15, marginTop: 30,
+    fx: {domain: dims, label: null, padding: 0.12},
+    y: {domain: ordre.map(nom), label: null},
+    x: {domain: [-2, 2], grid: true, ticks: etroit && dims.length > 1 ? 3 : 5, tickFormat: d => fr(d, 0),
+        label: "← non libéral · libéral →", labelAnchor: "center"},
+    color: {domain: libelles, range: couleurs},
+    marks: [
+      Plot.ruleX([0], {stroke: palette.texte, strokeOpacity: 0.7}),
+      Plot.ruleY(r, {fx: "dimension_libelle", y: d => nom(d.variante_libelle), x1: "ic_bas",
+        x2: "ic_haut", stroke: "dimension_libelle", strokeWidth: 4, strokeOpacity: 0.8}),
+      Plot.dot(r, {fx: "dimension_libelle", y: d => nom(d.variante_libelle), x: "indice", r: 6,
+        fill: "dimension_libelle", stroke: "white", tip: true,
+        title: d => `${d.dimension_libelle} · ${d.variante_libelle}\nIndice : ${fr(d.indice, 2, true)}` +
+          ` (de ${fr(d.ic_bas, 2, true)} à ${fr(d.ic_haut, 2, true)})\n` +
+          `${d.n.toLocaleString("fr-FR")} articles`})
+    ]
+  });
+}
+```
+
+::: {.callout-tip collapse="true"}
+## Comment lire ce graphique
+
+Chaque panneau est une dimension ; chaque ligne, une façon de calculer l'indice de toute la
+période. Le point donne l'indice, le trait son intervalle de confiance à 95 %. Si tous les
+points restent du même côté de 0, la conclusion ne dépend pas de ces choix. La variante « sens seul » n'est pas tracée, car elle n'a pas la même
+échelle (de −1 à +1) ; elle est comptée dans la phrase au-dessus du graphique.
+:::
+
+[**Incertitude.** L'intervalle ne mesure que le hasard lié au nombre d'articles.
+**Source :** codage des textes, indices selon chaque variante
+([fichier des indices](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/indices.csv)).]{.source}
+
+### Corriger l'IA par le codage humain
+
+Une méthode statistique permet de corriger l'indice de l'IA à l'aide des articles codés par
+le chercheur. Pour la dimension économique, l'indice corrigé vaut
+{{< var fiab.dsl_eco >}} (intervalle de confiance à 95 % de {{< var fiab.dsl_eco_bas >}} à
+{{< var fiab.dsl_eco_haut >}}), contre {{< var fiab.dsl_eco_llm >}} avec la seule IA :
+{{< var fiab.dsl_phrase >}} {{< var fiab.dsl_non_estimables >}} Il faut au
+moins {{< var fiab.dsl_seuil >}} articles codés par le chercheur et touchant la dimension.
+
+### Comparer à d'autres mesures
+
+Les indices sont confrontés à deux mesures internationales reconnues : l'indice de
+protection de l'emploi de l'OCDE pour l'économie, l'indice des libertés civiles du projet
+V-Dem pour les libertés publiques. Ces indices bougent très peu pour la France sur la
+période. La corrélation, sur {{< var fiab.annees_epl >}} années, est de
+{{< var fiab.correlation_epl >}} pour l'économie et de {{< var fiab.correlation_vdem >}}
+pour les libertés publiques : trop peu d'années et de variations pour valider ou démentir
+la mesure. Cette comparaison vérifie la cohérence des tendances, pas les chiffres
+([rapport détaillé](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/rapport_externes.md)).
+
+## Un seul codeur humain
+
+::: {.callout-important}
+## La limite principale
+
+Toute la vérification repose sur **un codeur humain unique**, le chercheur lui-même. Sans
+second codeur indépendant, on ne peut pas savoir si une autre personne, appliquant les
+mêmes règles, coderait comme lui. Un désaccord entre l'IA et le chercheur ne dit donc pas
+toujours qui a tort.
+:::
+
+Pour mesurer au moins la constance du chercheur, il recode {{< var fiab.retest_n >}}
+articles de l'échantillon, au moins {{< var fiab.retest_jours >}} jours après le premier
+codage et sans revoir ses premiers codes : c'est le **retest**.
+{{< var fiab.retest >}}
+
+Ses codes d'origine ne sont jamais modifiés après coup : les désaccords sont tranchés dans
+un fichier séparé, et seuls les codes d'origine entrent dans les mesures d'accord.
+
+## Ce que la méthode ne voit pas
+
+- **Une définition discutable.** Découper le libéralisme en trois dimensions, tracer la
+  frontière entre libertés publiques et questions de société, trancher les domaines
+  contestés : ce sont des choix, écrits dans le
+  [codebook](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/codebook/codebook_v0.md),
+  pas des faits. Les tests de robustesse disent si les conclusions en dépendent, pas si
+  ces choix sont les bons.
+- **Les non-décisions.** Seuls les textes adoptés sont codés. Une réforme abandonnée avant
+  d'être déposée, ou jamais appliquée faute de décret, échappe à la mesure.
+- **Le contexte.** Une crise sanitaire ou énergétique appelle des mesures que la plupart
+  des gouvernements auraient prises. L'indice mesure des choix en partie imposés par les
+  circonstances.
+- **Qui décide ?** Sans majorité à l'Assemblée, depuis 2024, beaucoup de lois sont des
+  compromis, et certaines viennent des députés ou des sénateurs plutôt que du
+  gouvernement. Les attribuer au gouvernement en place devient fragile.
+- **Une IA qui évolue.** Les modèles d'IA changent et disparaissent ; certaines études y
+  ont relevé des orientations politiques. C'est pourquoi toutes les réponses de l'IA sont
+  archivées avec le nom exact du modèle ({{< var modele_id >}}), et pourquoi les biais
+  sont recherchés plus haut.
+- **Chaque article compte autant.** L'indice ne pèse ni les effets réels d'une mesure, ni
+  son coût, ni le nombre de personnes touchées (voir [la méthode](methode.qmd)).

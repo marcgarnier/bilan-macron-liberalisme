@@ -1,16 +1,179 @@
 ---
 title: "Glossaire"
-description: "Les mots de la fabrique de la loi"
+description: "Les mots de la fabrique de la loi et ceux de la méthode, expliqués simplement"
 ---
 
-::: {.callout-note}
-Page en construction : le contenu sera calculé à partir des données codées.
-:::
+<!-- Définitions cohérentes avec la page « La méthode » et le codebook (sections 5, 10, 11 et
+12). Aucun chiffre de résultat sur cette page. DECISIONS D-053. -->
 
-## Contenu prévu
+[Les mots de la loi d'abord, puis ceux de la méthode. Chaque définition se veut courte et
+neutre ; pour le détail, voir le
+[codebook](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/codebook/codebook_v0.md).]{.lead-texte}
 
-- 49.3
-- Amendement
-- Décret
-- Ordonnance
-- Projet et proposition de loi
+## La fabrique de la loi
+
+[49.3]{#art-49-3}
+: Article 49, alinéa 3, de la Constitution. Le gouvernement engage sa responsabilité sur un
+  texte : celui-ci est considéré comme adopté sans vote, sauf si l'Assemblée nationale vote
+  une **motion de censure**, qui renverse alors le gouvernement. Depuis 2008, il ne peut
+  servir que pour les lois de finances et de financement de la sécurité sociale, et pour un
+  seul autre texte par session.
+
+[Amendement]{#amendement}
+: Proposition de modification d'un texte en discussion, déposée par un député, un sénateur
+  ou le gouvernement. Les amendements sont collectés mais pas codés dans cette étude : seul
+  compte le texte finalement adopté.
+
+[Article]{#article}
+: Plus petite unité d'une loi ou d'une ordonnance, numérotée. C'est l'**unité codée** par
+  l'IA : chaque article reçoit ses propres codes.
+
+[Conseil constitutionnel]{#conseil-constitutionnel}
+: Juridiction qui vérifie qu'une loi respecte la Constitution. Il peut censurer tout ou
+  partie d'un texte avant sa promulgation. Un article qu'il censure n'est pas un article
+  adopté.
+
+[Décret]{#decret}
+: Texte pris par le Premier ministre ou le président de la République, sans vote du
+  Parlement, le plus souvent pour appliquer une loi. Les décrets sont collectés mais pas
+  codés dans cette étude, pour des raisons de coût.
+
+[Directive européenne]{#directive}
+: Texte de l'Union européenne qui fixe un objectif aux États membres et leur laisse choisir
+  les moyens. La France doit la **transposer** dans son droit, souvent par une loi ou une
+  ordonnance. Voir aussi *Contrainte externe*.
+
+[Gouvernement]{#gouvernement}
+: Le Premier ministre et ses ministres. Sur ce site, un gouvernement court de la nomination
+  de son Premier ministre à celle du suivant ; un même Premier ministre peut conduire
+  plusieurs gouvernements (Philippe I et II, par exemple).
+
+[Journal officiel, Légifrance]{#journal-officiel}
+: Le *Journal officiel* publie les lois, ordonnances et décrets ; un texte n'entre en
+  vigueur qu'une fois publié. Légifrance est le site public qui les met en ligne : c'est la
+  source des textes codés.
+
+[Législature]{#legislature}
+: Période entre deux élections de l'Assemblée nationale, en principe cinq ans. Depuis 2017 :
+  XVe législature (2017-2022), XVIe (2022-2024, interrompue par la dissolution), XVIIe
+  (depuis 2024).
+
+[Loi]{#loi}
+: Texte voté par le Parlement (Assemblée nationale et Sénat) puis promulgué par le président
+  de la République. Une **loi organique** précise l'organisation des pouvoirs publics ; une
+  **loi constitutionnelle** modifie la Constitution.
+
+[Majorité absolue, relative, aucune majorité]{#majorite}
+: Un camp a la **majorité absolue** quand il détient plus de la moitié des sièges de
+  l'Assemblée nationale : il peut faire adopter ses textes seul. Avec une **majorité
+  relative**, il est le premier groupe mais doit trouver des voix ailleurs. Sans majorité,
+  aucun camp ne domine et chaque texte dépend de compromis.
+
+[Motion de censure]{#motion-de-censure}
+: Vote par lequel l'Assemblée nationale peut renverser le gouvernement. Elle doit réunir la
+  majorité absolue des députés.
+
+[Ordonnance]{#ordonnance}
+: Texte pris par le gouvernement dans un domaine qui relève normalement de la loi, après
+  autorisation du Parlement (article 38 de la Constitution) et pour une durée limitée. Elle
+  doit ensuite être ratifiée par le Parlement. Les ordonnances adoptées sont codées comme les
+  lois.
+
+[Projet de loi, proposition de loi]{#projet-de-loi}
+: Un **projet de loi** est déposé par le gouvernement ; une **proposition de loi**, par des
+  députés ou des sénateurs. L'étude compare aussi certains projets de loi tels qu'ils ont été
+  déposés aux textes finalement adoptés.
+
+[Promulgation]{#promulgation}
+: Acte par lequel le président de la République signe une loi adoptée et ordonne sa
+  publication au *Journal officiel*.
+
+## La méthode
+
+[À l'aveugle]{#aveugle}
+: Coder sans connaître ce qui pourrait influencer le jugement. L'IA ne voit ni la date, ni
+  l'auteur, ni le gouvernement d'un article ; le chercheur code son échantillon sans voir non
+  plus les réponses de l'IA.
+
+[Alpha de Krippendorff]{#alpha}
+: Mesure de l'accord entre deux codeurs qui retire la part due au hasard : 1 signifie un
+  accord parfait, 0 un accord pas meilleur que le hasard. Voir
+  [Fiabilité et limites](fiabilite.qmd).
+
+[Codebook]{#codebook}
+: Mode d'emploi écrit à l'avance, qui dit comment coder chaque article : ce qui compte comme
+  libéral ou non libéral, dans quelle dimension, avec quelle intensité. Il a été figé avant
+  le codage complet.
+
+[Confiance]{#confiance}
+: Degré de certitude que l'IA déclare pour chaque article, de 1 (doute sérieux) à 3 (texte
+  clair, règle applicable sans hésitation).
+
+[Contrainte externe]{#contrainte-externe}
+: Mesure que le gouvernement ne choisit pas librement : transposition d'une directive
+  européenne, application d'une décision de justice. Un test de robustesse recalcule les
+  indices sans ces mesures.
+
+[Dimension]{#dimension}
+: Un des trois domaines du libéralisme mesurés : **économique** (place de l'État dans
+  l'économie), **libertés publiques** (pouvoir de contrainte de l'État sur les personnes) et
+  **sociétale** (liberté de chacun dans ses choix de vie). Un article peut en toucher
+  plusieurs, ou aucune.
+
+[Direction]{#direction}
+: Sens dans lequel un article change le droit, sur une dimension : +1 (sens libéral), −1
+  (sens non libéral), 0 (touchée sans direction nette) ou NC (non concernée). On compare
+  toujours au droit de la veille.
+
+[Domaine contesté]{#domaine-conteste}
+: Domaine où les penseurs libéraux eux-mêmes ne s'accordent pas sur ce qui est libéral :
+  environnement, immigration, santé publique, laïcité, lutte contre les discriminations,
+  protection des mineurs. Le codebook y applique une règle par défaut, et un test de
+  robustesse recalcule les indices sans eux.
+
+[IA, grand modèle de langage]{#ia}
+: Programme entraîné sur de très grandes quantités de textes, capable de lire un article de
+  loi et d'y répondre selon des consignes. Ici, un modèle Claude, développé par Anthropic,
+  applique le codebook ; il ne fixe ni les règles ni les conclusions.
+
+[Indice]{#indice}
+: Moyenne de **direction × intensité** sur les articles qui touchent une dimension pendant
+  une période. Il va de −3 (tous très non libéraux) à +3 (tous très libéraux). Voir
+  [la méthode](methode.qmd).
+
+[Intensité]{#intensite}
+: Ampleur du changement, de 1 à 3 : simple réglage d'un outil existant (un taux, un seuil),
+  création ou suppression d'un outil, ou changement de toute la logique d'un domaine.
+
+[Intervalle de confiance]{#intervalle-de-confiance}
+: Fourchette dans laquelle la vraie valeur a de fortes chances de se trouver. Les intervalles
+  du site ne mesurent que le hasard lié au nombre d'articles, pas les erreurs de codage.
+
+[Libéral, non libéral]{#liberal}
+: Sur ce site, une simple direction, ni un compliment ni une critique. Une mesure va dans le
+  sens **libéral** quand elle laisse plus de place au marché, aux libertés individuelles face
+  à l'État ou aux choix de vie de chacun ; dans le sens **non libéral** quand elle étend le
+  rôle de la puissance publique sur ces mêmes terrains. On peut juger une mesure excellente
+  et la coder −1.
+
+[Pertinent]{#pertinent}
+: Un article est pertinent s'il change, même modestement, ce qu'une personne, une entreprise
+  ou une administration peut, doit ou ne doit pas faire (droit, obligation, interdiction,
+  pouvoir, prélèvement, dépense), dans au moins une des trois dimensions.
+
+[Retest]{#retest}
+: Le chercheur recode une partie de son échantillon, quelques semaines plus tard et sans
+  revoir ses premiers codes, pour mesurer sa propre constance.
+
+[Robustesse]{#robustesse}
+: Une conclusion est robuste si elle ne change pas quand on modifie les choix du calcul :
+  ne garder que les codes les plus sûrs, retirer les domaines contestés, etc.
+
+[Saillance]{#saillance}
+: Importance d'une mesure, de 1 (technique, public restreint) à 3 (réforme qui touche une
+  large partie de la population ou un principe fondamental).
+
+[Validation à codeur unique]{#codeur-unique}
+: La vérification humaine du codage de l'IA repose sur une seule personne, le chercheur.
+  Sans second codeur indépendant, on ne peut pas savoir si une autre personne coderait comme
+  lui : c'est la limite principale de l'étude.

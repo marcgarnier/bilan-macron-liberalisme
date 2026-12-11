@@ -1,15 +1,101 @@
 ---
 title: "Données et code"
-description: "Télécharger les données, lire le code, citer le projet"
+description: "Télécharger les données, lire et relancer le code, citer le projet, savoir comment l'IA a été utilisée"
 ---
 
-::: {.callout-note}
-Page en construction : le contenu sera calculé à partir des données codées.
+<!-- Chiffres et référence : site/_variables.yml (src.site.donnees, d'après CITATION.cff et
+article/_variables.yml). DECISIONS D-053. -->
+
+[Tout ce qui est affiché sur ce site est recalculé à partir de fichiers publics, par un code
+public. Rien n'est tapé à la main : chacun peut vérifier, refaire le calcul, ou le refaire
+autrement.]{.lead-texte}
+
+## Télécharger les données
+
+| Fichier | Contenu | Format |
+| --- | --- | --- |
+| [Indices](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/indices.csv) | Indice de chaque dimension par gouvernement, par année et par état de l'Assemblée, selon chaque variante de robustesse, avec effectifs et intervalles | CSV |
+| [Indices corrigés](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/dsl.csv) | Indices de l'IA corrigés par l'échantillon codé par le chercheur | CSV |
+| [Indices externes](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/externes.csv) | Nos indices annuels face aux indices de l'OCDE et de V-Dem | CSV |
+| [Liste des textes](corpus/textes.json) | Les lois et ordonnances adoptées ({{< var corpus.textes >}} textes) et les projets de loi initiaux de l'[explorateur](explorateur.qmd), avec leurs effectifs | JSON |
+| [Accord IA–humain](fiabilite/accord.csv), [biais](fiabilite/biais.csv), [confusion](fiabilite/confusion.csv) | Agrégats de la validation, ceux de la page [Fiabilité](fiabilite.qmd) | CSV |
+| [Rapport de validation](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/validation/rapports/test_sans_decrets/rapport.md) | Tous les accords, matrices et biais mesurés sur l'échantillon de test | Markdown |
+| [Codebook](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/codebook/codebook_v0.md) | Les règles de codage appliquées par l'IA | Markdown |
+
+: Fichiers disponibles dès maintenant ; les liens vers GitHub ouvrent la dernière version.
+
+Les **codes article par article** et les **réponses complètes de l'IA** (un fichier JSONL
+par lot, avec l'identifiant exact du modèle, {{< var modele_id >}}) seront joints aux
+[versions publiées du dépôt](https://github.com/marcgarnier/bilan-macron-liberalisme/releases), puis archivés sur Zenodo à la
+publication. D'ici là, l'[explorateur](explorateur.qmd) montre les codes, l'extrait cité et la
+justification de chaque article. Les textes tirés pour la validation humaine y sont listés
+sans leurs codes jusqu'à la fin du [retest](glossaire.qmd#retest), pour ne pas fausser le
+second codage du chercheur.
+
+Les textes de loi eux-mêmes viennent de Légifrance, de l'Assemblée nationale et du Sénat,
+sous Licence Ouverte (Etalab 2.0).
+
+## Lire et relancer le code
+
+Le code est public, sur [GitHub](https://github.com/marcgarnier/bilan-macron-liberalisme). Il est écrit
+en Python ; le site est construit avec Quarto et ses graphiques avec Observable Plot. Chaque
+étape a son module :
+
+| Étape | Dossier |
+| --- | --- |
+| Collecte des textes (Légifrance, Assemblée nationale, Sénat) | `src/collect/` |
+| Découpage en articles et nettoyage | `src/normalize/` |
+| Codage par l'IA, par lots, avec estimation du coût avant tout envoi | `src/coding/` |
+| Échantillons de validation, accords, biais | `src/validation/` |
+| Indices et tests de robustesse | `src/analysis/` |
+| Fichiers et pages du site | `src/site/`, `site/` |
+
+Pour refaire le calcul des indices et du site à partir des codes :
+
+```bash
+uv sync
+uv run python -m src.analysis.indices
+uv run python -m src.site.donnees
+quarto render site
+```
+
+Les tests automatiques vérifient à chaque modification les lecteurs de fichiers, le calcul
+des scores et la construction du site ; ils n'appellent jamais l'IA. Chaque choix de
+nettoyage, de codage ou d'analyse est consigné, avec sa justification, dans le
+[journal des décisions](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/DECISIONS.md).
+
+## Licences
+
+- **Code** : licence MIT.
+- **Codebook, données dérivées, réponses de l'IA et textes du site** : licence
+  [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr)
+  (CC BY 4.0) : libre réutilisation, à condition de citer la source.
+
+## Comment citer
+
+::: {.callout-note appearance="simple"}
+{{< var citation.texte >}}
 :::
 
-## Contenu prévu
+La référence est tenue à jour dans le fichier
+[`CITATION.cff`](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/CITATION.cff) du dépôt ; GitHub en tire
+automatiquement une version aux formats APA et BibTeX (bouton « Cite this repository »).
 
-- Téléchargement des données codées et des réponses de l'IA.
-- Lien vers le dépôt du code.
-- Comment citer.
-- Usage de l'intelligence artificielle générative dans ce projet.
+## L'usage de l'intelligence artificielle générative
+
+L'intelligence artificielle générative intervient à trois endroits, et il vaut mieux le dire
+clairement.
+
+1. **Le codage.** Chaque article a été codé par une IA ({{< var modele >}}, développée par
+   Anthropic), qui applique le codebook. Un humain a vérifié son travail sur un échantillon
+   (voir [Fiabilité et limites](fiabilite.qmd)).
+2. **Le codebook.** Il a été élaboré avec l'aide de Claude (Anthropic), qui a contribué à la
+   structure et à la formulation du texte, proposé des options théoriques et
+   méthodologiques, et servi à vérifier une partie des références.
+3. **Le code et ce site.** Le code d'analyse et les pages de ce site ont été développés avec
+   l'aide de Claude Code. Les phrases qui décrivent les résultats sont construites
+   automatiquement à partir des données, par des règles écrites à l'avance.
+
+La question de recherche, les orientations du projet et les choix retenus sont ceux du
+chercheur, qui a examiné, modifié ou écarté les propositions de l'outil, relu et validé
+chaque étape, et assume l'entière responsabilité de l'exactitude des résultats.
