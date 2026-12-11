@@ -19,6 +19,30 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-11 — Site : page gouvernement par gouvernement (D-051)
+
+- **Session** : 23.
+- **Contexte** : page « Gouvernements » (`docs/livrables.md`) : de Philippe à Lecornu, avec
+  le régime majoritaire ; la CI construit le site sans les données brutes.
+- **Décision** : (1) frise lue dans `config.yaml` (gouvernements : fin exclue ;
+  législatures : fin incluse) ; une période en cours s'arrête, sur la frise, au 31 décembre
+  de la dernière année du corpus et est marquée « en cours ». (2) Trois dimensions par
+  gouvernement et par régime majoritaire, lues dans `analysis/indices/indices.csv`
+  (variante de base). (3) Comparaison des régimes construite par règle : chaque régime est
+  comparé à la majorité absolue (XVe législature) ; un écart n'est dit « net » que si les
+  deux IC à 95 % ne se chevauchent pas (règle prudente) ; un régime sous
+  `site.effectif_min` articles n'est pas comparé. La page rappelle qu'une coïncidence dans
+  le temps n'est pas une cause, et que les articles publiés pendant la dissolution viennent
+  de textes adoptés avant elle ou d'ordonnances. (4) Une fiche par gouvernement
+  (`site/exemples/_gouvernements.md`, écrite par `src.site.donnees`, versionnée, à jour
+  vérifiée par un test), Lecornu I compris (aucun article pertinent). (5) Échelle
+  automatique des graphiques (pages par dimension et gouvernements) : elle contient tous
+  les points, et les intervalles des seules périodes assez fournies.
+- **Justification** : neutralité et prudence d'interprétation ; aucun chiffre tapé à la main
+  (D-049).
+- **Conséquences** : les dates de `config.yaml`, saisies de mémoire (D-001), sont désormais
+  affichées sur le site : à vérifier sur Légifrance avant publication.
+
 ## 2026-12-11 — Site : pages par dimension et mesures marquantes (D-050)
 
 - **Session** : 22.

@@ -1,13 +1,219 @@
 ---
 title: "Gouvernement par gouvernement"
-description: "De Philippe à Lecornu"
+description: "De Philippe à Lecornu : les trois dimensions sous chaque gouvernement, et le poids de l'Assemblée"
+echo: false
 ---
 
-::: {.callout-note}
-Page en construction : le contenu sera calculé à partir des données codées.
+<!-- Aucun chiffre n'est tapé à la main : variables de site/_variables.yml, fichiers de
+site/donnees/ et fiches de site/exemples/_gouvernements.md, écrits par
+`uv run python -m src.site.donnees` (DECISIONS D-049 à D-051). -->
+
+```{ojs}
+palette = FileAttachment("donnees/palette.json").json()
+boussole = FileAttachment("donnees/boussole.csv").csv({typed: true})
+frise = FileAttachment("donnees/frise.csv").csv({typed: true})
+regimes = FileAttachment("donnees/regimes.csv").csv({typed: true})
+fr = (x, k = 2) => x.toLocaleString("fr-FR", {minimumFractionDigits: k,
+  maximumFractionDigits: k, signDisplay: "exceptZero"}).replace("-", "−")
+libelles = Object.keys(palette.libelles).map(k => palette.libelles[k])
+couleurs = Object.keys(palette.libelles).map(k => palette.dimensions[k])
+// borne de l'axe : la plus petite demi-unité qui contient tous les points et les intervalles
+// des périodes assez fournies (ceux des autres peuvent déborder du cadre), au plus 3
+borneAuto = rows => Math.min(3, Math.ceil(2 * Math.max(...rows.flatMap(d =>
+  d.effectif_faible ? [Math.abs(d.indice)] : [Math.abs(d.ic_bas), Math.abs(d.ic_haut)]))) / 2)
+// Un panneau par dimension : une ligne par période (gouvernement ou régime), point et
+// intervalle de confiance à 95 % ; ligne pointillée : indice de toute la période.
+parDimension = ({rows, y, domaine, reference, choix, complet}) => {
+  const dims = choix === "Les trois" ? libelles : [choix];
+  const r = rows.filter(d => dims.includes(d.dimension_libelle));
+  const ref = reference.filter(d => dims.includes(d.dimension_libelle));
+  const borne = complet ? 3 : borneAuto(r);
+  const bulle = d => `${d[y]} · ${d.dimension_libelle}\n` +
+    `Indice : ${fr(d.indice)} (de ${fr(d.ic_bas)} à ${fr(d.ic_haut)})\n` +
+    `${d.n.toLocaleString("fr-FR")} articles` + (d.effectif_faible ? " · effectif faible" : "");
+  return Plot.plot({
+    width: Math.min(width, 900), height: domaine.length * 40 + 80,
+    marginLeft: 125, marginRight: 15, marginTop: 30,
+    fx: {domain: dims, label: null, padding: 0.12},
+    y: {domain: domaine, label: null},
+    x: {domain: [-borne, borne], grid: true, ticks: 5, tickFormat: d => fr(d, borne >= 2 ? 0 : 1),
+        label: "← non libéral · libéral →", labelAnchor: "center"},
+    color: {domain: libelles, range: couleurs},
+    marks: [
+      Plot.ruleX([0], {stroke: palette.texte, strokeOpacity: 0.7}),
+      Plot.ruleX(ref, {fx: "dimension_libelle", x: "indice", stroke: "dimension_libelle",
+        strokeDasharray: "5 4", strokeWidth: 1.5}),
+      // deux séries (effectif suffisant, effectif faible) : fond et opacité constants
+      ...[[false, "dimension_libelle", 0.8], [true, "white", 0.3]].flatMap(
+        ([faible, fond, opacite]) => {
+          const s = r.filter(d => d.effectif_faible === faible);
+          return [
+            Plot.ruleY(s, {fx: "dimension_libelle", y, x1: "ic_bas", x2: "ic_haut",
+              stroke: "dimension_libelle", strokeWidth: 4, strokeOpacity: opacite, clip: true}),
+            Plot.dot(s, {fx: "dimension_libelle", y, x: "indice", r: 6,
+              stroke: "dimension_libelle", strokeWidth: 2, fill: fond, title: bulle, tip: true,
+              clip: true})
+          ];
+        })
+    ]
+  });
+}
+```
+
+::: {.hero}
+::: {.hero-question}
+D'un gouvernement à l'autre, la direction change-t-elle ?
 :::
 
-## Contenu prévu
+::: {.hero-reponse}
+{{< var gouvernements_config >}} gouvernements se sont succédé depuis
+{{< var corpus.annee_debut >}}, face à trois Assemblées très différentes : une majorité
+absolue, puis une majorité relative, puis aucune majorité. Cette page compare les
+gouvernements entre eux, puis les périodes de l'Assemblée.
+:::
+:::
 
-- Une fiche par gouvernement, avec le régime majoritaire à l'Assemblée nationale.
-- Les trois dimensions côte à côte, avec leur incertitude.
+## La frise
+
+```{ojs}
+//| fig-cap: "Les gouvernements (en haut) et l'état de l'Assemblée nationale (en bas), de 2017 à aujourd'hui."
+{
+  const jours = d => (d.fin - d.debut) / 864e5;
+  const fmt = d => d.toLocaleDateString("fr-FR", {day: "numeric", month: "long",
+    year: "numeric", timeZone: "UTC"});
+  const lignes = frise.map((d, i) => ({...d,
+    teinte: frise.filter((e, j) => j < i && e.rangee === d.rangee).length % 2}));
+  const w = Math.min(width, 900), etroit = w < 500, gauche = etroit ? 85 : 150;
+  // un nom n'est écrit que s'il tient dans son bloc (environ 5,5 pixels par lettre)
+  const debut = Math.min(...frise.map(d => +d.debut)), fin = Math.max(...frise.map(d => +d.fin));
+  const tient = d => jours(d) / ((fin - debut) / 864e5) * (w - gauche - 15) > 5.5 * d.nom.length + 6;
+  return Plot.plot({
+    width: w, height: 150, marginLeft: gauche, marginRight: 15,
+    x: {type: "utc", label: null, grid: true},
+    y: {domain: ["Gouvernements", "Assemblée nationale"], label: null,
+        tickFormat: d => etroit && d === "Assemblée nationale" ? "Assemblée" : d},
+    marks: [
+      Plot.barX(lignes, {y: "rangee", x1: "debut", x2: "fin", inset: 1,
+        fill: d => d.teinte ? "#e3e8ec" : "#c3ccd4", stroke: palette.texte, strokeWidth: 0.5,
+        title: d => `${d.nom}\n${fmt(d.debut)} → ` + (d.en_cours ? "en cours" : fmt(d.fin)),
+        tip: true}),
+      Plot.text(lignes.filter(tient), {y: "rangee",
+        x: d => new Date((+d.debut + +d.fin) / 2), text: "nom", fill: palette.texte,
+        fontSize: 11})
+    ],
+    color: {type: "identity"}
+  });
+}
+```
+
+::: {.callout-tip collapse="true"}
+## Comment lire ce graphique
+
+Chaque bloc du haut est un **gouvernement**, nommé d'après son Premier ministre, de sa
+nomination à celle du suivant. Les blocs du bas montrent l'**Assemblée nationale** : la
+majorité absolue de la XVe législature, la majorité relative de la XVIe, la dissolution de
+l'été 2024, puis la XVIIe législature, sans majorité. Les blocs trop courts pour porter leur
+nom se lisent au survol, ou en les touchant sur téléphone. Le dernier bloc de chaque ligne est en cours.
+:::
+
+[**Source :** dates de nomination des gouvernements et des législatures, fixées dans la
+configuration du projet
+([config.yaml](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/config.yaml)).
+Un texte est attribué au gouvernement en fonction à la date de sa publication.]{.source}
+
+## Les trois dimensions sous chaque gouvernement
+
+- **Économique.** {{< var economique.gouvernements >}}
+- **Libertés publiques.** {{< var libertes_publiques.gouvernements >}}
+- **Sociétale.** {{< var societale.gouvernements >}}
+
+```{ojs}
+viewof choixGouv = Inputs.radio(["Les trois", ...libelles], {value: "Les trois",
+  label: "Dimension"})
+viewof completGouv = Inputs.toggle({label: "Échelle complète (de −3 à +3)", value: false})
+```
+
+```{ojs}
+//| fig-cap: "Indice de chaque dimension sous chaque gouvernement, du plus ancien (en haut) au plus récent, avec son intervalle de confiance à 95 %. Ligne pointillée : indice de toute la période."
+{
+  const g = boussole.filter(d => d.niveau === "gouvernement");
+  return parDimension({rows: g, y: "valeur", domaine: [...new Set(g.map(d => d.valeur))],
+    reference: boussole.filter(d => d.niveau === "ensemble"), choix: choixGouv,
+    complet: completGouv});
+}
+```
+
+::: {.callout-tip collapse="true"}
+## Comment lire ce graphique
+
+Chaque panneau est une **dimension** ; chaque ligne, un **gouvernement**. Le point donne
+l'indice des articles adoptés sous ce gouvernement ; le trait, son intervalle de
+confiance à 95 %. À gauche de 0, le sens non libéral domine ; à droite, le sens libéral. La **ligne
+pointillée** est l'indice de toute la période : un gouvernement dont le trait ne la touche
+pas s'en écarte nettement. Un **point creux** repose sur moins de {{< var effectif_min >}}
+articles. Choisissez une seule dimension pour agrandir le graphique, notamment sur
+téléphone. Lecornu I, resté en fonction un mois, n'a publié aucun article touchant les
+trois dimensions.
+:::
+
+[**Incertitude.** L'intervalle ne mesure que le hasard lié au nombre d'articles, pas les
+erreurs de codage de l'IA (voir [Fiabilité](fiabilite.qmd)). Un gouvernement hérite souvent
+de textes préparés par son prédécesseur : la date de publication ne dit pas qui a conçu la
+mesure. **Source :** codage des textes, indices par gouvernement
+([fichier des indices](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/indices.csv)).]{.source}
+
+## Le poids de l'Assemblée
+
+Depuis 2022, aucun gouvernement ne dispose d'une majorité absolue à l'Assemblée nationale.
+Les lois adoptées vont-elles dans une autre direction ?
+
+- **Économique.** {{< var regimes.economique >}}
+- **Libertés publiques.** {{< var regimes.libertes_publiques >}}
+- **Sociétale.** {{< var regimes.societale >}}
+
+```{ojs}
+viewof choixRegime = Inputs.radio(["Les trois", ...libelles], {value: "Les trois",
+  label: "Dimension"})
+```
+
+```{ojs}
+//| fig-cap: "Indice de chaque dimension selon l'état de l'Assemblée nationale à la date de publication du texte, avec son intervalle de confiance à 95 %. Ligne pointillée : indice de toute la période."
+parDimension({rows: regimes, y: "regime_libelle",
+  domaine: [...new Set(regimes.map(d => d.regime_libelle))],
+  reference: boussole.filter(d => d.niveau === "ensemble"), choix: choixRegime,
+  complet: false})
+```
+
+::: {.callout-tip collapse="true"}
+## Comment lire ce graphique
+
+Chaque ligne est une **période de l'Assemblée nationale** : majorité absolue (2017–2022),
+majorité relative (2022–2024), dissolution (été 2024), sans majorité (depuis 2024). Un écart
+n'est dit **net** que si les intervalles de confiance des deux périodes ne se chevauchent
+pas : c'est une règle prudente, qui peut manquer de petits écarts réels. Les quelques
+articles publiés pendant la dissolution viennent de textes adoptés avant elle ou
+d'ordonnances : ce point dit peu de chose du rôle de l'Assemblée.
+:::
+
+[**Attention : une coïncidence n'est pas une cause.** Chaque état de l'Assemblée correspond
+aussi à une époque (crise sanitaire, inflation, contexte budgétaire) et à d'autres
+gouvernements. Un écart entre deux périodes ne prouve donc pas que l'absence de majorité en
+soit la cause. Les articles publiés avant le début de la XVe législature (juin 2017) ne
+sont pas comptés ici. **Source :** codage des textes, indices par régime majoritaire
+([fichier des indices](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/indices.csv)).]{.source}
+
+## Les fiches des gouvernements
+
+Pour chaque gouvernement : ses dates, l'état de l'Assemblée et ses trois indices.
+
+::: {.fiches}
+{{< include exemples/_gouvernements.md >}}
+:::
+
+## Pour aller plus loin {.unlisted}
+
+- Les pages [Économique](dimensions/economique.qmd),
+  [Libertés publiques](dimensions/libertes-publiques.qmd) et
+  [Sociétale](dimensions/societale.qmd) : l'évolution année par année et des exemples de
+  mesures.
+- [Fiabilité et limites](fiabilite.qmd) : jusqu'où faire confiance à ces chiffres.

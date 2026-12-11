@@ -58,6 +58,7 @@ def nb(x, k: int = 2, signe: bool = False) -> str:
     if x is None or pd.isna(x):
         return "—"
     x = round(float(x), k) + 0.0
+    signe = signe and x != 0  # « 0,00 », pas « +0,00 »
     s = f"{x:+,.{k}f}" if signe else f"{x:,.{k}f}"
     return s.replace(",", "\u202f").replace(".", ",").replace("-", "\u2212")
 
@@ -258,6 +259,134 @@ def extremes(t: pd.DataFrame, effectif_min: int) -> tuple[str, str]:
             f"{int(bas.valeur)} ({nb(bas.indice, 2, True)})")  # fmt: skip
 
 
+# --- page gouvernements (session 23, D-051) --------------------------------------------------
+
+# Libellé court et locution de chaque régime majoritaire (`regimes_majoritaires`, config.yaml).
+REGIMES = {
+    "majorite_absolue": ("Majorité absolue", "sous la majorité absolue"),
+    "majorite_relative": ("Majorité relative", "sous la majorité relative"),
+    "sans_assemblee": ("Assemblée dissoute", "pendant la dissolution"),
+    "sans_majorite": ("Sans majorité", "dans l'Assemblée sans majorité"),
+}
+
+
+def _fin(x, annee_fin: int) -> pd.Timestamp:
+    """Fin d'une période ; `null` (en cours) devient le 31 décembre de la dernière année."""
+    return pd.Timestamp(x) if x else pd.Timestamp(f"{annee_fin}-12-31")
+
+
+def frise(cfg: dict, annee_fin: int) -> pd.DataFrame:
+    """Gouvernements et législatures sur une même frise (fin exclue pour les gouvernements,
+    incluse pour les législatures, comme dans config.yaml)."""
+    lignes = []
+    for g in cfg["gouvernements"]:
+        lignes.append({"rangee": "Gouvernements", "nom": g["nom"], "debut": g["debut"],
+                       "fin": _fin(g["fin"], annee_fin), "en_cours": not g["fin"]})  # fmt: skip
+    for r in cfg["regimes_majoritaires"]:
+        nom = REGIMES[r["regime"]][0] if r["regime"] else r["nom"][0].upper() + r["nom"][1:]
+        lignes.append({"rangee": "Assemblée nationale", "nom": nom, "debut": r["debut"],
+                       "fin": _fin(r["fin"], annee_fin), "en_cours": not r["fin"]})  # fmt: skip
+    t = pd.DataFrame(lignes)
+    for c in ("debut", "fin"):
+        t[c] = pd.to_datetime(t[c]).dt.strftime("%Y-%m-%d")
+    return t
+
+
+def regimes_traverses(g: dict, cfg: dict) -> list[str]:
+    """Régimes majoritaires en vigueur pendant un gouvernement, dans l'ordre."""
+    debut = pd.Timestamp(g["debut"])
+    fin = pd.Timestamp(g["fin"]) if g["fin"] else pd.Timestamp.max
+    noms = []
+    for r in cfg["regimes_majoritaires"]:
+        r_fin = pd.Timestamp(r["fin"]) if r["fin"] else pd.Timestamp.max
+        if debut <= r_fin and fin > pd.Timestamp(r["debut"]):
+            noms.append(REGIMES[r["regime"]][0].lower() if r["regime"] else r["nom"])
+    return noms
+
+
+def lire_regimes(racine: Path = RACINE) -> pd.DataFrame:
+    """Indices de base par régime majoritaire (`analysis/indices/indices.csv`)."""
+    ind = pd.read_csv(racine / "analysis/indices/indices.csv")
+    return ind[(ind.variante == "base") & (ind.periode == "regime_majoritaire")].reset_index(
+        drop=True
+    )
+
+
+def regimes(cfg: dict, t: pd.DataFrame) -> pd.DataFrame:
+    """Une ligne par régime et par dimension, dans l'ordre chronologique des régimes."""
+    ordre = [r["regime"] for r in cfg["regimes_majoritaires"] if r["regime"]]
+    t = t.assign(rang=t.valeur.map(ordre.index), drang=t.dimension.map(DIMENSIONS.index))
+    t = t.sort_values(["drang", "rang"]).rename(columns={"valeur": "regime"})
+    t["regime_libelle"] = t.regime.map(lambda r: REGIMES[r][0])
+    t["dimension_libelle"] = t.dimension.map(LIBELLES)
+    t["effectif_faible"] = t.n < cfg["site"]["effectif_min"]
+    cols = ["dimension", "dimension_libelle", "regime", "regime_libelle", "n", "indice",
+            "ic_bas", "ic_haut", "effectif_faible"]  # fmt: skip
+    t = t[cols].reset_index(drop=True)
+    for c in ("indice", "ic_bas", "ic_haut"):
+        t[c] = t[c].round(4)
+    return t
+
+
+def compare_regimes(t: pd.DataFrame, effectif_min: int) -> str:
+    """Phrase qui compare chaque régime à la majorité absolue (XVe législature) pour une
+    dimension : un écart n'est dit net que si les deux IC à 95 % ne se chevauchent pas (règle
+    prudente). Les régimes sous `effectif_min` articles ne sont pas comparés."""
+    t = t.set_index("regime")
+    b = t.loc["majorite_absolue"]
+    phrase = f"Sous la majorité absolue, l'indice vaut {nb(b.indice, 2, True)}."
+    ecarts: dict[str, list[str]] = {"plus bas": [], "plus haut": [], "comparable": []}
+    for r, x in t.drop(index="majorite_absolue").iterrows():
+        if x.n < effectif_min:
+            continue
+        cle = ("plus bas" if x.ic_haut < b.ic_bas else "plus haut" if x.ic_bas > b.ic_haut
+               else "comparable")  # fmt: skip
+        ecarts[cle].append(f"{REGIMES[r][1]} ({nb(x.indice, 2, True)})")
+    for cle, debut in (("plus bas", "Il est nettement plus bas"),
+                       ("plus haut", "Il est nettement plus haut")):  # fmt: skip
+        if ecarts[cle]:
+            phrase += f" {debut} {_liste(ecarts[cle])}."
+    if c := ecarts["comparable"]:
+        ni = c[0] if len(c) == 1 else ", ".join(c[:-1]) + " ni " + c[-1]
+        phrase += f" Pas d'écart net {ni}."
+    faibles = [REGIMES[r][1] for r, x in t.iterrows() if x.n < effectif_min]
+    if faibles:
+        phrase += f" Trop peu d'articles {_liste(faibles)} pour comparer."
+    return phrase
+
+
+def fiches(cfg: dict, gouv: pd.DataFrame) -> str:
+    """Une fiche Markdown par gouvernement, dans l'ordre chronologique."""
+    emin = cfg["site"]["effectif_min"]
+    o = ["<!-- Écrit par src/site/donnees.py : ne pas modifier à la main. -->", ""]
+    for g in cfg["gouvernements"]:
+        if g["fin"]:
+            quand = f"Du {date_fr(g['debut'])} au {date_fr(g['fin'])}"
+        else:
+            quand = f"Depuis le {date_fr(g['debut'])} (en fonction à la date de collecte)"
+        rg = regimes_traverses(g, cfg)
+        o += ["::: {.fiche-gouv}", f"### {g['nom']}", "",
+              f"[{quand} · Assemblée : {' puis '.join(rg)}]{{.fiche-meta}}", ""]  # fmt: skip
+        t = gouv[gouv.valeur == g["nom"]].set_index("dimension")
+        if t.empty:
+            o += ["Aucun article touchant l'une des trois dimensions n'a été publié sous ce "
+                  "gouvernement.", ":::", ""]  # fmt: skip
+            continue
+        o += ["| Dimension | Articles | Indice | Intervalle à 95 % | Sens |",
+              "| --- | --: | --: | --: | --- |"]  # fmt: skip
+        for d in DIMENSIONS:
+            if d not in t.index:
+                o.append(f"| {LIBELLES[d]} | 0 | — | — | aucun article |")
+                continue
+            r = t.loc[d]
+            s = ("trop peu d'articles" if r.n < emin
+                 else QUALIFICATIFS[sens(r.ic_bas, r.ic_haut)])  # fmt: skip
+            o.append(f"| {LIBELLES[d]} | {nb(r.n, 0)} | {nb(r.indice, 2, True)} | "
+                     f"{nb(r.ic_bas, 2, True)} à {nb(r.ic_haut, 2, True)} | {s} |")  # fmt: skip
+        o += [":::", ""]
+    return "\n".join(o)
+
+
 def reponse(ens: pd.DataFrame, n_pertinents: int, part_peu: float) -> tuple[str, str]:
     """Verdict court et réponse en une phrase, construits à partir des signes des indices.
 
@@ -350,6 +479,10 @@ def variables(cfg: dict, racine: Path = RACINE) -> dict:
             "annee_basse": bas,
             "gouvernements": resume(gouv[gouv.dimension == d], "gouvernement", emin),
         }
+    # page gouvernements (session 23, D-051)
+    reg = regimes(cfg, lire_regimes(racine))
+    v["gouvernements_config"] = str(len(cfg["gouvernements"]))
+    v["regimes"] = {d: compare_regimes(reg[reg.dimension == d], emin) for d in DIMENSIONS}
     return v
 
 
@@ -373,6 +506,13 @@ def ecrire(cfg: dict, racine: Path = RACINE, sortie: Path | None = None) -> Path
     csv(demo(cfg), dossier / "demo.csv")
     csv(boussole(cfg, lire_indices(racine)), dossier / "boussole.csv")
     csv(evolution(cfg, lire_annees(racine)), dossier / "evolution.csv")
+    annee_fin = int(lire_annees(racine).valeur.max())
+    csv(frise(cfg, annee_fin), dossier / "frise.csv")
+    csv(regimes(cfg, lire_regimes(racine)), dossier / "regimes.csv")
+    exemples = sortie / cfg["site"]["dossier"] / "exemples"
+    exemples.mkdir(parents=True, exist_ok=True)
+    (exemples / "_gouvernements.md").write_text(fiches(cfg, lire_indices(racine)),
+                                                encoding="utf-8")  # fmt: skip
     palette = {**cfg["site"]["palette"], "libelles": LIBELLES}
     (dossier / "palette.json").write_text(
         json.dumps(palette, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
@@ -388,7 +528,8 @@ def main() -> int:
     cfg = charger_config()
     dossier = ecrire(cfg)
     print(f"écrit : {cfg['site']['dossier']}/_variables.yml ; dans {dossier} : "
-          "boussole.csv, evolution.csv, demo.csv, palette.json")  # fmt: skip
+          "boussole.csv, evolution.csv, frise.csv, regimes.csv, demo.csv, palette.json ; "
+          f"{cfg['site']['dossier']}/exemples/_gouvernements.md")  # fmt: skip
     return 0
 
 

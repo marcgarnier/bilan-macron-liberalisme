@@ -76,3 +76,8 @@ societale:
   annee_basse: 2025 (−0,22)
   gouvernements: Barnier (15 articles) et Bayrou (16 articles) comptent trop peu d'articles pour être classés. L'indice est nettement non libéral sous Attal, nettement libéral sous Castex, Borne et Lecornu II et sans direction nette sous Philippe II.
 periode_debut: 14 mai 2017
+gouvernements_config: '9'
+regimes:
+  economique: Sous la majorité absolue, l'indice vaut −0,60. Il est nettement plus haut pendant la dissolution (+0,47). Pas d'écart net sous la majorité relative (−0,66) ni dans l'Assemblée sans majorité (−0,59).
+  libertes_publiques: Sous la majorité absolue, l'indice vaut −0,59. Il est nettement plus bas sous la majorité relative (−0,97) et dans l'Assemblée sans majorité (−1,09). Trop peu d'articles pendant la dissolution pour comparer.
+  societale: Sous la majorité absolue, l'indice vaut +0,21. Pas d'écart net sous la majorité relative (+0,43) ni dans l'Assemblée sans majorité (+0,38).
