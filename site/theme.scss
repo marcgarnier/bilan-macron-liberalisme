@@ -103,6 +103,31 @@ h2.anchored { border-bottom: none; }
   blockquote { border-left: 4px solid $primary; color: $body-color; font-size: 1rem; }
 }
 
+// Mesures marquantes (session 22) : deux colonnes, non libéral à gauche et libéral à droite,
+// comme l'axe des graphiques ; aucune couleur de sens, pour ne pas les confondre avec les
+// couleurs des dimensions.
+.mesures {
+  display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  margin: 1.5rem 0;
+  h3 { font-size: 1.15rem; margin-top: 0; }
+}
+.mesure {
+  background: $gris-doux; border-radius: 0.5rem; padding: 0.9rem 1.1rem; margin-bottom: 1rem;
+  border-left: 5px solid $body-color;
+  &.liberal { border-left-style: double; border-left-width: 7px; }
+  p { margin-bottom: 0.5rem; }
+  .mesure-code {
+    display: inline-block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .mesure-meta { font-size: 0.85rem; color: $gris-texte; }
+  blockquote {
+    font-family: Georgia, "Times New Roman", serif; font-size: 0.95rem; color: $body-color;
+    border-left: 3px solid #d0d5da; margin: 0.4rem 0; padding: 0.1rem 0 0.1rem 0.8rem;
+  }
+  a { font-size: 0.9rem; }
+}
+
 .source { font-size: 0.85rem; color: $gris-texte; }
 .sources-liste { font-size: 0.9rem; color: $gris-texte; }
 

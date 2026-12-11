@@ -1,14 +1,80 @@
 ---
 title: "Dimension libertés publiques"
-description: "Les droits des individus face à la puissance publique"
+description: "Le pouvoir de contrainte de l'État grandit-il ou recule-t-il ?"
+echo: false
 ---
 
-::: {.callout-note}
-Page en construction : le contenu sera calculé à partir des données codées.
+<!-- Aucun chiffre n'est tapé à la main : variables de site/_variables.yml et fichiers de
+site/donnees/, écrits par `uv run python -m src.site.donnees` ; mesures marquantes écrites
+par `uv run python -m src.site.mesures` (DECISIONS D-049, D-050). -->
+
+```{ojs}
+dim = "libertes_publiques"
+```
+
+{{< include _donnees.qmd >}}
+
+::: {.hero}
+::: {.hero-question}
+Le pouvoir de contrainte de l'État grandit-il ou recule-t-il ?
 :::
 
-## Contenu prévu
+::: {.hero-reponse}
+{{< var libertes_publiques.bilan >}}
+:::
+:::
 
-- Évolution dans le temps.
-- Comparaison par gouvernement.
-- Mesures marquantes, avec l'extrait cité de chaque texte.
+::: {.chiffres}
+::: {.chiffre .libertes_publiques}
+[Part des articles]{.chiffre-dimension}
+[{{< var libertes_publiques.part_dominante >}}]{.chiffre-valeur}
+[des {{< var libertes_publiques.n >}} articles qui touchent les libertés publiques vont dans le sens
+**{{< var libertes_publiques.sens_dominant >}}**.]{.chiffre-legende}
+[Les autres : {{< var libertes_publiques.autres >}}. Source : codage des textes.]{.chiffre-source}
+:::
+
+::: {.chiffre .libertes_publiques}
+[Indice {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.chiffre-dimension}
+[{{< var libertes_publiques.indice >}}]{.chiffre-valeur}
+[sur une échelle de −3 (tout très non libéral) à +3 (tout très libéral).]{.chiffre-legende}
+[Intervalle de confiance à 95 % : de {{< var libertes_publiques.ic_bas >}} à {{< var libertes_publiques.ic_haut >}}.
+Source : calculs des indices.]{.chiffre-source}
+:::
+:::
+
+[**Fiabilité.** Sur le sens de cette dimension, l'accord entre l'IA et le chercheur atteint
+un alpha de {{< var fiabilite.alpha_dir_libertes_publiques >}} (1 = accord parfait ; seuil visé :
+{{< var seuils.alpha >}}). Détails dans la page [Fiabilité](../fiabilite.qmd).]{.source}
+
+## Ce que mesure cette dimension
+
+Police et maintien de l'ordre, justice pénale, surveillance, droit des étrangers, garanties des personnes face à l'État.
+
+Selon les règles du [codebook](../methode.qmd), un article va dans le **sens libéral**
+lorsqu'il limite le pouvoir de contrainte de l'État, renforce les garanties qui l'encadrent ou étend les libertés civiles. Il va dans le **sens non libéral** lorsqu'il étend les prérogatives de contrainte de l'État, allège leur contrôle ou restreint l'exercice d'une liberté : nouveau délit, peine alourdie, pouvoir de police élargi. Ni l'un ni
+l'autre n'est un jugement : le site mesure une direction.
+
+## Année par année
+
+{{< var libertes_publiques.annees >}} L'indice le plus élevé est celui de {{< var libertes_publiques.annee_haute >}} ; le
+plus bas, celui de {{< var libertes_publiques.annee_basse >}}.
+
+{{< include _evolution.qmd >}}
+
+## Gouvernement par gouvernement
+
+{{< var libertes_publiques.gouvernements >}}
+
+{{< include _gouvernements.qmd >}}
+
+## Mesures marquantes
+
+{{< include _mesures.qmd >}}
+
+{{< include ../exemples/_mesures_libertes_publiques.md >}}
+
+## Pour aller plus loin {.unlisted}
+
+- [La méthode, simplement](../methode.qmd) : comment un article est codé.
+- [Fiabilité et limites](../fiabilite.qmd) : jusqu'où faire confiance à ces chiffres.
+- [Explorateur des textes](../explorateur.qmd) : tous les articles, un par un.

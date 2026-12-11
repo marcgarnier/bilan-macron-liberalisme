@@ -9,7 +9,8 @@ brutes :
 
 Sorties :
 - `site/_variables.yml` (versionné) : chiffres appelés dans les pages par `{{< var … >}}` ;
-- dans `site.dossier_donnees` (non versionné) : `boussole.csv` (accueil), `demo.csv`
+- dans `site.dossier_donnees` (non versionné) : `boussole.csv` (accueil et pages par
+  dimension), `evolution.csv` (indices par année, pages par dimension), `demo.csv`
   (données FICTIVES de la session 08) et `palette.json` (seule source des couleurs des
   graphiques).
 
@@ -167,6 +168,96 @@ def _liste(mots: list[str]) -> str:
     return mots[0] if len(mots) == 1 else ", ".join(mots[:-1]) + " et " + mots[-1]
 
 
+# --- pages par dimension (session 22, D-050) ---------------------------------------------------
+
+QUALIFICATIFS = {-1: "nettement non libéral", 1: "nettement libéral", 0: "sans direction nette"}
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
+        "octobre", "novembre", "décembre"]  # fmt: skip
+
+
+def date_fr(d) -> str:
+    d = pd.Timestamp(d)
+    return f"{'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]} {d.year}"
+
+
+def lire_annees(racine: Path = RACINE) -> pd.DataFrame:
+    """Indices de base par année civile (`analysis/indices/indices.csv`)."""
+    ind = pd.read_csv(racine / "analysis/indices/indices.csv")
+    t = ind[(ind.variante == "base") & (ind.periode == "annee")].copy()
+    t["valeur"] = t.valeur.astype(int)
+    return t.sort_values(["dimension", "valeur"]).reset_index(drop=True)
+
+
+def evolution(cfg: dict, annees: pd.DataFrame) -> pd.DataFrame:
+    """Une ligne par dimension et par année : indice, IC à 95 %, effectif, sens."""
+    t = annees.rename(columns={"valeur": "annee"})
+    t["dimension_libelle"] = t.dimension.map(LIBELLES)
+    t["effectif_faible"] = t.n < cfg["site"]["effectif_min"]
+    t["sens"] = [sens(a, b) for a, b in zip(t.ic_bas, t.ic_haut, strict=True)]
+    cols = ["dimension", "dimension_libelle", "annee", "n", "indice", "ic_bas", "ic_haut",
+            "part_plus", "part_zero", "part_moins", "sens", "effectif_faible"]  # fmt: skip
+    t = t.set_index("dimension").loc[DIMENSIONS].reset_index()[cols]
+    for c in ("indice", "ic_bas", "ic_haut", "part_plus", "part_zero", "part_moins"):
+        t[c] = t[c].round(4)
+    return t
+
+
+def _annees_fr(annees: list[int]) -> str:
+    """« 2018, 2019 et 2021 », ou « de 2018 à 2023 » pour trois années consécutives ou plus."""
+    blocs: list[list[int]] = []
+    for a in sorted(annees):
+        if blocs and a == blocs[-1][-1] + 1:
+            blocs[-1].append(a)
+        else:
+            blocs.append([a])
+    mots = [m for b in blocs for m in ([f"de {b[0]} à {b[-1]}"] if len(b) >= 3 else map(str, b))]
+    return _liste(mots)
+
+
+def resume(t: pd.DataFrame, unite: str, effectif_min: int) -> str:
+    """Phrase qui classe les années (`unite="annee"`) ou les gouvernements (`"gouvernement"`)
+    selon le sens de leur indice : un sens n'est donné que si l'IC à 95 % exclut zéro ; une
+    période sous `effectif_min` articles n'est pas classée. `t` est dans l'ordre
+    chronologique (colonnes `valeur`, `n`, `ic_bas`, `ic_haut`)."""
+    ok = t[t.n >= effectif_min]
+    faibles = t[t.n < effectif_min]
+    s = {v: [r.valeur for r in ok.itertuples() if sens(r.ic_bas, r.ic_haut) == v]
+         for v in (-1, 1, 0)}  # fmt: skip
+    morceaux = []
+    for v in (-1, 1, 0):
+        if not s[v]:
+            continue
+        if len(s[v]) == len(ok):
+            tous = {("annee", False): "chaque année", ("annee", True): "chacune des autres années",
+                    ("gouvernement", False): "sous chaque gouvernement",
+                    ("gouvernement", True): "sous chacun des autres gouvernements"}  # fmt: skip
+            qui = tous[(unite, len(faibles) > 0)]
+        elif unite == "annee":
+            qui = f"en {_annees_fr(s[v])}"
+        else:
+            qui = f"sous {_liste([str(x) for x in s[v]])}"
+        morceaux.append(f"{QUALIFICATIFS[v]} {qui}")
+    phrase = ""
+    if len(faibles):
+        noms = [f"{r.valeur} ({nb(r.n, 0)} article{'s' if r.n > 1 else ''})"
+                for r in faibles.itertuples()]  # fmt: skip
+        pluriel = len(noms) > 1
+        accord = ("classé" if unite == "gouvernement" else "classée") + ("s" if pluriel else "")
+        phrase = (f"{_liste(noms)} {'comptent' if pluriel else 'compte'} trop peu d'articles "
+                  f"pour être {accord}. ")  # fmt: skip
+    if morceaux:
+        phrase += f"L'indice est {_liste(morceaux)}."
+    return phrase.strip()
+
+
+def extremes(t: pd.DataFrame, effectif_min: int) -> tuple[str, str]:
+    """Années à l'indice le plus haut et le plus bas, parmi celles assez fournies."""
+    ok = t[t.n >= effectif_min]
+    haut, bas = ok.loc[ok.indice.idxmax()], ok.loc[ok.indice.idxmin()]
+    return (f"{int(haut.valeur)} ({nb(haut.indice, 2, True)})",
+            f"{int(bas.valeur)} ({nb(bas.indice, 2, True)})")  # fmt: skip
+
+
 def reponse(ens: pd.DataFrame, n_pertinents: int, part_peu: float) -> tuple[str, str]:
     """Verdict court et réponse en une phrase, construits à partir des signes des indices.
 
@@ -240,10 +331,38 @@ def variables(cfg: dict, racine: Path = RACINE) -> dict:
             "autres": f"{pct(r[f'part_{autre}'])} dans le sens "
             f"{SENS[1 if autre == 'plus' else -1]} et {pct(r.part_zero)} sans direction nette",
         }
+    # pages par dimension (session 22, D-050)
+    emin = cfg["site"]["effectif_min"]
+    annees = lire_annees(racine)
+    ordre = [g["nom"] for g in cfg["gouvernements"]]
+    gouv = gouv.assign(rang=gouv.valeur.map(ordre.index)).sort_values("rang")
+    v["periode_debut"] = date_fr(cfg["periode"]["debut"])
+    e = ens.set_index("dimension")
+    for d in DIMENSIONS:
+        a = annees[annees.dimension == d]
+        haut, bas = extremes(a, emin)
+        sd = sens(e.loc[d, "ic_bas"], e.loc[d, "ic_haut"])
+        v[d] |= {
+            "bilan": f"Sur l'ensemble de la période, les articles qui touchent {SUJETS[d]} "
+            + (f"vont dans le sens {SENS[sd]}." if sd else "ne vont dans aucune direction nette."),
+            "annees": resume(a, "annee", emin),
+            "annee_haute": haut,
+            "annee_basse": bas,
+            "gouvernements": resume(gouv[gouv.dimension == d], "gouvernement", emin),
+        }
     return v
 
 
 # --- écriture --------------------------------------------------------------------------------
+
+
+def csv(t: pd.DataFrame, chemin: Path) -> None:
+    """CSV lu par les pages : booléens en `true`/`false`, seuls reconnus par `d3.autoType`
+    (`FileAttachment(…).csv({typed: true})`)."""
+    t = t.copy()
+    for c in t.select_dtypes("bool").columns:
+        t[c] = t[c].map({True: "true", False: "false"})
+    t.to_csv(chemin, index=False, encoding="utf-8")
 
 
 def ecrire(cfg: dict, racine: Path = RACINE, sortie: Path | None = None) -> Path:
@@ -251,9 +370,9 @@ def ecrire(cfg: dict, racine: Path = RACINE, sortie: Path | None = None) -> Path
     sortie = sortie or racine
     dossier = sortie / cfg["site"]["dossier_donnees"]
     dossier.mkdir(parents=True, exist_ok=True)
-    demo(cfg).to_csv(dossier / "demo.csv", index=False, encoding="utf-8")
-    boussole(cfg, lire_indices(racine)).to_csv(dossier / "boussole.csv", index=False,
-                                               encoding="utf-8")  # fmt: skip
+    csv(demo(cfg), dossier / "demo.csv")
+    csv(boussole(cfg, lire_indices(racine)), dossier / "boussole.csv")
+    csv(evolution(cfg, lire_annees(racine)), dossier / "evolution.csv")
     palette = {**cfg["site"]["palette"], "libelles": LIBELLES}
     (dossier / "palette.json").write_text(
         json.dumps(palette, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
@@ -269,7 +388,7 @@ def main() -> int:
     cfg = charger_config()
     dossier = ecrire(cfg)
     print(f"écrit : {cfg['site']['dossier']}/_variables.yml ; dans {dossier} : "
-          "boussole.csv, demo.csv, palette.json")  # fmt: skip
+          "boussole.csv, evolution.csv, demo.csv, palette.json")  # fmt: skip
     return 0
 
 

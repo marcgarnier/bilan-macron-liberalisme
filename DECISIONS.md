@@ -19,6 +19,36 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-11 — Site : pages par dimension et mesures marquantes (D-050)
+
+- **Session** : 22.
+- **Contexte** : une page par dimension (évolution dans le temps, par gouvernement, mesures
+  marquantes, `docs/livrables.md`) ; la CI construit le site sans les données brutes.
+- **Options envisagées** (mesures marquantes) : choix à la main ; tirage au hasard ; règle
+  fixe fondée sur les codes et la saillance objective.
+- **Décision** : (1) évolution par année civile et par gouvernement lue dans
+  `analysis/indices/indices.csv` (variante de base) ; `src.site.donnees` écrit
+  `evolution.csv` et, dans `site/_variables.yml`, des phrases construites par règle : une
+  période n'a un sens que si son IC à 95 % exclut zéro ; sous `site.effectif_min` (20)
+  articles, elle n'est pas classée et le dit. (2) Mesures marquantes choisies par
+  `src.site.mesures`, règle fixe (`site.mesures`) : articles adoptés, pertinents, codés
+  ±1 sur la dimension avec confiance 3 et extrait cité retrouvé ; hors pilote, ancrage,
+  échantillons de validation et tout texte ou dossier qui en contient un (le retest n'a pas
+  eu lieu) ; classés par intensité, puis saillance objective du texte (D-017 ; les
+  ordonnances, sans saillance, après les lois), puis date ; un article par texte ; trois
+  par sens, autant dans chaque sens. Codes, extrait et justification de l'IA sans retouche ;
+  fichiers `site/exemples/_mesures_<dimension>.md` versionnés. (3) Ce classement est un
+  usage de présentation de la saillance : il ne touche ni les indices ni leurs variantes
+  (D-045 inchangé). (4) CSV du site : booléens écrits `true`/`false` (seuls reconnus par
+  `d3.autoType`) ; corrige la boussole de l'accueil, où tous les gouvernements apparaissaient
+  « effectif faible ».
+- **Justification** : neutralité (autant d'exemples dans chaque sens, la proportion réelle
+  étant donnée par les graphiques), reproductibilité (aucun choix à la main), protection du
+  retest et du codage à l'aveugle (CLAUDE.md).
+- **Conséquences** : après un nouveau codage ou un nouveau calcul des indices, relancer
+  `uv run python -m src.site.donnees` puis `uv run python -m src.site.mesures`, et committer
+  `site/_variables.yml` et `site/exemples/`.
+
 ## 2026-12-11 — Site : style, accueil et méthode (D-049)
 
 - **Session** : 21.

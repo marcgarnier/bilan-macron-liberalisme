@@ -4,6 +4,10 @@
 project:
   type: website
   output-dir: _site
+  # fichiers lus par les graphiques, y compris depuis les sous-dossiers (pages par dimension)
+  resources:
+    - donnees/*.csv
+    - donnees/*.json
 
 lang: fr
 

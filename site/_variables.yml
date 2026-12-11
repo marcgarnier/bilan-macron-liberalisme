@@ -36,6 +36,11 @@ economique:
   part_dominante: 62 %
   sens_dominant: non libéral
   autres: 20 % dans le sens libéral et 18 % sans direction nette
+  bilan: Sur l'ensemble de la période, les articles qui touchent l'économie vont dans le sens non libéral.
+  annees: L'indice est nettement non libéral chaque année.
+  annee_haute: 2019 (−0,44)
+  annee_basse: 2021 (−0,71)
+  gouvernements: Philippe I (5 articles) compte trop peu d'articles pour être classé. L'indice est nettement non libéral sous chacun des autres gouvernements.
 libertes_publiques:
   n: 2 520
   indice: −0,74
@@ -48,6 +53,11 @@ libertes_publiques:
   part_dominante: 63 %
   sens_dominant: non libéral
   autres: 23 % dans le sens libéral et 14 % sans direction nette
+  bilan: Sur l'ensemble de la période, les articles qui touchent les libertés publiques vont dans le sens non libéral.
+  annees: L'indice est nettement non libéral chaque année.
+  annee_haute: 2019 (−0,25)
+  annee_basse: 2023 (−1,13)
+  gouvernements: Barnier (8 articles) compte trop peu d'articles pour être classé. L'indice est nettement non libéral sous chacun des autres gouvernements.
 societale:
   n: '510'
   indice: +0,27
@@ -60,3 +70,9 @@ societale:
   part_dominante: 49 %
   sens_dominant: libéral
   autres: 27 % dans le sens non libéral et 24 % sans direction nette
+  bilan: Sur l'ensemble de la période, les articles qui touchent les questions de société vont dans le sens libéral.
+  annees: 2017 (11 articles) compte trop peu d'articles pour être classée. L'indice est nettement libéral en 2019, 2022, 2023 et 2026 et sans direction nette en 2018, 2020, 2021, 2024 et 2025.
+  annee_haute: 2022 (+0,66)
+  annee_basse: 2025 (−0,22)
+  gouvernements: Barnier (15 articles) et Bayrou (16 articles) comptent trop peu d'articles pour être classés. L'indice est nettement non libéral sous Attal, nettement libéral sous Castex, Borne et Lecornu II et sans direction nette sous Philippe II.
+periode_debut: 14 mai 2017

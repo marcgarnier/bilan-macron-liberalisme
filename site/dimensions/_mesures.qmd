@@ -1,0 +1,9 @@
+Des exemples concrets, choisis par une **règle fixe** et non à la main : parmi les articles
+codés avec la plus grande confiance, ceux dont le changement est le plus profond (intensité),
+puis ceux des lois les plus débattues au Parlement (amendements, séances, scrutin solennel,
+saisine du Conseil constitutionnel, 49.3) ; un seul article par texte. Il y a **autant
+d'exemples dans chaque sens**, quelle que soit la proportion réelle : ils illustrent, ils ne
+résument pas. La proportion réelle est donnée plus haut.
+
+Codes, extrait et justification sont ceux de l'IA, **sans correction** : aucun de ces
+articles n'appartient à un échantillon vérifié par le chercheur.

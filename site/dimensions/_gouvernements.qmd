@@ -1,0 +1,55 @@
+```{ojs}
+viewof echelleGouv = Inputs.toggle({label: "Échelle complète (de −3 à +3)", value: false})
+```
+
+```{ojs}
+//| fig-cap: "Indice de la dimension sous chaque gouvernement, du plus ancien (en haut) au plus récent, avec son intervalle de confiance à 95 %. Ligne pointillée : indice de toute la période."
+{
+  const g = boussole.filter(d => d.niveau === "gouvernement" && d.dimension === dim);
+  const ens = boussole.filter(d => d.niveau === "ensemble" && d.dimension === dim);
+  const borne = echelleGouv ? 3 : borneAuto([...g, ...ens]);
+  return Plot.plot({
+    width: Math.min(width, 760), height: g.length * 44 + 70,
+    marginLeft: 95, marginRight: 20, marginTop: 40,
+    x: {domain: [-borne, borne], grid: true, tickFormat: d => fr(d, borne >= 2 ? 0 : 1),
+        label: "← sens non libéral        sens libéral →", labelAnchor: "center"},
+    y: {domain: g.map(d => d.valeur), label: null},
+    marks: [
+      Plot.ruleX([0], {stroke: palette.texte, strokeOpacity: 0.7}),
+      Plot.ruleX(ens, {x: "indice", stroke: couleur, strokeDasharray: "5 4", strokeWidth: 1.5}),
+      Plot.text(ens, {x: "indice", frameAnchor: "top", dy: -22, fill: palette.texte,
+        fontWeight: "bold", text: d => `${d.valeur} : ${fr(d.indice)}`}),
+      // deux séries (effectif suffisant, effectif faible) : opacité et fond constants,
+      // qui ne passent par aucune échelle
+      ...[[false, couleur, 0.8], [true, "white", 0.3]].flatMap(([faible, fond, opacite]) => {
+        const s = g.filter(d => d.effectif_faible === faible);
+        return [
+          Plot.ruleY(s, {y: "valeur", x1: "ic_bas", x2: "ic_haut", stroke: couleur,
+            strokeWidth: 4, strokeOpacity: opacite, clip: true}),
+          Plot.dot(s, {y: "valeur", x: "indice", r: 7, stroke: couleur, strokeWidth: 2,
+            fill: fond, title: d => bulle(d, d.valeur), tip: true, clip: true})
+        ];
+      })
+    ]
+  });
+}
+```
+
+::: {.callout-tip collapse="true"}
+## Comment lire ce graphique
+
+Chaque ligne est un **gouvernement**, de Philippe (en haut) à Lecornu (en bas). Le point donne
+l'indice des articles adoptés pendant qu'il était en fonction ; le trait, son intervalle de
+confiance à 95 %. Un gouvernement n'a un sens net que si tout son trait est du même côté de
+0. La **ligne pointillée** rappelle l'indice de toute la période. Un **point creux** et un
+trait pâle signalent moins de {{< var effectif_min >}} articles : ce résultat est fragile.
+Un gouvernement absent n'a adopté aucun article touchant cette dimension. Par défaut, l'axe
+est resserré sur la zone utile ; activez « Échelle complète » pour voir toute l'étendue, de
+−3 à +3.
+:::
+
+[**Incertitude.** Un texte est attribué au gouvernement en fonction à la date de sa
+publication, même s'il a été préparé par le précédent ; les gouvernements courts comptent
+peu d'articles. L'intervalle ne mesure pas les erreurs de codage de l'IA (voir
+[Fiabilité](../fiabilite.qmd)). **Source :** codage des textes, indices par gouvernement
+([fichier des indices](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/indices.csv)).]{.source}

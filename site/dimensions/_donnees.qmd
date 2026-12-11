@@ -1,0 +1,21 @@
+<!-- Inclus par chaque page de dimension, après la cellule qui définit `dim`. Fichiers
+produits par `uv run python -m src.site.donnees` (DECISIONS D-049, D-050). -->
+
+```{ojs}
+palette = FileAttachment("../donnees/palette.json").json()
+evolution = FileAttachment("../donnees/evolution.csv").csv({typed: true})
+boussole = FileAttachment("../donnees/boussole.csv").csv({typed: true})
+fr = (x, k = 2) => x.toLocaleString("fr-FR", {minimumFractionDigits: k,
+  maximumFractionDigits: k, signDisplay: "exceptZero"}).replace("-", "−")
+couleur = palette.dimensions[dim]
+// borne de l'axe : la plus petite demi-unité qui contient les intervalles des périodes assez
+// fournies (les autres peuvent déborder du cadre), au plus 3
+borneAuto = rows => {
+  const r = rows.some(d => !d.effectif_faible) ? rows.filter(d => !d.effectif_faible) : rows;
+  return Math.min(3, Math.ceil(2 * Math.max(...r.flatMap(d =>
+    [Math.abs(d.ic_bas), Math.abs(d.ic_haut)]))) / 2);
+}
+bulle = (d, quand) => `${quand} · ${d.dimension_libelle}\n` +
+  `Indice : ${fr(d.indice)} (de ${fr(d.ic_bas)} à ${fr(d.ic_haut)})\n` +
+  `${d.n.toLocaleString("fr-FR")} articles` + (d.effectif_faible ? " · effectif faible" : "")
+```
