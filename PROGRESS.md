@@ -1,15 +1,14 @@
 # PROGRESS — Note de passation entre sessions
-## Dernière session : 20 — Article, premier jet (2026-12-10)
+## Dernière session : 21 — Site : style, accueil et méthode (2026-12-11)
 
 ## Fait
-- Codage : lois et ordonnances 2017–2026, 22 412 valides (D-041) ; ni décrets ni amendements.
-- Analyse : indices (D-045), correction DSL (D-046), indices externes (D-047).
-- Article (D-048) : premier jet `article/article.qmd` ; chiffres générés (`src.analysis.article`).
+- Codage, analyse (D-041, D-045 à D-047) et premier jet de l'article (D-048).
+- Site (D-049) : style éditorial, accueil (verdict, trois chiffres, boussole interactive),
+  méthode (codebook, IA, humain, article codé pas à pas) ; chiffres dans `site/_variables.yml`.
 
 ## En suspens
-- Installer Quarto puis `quarto render article` (PDF et Word) ; relecture du texte par l'auteur.
-- Retest (60) : export possible au plus tôt le 2026-12-23 ; arbitrage du test facultatif.
-- Bibliographie à vérifier ; comparaison projets initiaux / textes adoptés (non faite).
+- Quarto non installé : rendu vérifié par la CI seulement ; relire les pages une fois en ligne.
+- Relecture de l'article par l'auteur ; bibliographie ; retest (60) au plus tôt le 2026-12-23.
 
 ## Prochaine session
-21 : site (style ou-va-largent.fr), pages accueil et méthode.
+22 : pages par dimension (évolution dans le temps, par gouvernement, mesures marquantes).

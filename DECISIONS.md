@@ -19,6 +19,34 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-11 — Site : style, accueil et méthode (D-049)
+
+- **Session** : 21.
+- **Contexte** : premières pages réelles du site ; la CI construit le site sans les
+  données brutes (non versionnées).
+- **Décision** : (1) chiffres des pages appelés par `{{< var … >}}` depuis
+  `site/_variables.yml` (versionné), écrit par `src.site.donnees` à partir de deux fichiers
+  versionnés : `analysis/indices/indices.csv` et `article/_variables.yml` ; un test vérifie
+  qu'il est à jour et qu'aucun pourcentage n'est tapé dans les pages. (2) Indice d'ensemble
+  2017–2026 obtenu par agrégation exacte des indices par gouvernement (moyenne pondérée par
+  les effectifs, variance reconstituée depuis les IC) ; il égale celui de l'article
+  (−0,60 en économie). (3) Réponse en une phrase construite par règle : une dimension a un
+  sens si son IC à 95 % exclut zéro ; elle est dite « peu touchée » sous
+  `site.part_peu_touchee` (10 %) des articles pertinents ; le verdict est le sens commun
+  des dimensions bien fournies, sinon « Contrasté ». (4) Les trois chiffres clés sont un
+  par dimension (part des articles dans le sens dominant), pour ne privilégier aucune
+  dimension. (5) Exemple de la page méthode : article 8 de la loi 2020-901 (démarchage
+  téléphonique), fixé dans `site.exemple_methode` ; `src.site.exemple` refuse tout article
+  du pilote, de l'ancrage, d'un échantillon de validation ou d'un texte ou dossier qui en
+  contient un ; codes, extrait et justification de l'IA montrés sans retouche.
+  (6) Style inspiré d'ou-va-largent.fr (un grand chiffre par idée, source sous chaque
+  chiffre), sans son cadrage militant ; polices du système, aucune ressource tierce.
+- **Justification** : CLAUDE.md (aucun chiffre tapé à la main, validation à codeur unique
+  signalée), neutralité de `docs/livrables.md`.
+- **Conséquences** : après un nouveau calcul des indices, relancer
+  `uv run python -m src.site.donnees` (et `src.site.exemple` si l'exemple change), puis
+  committer `site/_variables.yml` et `site/exemples/_methode.md`.
+
 ## 2026-12-10 — Article : premier jet et chiffres générés (D-048)
 
 - **Session** : 20.

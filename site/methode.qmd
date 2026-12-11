@@ -1,15 +1,146 @@
 ---
 title: "La méthode, simplement"
-description: "Codebook, intelligence artificielle et vérification humaine"
+description: "Des règles écrites à l'avance, une intelligence artificielle qui les applique, un humain qui vérifie : comment chaque article de loi a été codé."
 ---
 
-::: {.callout-note}
-Page en construction : le contenu sera calculé à partir des données codées.
+<!-- Chiffres : site/_variables.yml (src.site.donnees) ; exemple : site/exemples/_methode.md
+(src.site.exemple). Aucun chiffre de résultat n'est tapé à la main (DECISIONS D-049). -->
+
+[Lire {{< var corpus.adoptes >}} articles de loi à la main prendrait des mois. Ici, une
+intelligence artificielle les a lus un par un, en appliquant des règles écrites à l'avance ;
+un humain a ensuite vérifié son travail. Voici comment, en trois temps.]{.lead-texte}
+
+::: {.parcours}
+::: {.parcours-etape}
+[1]{.parcours-num}
+[Des règles écrites]{.parcours-titre}
+Un **codebook** dit, avant tout codage, ce qui compte comme libéral ou non libéral.
 :::
 
-## Contenu prévu
+::: {.parcours-etape}
+[2]{.parcours-num}
+[L'IA applique les règles]{.parcours-titre}
+{{< var modele >}} lit chaque article et le code, en citant le passage qui justifie son
+choix.
+:::
 
-- Ce qu'est un codebook et pourquoi il en faut un.
-- Ce que fait l'IA : lire chaque disposition et la coder selon des règles écrites.
-- Ce que fait l'humain : coder à l'aveugle un échantillon et mesurer l'accord.
-- Un article de loi codé pas à pas.
+::: {.parcours-etape}
+[3]{.parcours-num}
+[Un humain vérifie]{.parcours-titre}
+Le chercheur code lui-même, à l'aveugle, un échantillon d'articles, puis compare.
+:::
+:::
+
+## 1. Le codebook : le mode d'emploi du codage
+
+Un codebook est un mode d'emploi. Il fixe à l'avance, par écrit, comment classer chaque
+article, pour que deux codeurs qui l'appliquent arrivent au même résultat, et pour que
+n'importe qui puisse vérifier. Celui de ce projet est
+[public](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/codebook/codebook_v0.md).
+
+Il définit les **trois dimensions** (économique, libertés publiques, sociétale), donne pour
+chacune des listes de cas typiques, et pose des règles communes. Par exemple :
+
+- on code **l'effet juridique, pas l'affichage** : le titre d'une loi ou ses intentions ne
+  comptent pas, seul compte ce que l'article permet, impose ou interdit ;
+- on compare au **droit de la veille** : un article qui double une amende va dans le sens
+  d'une contrainte plus forte, quelle que soit l'amende de départ ;
+- on code **à l'aveugle** : ni la date, ni l'auteur, ni le gouvernement ne sont montrés à
+  l'IA.
+
+Le codebook a été mis au point en plusieurs tours, sur des échantillons codés à la fois par
+l'IA et par le chercheur, puis gelé avant le codage complet.
+
+## 2. Ce que fait l'IA
+
+Pour chacun des {{< var corpus.adoptes >}} articles des lois et ordonnances adoptées de
+{{< var corpus.annee_debut >}} à {{< var corpus.annee_fin >}}, l'IA ({{< var modele >}},
+développée par Anthropic) reçoit le codebook et le texte de l'article. Elle répond, dans un
+format fixe :
+
+- **pertinent ou non** : l'article change-t-il le droit dans l'une des trois dimensions ?
+- pour chaque dimension, une **direction** : +1 (sens libéral), −1 (sens non libéral), 0
+  (touchée sans direction nette) ou NC (non concernée) ;
+- une **intensité** de 1 à 3 : simple réglage d'un outil existant, création ou suppression
+  d'un outil, ou changement de toute la logique d'un domaine ;
+- une **confiance** de 1 à 3 ;
+- l'**extrait cité** qui fonde le code, et une **justification** en une ou deux phrases.
+
+L'ensemble du codage a coûté {{< var corpus.cout_usd >}} dollars de calcul. L'IA ne décide
+ni des règles, ni des conclusions : elle applique le codebook, et ses réponses sont publiées
+pour que chacun puisse les contrôler.
+
+## 3. Ce que fait l'humain
+
+Le chercheur a codé lui-même {{< var fiabilite.n_test >}} articles tirés au hasard, **sans
+voir les réponses de l'IA**, ni la date, ni l'auteur, ni le gouvernement. On compare ensuite
+les deux codages avec l'**alpha de Krippendorff**, une mesure d'accord qui retire la part
+due au hasard : 1 signifie un accord parfait, 0 un accord pas meilleur que le hasard.
+Krippendorff recommande au moins {{< var seuils.alpha >}}, et
+{{< var seuils.alpha_provisoire >}} pour des conclusions provisoires.
+
+| Ce qui est comparé | Alpha |
+| --- | --: |
+| Pertinence de l'article | {{< var fiabilite.alpha_pertinent >}} |
+| Direction, dimension économique | {{< var fiabilite.alpha_dir_economique >}} |
+| Direction, libertés publiques | {{< var fiabilite.alpha_dir_libertes_publiques >}} |
+| Direction, dimension sociétale | {{< var fiabilite.alpha_dir_societale >}} |
+
+Les **erreurs graves**, où l'un code +1 et l'autre −1 sur la même dimension, concernent
+{{< var fiabilite.graves >}} des articles comparés (objectif fixé à l'avance : au plus
+{{< var seuils.erreurs_graves >}}).
+
+::: {.callout-important}
+## Un seul codeur humain
+
+La vérification repose sur **un codeur humain unique**, le chercheur lui-même. Il n'y a pas
+eu de second codeur indépendant : l'accord mesuré est celui entre l'IA et une seule
+personne. Les détails, les biais repérés et les tests de robustesse sont dans la page
+[Fiabilité et limites](fiabilite.qmd).
+:::
+
+## 4. Un article de loi codé pas à pas
+
+Voici un vrai article, tiré du corpus, et la manière dont l'IA l'a codé.
+
+{{< include exemples/_methode.md >}}
+
+::: {.callout-note}
+## « Non libéral » ne veut pas dire « mauvais »
+
+Un code −1 dit seulement que l'article renforce le rôle de la puissance publique, pas
+s'il a raison de le faire. On peut juger une mesure excellente et la coder −1 : c'est le
+sens du mot « libéral » sur ce site.
+:::
+
+## 5. De l'article à l'indice
+
+Pour une dimension et une période (une année, un gouvernement), on prend tous les articles
+qui touchent cette dimension et on fait la moyenne de **direction × intensité**. L'indice va
+donc de −3 (tous les articles très non libéraux) à +3 (tous très libéraux).
+
+::: {.callout-tip appearance="simple"}
+## Exemple fictif
+
+Trois articles touchent l'économie : le premier relève un plafond d'amende (−1 × 1), le
+deuxième crée une nouvelle taxe (−1 × 2), le troisième supprime une autorisation préalable
+(+1 × 1). L'indice vaut (−1 − 2 + 1) ÷ 3 = −0,67.
+:::
+
+Chaque article compte autant, qu'il bouleverse un secteur entier ou qu'il corrige un
+seuil. Ce choix rend l'indice simple et reproductible, mais il a un prix : une grande
+réforme libérale découpée en quelques articles peut peser moins que de nombreux petits
+articles qui ajoutent des obligations.
+
+## Ce que cette méthode ne fait pas
+
+- Elle **ne juge pas** : elle décrit une direction, sans dire si elle est bonne.
+- Elle **compte des articles**, sans mesurer leurs effets réels, leur coût ou le nombre de
+  personnes touchées.
+- Elle ne code **ni les décrets ni les amendements** : seulement les lois et ordonnances
+  adoptées.
+- Elle dépend d'une IA qui se trompe parfois, et d'une vérification par une seule personne.
+
+Pour juger jusqu'où faire confiance aux résultats, voir
+[Fiabilité et limites](fiabilite.qmd) ; pour refaire tout le calcul, voir
+[Données et code](donnees.qmd).

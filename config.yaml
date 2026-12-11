@@ -284,6 +284,12 @@ site:
   dossier: site
   dossier_donnees: site/donnees # fichiers produits par `src.site.donnees`, non versionnés
   graine_demo: 20170514
+  # Accueil et méthode (session 21, D-049). Chiffres lus dans les fichiers versionnés
+  # `analysis/indices/indices.csv` et `article/_variables.yml`, pour que la CI reconstruise
+  # le site sans les données brutes.
+  effectif_min: 20 # en dessous, l'indice d'un gouvernement est signalé « effectif faible »
+  part_peu_touchee: 0.10 # dimension « peu touchée » si elle concerne moins de 10 % des articles pertinents
+  exemple_methode: "jorf:JORFARTI000042148127" # article codé pas à pas ; hors pilote, ancrage et validation
   palette:
     fond: "#ffffff"
     texte: "#1f1f1f"
