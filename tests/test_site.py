@@ -64,7 +64,8 @@ def test_demo_donnees_fictives():
 def test_ecriture_donnees(tmp_path):
     cfg = charger_config()
     dossier = donnees.ecrire(cfg, RACINE, sortie=tmp_path)
-    for f in ("demo.csv", "palette.json", "boussole.csv", "evolution.csv"):
+    for f in ("demo.csv", "palette.json", "boussole.csv", "evolution.csv", "frise.csv",
+              "regimes.csv"):  # fmt: skip
         assert (dossier / f).exists(), f
     # booléens lisibles par d3.autoType (sinon « False » serait une chaîne, donc vraie)
     for f in ("boussole.csv", "evolution.csv"):
@@ -188,7 +189,7 @@ def _cles(noeud, prefixe=""):
 @pytest.mark.parametrize(
     "page",
     ["index.qmd", "methode.qmd", "dimensions/economique.qmd",
-     "dimensions/libertes-publiques.qmd", "dimensions/societale.qmd"],
+     "dimensions/libertes-publiques.qmd", "dimensions/societale.qmd", "gouvernements.qmd"],
 )  # fmt: skip
 def test_pages_sans_chiffre_tape(page):
     """Les chiffres de résultat viennent de `_variables.yml` : chaque variable appelée
@@ -367,6 +368,75 @@ def test_blocs_dimension(bloc):
     if bloc == "_donnees.qmd":
         for f in ("palette.json", "evolution.csv", "boussole.csv"):
             assert f'FileAttachment("../donnees/{f}")' in texte
+
+
+# --- page gouvernements (session 23, D-051) ---------------------------------------------------
+
+
+def test_frise():
+    cfg = charger_config()
+    f = donnees.frise(cfg, 2026)
+    g = f[f.rangee == "Gouvernements"]
+    assert g.nom.tolist() == [x["nom"] for x in cfg["gouvernements"]]
+    assert (pd.to_datetime(f.debut) < pd.to_datetime(f.fin)).all()
+    assert f[f.en_cours].fin.eq("2026-12-31").all() and f.en_cours.sum() == 2
+    a = f[f.rangee == "Assemblée nationale"].nom.tolist()
+    assert a[0] == "Fin de la XIVe législature" and "Sans majorité" in a
+
+
+def test_regimes_traverses():
+    cfg = charger_config()
+    par_nom = {g["nom"]: g for g in cfg["gouvernements"]}
+    assert donnees.regimes_traverses(par_nom["Philippe I"], cfg) == ["fin de la XIVe législature"]
+    assert donnees.regimes_traverses(par_nom["Borne"], cfg) == ["majorité absolue",
+                                                                "majorité relative"]  # fmt: skip
+    assert donnees.regimes_traverses(par_nom["Attal"], cfg) == [
+        "majorité relative", "assemblée dissoute", "sans majorité"]  # fmt: skip
+    assert donnees.regimes_traverses(par_nom["Lecornu II"], cfg) == ["sans majorité"]
+
+
+def test_regimes_ordre_et_effectifs():
+    cfg = charger_config()
+    r = donnees.regimes(cfg, donnees.lire_regimes())
+    ordre = [x["regime"] for x in cfg["regimes_majoritaires"] if x["regime"]]
+    for _, g in r.groupby("dimension"):
+        assert g.regime.tolist() == [x for x in ordre if x in set(g.regime)]
+    assert (r.effectif_faible == (r.n < cfg["site"]["effectif_min"])).all()
+    # seuls les articles d'avant la XVe législature (régime inconnu) manquent
+    tot = donnees.lire_indices().groupby("dimension").n.sum()
+    assert (r.groupby("dimension").n.sum() <= tot).all()
+
+
+def _regimes(lignes):
+    return pd.DataFrame(lignes, columns=["regime", "n", "indice", "ic_bas", "ic_haut"])
+
+
+def test_compare_regimes():
+    t = _regimes([("majorite_absolue", 500, -0.6, -0.65, -0.55),
+                  ("majorite_relative", 300, -1.0, -1.1, -0.9),
+                  ("sans_assemblee", 10, 0.5, -0.5, 1.5),
+                  ("sans_majorite", 300, -0.58, -0.64, -0.52)])  # fmt: skip
+    p = donnees.compare_regimes(t, 20)
+    assert p.startswith("Sous la majorité absolue, l'indice vaut −0,60.")
+    assert "Il est nettement plus bas sous la majorité relative (−1,00)." in p
+    assert "Pas d'écart net dans l'Assemblée sans majorité (−0,58)." in p
+    assert "Trop peu d'articles pendant la dissolution pour comparer." in p
+    assert "plus haut" not in p
+
+
+def test_fiches_gouvernements_a_jour():
+    cfg = charger_config()
+    attendu = donnees.fiches(cfg, donnees.lire_indices())
+    md = (SITE / "exemples/_gouvernements.md").read_text(encoding="utf-8")
+    assert md == attendu
+    assert md.count("::: {.fiche-gouv}") == len(cfg["gouvernements"])
+    assert "Aucun article touchant" in md  # Lecornu I
+    page = (SITE / "gouvernements.qmd").read_text(encoding="utf-8")
+    assert "{{< include exemples/_gouvernements.md >}}" in page
+    assert page.count("Comment lire ce graphique") == 3 and page.count("**Source :**") == 3
+    assert "une coïncidence n'est pas une cause" in page
+    for f in ("palette.json", "boussole.csv", "frise.csv", "regimes.csv"):
+        assert f'FileAttachment("donnees/{f}")' in page
 
 
 # --- accessibilité ---------------------------------------------------------------------------

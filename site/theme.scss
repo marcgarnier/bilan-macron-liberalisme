@@ -128,6 +128,20 @@ h2.anchored { border-bottom: none; }
   a { font-size: 0.9rem; }
 }
 
+// Fiches des gouvernements (session 23) : une carte par gouvernement, deux colonnes sur grand
+// écran.
+.fiches {
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  margin: 1.5rem 0;
+}
+.fiche-gouv {
+  background: $gris-doux; border-radius: 0.5rem; padding: 0.9rem 1.1rem 0.4rem;
+  border-top: 4px solid $body-color;
+  h3 { font-size: 1.2rem; margin-top: 0.2rem; }
+  .fiche-meta { display: block; font-size: 0.85rem; color: $gris-texte; margin-bottom: 0.6rem; }
+  table { font-size: 0.85rem; background: transparent; }
+}
+
 .source { font-size: 0.85rem; color: $gris-texte; }
 .sources-liste { font-size: 0.9rem; color: $gris-texte; }
 
