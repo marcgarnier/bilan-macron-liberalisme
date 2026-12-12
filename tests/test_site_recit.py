@@ -120,6 +120,8 @@ def test_image_de_partage(tmp_path):
         assert img.size == (1200, 630)
         # portrait de Macron en fond, à droite (D-059) : encre foncée dans le coin bas droit
         assert img.convert("L").crop((900, 450, 1200, 630)).getextrema()[0] < 60
+        # bas à gauche vide : X y pose le nom du site par-dessus l'aperçu (D-064)
+        assert img.convert("L").crop((0, 540, 640, 630)).getextrema()[0] > 180
     assert (SITE / "photos/question.png").is_file()  # portrait par défaut
     cfg = yaml.safe_load((SITE / "_quarto.yml").read_text(encoding="utf-8"))
     site = cfg["website"]
