@@ -28,7 +28,7 @@ website:
   # aperçu du lien sur Discord, WhatsApp, LinkedIn, X… (D-056) : adresse absolue requise
   site-url: "https://marcgarnier.github.io/bilan-macron-liberalisme/"
   image: donnees/partage.png
-  image-alt: "Macron était-il vraiment libéral ? Réponse du site, d'après les articles de loi adoptés depuis 2017."
+  image-alt: "Macron était-il vraiment libéral ?"
   open-graph:
     locale: fr_FR
     image-width: 1200
