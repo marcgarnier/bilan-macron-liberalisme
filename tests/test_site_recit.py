@@ -168,3 +168,34 @@ def test_definition_et_exemples_de_l_accueil():
     md = rediger_accueil(choix, 60)
     assert md.count("::: {.exemple .liberal}") == 3 and md.count("Aucun article retenu.") == 3
     assert "LOI n° 2020-1 du 1er janvier 2020, art. 2" in md and "(…)" in md
+
+
+def test_exemples_de_l_accueil_admis_par_la_regle():
+    """Les exemples choisis par le chercheur (D-061) doivent être admis par la règle des
+    mesures marquantes : un article exclu ou de mauvais sens est refusé."""
+    import pandas as pd
+    import pytest
+
+    from src.site.mesures import choisis
+
+    dims = ("economique", "libertes_publiques", "societale")
+    lignes = []
+    for k, d in enumerate(dims):
+        for s in (-1, 1):
+            ligne = {"id": f"a{k}{s}", "adopte": True, "pertinent": True, "confiance": 3,
+                     "extrait_trouve": True, "exclu": False}  # fmt: skip
+            ligne |= {f"dir_{x}": (s if x == d else 0) for x in dims}
+            lignes.append(ligne)
+    codes = pd.DataFrame(lignes)
+    ex = {d: {"non_liberal": f"a{k}-1", "liberal": f"a{k}1"} for k, d in enumerate(dims)}
+    choix = choisis(codes, ex)
+    assert all(len(choix[d][s]) == 1 for d in dims for s in (-1, 1))
+    ex["societale"]["liberal"] = "a2-1"  # code non libéral : refusé
+    with pytest.raises(ValueError):
+        choisis(codes, ex)
+    ex["societale"]["liberal"] = "a21"
+    codes.loc[codes.id == "a21", "exclu"] = True  # échantillon de validation : refusé
+    with pytest.raises(ValueError):
+        choisis(codes, ex)
+    cfg = yaml.safe_load((RACINE / "config.yaml").read_text(encoding="utf-8"))
+    assert set(cfg["site"]["mesures"]["exemples_accueil"]) == set(dims)

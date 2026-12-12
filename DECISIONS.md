@@ -19,6 +19,20 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-12 — Exemples de l'accueil choisis par le chercheur (D-061)
+
+- **Session** : 27
+- **Contexte** : les premiers articles de la règle automatique (D-060) n'étaient pas
+  parlants (abrogations, changements de montants). Les lois les plus connues (séparatisme,
+  sécurité globale, SILT, asile-immigration 2018, retraites) contiennent des articles des
+  échantillons de validation : leurs codes restent cachés jusqu'au retest.
+- **Décision** : le chercheur choisit un article par dimension et par sens
+  (`site.mesures.exemples_accueil`), parmi ceux qu'admet la règle des mesures marquantes
+  (adopté, pertinent, confiance 3, extrait retrouvé, hors validation, sens du code) ;
+  `src.site.mesures` refuse tout autre article. Le site le dit sous les exemples.
+- **Conséquence** : remplace la sélection automatique de D-060 pour l'accueil seulement ;
+  les pages Dimensions gardent la règle de D-050. À revoir après le retest.
+
 ## 2026-12-12 — Accueil : définition du codebook et exemples marquants (D-060)
 
 - **Session** : 27

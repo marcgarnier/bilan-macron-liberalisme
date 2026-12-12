@@ -16,8 +16,9 @@ Règle (`site.mesures` dans config.yaml) :
 
 Codes, extrait et justification sont ceux de l'IA, sans retouche.
 
-Écrit aussi `site/exemples/_exemples_accueil.md` (session 27, D-060) : pour l'accueil, le
-premier article de chaque dimension et de chaque sens selon la même règle, en version courte.
+Écrit aussi `site/exemples/_exemples_accueil.md` (session 27, D-060, D-061) : pour l'accueil,
+un article par dimension et par sens, choisi par le chercheur (`site.mesures.exemples_accueil`)
+parmi ceux qu'admet la règle ci-dessus (points 1 et 2, sens du code compris), en version courte.
 
 Usage :
     uv run python -m src.site.mesures [--donnees DOSSIER]
@@ -62,6 +63,23 @@ def selectionner(codes: pd.DataFrame, dimension: str, direction: int, k: int) ->
     c = c.assign(_int=c[f"int_{dimension}"], _sail=c.saillance.fillna(-1.0))
     c = c.sort_values(["_int", "_sail", "date", "id"], ascending=[False, False, True, True])
     return c.drop_duplicates("texte_id").head(k).drop(columns=["_int", "_sail"])
+
+
+def choisis(codes: pd.DataFrame, exemples: dict) -> dict[str, dict[int, pd.DataFrame]]:
+    """Articles de l'accueil choisis par le chercheur ; refuse un article que la règle
+    n'admet pas (non adopté, confiance < 3, exclu de la validation, mauvais sens…)."""
+    choix = {}
+    for d in DIMENSIONS:
+        choix[d] = {}
+        for s, cle in ((-1, "non_liberal"), (1, "liberal")):
+            ident = exemples[d][cle]
+            ligne = codes[(codes.id == ident) & codes.adopte & codes.pertinent
+                          & (codes.confiance == 3) & codes.extrait_trouve & ~codes.exclu
+                          & (codes[f"dir_{d}"] == s)]  # fmt: skip
+            if ligne.empty:
+                raise ValueError(f"{ident} n'est pas admis pour {d} ({cle})")
+            choix[d][s] = ligne
+    return choix
 
 
 def _extrait(texte: str, longueur: int) -> str:
@@ -173,17 +191,16 @@ def main(argv: list[str] | None = None) -> int:
     codes = lire(cfg, a.donnees)
     dossier = RACINE / cfg["site"]["dossier"] / "exemples"
     dossier.mkdir(parents=True, exist_ok=True)
-    tous = {}
     for d in DIMENSIONS:
         choix = {s: selectionner(codes, d, s, p["par_sens"]) for s in (-1, 1)}
-        tous[d] = choix
         (dossier / f"_mesures_{d}.md").write_text(
             rediger(d, choix, p["longueur_extrait"]), encoding="utf-8"
         )
         print(f"{LIBELLES[d]} : {nb(len(choix[-1]), 0)} non libérales, "
               f"{nb(len(choix[1]), 0)} libérales")  # fmt: skip
+    accueil = choisis(codes, p["exemples_accueil"])
     (dossier / "_exemples_accueil.md").write_text(
-        rediger_accueil(tous, p["longueur_accueil"]), encoding="utf-8"
+        rediger_accueil(accueil, p["longueur_accueil"]), encoding="utf-8"
     )
     return 0
 

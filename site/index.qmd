@@ -107,7 +107,7 @@ son auteur.
 ::::
 
 :::: {#exemples .chapitre titre="Des exemples"}
-[Les articles les plus marqués de chaque dimension]{.etiquette .apparait}
+[Un article par dimension et par sens]{.etiquette .apparait}
 
 [Ce que le codage range d'un côté *et de l'autre*.]{.phrase-moyenne .apparait}
 
@@ -115,7 +115,7 @@ son auteur.
 {{< include exemples/_exemples_accueil.md >}}
 :::
 
-[Intensité maximale, textes les plus débattus · [toutes les mesures marquantes](dimensions/economique.qmd)]{.source-recit .apparait}
+[Choisis par le chercheur parmi les articles codés avec la plus grande confiance · [d’autres mesures marquantes](dimensions/economique.qmd)]{.source-recit .apparait}
 ::::
 
 :::: {#economique .chapitre .economique titre="L'économie"}

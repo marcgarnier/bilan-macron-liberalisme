@@ -295,7 +295,19 @@ site:
   mesures:
     par_sens: 3 # autant d'articles dans chaque sens, pour ne privilégier aucun sens
     longueur_extrait: 400 # caractères de l'extrait cité au-delà desquels il est coupé (…)
-    longueur_accueil: 170 # même règle, extrait plus court pour l'accueil (session 27, D-060)
+    longueur_accueil: 340 # extrait plus court pour l'accueil (session 27, D-060)
+    # Exemples de l'accueil choisis par le chercheur (D-061), un par dimension et par sens,
+    # parmi les articles admis par la règle ci-dessus (vérifié par src.site.mesures).
+    exemples_accueil:
+      economique:
+        non_liberal: "jorf:JORFARTI000036339406" # fin des hydrocarbures, 2017
+        liberal: "jorf:JORFARTI000035607331" # primauté de l'accord collectif, 2017
+      libertes_publiques:
+        non_liberal: "jorf:JORFARTI000038358592" # visage dissimulé en manifestation, 2019
+        liberal: "jorf:JORFARTI000049040328" # pas d'OQTF pour un mineur, 2024
+      societale:
+        non_liberal: "jorf:JORFARTI000051244551" # interdiction des « puffs », 2025
+        liberal: "jorf:JORFARTI000045197703" # adoption ouverte aux couples non mariés, 2022
   # Explorateur des textes et jeu (session 24, D-052), fichiers écrits par
   # `src.site.explorateur` dans site/corpus/ (versionnés).
   explorateur:
