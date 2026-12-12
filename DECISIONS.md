@@ -19,6 +19,34 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-11 — Site : fiabilité et limites, glossaire, données et code (D-053)
+
+- **Session** : 25
+- **Contexte** : la page « Fiabilité » doit montrer l'accord IA–humain, les biais et la
+  robustesse ; les codes du chercheur (`validation/test.xlsx`) et les réponses de l'IA sont
+  locaux, alors que la CI reconstruit le site sans eux.
+- **Options envisagées** : (a) relire le rapport de validation Markdown ; (b) recalculer
+  depuis les données locales vers des fichiers versionnés ; (c) se limiter aux alphas de
+  `article/_variables.yml`.
+- **Décision** : (b). `src.site.fiabilite` (non relancé par la CI) écrit dans
+  `site/fiabilite/` des agrégats seulement : accord brut et alpha par variable avec un IC à
+  95 % par bootstrap des articles (graine et répétitions de `validation.bootstrap`),
+  matrices de confusion des sens, indice IA et indice chercheur sur les mêmes articles,
+  accord selon la confiance de l'IA (couples article × dimension touchés par au moins un
+  des deux codeurs, pour ne pas gonfler l'accord par les « non touchée » communs), biais par
+  dimension, gouvernement et type (même calcul que le rapport). `src.site.donnees` (relancé
+  par la CI) en tire les phrases de la page par règle, et calcule `robustesse.csv` (indice
+  d'ensemble de chaque variante, agrégé exactement comme l'indice de base ; la variante
+  « sens seul », sur une autre échelle, n'est pas tracée mais compte dans la phrase).
+  Référence à citer tirée de `CITATION.cff` (« s. d. » tant qu'il n'a pas de
+  `date-released`). Le glossaire ne contient aucun chiffre de résultat.
+- **Justification** : aucun chiffre tapé à la main (D-049) ; publier des agrégats ne révèle
+  aucun code d'article de l'échantillon (D-052) ; dire sans détour que l'accord n'atteint
+  pas le seuil et que l'IA penche légèrement vers le sens non libéral.
+- **Conséquences** : après le retest ou un nouveau codage, relancer
+  `uv run python -m src.site.fiabilite` puis committer `site/fiabilite/`. Pages
+  `fiabilite.qmd`, `glossaire.qmd`, `donnees.qmd` ; tests `tests/test_site_fiabilite.py`.
+
 ## 2026-12-11 — Site : explorateur des textes et jeu « À vous de coder » (D-052)
 
 - **Session** : 24.

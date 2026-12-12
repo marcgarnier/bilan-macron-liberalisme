@@ -65,7 +65,7 @@ def test_ecriture_donnees(tmp_path):
     cfg = charger_config()
     dossier = donnees.ecrire(cfg, RACINE, sortie=tmp_path)
     for f in ("demo.csv", "palette.json", "boussole.csv", "evolution.csv", "frise.csv",
-              "regimes.csv"):  # fmt: skip
+              "regimes.csv", "robustesse.csv"):  # fmt: skip
         assert (dossier / f).exists(), f
     # booléens lisibles par d3.autoType (sinon « False » serait une chaîne, donc vraie)
     for f in ("boussole.csv", "evolution.csv"):

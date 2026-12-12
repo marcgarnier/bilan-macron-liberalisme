@@ -81,3 +81,62 @@ regimes:
   economique: Sous la majorité absolue, l'indice vaut −0,60. Il est nettement plus haut pendant la dissolution (+0,47). Pas d'écart net sous la majorité relative (−0,66) ni dans l'Assemblée sans majorité (−0,59).
   libertes_publiques: Sous la majorité absolue, l'indice vaut −0,59. Il est nettement plus bas sous la majorité relative (−0,97) et dans l'Assemblée sans majorité (−1,09). Trop peu d'articles pendant la dissolution pour comparer.
   societale: Sous la majorité absolue, l'indice vaut +0,21. Pas d'écart net sous la majorité relative (+0,43) ni dans l'Assemblée sans majorité (+0,38).
+fiab:
+  n: '299'
+  n_echantillon: '400'
+  graves_n: '9'
+  graves: 3,0 %
+  mineures: 32 %
+  repetitions: 2 000
+  phrase_alpha: 'Aucune variable n''atteint le seuil de 0,80 fixé par le protocole, ni même le seuil de 0,67 qui autoriserait des conclusions provisoires : l''accord entre l''IA et le chercheur est modéré.'
+  graves_au_dessus: au-dessus
+  alpha_pertinent: 0,53
+  accord_pertinent: 77 %
+  alpha_dir_economique: 0,46
+  accord_dir_economique: 73 %
+  alpha_dir_libertes_publiques: 0,62
+  accord_dir_libertes_publiques: 90 %
+  alpha_dir_societale: 0,24
+  accord_dir_societale: 98 %
+  alpha_saillance: 0,52
+  accord_saillance: 66 %
+  biais_dimensions: Sur les dimensions économique et libertés publiques, l'IA code en moyenne un peu plus dans le sens non libéral que le chercheur (écart moyen de −0,10 point dans chaque cas, sur une échelle de −3 à +3, un écart qui ne s'explique pas par le hasard). Aucun écart net pour la dimension sociétale.
+  biais_gouvernements: L'écart est net pour Lecornu II et Philippe II (dans le sens non libéral) ; pour les autres gouvernements, il ne se distingue pas de zéro. Les différences entre gouvernements sont à lire avec cette marge en tête.
+  ia_economique: −0,74
+  humain_economique: −0,66
+  n_ia_economique: '116'
+  n_humain_economique: '85'
+  ia_libertes_publiques: −1,17
+  humain_libertes_publiques: −0,94
+  n_ia_libertes_publiques: '54'
+  n_humain_libertes_publiques: '35'
+  ia_societale: +0,33
+  humain_societale: +1,00
+  n_ia_societale: '6'
+  n_humain_societale: '2'
+  comparaison_peu: Pour la dimension sociétale, trop peu d'articles de l'échantillon sont concernés pour comparer.
+  accord_conf3: 82 %
+  accord_conf_moins: 33 %
+  robustesse: 'La conclusion ne dépend d''aucune de ces variantes pour les dimensions économique (sens non libéral), des libertés publiques (sens non libéral) et sociétale (sens libéral) : toutes vont dans le même sens que l''indice de base.'
+  meme_sens: Avec les codes de l'IA comme avec ceux du chercheur, l'indice va dans le même sens pour les dimensions économique et libertés publiques.
+  chapeau: En partie, et cette page dit pourquoi sans détour. L'IA et le chercheur s'accordent souvent, mais pas assez pour atteindre le seuil fixé à l'avance. L'IA penche légèrement plus que le chercheur vers le sens non libéral. Les grandes conclusions résistent pourtant à tous les tests de robustesse.
+  dsl_seuil: '30'
+  dsl_eco: −0,59
+  dsl_eco_llm: −0,60
+  dsl_eco_bas: −0,90
+  dsl_eco_haut: −0,27
+  dsl_phrase: la correction change peu l'indice, mais l'incertitude réelle est bien plus large que ne le laisse croire le grand nombre d'articles.
+  dsl_non_estimables: 'Pour les dimensions libertés publiques et sociétale, trop peu d''articles codés par le chercheur sont concernés : la correction n''est pas estimable.'
+  correlation_epl: +0,32
+  annees_epl: '9'
+  correlation_vdem: −0,21
+  annees_vdem: '9'
+  retest_n: '60'
+  retest_jours: '14'
+  retest: 'Le retest est en cours : ses résultats seront ajoutés ici.'
+citation:
+  texte: Garnier, Marc (s. d.). Bilan libéral des présidences Macron, version 0.1.0 [code et données]. Université Laval. https://github.com/marcgarnier/bilan-macron-liberalisme
+  depot: https://github.com/marcgarnier/bilan-macron-liberalisme
+  releases: https://github.com/marcgarnier/bilan-macron-liberalisme/releases
+  version: 0.1.0
+modele_id: claude-haiku-5-5

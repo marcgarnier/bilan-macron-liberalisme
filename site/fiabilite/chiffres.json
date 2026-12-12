@@ -1,0 +1,12 @@
+{
+ "n": 299,
+ "n_echantillon": 400,
+ "graves": 9,
+ "part_graves": 0.030100334448160536,
+ "mineures": 97,
+ "part_mineures": 0.32441471571906355,
+ "seuil_alpha": 0.8,
+ "seuil_alpha_provisoire": 0.667,
+ "seuil_graves": 0.02,
+ "repetitions": 2000
+}

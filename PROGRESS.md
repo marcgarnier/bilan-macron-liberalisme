@@ -1,16 +1,15 @@
 # PROGRESS — Note de passation entre sessions
-## Dernière session : 24 — Site : explorateur des textes et jeu (2026-12-11)
+## Dernière session : 25 — Site : fiabilité et limites, glossaire, données et code (2026-12-11)
 
 ## Fait
-- Site : accueil, méthode, dimensions, gouvernements, puis explorateur des textes et jeu
-  « À vous de coder » (D-052) ; 293 textes de validation masqués jusqu'au retest.
+- Les neuf pages du site sont écrites ; agrégats de validation dans `site/fiabilite/`
+  (`uv run python -m src.site.fiabilite`, données locales ; D-053).
 
 ## En suspens
-- Après le retest : `site.explorateur.retest_fait: true`, relancer
-  `uv run python -m src.site.explorateur`, committer `site/corpus/` (le jeu s'étoffe).
-- Quarto non installé : pages vérifiées hors Quarto (page d'essai) ; relire en ligne.
-- Dates des gouvernements (`config.yaml`, D-001) à vérifier sur Légifrance.
-- Relecture de l'article ; bibliographie ; retest (60) au plus tôt le 2026-12-23.
+- Fusionner la PR de la session 24 avant celle de la session 25 (branche empilée).
+- Quarto non installé : pages vérifiées hors Quarto ; relire le site en ligne.
+- Dates des gouvernements (D-001) à vérifier ; relecture de l'article ; release `data-v1`.
 
 ## Prochaine session
-25 : fiabilité et limites, glossaire, données et code.
+13 : retest (au plus tôt le 2026-12-23), puis `site.explorateur.retest_fait: true`, relancer
+`src.site.explorateur` et `src.site.fiabilite`, ajouter le retest à la page Fiabilité.

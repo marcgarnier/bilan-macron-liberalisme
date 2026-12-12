@@ -11,6 +11,9 @@ project:
     # explorateur et jeu (session 24, D-052) : fichiers versionnés écrits par src.site.explorateur
     - corpus/*.json
     - corpus/textes/*.json
+    # fiabilité (session 25, D-053) : agrégats de validation écrits par src.site.fiabilite
+    - fiabilite/*.csv
+    - fiabilite/*.json
     - js/*.js
 
 lang: fr

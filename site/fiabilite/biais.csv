@@ -1,0 +1,14 @@
+groupe,groupe_libelle,modalite,dispositions,accord,diff_reste,diff_significative,ecart_signe,biais_systematique,accord_bas,accord_haut,ecart_bas,ecart_haut
+dimension,Dimension,Économique,299,0.7291,-0.2107,true,-0.1003,true,0.6789,0.7759,-0.1874,-0.0134
+dimension,Dimension,Libertés publiques,299,0.8997,0.0452,false,-0.1003,true,0.8629,0.9331,-0.1572,-0.0434
+dimension,Dimension,Sociétale,299,0.9799,0.1656,true,0.0,false,0.9632,0.9933,-0.0167,0.0167
+gouvernement,Gouvernement,Attal,10,0.8667,-0.003,false,0.0,false,0.7,1.0,-0.1333,0.1333
+gouvernement,Gouvernement,Barnier,6,0.8889,0.0197,false,0.1111,false,0.7778,1.0,0.0,0.2222
+gouvernement,Gouvernement,Bayrou,17,0.8824,0.0136,false,-0.1176,false,0.8039,0.9608,-0.2353,0.0196
+gouvernement,Gouvernement,Borne,45,0.8889,0.0227,false,-0.0519,false,0.837,0.9407,-0.1407,0.0296
+gouvernement,Gouvernement,Castex,64,0.9167,0.0599,true,-0.0417,false,0.8802,0.9531,-0.099,0.0208
+gouvernement,Gouvernement,Lecornu II,58,0.8333,-0.045,false,-0.1034,true,0.7759,0.8851,-0.1897,-0.023
+gouvernement,Gouvernement,Philippe II,99,0.8485,-0.0315,false,-0.0774,true,0.8081,0.8855,-0.1516,-0.0067
+type,Type de texte,Loi,100,0.85,-0.0294,false,-0.0533,false,0.81,0.8867,-0.1267,0.0133
+type,Type de texte,Ordonnance,99,0.9057,0.0541,true,-0.0539,true,0.8753,0.936,-0.101,-0.0067
+type,Type de texte,Projet de loi initial,100,0.8533,-0.0244,false,-0.0933,true,0.8133,0.89,-0.16,-0.03
