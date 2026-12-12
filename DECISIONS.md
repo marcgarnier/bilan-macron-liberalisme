@@ -19,6 +19,47 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-12 — Explication « En clair » sous chaque exemple de l'accueil (D-062)
+
+- **Session** : 27
+- **Contexte** : le chercheur trouve les extraits de loi difficiles à comprendre seuls.
+- **Décision** : chaque exemple de l'accueil reçoit une explication en mots simples, écrite
+  pour le site (`site.mesures.exemples_accueil`, config.yaml) et relue par le chercheur.
+  Elle redit ce que fait l'article et pourquoi le code de l'IA le range dans ce sens, selon
+  la règle du codebook ; elle ne change aucun code et ne juge pas la mesure. Le texte de
+  loi reste affiché en dessous, en plus petit.
+- **Conséquence** : le site signale que ces explications ont été écrites pour lui.
+
+## 2026-12-12 — Exemples de l'accueil choisis par le chercheur (D-061)
+
+- **Session** : 27
+- **Contexte** : les premiers articles de la règle automatique (D-060) n'étaient pas
+  parlants (abrogations, changements de montants). Les lois les plus connues (séparatisme,
+  sécurité globale, SILT, asile-immigration 2018, retraites) contiennent des articles des
+  échantillons de validation : leurs codes restent cachés jusqu'au retest.
+- **Décision** : le chercheur choisit un article par dimension et par sens
+  (`site.mesures.exemples_accueil`), parmi ceux qu'admet la règle des mesures marquantes
+  (adopté, pertinent, confiance 3, extrait retrouvé, hors validation, sens du code) ;
+  `src.site.mesures` refuse tout autre article. Le site le dit sous les exemples.
+- **Conséquence** : remplace la sélection automatique de D-060 pour l'accueil seulement ;
+  les pages Dimensions gardent la règle de D-050. À revoir après le retest.
+
+## 2026-12-12 — Accueil : définition du codebook et exemples marquants (D-060)
+
+- **Session** : 27
+- **Contexte** : le chercheur veut, à la place de la phrase « libéral décrit une direction,
+  pas un jugement », la définition retenue par le codebook, une courte section d'exemples
+  libéraux et non libéraux, et retirer de l'accueil le chapitre des articles recodés à
+  l'aveugle (gardé sur « Données et code »).
+- **Décision** : le chapitre « La définition » reprend le codebook (section 2 : trois
+  dimensions séparées ; sections 6 à 8 : sens libéral et non libéral de chacune), en
+  abrégé, sans changer ses règles. Le chapitre « Des exemples » montre, pour chaque
+  dimension et chaque sens, le premier article de la règle des mesures marquantes (D-050),
+  écrit par `src.site.mesures` dans `site/exemples/_exemples_accueil.md` (versionné).
+  Le portrait de ce chapitre passe en haut de « Données et code ».
+- **Conséquence** : aucun exemple choisi à la main ; les exemples de l'accueil sont toujours
+  les premiers de ceux des pages Dimensions.
+
 ## 2026-12-12 — Image de partage avec un portrait en fond (D-059)
 
 - **Session** : 27

@@ -16,6 +16,10 @@ Règle (`site.mesures` dans config.yaml) :
 
 Codes, extrait et justification sont ceux de l'IA, sans retouche.
 
+Écrit aussi `site/exemples/_exemples_accueil.md` (session 27, D-060, D-061) : pour l'accueil,
+un article par dimension et par sens, choisi par le chercheur (`site.mesures.exemples_accueil`)
+parmi ceux qu'admet la règle ci-dessus (points 1 et 2, sens du code compris), en version courte.
+
 Usage :
     uv run python -m src.site.mesures [--donnees DOSSIER]
 """
@@ -61,6 +65,23 @@ def selectionner(codes: pd.DataFrame, dimension: str, direction: int, k: int) ->
     return c.drop_duplicates("texte_id").head(k).drop(columns=["_int", "_sail"])
 
 
+def choisis(codes: pd.DataFrame, exemples: dict) -> dict[str, dict[int, pd.DataFrame]]:
+    """Articles de l'accueil choisis par le chercheur ; refuse un article que la règle
+    n'admet pas (non adopté, confiance < 3, exclu de la validation, mauvais sens…)."""
+    choix = {}
+    for d in DIMENSIONS:
+        choix[d] = {}
+        for s, cle in ((-1, "non_liberal"), (1, "liberal")):
+            ident = exemples[d][cle]["id"]
+            ligne = codes[(codes.id == ident) & codes.adopte & codes.pertinent
+                          & (codes.confiance == 3) & codes.extrait_trouve & ~codes.exclu
+                          & (codes[f"dir_{d}"] == s)]  # fmt: skip
+            if ligne.empty:
+                raise ValueError(f"{ident} n'est pas admis pour {d} ({cle})")
+            choix[d][s] = ligne.assign(explication=exemples[d][cle].get("explication", ""))
+    return choix
+
+
 def _extrait(texte: str, longueur: int) -> str:
     texte = " ".join(str(texte).split())
     if len(texte) <= longueur:
@@ -87,6 +108,44 @@ def rediger(dimension: str, choix: dict[int, pd.DataFrame], longueur: int) -> st
                   f"*Pourquoi ce code, selon l'IA :* {_echapper(r.justification)}", "",
                   f"[Lire l'article sur Légifrance]({r.lien})", ":::", ""]  # fmt: skip
         o += [":::", ""]
+    o += [":::", ""]
+    return "\n".join(o)
+
+
+def _court(titre: str, numero: str, longueur: int) -> str:
+    """Titre du texte raccourci, suivi du numéro d'article."""
+    titre = re.sub(r"\s*\(\d+\)\s*$", "", str(titre)).strip()
+    return f"{_extrait(titre, longueur)}, art. {numero}"
+
+
+def rediger_accueil(choix: dict[str, dict[int, pd.DataFrame]], longueur: int) -> str:
+    """Exemples de l'accueil : une ligne par dimension, non libéral à gauche, libéral à droite
+    (comme l'axe des graphiques), un article par sens."""
+    o = ["<!-- Écrit par src/site/mesures.py : ne pas modifier à la main. -->", "",
+         "::: {.exemples-accueil}", "::: {.sens-titre}", "← Sens non libéral", ":::", "",
+         "::: {.sens-titre}", "Sens libéral →", ":::", ""]  # fmt: skip
+    for d in DIMENSIONS:
+        o += [f"::: {{.exemple-dimension .{d}}}", LIBELLES[d], ":::", ""]
+        for s in (-1, 1):
+            classe = "liberal" if s > 0 else "non-liberal"
+            lignes = list(choix[d][s].itertuples())
+            if not lignes:
+                o += [f"::: {{.exemple .{classe}}}", "Aucun article retenu.", ":::", ""]
+                continue
+            r = lignes[0]
+            o += [
+                f"::: {{.exemple .{classe}}}",
+                f"<!-- {r.id} -->",
+                f"**{_echapper(_court(r.texte_titre, r.numero_article, 110))}**",
+                "",
+            ]
+            explication = " ".join(str(getattr(r, "explication", "") or "").split())
+            if explication:
+                o += [f"[En clair]{{.en-clair}} {_echapper(explication)}", ""]
+            o += [f"[Le texte : « {_echapper(_extrait(r.extrait_cite, longueur))} »]"
+                  "{.texte-loi}", "",
+                  f"[{r.gouvernement} · {date_fr(r.date)} · [Légifrance]({r.lien})]"
+                  "{.mesure-meta}", ":::", ""]  # fmt: skip
     o += [":::", ""]
     return "\n".join(o)
 
@@ -147,6 +206,10 @@ def main(argv: list[str] | None = None) -> int:
         )
         print(f"{LIBELLES[d]} : {nb(len(choix[-1]), 0)} non libérales, "
               f"{nb(len(choix[1]), 0)} libérales")  # fmt: skip
+    accueil = choisis(codes, p["exemples_accueil"])
+    (dossier / "_exemples_accueil.md").write_text(
+        rediger_accueil(accueil, p["longueur_accueil"]), encoding="utf-8"
+    )
     return 0
 
 
