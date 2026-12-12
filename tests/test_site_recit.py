@@ -108,18 +108,18 @@ def test_accroche_suit_le_verdict():
 
 
 def test_image_de_partage(tmp_path):
-    """Image Open Graph 1200 × 630, écrite avec les variables du site et déclarée à Quarto."""
+    """Image Open Graph 1200 × 630 (question et portrait, D-059), déclarée à Quarto."""
     from PIL import Image
 
     from src.site.partage import image_partage
 
-    v = {"corpus": {"annee_debut": "2017", "annee_fin": "2026", "adoptes": "20 859"},
-         "accroche": {"mot": "Non."}}  # fmt: skip
     palette = yaml.safe_load((RACINE / "config.yaml").read_text(encoding="utf-8"))["site"]
-    chemin = image_partage(v, palette["palette"], SITE / "polices", tmp_path / "p.png",
-                           "exemple.org/site")  # fmt: skip
+    chemin = image_partage(palette["palette"], SITE / "polices", tmp_path / "p.png")
     with Image.open(chemin) as img:
         assert img.size == (1200, 630)
+        # portrait de Macron en fond, à droite (D-059) : encre foncée dans le coin bas droit
+        assert img.convert("L").crop((900, 450, 1200, 630)).getextrema()[0] < 60
+    assert (SITE / "photos/question.png").is_file()  # portrait par défaut
     cfg = yaml.safe_load((SITE / "_quarto.yml").read_text(encoding="utf-8"))
     site = cfg["website"]
     assert site["site-url"] == palette["url"]  # même adresse que config.yaml

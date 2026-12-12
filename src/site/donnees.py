@@ -811,9 +811,8 @@ def ecrire(cfg: dict, racine: Path = RACINE, sortie: Path | None = None) -> Path
     # image de partage (Open Graph), recalculée avec les chiffres (D-056)
     from src.site.partage import image_partage
 
-    adresse = cfg["site"]["url"].removeprefix("https://").rstrip("/")
-    image_partage(v, cfg["site"]["palette"], racine / cfg["site"]["dossier"] / "polices",
-                  dossier / "partage.png", adresse)  # fmt: skip
+    image_partage(cfg["site"]["palette"], racine / cfg["site"]["dossier"] / "polices",
+                  dossier / "partage.png")  # fmt: skip
     (sortie / cfg["site"]["dossier"] / "_variables.yml").write_text(texte, encoding="utf-8")
     return dossier
 

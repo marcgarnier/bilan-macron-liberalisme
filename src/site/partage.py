@@ -1,9 +1,8 @@
 """Image de partage du site (Open Graph, 1200 × 630), session 26, DECISIONS D-056.
 
 Affichée par Discord, WhatsApp, LinkedIn… sous le lien du site. Même allure que le récit
-d'accueil : papier, encre, bande de points Ben-Day bleus (style imprimé, session 27, D-058).
-Elle ne montre que la question, pas la réponse ;
-les années viennent des variables calculées par `src.site.donnees`.
+d'accueil : papier, encre, portrait en demi-teinte sur disque Ben-Day (D-058, D-059).
+Elle ne montre que la question, en grand, et le portrait : ni réponse, ni étiquette, ni adresse.
 """
 
 from __future__ import annotations
@@ -34,46 +33,54 @@ def police(dossier: Path, fichier: str, taille: int) -> ImageFont.FreeTypeFont:
 
 
 def _fond(fond: str, points: tuple[int, int, int]) -> Image.Image:
-    """Papier et bande de points Ben-Day en bas, comme les portraits du récit."""
+    """Papier et grand disque de points Ben-Day à droite, derrière le portrait."""
     img = Image.new("RGB", (LARGEUR, HAUTEUR), _hex(fond))
     d = ImageDraw.Draw(img)
     pas, r = 18, 3.4
-    for j, y in enumerate(range(HAUTEUR - 112, HAUTEUR + pas, pas)):
+    cx, cy, rayon = 930, 360, 300  # disque, comme le portrait de l'accueil
+    for j, y in enumerate(range(0, HAUTEUR + pas, pas)):
         for x in range((pas // 2) * (j % 2), LARGEUR + pas, pas):
-            d.ellipse((x - r, y - r, x + r, y + r), fill=points)
+            if (x - cx) ** 2 + (y - cy) ** 2 <= rayon**2:
+                d.ellipse((x - r, y - r, x + r, y + r), fill=points)
     return img
 
 
-def image_partage(v: dict, palette: dict, polices: Path, chemin: Path, adresse: str) -> Path:
-    """Écrit l'image de partage ; `v` = variables du site (`donnees.variables`).
+def _portrait(chemin: Path, hauteur: int) -> Image.Image:
+    """Portrait en demi-teinte du récit (PNG transparent écrit par `src.site.photos`)."""
+    with Image.open(chemin) as p:
+        p = p.convert("RGBA")
+        return p.resize((round(p.width * hauteur / p.height), hauteur), Image.LANCZOS)
 
-    La question seule, sans la réponse (choix du chercheur, 2026-12-12) : le lecteur la
-    découvre sur le site."""
+
+def image_partage(palette: dict, polices: Path, chemin: Path, portrait: Path | None = None) -> Path:
+    """Écrit l'image de partage.
+
+    La question seule, en grand, sans la réponse, ni étiquette, ni adresse (choix du
+    chercheur, 2026-12-12) : le lecteur découvre la réponse sur le site. Un portrait de
+    Macron en demi-teinte est posé en fond, à droite (D-059) ; par défaut celui de la
+    question du récit."""
     texte, lien = _hex(palette["texte"]), _hex(palette["lien"])
+    papier = _hex(palette["fond"])
     img = _fond(palette["fond"], (112, 131, 230))  # bleu Ben-Day du thème ($benday)
+    portrait = portrait or polices.parent / "photos" / "question.png"
+    if portrait.is_file():
+        p = _portrait(portrait, 560)
+        img.paste(p, (LARGEUR - p.width + 40, HAUTEUR - p.height), p)
     d = ImageDraw.Draw(img)
-    mono = police(polices, "geist-mono-latin-400-normal.woff2", 22)
-    serif = police(polices, "instrument-serif-latin-400-normal.woff2", 172)
-    italique = police(polices, "instrument-serif-latin-400-italic.woff2", 172)
-    m = 72  # marge
-    c = v["corpus"]
-    d.text((m, 58), f"BILAN DES PRÉSIDENCES MACRON · {c['annee_debut']}–{c['annee_fin']}",
-           font=mono, fill=texte)  # fmt: skip
-    for y in (98, 104):  # double filet, comme le bandeau du site
-        d.line((m, y, LARGEUR - m, y), fill=texte, width=2)
-    # deux lignes : « Macron était-il » / « vraiment libéral ? », « libéral » en italique bleu
-    lignes = [[(QUESTION[0].split(" vraiment")[0], serif, texte)],
-              [("vraiment ", serif, texte), (QUESTION[1], italique, lien),
-               (QUESTION[2], serif, texte)]]  # fmt: skip
+    serif = police(polices, "instrument-serif-latin-400-normal.woff2", 166)
+    italique = police(polices, "instrument-serif-latin-400-italic.woff2", 166)
+    m = 56  # marge
+    # quatre lignes courtes, à gauche du visage : « Macron » / « était-il » / « vraiment » /
+    # « libéral ? », « libéral » en italique bleu ; liseré de papier autour des lettres
+    mots = QUESTION[0].split()
+    lignes = [[(mot, serif, texte)] for mot in mots]
+    lignes.append([(QUESTION[1], italique, lien), (QUESTION[2], serif, texte)])
     for k, ligne in enumerate(lignes):
         x = m
         for morceau, f, couleur in ligne:
-            d.text((x, 118 + 192 * k), morceau, font=f, fill=couleur)
+            d.text((x, 4 + 146 * k), morceau, font=f, fill=couleur,
+                   stroke_width=6, stroke_fill=papier)  # fmt: skip
             x += d.textlength(morceau, font=f)
-    # adresse sur un cartouche de papier posé sur la trame
-    largeur = d.textlength(adresse.upper(), font=mono)
-    d.rectangle((m - 14, 548, m + largeur + 14, 590), fill=_hex(palette["fond"]), outline=texte)
-    d.text((m, 556), adresse.upper(), font=mono, fill=texte)
     chemin.parent.mkdir(parents=True, exist_ok=True)
     img.save(chemin, optimize=True)
     return chemin
