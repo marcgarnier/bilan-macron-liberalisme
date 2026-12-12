@@ -19,6 +19,22 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-12 — Site : ouverture du récit par la question et une réponse courte (D-055)
+
+- **Session** : 26 (suite)
+- **Contexte** : le chercheur veut une ouverture plus accrocheuse : « Macron est-il un
+  président libéral ? » puis, au défilement, « Non, pas d'après… ».
+- **Décision** : premier chapitre « Emmanuel Macron est-il un président libéral ? » (au
+  présent : son mandat court jusqu'en 2027) ; deuxième chapitre « En bref » : un mot
+  géant (« Non. », « Oui. » ou « Ça dépend. »), une phrase (« Pas d'après les lois adoptées
+  sous sa présidence. ») et le détail par dimension. Le mot et le détail sont calculés par
+  `src.site.donnees.accroche` à partir du même verdict que `reponse` (D-049), jamais tapés.
+- **Justification** : demande du chercheur ; la réponse porte sur les lois de la période, pas
+  sur la personne, et renvoie au chapitre « Le mot » (« libéral » décrit une direction, pas
+  un jugement) pour garder la neutralité.
+- **Conséquences** : `site/index.qmd`, `site/theme.scss`, `src/site/donnees.py`, test
+  `test_accroche_suit_le_verdict`.
+
 ## 2026-12-11 — Site : refonte visuelle sur le modèle, récit plein écran et thème sombre (D-054)
 
 - **Session** : 26

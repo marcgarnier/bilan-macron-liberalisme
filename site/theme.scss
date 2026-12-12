@@ -315,6 +315,9 @@ h2.anchored { border-bottom: none; }
   a { color: $gris-texte; text-decoration: underline; text-underline-offset: 3px; } }
 .recit .defiler { @include etiquette; color: $gris-texte; position: absolute; bottom: 5.5rem; left: 0; right: 0;
   &::after { content: "↓"; display: block; margin-top: 0.4rem; font-size: 1rem; } }
+// Réponse courte de l'ouverture : un mot, très grand (« Non. »).
+.recit .mot-geant { display: block; font-weight: 900; text-transform: uppercase; line-height: 0.85;
+  font-size: clamp(6rem, 2rem + 20vw, 19rem); letter-spacing: -0.05em; margin: 0 0 1.5rem; color: $link-color; }
 .recit .verdict { display: block; font-weight: 900; text-transform: uppercase; font-size: clamp(2.6rem, 1.2rem + 6.5vw, 7.5rem); line-height: 0.95; letter-spacing: -0.02em; margin: 0.5rem 0 1.5rem; }
 
 // Deux colonnes côte à côte (sens libéral / non libéral), à gauche le non libéral comme l'axe.
