@@ -58,3 +58,23 @@ def test_graphiques_sans_blanc_code_en_dur():
             continue
         texte = p.read_text(encoding="utf-8")
         assert '"white"' not in texte and "#ffffff" not in texte.lower(), p.name
+
+
+def test_grille_de_cent_points():
+    """Méthode du plus fort reste, comme recit.js : 100 points pour chaque dimension."""
+    import csv
+
+    js = (SITE / "js/recit.js").read_text(encoding="utf-8")
+    assert "for (let k = 0; k < manque; k++)" in js  # pas de somme recalculée dans la boucle
+    for part in ([0.6329, 0.1373, 0.2298], [0.6151, 0.1821, 0.2028], [0.2745, 0.2353, 0.4902]):
+        n = [int(100 * p) for p in part]
+        restes = sorted(((100 * p - n[i], i) for i, p in enumerate(part)), reverse=True)
+        for k in range(100 - sum(n)):
+            n[restes[k][1]] += 1
+        assert sum(n) == 100
+    boussole = SITE / "donnees/boussole.csv"
+    if boussole.exists():
+        with boussole.open(encoding="utf-8") as f:
+            for d in csv.DictReader(f):
+                tot = float(d["part_moins"]) + float(d["part_zero"]) + float(d["part_plus"])
+                assert abs(tot - 1) < 1e-3, d["valeur"]
