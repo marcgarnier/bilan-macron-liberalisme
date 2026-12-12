@@ -24,7 +24,8 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 - **Session** : 27
 - **Contexte** : le chercheur veut, sur l'image de partage, la question et une photo de
   Macron en fond (remplace la présentation de D-056, qui n'avait que la question).
-- **Décision** : la question reste seule, sans la réponse, sur quatre lignes à gauche ; le
+- **Décision** : la question reste seule, sans la réponse, en grand sur quatre lignes à
+  gauche, sans étiquette ni adresse (le lien partagé affiche déjà l'adresse) ; le
   portrait en demi-teinte de la question du récit (`site/photos/question.png`) est posé à
   droite sur un disque de points Ben-Day, sans que le texte couvre le visage.
 - **Conséquence** : l'image dépend du portrait versionné dans `site/photos/` ; sans lui,
