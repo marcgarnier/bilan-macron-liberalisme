@@ -19,6 +19,22 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-12 — Accueil : définition du codebook et exemples marquants (D-060)
+
+- **Session** : 27
+- **Contexte** : le chercheur veut, à la place de la phrase « libéral décrit une direction,
+  pas un jugement », la définition retenue par le codebook, une courte section d'exemples
+  libéraux et non libéraux, et retirer de l'accueil le chapitre des articles recodés à
+  l'aveugle (gardé sur « Données et code »).
+- **Décision** : le chapitre « La définition » reprend le codebook (section 2 : trois
+  dimensions séparées ; sections 6 à 8 : sens libéral et non libéral de chacune), en
+  abrégé, sans changer ses règles. Le chapitre « Des exemples » montre, pour chaque
+  dimension et chaque sens, le premier article de la règle des mesures marquantes (D-050),
+  écrit par `src.site.mesures` dans `site/exemples/_exemples_accueil.md` (versionné).
+  Le portrait de ce chapitre passe en haut de « Données et code ».
+- **Conséquence** : aucun exemple choisi à la main ; les exemples de l'accueil sont toujours
+  les premiers de ceux des pages Dimensions.
+
 ## 2026-12-12 — Image de partage avec un portrait en fond (D-059)
 
 - **Session** : 27

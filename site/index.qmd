@@ -48,7 +48,7 @@ lisible. -->
 :::
 :::
 
-[« Libéral » décrit une direction, pas un jugement · [ce que veut dire le mot](#mot)]{.source-recit .apparait}
+[[Ce que « libéral » veut dire ici](#mot)]{.source-recit .apparait}
 ::::
 
 :::: {#corpus .chapitre titre="Ce qui a été lu"}
@@ -68,28 +68,54 @@ dimensions ; les autres sont techniques et ne comptent pas.]{.texte .apparait}
 [Légifrance · codage par {{< var modele >}} · [comment ça marche](methode.qmd)]{.source-recit .apparait}
 ::::
 
-:::: {#mot .chapitre .braise titre="Le mot"}
-[« Libéral » : ni compliment, ni critique]{.etiquette .apparait}
+:::: {#mot .chapitre .braise titre="La définition"}
+[Définition retenue · ni compliment, ni critique]{.etiquette .apparait}
 
-[Ici, « libéral » décrit une *direction*, pas un jugement.]{.phrase-moyenne .apparait}
+[Le libéralisme n'est pas mesuré sur une seule échelle, mais sur *trois* dimensions séparées.]{.phrase-moyenne .apparait}
 
-::: {.deux-sens .apparait}
-::: {}
-[← Sens non libéral]{.etiquette}
+::: {.trois-definitions .apparait}
+::: {.definition .economique}
+[Économique]{.etiquette}
 
-La puissance publique prend plus de place : une aide sociale créée, une fraude punie plus
-sévèrement, une obligation nouvelle pour les entreprises.
+**Libéral** : étend le rôle du marché, de la concurrence et de la liberté contractuelle, ou
+réduit les prélèvements et la dépense publics.
+
+**Non libéral** : étend l'allocation, la propriété ou l'encadrement publics.
 :::
 
-::: {}
-[Sens libéral →]{.etiquette}
+::: {.definition .libertes_publiques}
+[Libertés publiques]{.etiquette}
 
-Le marché, les libertés individuelles face à l'État ou les choix de vie de chacun gagnent
-du terrain : un impôt baissé, un contrôle allégé.
+**Libéral** : limite le pouvoir de contrainte de l'État (police, justice pénale,
+surveillance), renforce les garanties qui l'encadrent ou étend les libertés civiles.
+
+**Non libéral** : étend ces prérogatives, allège leur contrôle ou restreint une liberté.
+:::
+
+::: {.definition .societale}
+[Sociétale]{.etiquette}
+
+**Libéral** : élargit les choix de vie permis (corps, famille, fin de vie, mœurs) ou
+reconnaît également des modes de vie différents.
+
+**Non libéral** : impose une conception de la vie bonne, ou interdit ce qui ne nuit qu'à
+son auteur.
 :::
 :::
 
-[Le site ne dit pas si c'est bien ou mal : il mesure.]{.texte .apparait}
+[Codebook, sections 2 et 6 à 8 · [la méthode](methode.qmd)]{.source-recit .apparait}
+::::
+
+:::: {#exemples .chapitre titre="Des exemples"}
+[Les articles les plus marqués de chaque dimension]{.etiquette .apparait}
+
+[Ce que le codage range d'un côté *et de l'autre*.]{.phrase-moyenne .apparait}
+
+::: {.apparait}
+{{< include exemples/_exemples_accueil.md >}}
+:::
+
+[Intensité maximale, textes les plus débattus · [toutes les mesures marquantes](dimensions/economique.qmd)]{.source-recit .apparait}
 ::::
 
 :::: {#economique .chapitre .economique titre="L'économie"}
@@ -210,20 +236,6 @@ consommation personnelle.]{.texte}
 d'articles.]{.texte .apparait}
 
 [Codage des textes, indices par gouvernement · [gouvernement par gouvernement](gouvernements.qmd)]{.source-recit .apparait}
-::::
-
-:::: {#fiabilite .chapitre .braise titre="Peut-on s'y fier ?"}
-[Vérification humaine]{.etiquette .apparait}
-
-[{{< var fiab.n >}}]{.geant .compteur .apparait}
-
-[articles recodés à l'aveugle par *un seul* chercheur.]{.phrase-moyenne .apparait}
-
-[![Emmanuel Macron assis à une table de réunion, regard vers l'objectif (photo retouchée en demi-teinte).](photos/fiabilite.png)]{.portrait .apparait}
-
-[{{< var fiab.accueil >}}]{.texte .apparait}
-
-[Échantillon de test · [fiabilité et limites](donnees.qmd)]{.source-recit .apparait}
 ::::
 
 :::: {#reponse .chapitre titre="La réponse"}

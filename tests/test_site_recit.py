@@ -131,7 +131,7 @@ def test_portraits_imprimes():
     """Style imprimé (session 27, D-058) : chaque portrait cité existe, a un texte alternatif,
     et la page des données donne les crédits ; les photos d'origine ne sont pas versionnées."""
     cites = []
-    for page in ("index.qmd", "gouvernements.qmd"):
+    for page in ("index.qmd", "gouvernements.qmd", "donnees.qmd"):
         texte = (SITE / page).read_text(encoding="utf-8")
         for alt, chemin in re.findall(r"!\[([^\]]*)\]\((photos/[\w-]+\.png)\)", texte):
             assert len(alt) > 20 and "demi-teinte" in alt, (page, chemin)
@@ -143,3 +143,28 @@ def test_portraits_imprimes():
     assert "photo macron/" in (RACINE / ".gitignore").read_text(encoding="utf-8")
     scss = (SITE / "theme.scss").read_text(encoding="utf-8")
     assert '"Times New Roman"' in scss and "@mixin benday" in scss
+
+
+def test_definition_et_exemples_de_l_accueil():
+    """Définition du codebook et exemples marquants (session 27, D-060) ; le chapitre de
+    fiabilité n'est plus dans le récit, seulement sur « Données et code »."""
+    import pandas as pd
+
+    from src.site.mesures import rediger_accueil
+
+    texte = (SITE / "index.qmd").read_text(encoding="utf-8")
+    assert "{{< include exemples/_exemples_accueil.md >}}" in texte
+    assert "#fiabilite" not in texte and "pas un jugement" not in texte
+    for d in ("economique", "libertes_publiques", "societale"):
+        assert f"{{.definition .{d}}}" in texte, d
+    inclus = (SITE / "exemples/_exemples_accueil.md").read_text(encoding="utf-8")
+    assert inclus.count("::: {.exemple .liberal}") == inclus.count("::: {.exemple .non-liberal}")
+    ligne = {"id": "jorf:X", "texte_titre": "LOI n° 2020-1 du 1er janvier 2020 (1)",
+             "numero_article": "2", "extrait_cite": "mot " * 80, "gouvernement": "Castex",
+             "date": pd.Timestamp("2020-01-01"), "lien": "https://exemple.org"}  # fmt: skip
+    un = pd.DataFrame([ligne])
+    choix = {d: {1: un, -1: un.iloc[0:0]} for d in ("economique", "libertes_publiques",
+                                                   "societale")}  # fmt: skip
+    md = rediger_accueil(choix, 60)
+    assert md.count("::: {.exemple .liberal}") == 3 and md.count("Aucun article retenu.") == 3
+    assert "LOI n° 2020-1 du 1er janvier 2020, art. 2" in md and "(…)" in md

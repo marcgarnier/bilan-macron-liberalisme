@@ -16,6 +16,9 @@ Règle (`site.mesures` dans config.yaml) :
 
 Codes, extrait et justification sont ceux de l'IA, sans retouche.
 
+Écrit aussi `site/exemples/_exemples_accueil.md` (session 27, D-060) : pour l'accueil, le
+premier article de chaque dimension et de chaque sens selon la même règle, en version courte.
+
 Usage :
     uv run python -m src.site.mesures [--donnees DOSSIER]
 """
@@ -91,6 +94,36 @@ def rediger(dimension: str, choix: dict[int, pd.DataFrame], longueur: int) -> st
     return "\n".join(o)
 
 
+def _court(titre: str, numero: str, longueur: int) -> str:
+    """Titre du texte raccourci, suivi du numéro d'article."""
+    titre = re.sub(r"\s*\(\d+\)\s*$", "", str(titre)).strip()
+    return f"{_extrait(titre, longueur)}, art. {numero}"
+
+
+def rediger_accueil(choix: dict[str, dict[int, pd.DataFrame]], longueur: int) -> str:
+    """Exemples de l'accueil : une ligne par dimension, non libéral à gauche, libéral à droite
+    (comme l'axe des graphiques), un article par sens."""
+    o = ["<!-- Écrit par src/site/mesures.py : ne pas modifier à la main. -->", "",
+         "::: {.exemples-accueil}", "::: {.sens-titre}", "← Sens non libéral", ":::", "",
+         "::: {.sens-titre}", "Sens libéral →", ":::", ""]  # fmt: skip
+    for d in DIMENSIONS:
+        o += [f"::: {{.exemple-dimension .{d}}}", LIBELLES[d], ":::", ""]
+        for s in (-1, 1):
+            classe = "liberal" if s > 0 else "non-liberal"
+            lignes = list(choix[d][s].itertuples())
+            if not lignes:
+                o += [f"::: {{.exemple .{classe}}}", "Aucun article retenu.", ":::", ""]
+                continue
+            r = lignes[0]
+            o += [f"::: {{.exemple .{classe}}}", f"<!-- {r.id} -->",
+                  f"**{_echapper(_court(r.texte_titre, r.numero_article, 110))}**", "",
+                  f"« {_echapper(_extrait(r.extrait_cite, longueur))} »", "",
+                  f"[{r.gouvernement} · {date_fr(r.date)} · [Légifrance]({r.lien})]"
+                  "{.mesure-meta}", ":::", ""]  # fmt: skip
+    o += [":::", ""]
+    return "\n".join(o)
+
+
 # --- lecture des données ---------------------------------------------------------------------
 
 
@@ -140,13 +173,18 @@ def main(argv: list[str] | None = None) -> int:
     codes = lire(cfg, a.donnees)
     dossier = RACINE / cfg["site"]["dossier"] / "exemples"
     dossier.mkdir(parents=True, exist_ok=True)
+    tous = {}
     for d in DIMENSIONS:
         choix = {s: selectionner(codes, d, s, p["par_sens"]) for s in (-1, 1)}
+        tous[d] = choix
         (dossier / f"_mesures_{d}.md").write_text(
             rediger(d, choix, p["longueur_extrait"]), encoding="utf-8"
         )
         print(f"{LIBELLES[d]} : {nb(len(choix[-1]), 0)} non libérales, "
               f"{nb(len(choix[1]), 0)} libérales")  # fmt: skip
+    (dossier / "_exemples_accueil.md").write_text(
+        rediger_accueil(tous, p["longueur_accueil"]), encoding="utf-8"
+    )
     return 0
 
 

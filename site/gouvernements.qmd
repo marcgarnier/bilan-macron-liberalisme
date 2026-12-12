@@ -96,7 +96,7 @@ gouvernements entre eux, puis les périodes de l'Assemblée.
         tickFormat: d => etroit && d === "Assemblée nationale" ? "Assemblée" : d},
     marks: [
       Plot.barX(lignes, {y: "rangee", x1: "debut", x2: "fin", inset: 1,
-        fill: d => d.teinte ? "#1b2147" : "#262c52", stroke: palette.texte, strokeWidth: 0.5,
+        fill: d => d.teinte ? "#ddd6c5" : "#ebe6da", stroke: palette.texte, strokeWidth: 0.5,
         title: d => `${d.nom}\n${fmt(d.debut)} → ` + (d.en_cours ? "en cours" : fmt(d.fin)),
         tip: true}),
       Plot.text(lignes.filter(tient), {y: "rangee",

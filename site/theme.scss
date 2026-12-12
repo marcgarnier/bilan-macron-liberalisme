@@ -422,3 +422,32 @@ h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
 .recit .une .verdict { font-size: clamp(2.4rem, 1rem + 4.4vw, 5.4rem); }
 .recit #reponse .une .portrait { max-width: 20rem; }
 @media (max-width: 576px) { .navbar .navbar-title { letter-spacing: 0.1em; font-size: 0.85rem; } }
+
+// Définition retenue (session 27, D-060) : trois colonnes, une par dimension, liseré à la
+// couleur de la dimension, texte tiré du codebook (sections 6 à 8).
+.recit .trois-definitions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem;
+  margin-top: 2.2rem; text-align: left; width: 100%; max-width: 68rem;
+  .definition { border-top: 4px solid $encre; padding-top: 0.8rem; }
+  .definition.economique { border-top-color: $eco; }
+  .definition.libertes_publiques { border-top-color: $lib; }
+  .definition.societale { border-top-color: $soc; }
+  .etiquette { margin-bottom: 0.6rem; }
+  p { font-family: $serif; font-size: 1.08rem; line-height: 1.4; margin: 0 0 0.6rem; } }
+// Exemples de l'accueil : non libéral à gauche, libéral à droite ; une rangée par dimension.
+.recit .exemples-accueil { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem 2rem;
+  margin-top: 2rem; text-align: left; width: 100%; max-width: 68rem;
+  .sens-titre { @include etiquette; border-bottom: 3px double $encre; padding-bottom: 0.4rem; }
+  .exemple-dimension { @include etiquette; grid-column: 1 / -1; margin-top: 0.8rem; font-weight: 700;
+    &.economique { color: $eco; } &.libertes_publiques { color: $lib; } &.societale { color: $soc; } }
+  .exemple { background: $body-bg; border: 1px solid $encre; padding: 0.8rem 1rem;
+    p { font-family: $serif; font-size: 1rem; line-height: 1.35; margin: 0 0 0.45rem; }
+    strong { font-size: 0.95rem; }
+    .mesure-meta { @include etiquette; font-size: 0.64rem; color: $gris-texte; a { color: $gris-texte; } } } }
+@media (max-width: 760px) {
+  .recit .trois-definitions { grid-template-columns: 1fr; }
+  .recit .exemples-accueil { grid-template-columns: 1fr;
+    .sens-titre { display: none; }
+    .exemple.non-liberal::before { content: "← Sens non libéral"; }
+    .exemple.liberal::before { content: "Sens libéral →"; }
+    .exemple::before { @include etiquette; display: block; font-size: 0.64rem; margin-bottom: 0.4rem; } }
+}

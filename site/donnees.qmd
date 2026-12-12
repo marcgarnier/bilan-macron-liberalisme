@@ -22,7 +22,7 @@ fr = (x, k = 2, signe = false) => x.toLocaleString("fr-FR", {minimumFractionDigi
 pc = x => x.toLocaleString("fr-FR", {style: "percent", maximumFractionDigits: 0})
 libelles = Object.keys(palette.libelles).map(k => palette.libelles[k])
 couleurs = Object.keys(palette.libelles).map(k => palette.dimensions[k])
-gris = "#8a90a8" // gris lisible sur le fond sombre (contraste 6:1)
+gris = "#565f61" // gris lisible sur le papier (contraste 5,9:1)
 ```
 
 ::: {#fiabilite .hero}
@@ -34,6 +34,8 @@ Peut-on faire confiance à ces résultats ?
 {{< var fiab.chapeau >}}
 :::
 :::
+
+[![Emmanuel Macron assis à une table de réunion, regard vers l'objectif (photo retouchée en demi-teinte).](photos/fiabilite.png)]{.portrait .disque .portrait-page}
 
 ## L'IA et le chercheur sont-ils d'accord ?
 
@@ -122,9 +124,9 @@ viewof dimConfusion = Inputs.radio(libelles, {label: "Dimension", value: libelle
     x: {domain: ordre, axis: "top", label: "Code de l'IA →",
         tickFormat: d => etroit ? d.replaceAll(" ", "\n") : d},
     y: {domain: ordre, label: "Code du chercheur ↓"},
-    color: {type: "linear", domain: [0, max], range: [palette.fond, "#8a90a8"]},
+    color: {type: "linear", domain: [0, max], range: [palette.fond, "#46515e"]},
     marks: [
-      Plot.cell(c, {x: "ia", y: "humain", fill: "n", inset: 1, stroke: "#262c52",
+      Plot.cell(c, {x: "ia", y: "humain", fill: "n", inset: 1, stroke: "#d3ccbc",
         title: d => `Chercheur : ${d.humain}\nIA : ${d.ia}\n${d.n} articles`, tip: true}),
       Plot.cell(c.filter(d => d.accord), {x: "ia", y: "humain", fill: null,
         stroke: palette.texte, strokeWidth: 2.5, inset: 2}),
@@ -435,7 +437,7 @@ Les portraits d'Emmanuel Macron sont des photographies fournies par l'auteur du 
 détient les droits d'utilisation. Ils ont été détourés et retouchés en demi-teinte pour ce
 site (`src/site/photos.py`) ; les originaux ne sont pas publiés dans le dépôt.
 
-- Réunion de travail (chapitre « Peut-on s'y fier ? ») : © Soazig de la Moissonnière /
+- Réunion de travail (haut de cette page) : © Soazig de la Moissonnière /
   Présidence de la République.
 - Autres portraits : crédits à préciser par l'auteur.
 

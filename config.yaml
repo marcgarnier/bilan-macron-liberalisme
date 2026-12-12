@@ -295,6 +295,7 @@ site:
   mesures:
     par_sens: 3 # autant d'articles dans chaque sens, pour ne privilégier aucun sens
     longueur_extrait: 400 # caractères de l'extrait cité au-delà desquels il est coupé (…)
+    longueur_accueil: 170 # même règle, extrait plus court pour l'accueil (session 27, D-060)
   # Explorateur des textes et jeu (session 24, D-052), fichiers écrits par
   # `src.site.explorateur` dans site/corpus/ (versionnés).
   explorateur:
