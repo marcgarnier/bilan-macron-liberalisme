@@ -56,7 +56,7 @@ l'autre n'est un jugement : le site mesure une direction.
 
 ## Année par année
 
-{{< var economique.annees >}} L'indice le plus élevé est celui de {{< var economique.annee_haute >}} ; le
+{{< var economique.annees >}} L’indice le plus élevé est celui de {{< var economique.annee_haute >}} ; le
 plus bas, celui de {{< var economique.annee_basse >}}.
 
 {{< include _evolution.qmd >}}

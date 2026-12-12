@@ -732,8 +732,7 @@ def variables_fiabilite(cfg: dict, racine: Path = RACINE) -> dict:
         (r := rob[rob.dimension == d].set_index("variante")).loc["base", "sens"] != 0
         and (r.sens == r.loc["base", "sens"]).all() for d in DIMENSIONS)  # fmt: skip
     n_suff = int((acc.niveau == "suffisant").sum())
-    v["chapeau"] = " ".join([
-        "En partie, et cette page dit pourquoi sans détour.",
+    constat = [
         "L'IA et le chercheur s'accordent au niveau fixé à l'avance." if n_suff == len(acc) else
         "L'IA et le chercheur s'accordent souvent, mais pas assez pour atteindre le seuil fixé "
         "à l'avance." if n_suff == 0 else
@@ -746,7 +745,9 @@ def variables_fiabilite(cfg: dict, racine: Path = RACINE) -> dict:
         ("Les grandes conclusions résistent pourtant à tous les tests de robustesse."
          if neg or pos else "Les grandes conclusions résistent à tous les tests de robustesse.")
         if stable else "Certaines conclusions dépendent des choix de calcul.",
-    ])  # fmt: skip
+    ]  # fmt: skip
+    v["chapeau"] = " ".join(["En partie, et cette page dit pourquoi sans détour.", *constat])
+    v["accueil"] = " ".join(constat)  # chapitre « Peut-on s'y fier ? » de l'accueil
     dsl = pd.read_csv(racine / "analysis/indices/dsl.csv")
     e = dsl[dsl.periode == "ensemble"].set_index("dimension")
     v["dsl_seuil"] = str(cfg["analyse"]["dsl_min_humain"])

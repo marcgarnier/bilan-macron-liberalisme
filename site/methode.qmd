@@ -54,7 +54,7 @@ l'IA et par le chercheur, puis gelé avant le codage complet.
 ## 2. Ce que fait l'IA
 
 Pour chacun des {{< var corpus.adoptes >}} articles des lois et ordonnances adoptées de
-{{< var corpus.annee_debut >}} à {{< var corpus.annee_fin >}}, l'IA ({{< var modele >}},
+{{< var corpus.annee_debut >}} à {{< var corpus.annee_fin >}}, l’IA ({{< var modele >}},
 développée par Anthropic) reçoit le codebook et le texte de l'article. Elle répond, dans un
 format fixe :
 

@@ -56,7 +56,7 @@ l'autre n'est un jugement : le site mesure une direction.
 
 ## Année par année
 
-{{< var libertes_publiques.annees >}} L'indice le plus élevé est celui de {{< var libertes_publiques.annee_haute >}} ; le
+{{< var libertes_publiques.annees >}} L’indice le plus élevé est celui de {{< var libertes_publiques.annee_haute >}} ; le
 plus bas, celui de {{< var libertes_publiques.annee_basse >}}.
 
 {{< include _evolution.qmd >}}

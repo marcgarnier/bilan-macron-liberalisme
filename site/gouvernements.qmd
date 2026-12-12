@@ -44,7 +44,7 @@ parDimension = ({rows, y, domaine, reference, choix, complet}) => {
       Plot.ruleX(ref, {fx: "dimension_libelle", x: "indice", stroke: "dimension_libelle",
         strokeDasharray: "5 4", strokeWidth: 1.5}),
       // deux séries (effectif suffisant, effectif faible) : fond et opacité constants
-      ...[[false, "dimension_libelle", 0.8], [true, "white", 0.3]].flatMap(
+      ...[[false, "dimension_libelle", 0.8], [true, palette.fond, 0.3]].flatMap(
         ([faible, fond, opacite]) => {
           const s = r.filter(d => d.effectif_faible === faible);
           return [
@@ -94,7 +94,7 @@ gouvernements entre eux, puis les périodes de l'Assemblée.
         tickFormat: d => etroit && d === "Assemblée nationale" ? "Assemblée" : d},
     marks: [
       Plot.barX(lignes, {y: "rangee", x1: "debut", x2: "fin", inset: 1,
-        fill: d => d.teinte ? "#e3e8ec" : "#c3ccd4", stroke: palette.texte, strokeWidth: 0.5,
+        fill: d => d.teinte ? "#1b2147" : "#262c52", stroke: palette.texte, strokeWidth: 0.5,
         title: d => `${d.nom}\n${fmt(d.debut)} → ` + (d.en_cours ? "en cours" : fmt(d.fin)),
         tip: true}),
       Plot.text(lignes.filter(tient), {y: "rangee",

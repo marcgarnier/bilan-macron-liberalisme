@@ -120,6 +120,7 @@ fiab:
   robustesse: 'La conclusion ne dépend d''aucune de ces variantes pour les dimensions économique (sens non libéral), des libertés publiques (sens non libéral) et sociétale (sens libéral) : toutes vont dans le même sens que l''indice de base.'
   meme_sens: Avec les codes de l'IA comme avec ceux du chercheur, l'indice va dans le même sens pour les dimensions économique et libertés publiques.
   chapeau: En partie, et cette page dit pourquoi sans détour. L'IA et le chercheur s'accordent souvent, mais pas assez pour atteindre le seuil fixé à l'avance. L'IA penche légèrement plus que le chercheur vers le sens non libéral. Les grandes conclusions résistent pourtant à tous les tests de robustesse.
+  accueil: L'IA et le chercheur s'accordent souvent, mais pas assez pour atteindre le seuil fixé à l'avance. L'IA penche légèrement plus que le chercheur vers le sens non libéral. Les grandes conclusions résistent pourtant à tous les tests de robustesse.
   dsl_seuil: '30'
   dsl_eco: −0,59
   dsl_eco_llm: −0,60

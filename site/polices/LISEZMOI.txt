@@ -1,0 +1,12 @@
+# Polices du site
+
+Trois polices libres, sous licence SIL Open Font License 1.1 (OFL)
+(<https://openfontlicense.org>), servies par le site lui-même (aucun appel à un serveur
+tiers). Fichiers woff2, sous-ensemble latin, tirés du projet Fontsource
+(<https://fontsource.org>, via cdn.jsdelivr.net) le 2026-12-11 (session 26, D-054).
+
+| Police | Auteurs | Graisses | Source |
+| --- | --- | --- | --- |
+| Archivo | Omnibus-Type | 400, 800, 900 | <https://github.com/Omnibus-Type/Archivo> |
+| Instrument Serif | Instrument | 400, 400 italique | <https://github.com/Instrument/instrument-serif> |
+| Geist Mono | Vercel | 400, 500 | <https://github.com/vercel/geist-font> |

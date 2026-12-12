@@ -32,7 +32,7 @@ viewof affichageAnnees = Inputs.checkbox(
         fillOpacity: 0.18, clip: true}),
       Plot.line(a, {x: "annee", y: "indice", stroke: couleur, strokeWidth: 3, clip: true}),
       // deux séries plutôt qu'une couleur calculée, qui passerait par l'échelle de couleur
-      ...[[false, couleur], [true, "white"]].map(([faible, fond]) =>
+      ...[[false, couleur], [true, palette.fond]].map(([faible, fond]) =>
         Plot.dot(a.filter(d => d.effectif_faible === faible), {x: "annee", y: "indice", r: 6,
           stroke: couleur, strokeWidth: 2, fill: fond, title: d => bulle(d, d.annee),
           tip: true, clip: true}))
