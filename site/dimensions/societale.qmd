@@ -44,7 +44,7 @@ Source : calculs des indices.]{.chiffre-source}
 
 [**Fiabilité.** Sur le sens de cette dimension, l'accord entre l'IA et le chercheur atteint
 un alpha de {{< var fiabilite.alpha_dir_societale >}} (1 = accord parfait ; seuil visé :
-{{< var seuils.alpha >}}). Détails dans la page [Fiabilité](../fiabilite.qmd).]{.source}
+{{< var seuils.alpha >}}). Détails dans la page [Fiabilité](../donnees.qmd).]{.source}
 
 ## Ce que mesure cette dimension
 
@@ -76,5 +76,5 @@ plus bas, celui de {{< var societale.annee_basse >}}.
 ## Pour aller plus loin {.unlisted}
 
 - [La méthode, simplement](../methode.qmd) : comment un article est codé.
-- [Fiabilité et limites](../fiabilite.qmd) : jusqu'où faire confiance à ces chiffres.
+- [Fiabilité et limites](../donnees.qmd) : jusqu'où faire confiance à ces chiffres.
 - [Explorateur des textes](../explorateur.qmd) : tous les articles, un par un.

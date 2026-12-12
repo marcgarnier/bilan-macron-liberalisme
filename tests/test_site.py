@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import json
 import re
-from copy import deepcopy
 from itertools import combinations
 
 import numpy as np
@@ -35,9 +34,13 @@ def test_navigation_complete():
     pages = sorted(
         p.relative_to(SITE).as_posix() for p in SITE.rglob("*.qmd") if not p.name.startswith("_")
     )  # les fichiers « _ » sont des blocs inclus, pas des pages
-    assert sorted(liens) == pages  # chaque page est dans le menu, chaque lien a sa page
-    # les neuf pages de docs/livrables.md (la page 3 se décline par dimension), plus la démo
-    assert len(pages) == 9 + 2 + 1
+    # chaque lien a sa page ; chaque page est dans le menu, sauf l'explorateur et le jeu,
+    # atteints depuis l'accueil et les pages Dimensions (D-057)
+    hors_menu = ["explorateur.qmd", "jeu.qmd"]
+    assert sorted(liens + hors_menu) == pages
+    accueil = (SITE / "index.qmd").read_text(encoding="utf-8")
+    assert all(f"]({p})" in accueil for p in hors_menu)
+    assert len(pages) == 9
 
 
 def test_accueil_neutre_et_projet_annexe():
@@ -47,24 +50,10 @@ def test_accueil_neutre_et_projet_annexe():
         assert "thèse" not in f.read_text(encoding="utf-8").lower(), f
 
 
-def test_demo_donnees_fictives():
-    cfg = charger_config()
-    a, b = donnees.demo(cfg), donnees.demo(deepcopy(cfg))
-    assert a.equals(b)  # graine fixe
-    assert a.donnees.eq("fictives").all() and a.gouvernement.notna().all()
-    assert (
-        a.indice.between(-1, 1).all() and (a.bas <= a.indice).all() and (a.indice <= a.haut).all()
-    )
-    assert set(a.dimension) == set(cfg["site"]["palette"]["dimensions"])
-    page = (SITE / "demo.qmd").read_text(encoding="utf-8")
-    assert page.count("Données fictives") >= 2 and "Comment lire ce graphique" in page
-    assert 'FileAttachment("donnees/demo.csv")' in page
-
-
 def test_ecriture_donnees(tmp_path):
     cfg = charger_config()
     dossier = donnees.ecrire(cfg, RACINE, sortie=tmp_path)
-    for f in ("demo.csv", "palette.json", "boussole.csv", "evolution.csv", "frise.csv",
+    for f in ("palette.json", "boussole.csv", "evolution.csv", "frise.csv",
               "regimes.csv", "robustesse.csv"):  # fmt: skip
         assert (dossier / f).exists(), f
     # booléens lisibles par d3.autoType (sinon « False » serait une chaîne, donc vraie)

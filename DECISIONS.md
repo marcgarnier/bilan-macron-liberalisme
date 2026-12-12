@@ -19,6 +19,24 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-12 — Site : menu simplifié, fiabilité fusionnée dans « Données et code » (D-057)
+
+- **Session** : 26 (suite)
+- **Contexte** : le chercheur juge le menu trop chargé.
+- **Décision** : menu réduit à Accueil, La méthode, Dimensions, Gouvernements, Données et
+  code. La page « Fiabilité et limites » est fusionnée en tête de « Données et code » (mêmes
+  ancres, liens du site redirigés) ; les définitions de la méthode du glossaire y sont
+  reprises (« Les mots de la méthode ») ; la page Glossaire (mots de la fabrique de la loi
+  compris) et la page Démo (données fictives de la session 08, avec `donnees.demo`) sont
+  supprimées. L'explorateur et le jeu restent en ligne, hors menu, atteints depuis la fin
+  du récit d'accueil et les pages Dimensions.
+- **Justification** : choix du chercheur (2026-12-12) ; le code supprimé reste dans
+  l'historique Git.
+- **Conséquences** : `site/_quarto.yml`, `site/donnees.qmd`, liens de toutes les pages,
+  `src/site/donnees.py`, `config.yaml` (`graine_demo` retirée), tests. La liste des pages
+  de `docs/livrables.md` est dépassée sur ce point.
+- **Remplace** : en partie D-053 (pages Fiabilité et Glossaire séparées).
+
 ## 2026-12-12 — Site : image de partage du lien (Open Graph) (D-056)
 
 - **Session** : 26 (suite)

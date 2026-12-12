@@ -51,5 +51,5 @@ est resserré sur la zone utile ; activez « Échelle complète » pour voir tou
 [**Incertitude.** Un texte est attribué au gouvernement en fonction à la date de sa
 publication, même s'il a été préparé par le précédent ; les gouvernements courts comptent
 peu d'articles. L'intervalle ne mesure pas les erreurs de codage de l'IA (voir
-[Fiabilité](../fiabilite.qmd)). **Source :** codage des textes, indices par gouvernement
+[Fiabilité](../donnees.qmd)). **Source :** codage des textes, indices par gouvernement
 ([fichier des indices](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/indices.csv)).]{.source}
