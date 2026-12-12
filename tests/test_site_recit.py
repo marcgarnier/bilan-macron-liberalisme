@@ -78,3 +78,32 @@ def test_grille_de_cent_points():
             for d in csv.DictReader(f):
                 tot = float(d["part_moins"]) + float(d["part_zero"]) + float(d["part_plus"])
                 assert abs(tot - 1) < 1e-3, d["valeur"]
+
+
+def test_accroche_suit_le_verdict():
+    """« Non. » / « Oui. » / « Ça dépend. » viennent du verdict calculé, jamais tapés."""
+    import pandas as pd
+
+    from src.site import donnees
+
+    def ens(**ic):
+        return pd.DataFrame([{"dimension": d, "n": n, "ic_bas": b, "ic_haut": h}
+                             for d, (n, b, h) in ic.items()])  # fmt: skip
+
+    a = donnees.accroche(ens(economique=(800, -0.6, -0.5), libertes_publiques=(300, -0.8, -0.6),
+                             societale=(50, 0.1, 0.4)), 1000, 0.1)  # fmt: skip
+    assert a["mot"] == "Non."
+    assert a["detail"].startswith("Pour l'économie et les libertés publiques, les lois donnent")
+    assert (
+        "Seule exception : les questions de société, qui penchent dans le sens libéral, "
+        "sur un petit nombre d'articles." in a["detail"]
+    )
+    a = donnees.accroche(ens(economique=(800, 0.2, 0.5), libertes_publiques=(300, 0.1, 0.6),
+                             societale=(200, 0.1, 0.4)), 1000, 0.1)  # fmt: skip
+    assert a["mot"] == "Oui." and "Exception" not in a["detail"]
+    a = donnees.accroche(ens(economique=(800, 0.2, 0.5), libertes_publiques=(300, -0.6, -0.1),
+                             societale=(200, 0.1, 0.4)), 1000, 0.1)  # fmt: skip
+    assert a["mot"] == "Ça dépend."
+    texte = (SITE / "index.qmd").read_text(encoding="utf-8")
+    for k in ("mot", "suite", "detail"):
+        assert f"{{{{< var accroche.{k} >}}}}" in texte

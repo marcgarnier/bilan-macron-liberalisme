@@ -18,9 +18,21 @@ lisible. -->
 :::: {#question .chapitre titre="La question"}
 [Bilan des présidences Macron · {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .apparait}
 
-[Les lois adoptées depuis 2017 vont-elles dans un sens *libéral*&nbsp;?]{.phrase .apparait}
+[Emmanuel Macron est-il un président *libéral*&nbsp;?]{.phrase .apparait}
 
 [Faites défiler]{.defiler}
+::::
+
+:::: {#non .chapitre .braise titre="En bref"}
+[D'après {{< var corpus.adoptes >}} articles de loi]{.etiquette .apparait}
+
+[{{< var accroche.mot >}}]{.mot-geant .apparait}
+
+[{{< var accroche.suite >}}]{.phrase-moyenne .apparait}
+
+[{{< var accroche.detail >}}]{.texte .apparait}
+
+[« Libéral » décrit une direction, pas un jugement · [ce que veut dire le mot](#mot)]{.source-recit .apparait}
 ::::
 
 :::: {#corpus .chapitre titre="Ce qui a été lu"}

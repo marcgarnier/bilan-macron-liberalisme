@@ -1,6 +1,10 @@
 # Écrit par src/site/donnees.py : ne pas modifier à la main.
 verdict: Plutôt non libéral
 reponse: Les articles qui touchent l'économie et les libertés publiques vont surtout dans le sens non libéral ; ceux qui touchent les questions de société penchent plutôt dans le sens libéral, sur un petit nombre d'articles.
+accroche:
+  mot: Non.
+  suite: Pas d'après les lois adoptées sous sa présidence.
+  detail: 'Pour l''économie et les libertés publiques, les lois donnent plus de place à la puissance publique. Seule exception : les questions de société, qui penchent dans le sens libéral, sur un petit nombre d''articles.'
 corpus:
   adoptes: 20 859
   pertinents: 10 441

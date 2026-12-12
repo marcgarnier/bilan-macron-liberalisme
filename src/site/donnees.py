@@ -421,6 +421,41 @@ def reponse(ens: pd.DataFrame, n_pertinents: int, part_peu: float) -> tuple[str,
     return verdict, phrase[0].upper() + phrase[1:]
 
 
+EFFET = {-1: "donnent plus de place à la puissance publique",
+         1: "font reculer la puissance publique"}  # fmt: skip
+ACCROCHES = {
+    "Plutôt non libéral": ("Non.", "Pas d'après les lois adoptées sous sa présidence."),
+    "Plutôt libéral": ("Oui.", "Du moins d'après les lois adoptées sous sa présidence."),
+    "Contrasté": ("Ça dépend.", "D'après ses lois, la réponse change selon le domaine."),
+}  # fmt: skip
+
+
+def accroche(ens: pd.DataFrame, n_pertinents: int, part_peu: float) -> dict:
+    """Ouverture du récit (session 26, D-055) : « Non. » / « Oui. » / « Ça dépend. », suivi
+    d'une phrase et du détail par dimension, tirés du même verdict que `reponse`."""
+    verdict, phrase = reponse(ens, n_pertinents, part_peu)
+    mot, suite = ACCROCHES[verdict]
+    if verdict == "Contrasté":
+        return {"mot": mot, "suite": suite, "detail": phrase}
+    v = -1 if verdict == "Plutôt non libéral" else 1
+    e = ens.set_index("dimension")
+    s = {d: sens(e.loc[d, "ic_bas"], e.loc[d, "ic_haut"]) for d in DIMENSIONS}
+    peu = {d: e.loc[d, "n"] < part_peu * n_pertinents for d in DIMENSIONS}
+    maj = [d for d in DIMENSIONS if s[d] == v]
+    detail = f"Pour {_liste([SUJETS[d] for d in maj])}, les lois {EFFET[v]}."
+    autres = []
+    for d in DIMENSIONS:
+        if s[d] == v:
+            continue
+        txt = (f"{SUJETS[d]}, où aucune direction nette ne se dégage" if s[d] == 0
+               else f"{SUJETS[d]}, qui penchent dans le sens {SENS[s[d]]}")  # fmt: skip
+        autres.append(txt + (", sur un petit nombre d'articles" if peu[d] else ""))
+    if autres:
+        detail += " Seule exception : " if len(autres) == 1 else " Exceptions : "
+        detail += " ; ".join(autres) + "."
+    return {"mot": mot, "suite": suite, "detail": detail}
+
+
 def variables(cfg: dict, racine: Path = RACINE) -> dict:
     """Chiffres de `site/_variables.yml`."""
     art = yaml.safe_load((racine / "article/_variables.yml").read_text(encoding="utf-8"))
@@ -433,6 +468,7 @@ def variables(cfg: dict, racine: Path = RACINE) -> dict:
     v: dict = {
         "verdict": verdict,
         "reponse": phrase,
+        "accroche": accroche(ens, n_pert, cfg["site"]["part_peu_touchee"]),
         "corpus": {k: str(c[k]) for k in
                    ("adoptes", "pertinents", "part_pertinents", "textes", "cout_usd",
                     "annee_debut", "annee_fin")},
