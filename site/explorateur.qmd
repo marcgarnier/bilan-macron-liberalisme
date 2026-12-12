@@ -1,13 +1,44 @@
 ---
 title: "Explorateur des textes"
-description: "Chercher une loi et voir comment chaque article a été codé"
+description: "Chercher une loi ou une ordonnance et voir comment chacun de ses articles a été codé, avec le passage cité et la justification de l'IA."
+toc: false
 ---
 
-::: {.callout-note}
-Page en construction : le contenu sera calculé à partir des données codées.
+<!-- Données : site/corpus/ (src.site.explorateur, DECISIONS D-052), versionnées : la CI ne
+les recalcule pas. Les effectifs affichés sont lus dans ces fichiers par site/js/explorateur.js ;
+aucun chiffre n'est tapé dans cette page. -->
+
+[Chaque loi et chaque ordonnance du corpus, article par article : ce que l'IA a codé, le
+passage du texte sur lequel elle s'appuie et la raison qu'elle donne. Cherchez un texte par un
+mot de son titre ou par son numéro.]{.lead-texte}
+
+::: {.callout-tip collapse="true"}
+## Comment lire une fiche
+
+- **Ne change pas le droit** : l'article ne modifie pas ce que des personnes, des entreprises
+  ou l'État peuvent ou doivent faire (coordination entre textes, ratification, etc.). Il
+  n'entre pas dans les indices.
+- **Les trois dimensions** sont codées séparément : un même article peut être libéral sur
+  l'une et non libéral sur une autre. « Sans direction nette » : l'article touche la
+  dimension sans pencher d'un côté.
+- **Intensité** : 1, un réglage d'un dispositif existant ; 2, la création ou la suppression
+  d'un dispositif ; 3, un changement de logique d'ensemble (rare).
+- **Confiance** : 3, la règle s'applique sans hésitation ; 1, doute sérieux.
+- Libéral et non libéral ne sont ni des compliments ni des critiques : ils décrivent le sens
+  d'une mesure (voir [la méthode](methode.qmd)).
 :::
 
-## Contenu prévu
+```{=html}
+<div id="explorateur" data-base="corpus/" class="explorateur">
+  <noscript>Cet explorateur a besoin de JavaScript. Les mêmes données sont téléchargeables sur
+  la page <a href="donnees.html">Données et code</a>.</noscript>
+</div>
+<script src="js/commun.js"></script>
+<script src="js/explorateur.js"></script>
+```
 
-- Recherche par titre ou par mot-clé.
-- Pour chaque article : codes, justification et extrait cité.
+[**Source** : codes de {{< var modele >}}, appliquant le codebook v1.0, montrés sans
+correction ; textes du Journal officiel (Légifrance) et du Sénat pour les projets de loi
+initiaux. **Incertitude** : chaque code est celui de l'IA ; sur l'échantillon vérifié à la
+main, l'IA et le chercheur ne sont pas toujours d'accord (voir [Fiabilité](fiabilite.qmd)).
+Validation par un codeur humain unique.]{.source}

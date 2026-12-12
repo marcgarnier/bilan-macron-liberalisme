@@ -19,6 +19,37 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-11 — Site : explorateur des textes et jeu « À vous de coder » (D-052)
+
+- **Session** : 24.
+- **Contexte** : l'explorateur montre, texte par texte, les codes, l'extrait cité et la
+  justification de l'IA (`docs/livrables.md`) ; ces réponses ne sont que dans les données
+  locales, que la CI n'a pas. La règle de D-050 (masquer tout texte ou dossier qui contient
+  un article du pilote, de l'ancrage ou de la validation) masque 293 textes sur 1 049, soit
+  74 % des articles codés.
+- **Options envisagées** (masquage) : même règle jusqu'au retest ; masquer les seuls
+  articles de validation ; tout afficher.
+- **Décision** : (1) choix du chercheur (2026-12-11) : même règle que D-050 jusqu'au retest.
+  Les textes concernés restent listés (titre, date, effectifs) sans aucun code ; le réglage
+  `site.explorateur.retest_fait` les rouvre après le retest. (2) `src.site.explorateur` écrit
+  des JSON versionnés dans `site/corpus/` : la liste des textes, un fichier par texte non
+  masqué (chargé à la demande) et le paquet du jeu ; la CI ne les recalcule pas.
+  (3) Paquet du jeu, règle fixe (`site.jeu`) : articles adoptés, pertinents, confiance 3,
+  extrait cité retrouvé, non masqués, qui touchent une seule dimension avec un sens net,
+  de 80 à 1 000 caractères ; un article par texte ; tirage par graine ; autant de mesures
+  dans chaque sens pour une dimension (au plus 8). Le jeu dit « vous avez codé comme
+  l'IA », pas « bonne réponse ». (4) Pages en JavaScript sans bibliothèque
+  (`site/js/`), et non en OJS : logique testable hors Quarto, données chargées à la
+  demande ; textes de l'IA et des lois insérés comme texte, jamais comme HTML (test).
+- **Justification** : protection du retest et du codage à l'aveugle (CLAUDE.md) ;
+  neutralité (paquet équilibré, rappel qu'il ne dit rien des proportions réelles) ;
+  aucun chiffre tapé à la main (effectifs lus dans les fichiers).
+- **Conséquences** : avant le retest, le paquet du jeu est mince (2 mesures sociétales).
+  Après le retest, passer `site.explorateur.retest_fait` à `true`, relancer
+  `uv run python -m src.site.explorateur` et committer `site/corpus/`. Les réponses de
+  l'IA ainsi publiées (extrait, justification) sont versionnées dans le dépôt public, en
+  plus des JSONL attachés aux releases.
+
 ## 2026-12-11 — Site : page gouvernement par gouvernement (D-051)
 
 - **Session** : 23.

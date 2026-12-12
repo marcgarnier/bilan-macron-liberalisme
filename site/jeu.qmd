@@ -1,13 +1,42 @@
 ---
 title: "À vous de coder"
-description: "Devinez la direction d'une mesure"
+description: "Lisez un vrai article de loi, dites s'il va dans le sens libéral ou non libéral, puis comparez avec le code de l'IA et la règle appliquée."
+toc: false
 ---
 
-::: {.callout-note}
-Page en construction : le contenu sera calculé à partir des données codées.
+<!-- Paquet : site/corpus/jeu.json (src.site.explorateur, DECISIONS D-052), versionné. -->
+
+[Mettez-vous à la place du codeur. Lisez un vrai article de loi ou d'ordonnance, choisissez
+son sens sur la dimension indiquée, puis découvrez ce qu'a répondu l'IA et la règle du
+codebook qu'elle a appliquée.]{.lead-texte}
+
+::: {.callout-tip collapse="true"}
+## Comment jouer
+
+- Chaque mesure ne touche qu'**une** des trois dimensions : la question porte sur celle-là.
+- **Libéral** et **non libéral** décrivent le sens d'une mesure, sans jugement : un « bon »
+  code n'est pas une bonne politique. Le rappel des règles, sous chaque mesure, donne la
+  définition du codebook.
+- Le code affiché est celui de l'IA, pas une vérité : vous pouvez avoir de bonnes raisons de
+  coder autrement. C'est en comparant les deux qu'on voit ce qui est clair et ce qui demande
+  une interprétation.
+- **Le paquet est équilibré** : pour chaque dimension, autant de mesures dans chaque sens.
+  N'en tirez donc aucune conclusion sur la part réelle des mesures libérales ; elle est
+  donnée par les pages [par dimension](dimensions/economique.qmd).
 :::
 
-## Contenu prévu
+```{=html}
+<div id="jeu" data-base="corpus/" class="jeu">
+  <noscript>Ce jeu a besoin de JavaScript.</noscript>
+</div>
+<script src="js/commun.js"></script>
+<script src="js/jeu.js"></script>
+```
 
-- Une mesure tirée au hasard.
-- Votre réponse, puis le code retenu et la règle appliquée.
+[**Choix des mesures** : tirées une fois pour toutes, par une règle fixe, parmi les articles
+adoptés que l'IA a codés avec la plus grande confiance, qui ne touchent qu'une dimension, sont
+assez courts pour être lus en entier et dont l'IA a cité un passage retrouvé dans le texte ; un
+article par texte. Les articles vérifiés à la main par le chercheur, et les textes qui en
+contiennent, sont écartés tant que la dernière vérification (le retest) n'a pas eu lieu : le
+paquet s'étoffera ensuite, surtout pour la dimension sociétale. **Source** : codes de
+{{< var modele >}}, codebook v1.0 ; textes du Journal officiel (Légifrance).]{.source}

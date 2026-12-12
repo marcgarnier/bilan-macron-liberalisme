@@ -142,6 +142,74 @@ h2.anchored { border-bottom: none; }
   table { font-size: 0.85rem; background: transparent; }
 }
 
+// Explorateur des textes et jeu (session 24) : le sens est toujours écrit en mots et en
+// flèches ; seules les dimensions ont une couleur (liseré), comme sur les graphiques.
+.explo-filtres {
+  display: grid; gap: 0.75rem 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  background: $gris-doux; border-radius: 0.5rem; padding: 1rem 1.1rem; margin: 1.5rem 0 1rem;
+  .explo-champ:first-child { grid-column: 1 / -1; }
+  label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.2rem; }
+  input[type="search"], select {
+    width: 100%; padding: 0.45rem 0.6rem; border: 1px solid #8a9198; border-radius: 0.3rem;
+    background: #fff; color: $body-color; font-size: 1rem;
+  }
+  .explo-case { display: flex; gap: 0.5rem; align-items: center; align-self: end;
+    label { margin: 0; font-weight: 400; font-size: 0.95rem; } }
+}
+.explo-filtres-articles .explo-champ:first-child { grid-column: auto; }
+.explo-avis { font-size: 0.9rem; color: $gris-texte; }
+.explo-compte { font-weight: 700; margin: 0.5rem 0; }
+.explo-erreur { font-weight: 700; }
+.explo-liste, .explo-articles { list-style: none; padding: 0; margin: 0 0 1rem; }
+.explo-item {
+  display: block; background: $gris-doux; border-radius: 0.5rem; padding: 0.8rem 1rem;
+  margin-bottom: 0.6rem; color: $body-color; text-decoration: none;
+  border-left: 5px solid $body-color;
+  &:hover, &:focus-visible { background: #e8ecf0; }
+  .explo-item-titre { display: block; font-weight: 700; color: $link-color; text-decoration: underline; }
+}
+.explo-meta { display: block; font-size: 0.85rem; color: $gris-texte; }
+.explo-resume {
+  list-style: none; padding: 0; margin: 0.4rem 0 0; font-size: 0.9rem;
+  li { display: inline-block; margin-right: 1rem; padding-left: 0.4rem; border-left: 4px solid; }
+}
+.explo-dim-economique, .explo-code-economique { border-left-color: $eco !important; }
+.explo-dim-libertes_publiques, .explo-code-libertes_publiques { border-left-color: $lib !important; }
+.explo-dim-societale, .explo-code-societale { border-left-color: $soc !important; }
+.explo-texte h2 { margin-top: 0.5rem; }
+.explo-retour { padding-left: 0; }
+.explo-tableau { max-width: 36rem; caption { caption-side: top; color: $gris-texte; font-size: 0.85rem; } }
+.explo-article {
+  border-top: 1px solid #d0d5da; padding: 0.9rem 0 0.4rem;
+  .explo-article-titre { font-size: 1.05rem; margin: 0 0 0.4rem; }
+}
+.explo-codes {
+  list-style: none; padding: 0; margin: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem;
+  li { font-size: 0.85rem; background: $gris-doux; border-radius: 0.3rem; padding: 0.15rem 0.5rem;
+    border-left: 4px solid #8a9198; }
+  .explo-np, .explo-conf, .explo-tag { border-left-color: transparent; }
+  .explo-tag { background: transparent; border: 1px solid #8a9198; }
+}
+.explo-extrait {
+  font-family: Georgia, "Times New Roman", serif; font-size: 0.95rem; color: $body-color;
+  border-left: 3px solid #d0d5da; margin: 0.4rem 0; padding: 0.1rem 0 0.1rem 0.8rem;
+}
+.explo-lien { font-size: 0.9rem; }
+.jeu-score { font-weight: 700; color: $gris-texte; }
+.jeu-carte { margin: 1rem 0 2rem; }
+.jeu-question { font-size: 1.2rem; font-weight: 700; }
+.jeu-rappel { margin: 1rem 0; summary { cursor: pointer; color: $link-color; } p { margin: 0.4rem 0 0 1rem; } }
+.jeu-boutons {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 1rem 0;
+  .btn { font-size: 1.1rem; font-weight: 700; padding: 0.7rem; }
+  .jeu-choisi:disabled { background: $primary; color: #fff; opacity: 1; }
+}
+.jeu-reponse {
+  .jeu-verdict { font-size: 1.2rem; font-weight: 750; }
+  .jeu-suivant { margin-top: 0.5rem; }
+}
+.jeu-fin { text-align: center; .jeu-fin-chiffre { font-size: 3rem; font-weight: 800; color: $primary; margin: 0; } }
+
 .source { font-size: 0.85rem; color: $gris-texte; }
 .sources-liste { font-size: 0.9rem; color: $gris-texte; }
 

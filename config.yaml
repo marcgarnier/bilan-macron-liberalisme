@@ -295,6 +295,15 @@ site:
   mesures:
     par_sens: 3 # autant d'articles dans chaque sens, pour ne privilégier aucun sens
     longueur_extrait: 400 # caractères de l'extrait cité au-delà desquels il est coupé (…)
+  # Explorateur des textes et jeu (session 24, D-052), fichiers écrits par
+  # `src.site.explorateur` dans site/corpus/ (versionnés).
+  explorateur:
+    retest_fait: false # tant que faux, les textes du pilote, de l'ancrage et de la validation sont listés sans codes
+  jeu:
+    par_sens: 8 # mesures par dimension et par sens, au plus (autant dans chaque sens)
+    longueur_min: 80 # caractères de l'article : assez pour comprendre la mesure
+    longueur_max: 1000 # et assez court pour être lu en entier
+    graine: 20170514
   palette:
     fond: "#ffffff"
     texte: "#1f1f1f"

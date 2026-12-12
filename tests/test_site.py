@@ -189,7 +189,8 @@ def _cles(noeud, prefixe=""):
 @pytest.mark.parametrize(
     "page",
     ["index.qmd", "methode.qmd", "dimensions/economique.qmd",
-     "dimensions/libertes-publiques.qmd", "dimensions/societale.qmd", "gouvernements.qmd"],
+     "dimensions/libertes-publiques.qmd", "dimensions/societale.qmd", "gouvernements.qmd",
+     "explorateur.qmd", "jeu.qmd"],
 )  # fmt: skip
 def test_pages_sans_chiffre_tape(page):
     """Les chiffres de résultat viennent de `_variables.yml` : chaque variable appelée
