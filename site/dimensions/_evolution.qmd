@@ -56,7 +56,7 @@ deux autres dimensions.
 :::
 
 [**Incertitude.** La bande ne mesure que le hasard lié au nombre d'articles, pas les erreurs
-de codage de l'IA (voir [Fiabilité](../fiabilite.qmd)). Une année compte peu ou beaucoup de
+de codage de l'IA (voir [Fiabilité](../donnees.qmd)). Une année compte peu ou beaucoup de
 textes selon le calendrier parlementaire : une grande loi peut, à elle seule, déplacer
 l'indice d'une année. **Source :** codage des textes, indices par année
 ([fichier des indices](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/indices.csv)).]{.source}

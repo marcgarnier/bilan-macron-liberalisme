@@ -56,19 +56,10 @@ website:
             text: Sociétale
       - href: gouvernements.qmd
         text: Gouvernements
-      - href: explorateur.qmd
-        text: Explorateur
-      - href: jeu.qmd
-        text: À vous de coder
-      - href: fiabilite.qmd
-        text: Fiabilité
+    # explorateur et jeu : hors menu, atteints depuis l'accueil et les pages Dimensions (D-057)
     right:
-      - href: glossaire.qmd
-        text: Glossaire
       - href: donnees.qmd
         text: Données et code
-      - href: demo.qmd
-        text: Démo
   page-footer:
     left: "Projet de recherche · code MIT · textes et données CC BY 4.0"
     right: "Codage assisté par IA, validé par un codeur humain unique"

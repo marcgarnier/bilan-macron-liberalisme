@@ -96,7 +96,7 @@ Les **erreurs graves**, où l'un code +1 et l'autre −1 sur la même dimension,
 La vérification repose sur **un codeur humain unique**, le chercheur lui-même. Il n'y a pas
 eu de second codeur indépendant : l'accord mesuré est celui entre l'IA et une seule
 personne. Les détails, les biais repérés et les tests de robustesse sont dans la page
-[Fiabilité et limites](fiabilite.qmd).
+[Fiabilité et limites](donnees.qmd).
 :::
 
 ## 4. Un article de loi codé pas à pas
@@ -142,5 +142,5 @@ articles qui ajoutent des obligations.
 - Elle dépend d'une IA qui se trompe parfois, et d'une vérification par une seule personne.
 
 Pour juger jusqu'où faire confiance aux résultats, voir
-[Fiabilité et limites](fiabilite.qmd) ; pour refaire tout le calcul, voir
+[Fiabilité et limites](donnees.qmd) ; pour refaire tout le calcul, voir
 [Données et code](donnees.qmd).

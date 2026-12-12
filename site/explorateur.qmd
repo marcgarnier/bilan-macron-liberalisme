@@ -40,5 +40,5 @@ mot de son titre ou par son numéro.]{.lead-texte}
 [**Source** : codes de {{< var modele >}}, appliquant le codebook v1.0, montrés sans
 correction ; textes du Journal officiel (Légifrance) et du Sénat pour les projets de loi
 initiaux. **Incertitude** : chaque code est celui de l'IA ; sur l'échantillon vérifié à la
-main, l'IA et le chercheur ne sont pas toujours d'accord (voir [Fiabilité](fiabilite.qmd)).
+main, l'IA et le chercheur ne sont pas toujours d'accord (voir [Fiabilité](donnees.qmd)).
 Validation par un codeur humain unique.]{.source}

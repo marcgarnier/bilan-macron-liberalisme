@@ -158,7 +158,7 @@ def test_fichiers_versionnes_sans_code_d_article():
     assert {"fiabilite/*.csv", "fiabilite/*.json"} <= set(res["resources"])
 
 
-@pytest.mark.parametrize("page", ["fiabilite.qmd", "donnees.qmd", "glossaire.qmd"])
+@pytest.mark.parametrize("page", ["donnees.qmd"])
 def test_pages_sans_chiffre_tape(page):
     texte = (SITE / page).read_text(encoding="utf-8")
     cles = {
@@ -181,18 +181,19 @@ def _chemins(noeud, prefixe=()):
 
 
 def test_fiabilite_dit_la_limite_principale():
-    texte = (SITE / "fiabilite.qmd").read_text(encoding="utf-8")
+    texte = (SITE / "donnees.qmd").read_text(encoding="utf-8")  # fiabilité fusionnée (D-057)
     assert "codeur humain unique" in texte and "retest" in texte.lower()
     assert "Comment lire ce graphique" in texte and "**Source :**" in texte
     # chaque graphique a son encadré « Comment lire » : autant que de figures
     assert texte.count("fig-cap:") == texte.count("## Comment lire ce graphique")
 
 
-def test_glossaire_couvre_les_termes_prevus():
-    texte = (SITE / "glossaire.qmd").read_text(encoding="utf-8")
-    for terme in ("49.3", "Amendement", "Décret", "Ordonnance", "Projet de loi",
-                  "Codebook", "Alpha de Krippendorff", "Validation à codeur unique"):  # fmt: skip
+def test_mots_de_la_methode():
+    """Définitions de la méthode reprises de l'ancien glossaire (D-057)."""
+    texte = (SITE / "donnees.qmd").read_text(encoding="utf-8")
+    for terme in ("Alpha de Krippendorff", "Codebook", "Validation à codeur unique"):
         assert f"[{terme}" in texte, terme
+    assert "{#retest}" in texte and "](#retest)" in texte
 
 
 def test_donnees_et_code():

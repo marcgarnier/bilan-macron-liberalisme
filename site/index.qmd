@@ -203,7 +203,7 @@ d'articles.]{.texte .apparait}
 
 [{{< var fiab.accueil >}}]{.texte .apparait}
 
-[Échantillon de test · [fiabilité et limites](fiabilite.qmd)]{.source-recit .apparait}
+[Échantillon de test · [fiabilité et limites](donnees.qmd)]{.source-recit .apparait}
 ::::
 
 :::: {#reponse .chapitre titre="La réponse"}
@@ -218,8 +218,7 @@ d'articles.]{.texte .apparait}
 [[Les gouvernements]{.etiquette}[De Philippe à Lecornu, et le poids de l'Assemblée]{.resume}](gouvernements.qmd)
 [[L'explorateur]{.etiquette}[Chercher une loi et lire ses articles codés]{.resume}](explorateur.qmd)
 [[À vous de coder]{.etiquette}[Devinez le sens d'une mesure]{.resume}](jeu.qmd)
-[[Fiabilité]{.etiquette}[Jusqu'où faire confiance à ces chiffres]{.resume}](fiabilite.qmd)
-[[Données et code]{.etiquette}[Tout est public et peut être refait]{.resume}](donnees.qmd)
+[[Fiabilité, données et code]{.etiquette}[Jusqu'où faire confiance à ces chiffres, et tout refaire]{.resume}](donnees.qmd)
 :::
 
 [Sources : lois, lois organiques et constitutionnelles, et ordonnances publiées au *Journal

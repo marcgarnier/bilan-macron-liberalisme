@@ -157,7 +157,7 @@ trois dimensions.
 :::
 
 [**Incertitude.** L'intervalle ne mesure que le hasard lié au nombre d'articles, pas les
-erreurs de codage de l'IA (voir [Fiabilité](fiabilite.qmd)). Un gouvernement hérite souvent
+erreurs de codage de l'IA (voir [Fiabilité](donnees.qmd)). Un gouvernement hérite souvent
 de textes préparés par son prédécesseur : la date de publication ne dit pas qui a conçu la
 mesure. **Source :** codage des textes, indices par gouvernement
 ([fichier des indices](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/indices.csv)).]{.source}
@@ -216,4 +216,4 @@ Pour chaque gouvernement : ses dates, l'état de l'Assemblée et ses trois indic
   [Libertés publiques](dimensions/libertes-publiques.qmd) et
   [Sociétale](dimensions/societale.qmd) : l'évolution année par année et des exemples de
   mesures.
-- [Fiabilité et limites](fiabilite.qmd) : jusqu'où faire confiance à ces chiffres.
+- [Fiabilité et limites](donnees.qmd) : jusqu'où faire confiance à ces chiffres.

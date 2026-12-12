@@ -12,9 +12,9 @@ brutes :
 Sorties :
 - `site/_variables.yml` (versionné) : chiffres appelés dans les pages par `{{< var … >}}` ;
 - dans `site.dossier_donnees` (non versionné) : `boussole.csv` (accueil et pages par
-  dimension), `evolution.csv` (indices par année, pages par dimension), `demo.csv`
-  (données FICTIVES de la session 08), `robustesse.csv` (indices d'ensemble selon chaque
-  variante, page « Fiabilité ») et `palette.json` (seule source des couleurs des graphiques).
+  dimension), `evolution.csv` (indices par année, pages par dimension), `robustesse.csv`
+  (indices d'ensemble selon chaque variante, page « Données et code »), `partage.png` (image
+  de partage du lien) et `palette.json` (seule source des couleurs des graphiques).
 
 Aucun chiffre n'est tapé à la main dans les pages (DECISIONS D-049).
 
@@ -67,48 +67,6 @@ def nb(x, k: int = 2, signe: bool = False) -> str:
 
 def pct(x) -> str:
     return f"{nb(100 * x, 0)}\u00a0%"
-
-
-# --- gouvernements et démonstration --------------------------------------------------------
-
-
-def gouvernement(dates: pd.Series, gouvernements: list[dict]) -> pd.Series:
-    """Gouvernement en fonction à chaque date (début inclus, fin exclue)."""
-    out = pd.Series(pd.NA, index=dates.index, dtype="object")
-    for g in gouvernements:
-        debut = pd.Timestamp(g["debut"])
-        fin = pd.Timestamp(g["fin"]) if g["fin"] else pd.Timestamp.max
-        out[(dates >= debut) & (dates < fin)] = g["nom"]
-    return out
-
-
-def demo(cfg: dict) -> pd.DataFrame:
-    """Indice fictif par trimestre et par dimension, avec bornes d'incertitude."""
-    rng = np.random.default_rng(cfg["site"]["graine_demo"])
-    trimestres = pd.period_range(cfg["periode"]["debut"], "2026-12-31", freq="Q")
-    dates = pd.Series(trimestres.end_time.normalize())
-    lignes = []
-    for cle, libelle in LIBELLES.items():
-        pas = rng.normal(0, 0.08, len(dates))
-        indice = np.clip(np.cumsum(pas), -0.9, 0.9)
-        n = rng.integers(40, 400, len(dates))
-        demi = 1.96 * 0.5 / np.sqrt(n)
-        lignes.append(
-            pd.DataFrame(
-                {
-                    "date": dates.dt.strftime("%Y-%m-%d"),
-                    "dimension": cle,
-                    "dimension_libelle": libelle,
-                    "indice": indice.round(3),
-                    "bas": (indice - demi).round(3),
-                    "haut": (indice + demi).round(3),
-                    "dispositions": n,
-                    "gouvernement": gouvernement(dates, cfg["gouvernements"]),
-                    "donnees": "fictives",
-                }
-            )
-        )
-    return pd.concat(lignes, ignore_index=True)
 
 
 # --- indices réels ---------------------------------------------------------------------------
@@ -832,7 +790,6 @@ def ecrire(cfg: dict, racine: Path = RACINE, sortie: Path | None = None) -> Path
     sortie = sortie or racine
     dossier = sortie / cfg["site"]["dossier_donnees"]
     dossier.mkdir(parents=True, exist_ok=True)
-    csv(demo(cfg), dossier / "demo.csv")
     csv(boussole(cfg, lire_indices(racine)), dossier / "boussole.csv")
     csv(evolution(cfg, lire_annees(racine)), dossier / "evolution.csv")
     annee_fin = int(lire_annees(racine).valeur.max())
@@ -865,7 +822,7 @@ def main() -> int:
     cfg = charger_config()
     dossier = ecrire(cfg)
     print(f"écrit : {cfg['site']['dossier']}/_variables.yml ; dans {dossier} : "
-          "boussole.csv, evolution.csv, frise.csv, regimes.csv, robustesse.csv, demo.csv, "
+          "boussole.csv, evolution.csv, frise.csv, regimes.csv, robustesse.csv, "
           "palette.json ; "
           f"{cfg['site']['dossier']}/exemples/_gouvernements.md")  # fmt: skip
     return 0

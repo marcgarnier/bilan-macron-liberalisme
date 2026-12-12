@@ -54,8 +54,6 @@ def test_animations_coupees_sur_demande():
 def test_graphiques_sans_blanc_code_en_dur():
     """Sur fond sombre, les fonds des points creux et des cases viennent de la palette."""
     for p in [*SITE.glob("*.qmd"), *SITE.glob("dimensions/*.qmd")]:
-        if p.name == "demo.qmd":
-            continue
         texte = p.read_text(encoding="utf-8")
         assert '"white"' not in texte and "#ffffff" not in texte.lower(), p.name
 
