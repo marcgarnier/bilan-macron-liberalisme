@@ -1,4 +1,4 @@
-"""Récit plein écran de l'accueil et thème sombre (session 26, DECISIONS D-054)."""
+"""Récit plein écran de l'accueil (session 26, D-054) et style imprimé (session 27, D-058)."""
 
 from __future__ import annotations
 
@@ -125,3 +125,21 @@ def test_image_de_partage(tmp_path):
     assert site["site-url"] == palette["url"]  # même adresse que config.yaml
     assert site["image"] == "donnees/partage.png" and "donnees/*.png" in cfg["project"]["resources"]
     assert site["twitter-card"]["card-style"] == "summary_large_image"
+
+
+def test_portraits_imprimes():
+    """Style imprimé (session 27, D-058) : chaque portrait cité existe, a un texte alternatif,
+    et la page des données donne les crédits ; les photos d'origine ne sont pas versionnées."""
+    cites = []
+    for page in ("index.qmd", "gouvernements.qmd"):
+        texte = (SITE / page).read_text(encoding="utf-8")
+        for alt, chemin in re.findall(r"!\[([^\]]*)\]\((photos/[\w-]+\.png)\)", texte):
+            assert len(alt) > 20 and "demi-teinte" in alt, (page, chemin)
+            assert (SITE / chemin).is_file(), chemin
+            cites.append(chemin)
+    assert len(cites) >= 5
+    assert "photos/*.png" in (SITE / "_quarto.yml").read_text(encoding="utf-8")
+    assert "{#credits-photo}" in (SITE / "donnees.qmd").read_text(encoding="utf-8")
+    assert "photo macron/" in (RACINE / ".gitignore").read_text(encoding="utf-8")
+    scss = (SITE / "theme.scss").read_text(encoding="utf-8")
+    assert '"Times New Roman"' in scss and "@mixin benday" in scss

@@ -46,3 +46,6 @@ site/donnees/
 article/_output/
 article/.quarto/
 **/*.quarto_ipynb
+
+# photos sources du chercheur : seules les versions traitées (site/photos/) sont versionnées
+photo macron/

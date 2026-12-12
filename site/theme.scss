@@ -1,81 +1,95 @@
 /*-- scss:defaults --*/
-// Thème sombre sur le modèle ou-va-largent.fr (session 26, D-054). Couleurs reprises de
-// `site.palette` dans config.yaml (vérifiées par tests/test_site.py).
-$body-bg: #0a0e22;
-$body-color: #f5f0e6;
-$link-color: #f2b880;
-$primary: #f2b880;
-$font-size-base: 1.0625rem;
+// Style imprimé, journal (session 27, D-058) : papier, encre, Times New Roman comme le site
+// personnel du chercheur (marcgarnier.github.io), portraits en demi-teinte détourés, trames de
+// points Ben-Day bleus. Couleurs reprises de `site.palette` (config.yaml, tests/test_site.py).
+$body-bg: #f4f1ea;
+$body-color: #1a1d1e;
+$link-color: #2338b0;
+$primary: #2338b0;
+$font-size-base: 1.125rem;
 $line-height-base: 1.6;
-// Trois polices libres (SIL OFL) servies par le site lui-même (site/polices/), aucune
-// depuis un serveur tiers : Archivo (texte et chiffres), Instrument Serif (titres et
-// phrases), Geist Mono (étiquettes et sources).
-$font-family-sans-serif: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+// Times New Roman, police système (rien à télécharger), comme le site du chercheur ; Archivo
+// très gras (SIL OFL, site/polices/) pour les chiffres d'affiche.
+$serif: "Times New Roman", Times, "Liberation Serif", Tinos, "Nimbus Roman", serif;
+$affiche: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+$font-family-sans-serif: $serif;
 $font-family-monospace: "Geist Mono", ui-monospace, Consolas, "Courier New", monospace;
-$serif: "Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
 $headings-font-family: $serif;
 $headings-font-weight: 400;
-$gris-doux: #131836; // fond des cartes
-$gris-bord: #262c52;
-$gris-texte: #b4b8c8; // contraste 9,7:1 sur le fond
-$eco: #56B4E9;
-$lib: #E69F00;
-$soc: #009E73;
-// Bootstrap et Quarto sur fond sombre
-$navbar-bg: #070a1c;
-$navbar-fg: #b4b8c8;
-$navbar-hl: #f5f0e6;
-$footer-bg: #070a1c;
-$footer-fg: #b4b8c8;
+$encre: #1a1d1e;
+$gris-doux: #ebe6da; // fond des encadrés (papier plus foncé)
+$gris-bord: #d3ccbc; // filets
+$gris-texte: #565f61; // texte secondaire (contraste 5,9:1 sur le papier)
+$benday: #7083e6; // points Ben-Day (décor seulement, jamais porteur d'information)
+$eco: #2338b0;
+$lib: #c45200;
+$soc: #00906a;
+$navbar-bg: $body-bg;
+$navbar-fg: #565f61;
+$navbar-hl: $encre;
+$footer-bg: $body-bg;
+$footer-fg: #565f61;
 $border-color: $gris-bord;
 $table-border-color: $gris-bord;
-$hr-border-color: $gris-bord;
-$input-bg: $gris-doux;
+$hr-border-color: $encre;
+$input-bg: #fbf9f4;
 $input-color: $body-color;
-$input-border-color: #4a5180;
+$input-border-color: #8c8577;
 $card-bg: $gris-doux;
-$dropdown-bg: #10152f;
+$dropdown-bg: $body-bg;
 $dropdown-link-color: $body-color;
-$dropdown-link-hover-bg: $gris-bord;
+$dropdown-link-hover-bg: $gris-doux;
 $dropdown-link-hover-color: $body-color;
 $code-bg: $gris-doux;
-$code-color: #f2b880;
-$btn-border-radius: 2rem;
+$code-color: $encre;
+$btn-border-radius: 0;
+$border-radius: 0;
 
 /*-- scss:rules --*/
 // Les sept @font-face sont dans site/polices/polices.css (chemins relatifs aux fichiers).
 
-// Fond nuit avec un halo bas, comme le modèle ; commandes de formulaire et infobulles des
-// graphiques (Observable Plot) en mode sombre.
-:root { color-scheme: dark; --plot-background: #{$body-bg}; }
+// Papier clair ; commandes de formulaire et infobulles des graphiques (Observable Plot) en
+// mode clair.
+:root { color-scheme: light; --plot-background: #{$body-bg}; }
+// Grain de papier (bruit SVG très léger) ; aucun fichier externe.
 body {
-  background: radial-gradient(ellipse 90% 60% at 50% 110%, #18204d 0%, rgba(10, 14, 34, 0) 70%) fixed,
-              $body-bg;
+  background-color: $body-bg;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMjAnIGhlaWdodD0nMjIwJz48ZmlsdGVyIGlkPSdnJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC44NScgbnVtT2N0YXZlcz0nMycgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAwLjEgMCAwIDAgMCAwLjEgMCAwIDAgMCAwLjA4IDAgMCAwIDAuMDcgMCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNnKScvPjwvc3ZnPg==");
 }
-::selection { background: #f2b880; color: $body-bg; }
+::selection { background: $benday; color: #fff; }
 
-// Petites capitales à chasse fixe : menu, étiquettes, sources, légendes.
-@mixin etiquette {
-  font-family: $font-family-monospace; text-transform: uppercase; letter-spacing: 0.08em;
-  font-size: 0.72rem; font-weight: 400;
+// Trame Ben-Day : points bleus en quinconce, en CSS (s'adapte à toutes les tailles).
+@mixin benday($taille: 14px, $point: 2.4px, $couleur: $benday) {
+  background-image:
+    radial-gradient(circle, $couleur $point, transparent calc(#{$point} + 0.6px)),
+    radial-gradient(circle, $couleur $point, transparent calc(#{$point} + 0.6px));
+  background-size: $taille $taille;
+  background-position: 0 0, calc(#{$taille} / 2) calc(#{$taille} / 2);
 }
-.navbar { border-bottom: 1px solid $gris-bord; }
-.navbar .navbar-title { font-family: $serif; font-size: 1.25rem; letter-spacing: 0; }
-.navbar .nav-link, .navbar .dropdown-item { @include etiquette; white-space: nowrap; letter-spacing: 0.04em; font-size: 0.68rem; }
+
+// Capitales espacées, comme le nom en tête du site du chercheur : menu, étiquettes, sources.
+@mixin etiquette {
+  font-family: $serif; text-transform: uppercase; letter-spacing: 0.16em;
+  font-size: 0.74rem; font-weight: 400;
+}
+// Bandeau de journal : double filet sous le titre.
+.navbar { border-bottom: 3px double $encre; box-shadow: none; }
+.navbar .navbar-title { font-family: $serif; font-size: 1rem; letter-spacing: 0.24em; text-transform: uppercase; color: $encre; }
+.navbar .nav-link, .navbar .dropdown-item { @include etiquette; white-space: nowrap; letter-spacing: 0.12em; font-size: 0.74rem; }
 .navbar .navbar-nav .nav-link { padding-left: 0.45rem; padding-right: 0.45rem; }
-#TOC, .sidebar nav[role="doc-toc"] { .toc-title, a { font-family: $font-family-monospace; font-size: 0.75rem; } }
+#TOC, .sidebar nav[role="doc-toc"] { .toc-title { @include etiquette; } a { font-family: $serif; font-size: 0.9rem; } }
 .nav-footer { @include etiquette; }
 figcaption, .figure-caption, caption, .table caption { @include etiquette; color: $gris-texte !important; }
 h1.title, .quarto-title h1, .quarto-title h1.title { font-family: $serif; font-weight: 400; font-size: clamp(2.4rem, 1.6rem + 3.5vw, 4.2rem); line-height: 1.02; letter-spacing: -0.01em; }
 h1, h2 { font-family: $serif; font-weight: 400; }
 #title-block-header { margin-top: 1.5rem; margin-bottom: 2.5rem; }
 .quarto-title .description, .quarto-title .description p, .quarto-title p.subtitle { font-family: $serif; font-size: 1.35rem; color: $gris-texte; }
-h3, h4 { font-family: $font-family-sans-serif; font-weight: 800; }
+h3, h4 { font-family: $serif; font-weight: 700; }
 em, i { font-family: inherit; }
-.callout { background: $gris-doux !important; border-color: $gris-bord !important; }
+.callout { background: $gris-doux !important; border: 1px solid $encre !important; border-left-width: 4px !important; }
 .callout .callout-header { background: transparent !important; }
 .table { --bs-table-color: #{$body-color}; --bs-table-bg: transparent; }
-.btn-outline-primary, .btn-outline-secondary { color: $body-color; border-color: #4a5180; }
+.btn-outline-primary, .btn-outline-secondary { color: $body-color; border-color: $encre; }
 
 // Lisibilité sur téléphone : marges et graphiques qui ne débordent pas.
 main.content { padding-left: 1rem; padding-right: 1rem; }
@@ -98,6 +112,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 // la source sous chaque chiffre.
 h2 { margin-top: 3.5rem; font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.7rem); line-height: 1.1; }
 h2.anchored { border-bottom: none; }
+h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
 .lead-texte { font-family: $serif; font-size: 1.45rem; line-height: 1.35; color: $gris-texte; }
 
 .hero {
@@ -108,7 +123,7 @@ h2.anchored { border-bottom: none; }
     margin: 0.4rem 0 1.5rem;
   }
   .hero-verdict {
-    display: inline-block; font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); font-weight: 900;
+    display: inline-block; font-family: $affiche; font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); font-weight: 900;
     text-transform: uppercase; border-bottom: 4px solid $link-color; margin-bottom: 0.6rem;
   }
   .hero-reponse { font-family: $serif; font-size: 1.45rem; line-height: 1.35; max-width: 42rem; }
@@ -127,7 +142,7 @@ h2.anchored { border-bottom: none; }
   &.societale { border-top-color: $soc; }
   .chiffre-dimension { @include etiquette; }
   .chiffre-valeur {
-    display: block; font-size: clamp(3rem, 2.2rem + 2.6vw, 4.4rem); font-weight: 900;
+    display: block; font-family: $affiche; font-size: clamp(3rem, 2.2rem + 2.6vw, 4.4rem); font-weight: 900;
     line-height: 1.05; font-variant-numeric: tabular-nums; margin: 0.3rem 0;
   }
   .chiffre-legende { display: block; font-size: 1rem; }
@@ -139,7 +154,7 @@ h2.anchored { border-bottom: none; }
   display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
   margin: 1.5rem 0;
   > div { background: $gris-doux; border-radius: 0.5rem; padding: 1rem 1.2rem; }
-  .parcours-num { font-size: 3rem; font-weight: 900; line-height: 1; color: $primary; }
+  .parcours-num { font-family: $affiche; font-size: 3rem; font-weight: 900; line-height: 1; color: $primary; }
   .parcours-titre { display: block; font-weight: 750; font-size: 1.1rem; margin: 0.3rem 0; }
 }
 
@@ -206,7 +221,7 @@ h2.anchored { border-bottom: none; }
   .explo-champ:first-child { grid-column: 1 / -1; }
   label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.2rem; }
   input[type="search"], select {
-    width: 100%; padding: 0.45rem 0.6rem; border: 1px solid #4a5180; border-radius: 0.3rem;
+    width: 100%; padding: 0.45rem 0.6rem; border: 1px solid #8c8577; border-radius: 0.3rem;
     background: $gris-doux; color: $body-color; font-size: 1rem;
   }
   .explo-case { display: flex; gap: 0.5rem; align-items: center; align-self: end;
@@ -221,7 +236,7 @@ h2.anchored { border-bottom: none; }
   display: block; background: $gris-doux; border-radius: 0.5rem; padding: 0.8rem 1rem;
   margin-bottom: 0.6rem; color: $body-color; text-decoration: none;
   border-left: 5px solid $body-color;
-  &:hover, &:focus-visible { background: #1b2147; }
+  &:hover, &:focus-visible { background: $gris-doux; }
   .explo-item-titre { display: block; font-weight: 700; color: $link-color; text-decoration: underline; }
 }
 .explo-meta { display: block; font-size: 0.85rem; color: $gris-texte; }
@@ -242,9 +257,9 @@ h2.anchored { border-bottom: none; }
 .explo-codes {
   list-style: none; padding: 0; margin: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem;
   li { font-size: 0.85rem; background: $gris-doux; border-radius: 0.3rem; padding: 0.15rem 0.5rem;
-    border-left: 4px solid #4a5180; }
+    border-left: 4px solid #8c8577; }
   .explo-np, .explo-conf, .explo-tag { border-left-color: transparent; }
-  .explo-tag { background: transparent; border: 1px solid #4a5180; }
+  .explo-tag { background: transparent; border: 1px solid #8c8577; }
 }
 .explo-extrait {
   font-family: $serif; font-size: 1.1rem; font-size: 0.95rem; color: $body-color;
@@ -264,7 +279,7 @@ h2.anchored { border-bottom: none; }
   .jeu-verdict { font-size: 1.2rem; font-weight: 750; }
   .jeu-suivant { margin-top: 0.5rem; }
 }
-.jeu-fin { text-align: center; .jeu-fin-chiffre { font-size: 5rem; font-weight: 900; color: $primary; margin: 0; } }
+.jeu-fin { text-align: center; .jeu-fin-chiffre { font-family: $affiche; font-size: 5rem; font-weight: 900; color: $primary; margin: 0; } }
 
 .source { font-family: $font-family-monospace; font-size: 0.78rem; line-height: 1.55; color: $gris-texte; }
 .sources-liste { font-size: 0.9rem; color: $gris-texte; }
@@ -285,16 +300,8 @@ h2.anchored { border-bottom: none; }
   min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
   justify-content: center; align-items: center; text-align: center;
   padding: 6rem 1.25rem 7rem; position: relative; isolation: isolate;
-  &::before { // halo propre à chaque chapitre
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse 70% 55% at 50% 100%, #1b2452 0%, rgba(10, 14, 34, 0) 75%);
-  }
-  &.braise::before {
-    background: radial-gradient(ellipse 65% 55% at 50% 105%, #7a3a14 0%, #2a140c 45%, rgba(10, 14, 34, 0) 80%);
-  }
-  &.economique::before { background: radial-gradient(ellipse 60% 50% at 50% 105%, rgba(86, 180, 233, 0.28) 0%, rgba(10, 14, 34, 0) 75%); }
-  &.libertes_publiques::before { background: radial-gradient(ellipse 60% 50% at 50% 105%, rgba(230, 159, 0, 0.26) 0%, rgba(10, 14, 34, 0) 75%); }
-  &.societale::before { background: radial-gradient(ellipse 60% 50% at 50% 105%, rgba(0, 158, 115, 0.3) 0%, rgba(10, 14, 34, 0) 75%); }
+  border-bottom: 1px solid $gris-bord;
+  &.braise { background: $gris-doux; } // chapitres de réponse : papier plus foncé
   > * { max-width: 62rem; }
   p { margin: 0; }
 }
@@ -307,7 +314,7 @@ h2.anchored { border-bottom: none; }
 .recit .phrase-moyenne { display: block; font-family: $serif; font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.9rem); line-height: 1.12; }
 .recit .texte { display: block; font-family: $serif; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.7rem); line-height: 1.3; color: $gris-texte; max-width: 40rem; margin: 1.2rem auto 0; }
 .recit .geant {
-  display: block; font-weight: 900; font-size: clamp(4.5rem, 2rem + 13vw, 13rem); line-height: 0.9;
+  display: block; font-family: $affiche; font-weight: 900; font-size: clamp(4.5rem, 2rem + 13vw, 13rem); line-height: 0.9;
   letter-spacing: -0.04em; font-variant-numeric: tabular-nums; margin: 0.5rem 0 1rem;
   .unite { font-size: 0.35em; font-weight: 800; vertical-align: super; color: $gris-texte; margin-left: 0.05em; }
 }
@@ -316,9 +323,9 @@ h2.anchored { border-bottom: none; }
 .recit .defiler { @include etiquette; color: $gris-texte; position: absolute; bottom: 5.5rem; left: 0; right: 0;
   &::after { content: "↓"; display: block; margin-top: 0.4rem; font-size: 1rem; } }
 // Réponse courte de l'ouverture : un mot, très grand (« Non. »).
-.recit .mot-geant { display: block; font-weight: 900; text-transform: uppercase; line-height: 0.85;
-  font-size: clamp(6rem, 2rem + 20vw, 19rem); letter-spacing: -0.05em; margin: 0 0 1.5rem; color: $link-color; }
-.recit .verdict { display: block; font-weight: 900; text-transform: uppercase; font-size: clamp(2.6rem, 1.2rem + 6.5vw, 7.5rem); line-height: 0.95; letter-spacing: -0.02em; margin: 0.5rem 0 1.5rem; }
+.recit .mot-geant { display: block; font-family: $affiche; font-weight: 900; text-transform: uppercase; line-height: 0.85;
+  font-size: clamp(6rem, 2rem + 20vw, 19rem); letter-spacing: -0.05em; margin: 0 0 1.5rem; color: $encre; }
+.recit .verdict { display: block; font-family: $affiche; font-weight: 900; text-transform: uppercase; font-size: clamp(2.6rem, 1.2rem + 6.5vw, 7.5rem); line-height: 0.95; letter-spacing: -0.02em; margin: 0.5rem 0 1.5rem; }
 
 // Deux colonnes côte à côte (sens libéral / non libéral), à gauche le non libéral comme l'axe.
 .recit .deux-sens { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; text-align: left; max-width: 52rem;
@@ -347,7 +354,7 @@ h2.anchored { border-bottom: none; }
 // Liens de fin : cartes à étiquette, comme les boutons du modèle.
 .recit .suite > p { display: contents; }
 .recit .suite { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.8rem; margin-top: 3rem; width: 100%; max-width: 62rem; text-align: left;
-  a { display: block; border: 1px solid $gris-bord; border-radius: 0.8rem; padding: 1rem 1.1rem; color: $body-color; text-decoration: none; background: rgba(19, 24, 54, 0.6);
+  a { display: block; border: 1px solid $gris-bord; border-radius: 0; padding: 1rem 1.1rem; color: $body-color; text-decoration: none; background: $body-bg; border-color: $encre;
     &:hover, &:focus-visible { border-color: $link-color; }
     .etiquette { margin-bottom: 0.3rem; color: $link-color; }
     .etiquette { display: block; }
@@ -357,12 +364,12 @@ h2.anchored { border-bottom: none; }
 // Repère du chapitre en haut à gauche et frise des chapitres en bas (construits par recit.js).
 .recit-repere { @include etiquette; position: fixed; top: 4.2rem; left: 1rem; z-index: 20; color: $gris-texte; pointer-events: none; }
 .recit-frise { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 0.4rem 1rem 0.6rem;
-  background: linear-gradient(to top, rgba(7, 10, 28, 0.95), rgba(7, 10, 28, 0));
+  background: $body-bg; border-top: 1px solid $encre;
   ol { list-style: none; display: flex; justify-content: center; gap: 0; margin: 0 auto; padding: 0; max-width: 70rem; }
   li { flex: 1; min-width: 0; padding: 0 0.25rem; }
   a { @include etiquette; font-size: 0.62rem; display: block; color: $gris-texte; text-decoration: none; padding-top: 0.6rem; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     .nom { margin-left: 0.4em; }
-    background: repeating-linear-gradient(to right, #4a5180 0 1px, transparent 1px 8px) top / 100% 6px no-repeat;
+    background: repeating-linear-gradient(to right, #8c8577 0 1px, transparent 1px 8px) top / 100% 6px no-repeat;
     &[aria-current="step"] { color: $body-color; background-image: linear-gradient(to right, $body-color, $body-color); background-size: 100% 2px; } } }
 .recit-js .apparait { opacity: 0; transform: translateY(1.5rem); transition: opacity 0.9s ease, transform 0.9s ease; }
 .recit-js .apparait.vu { opacity: 1; transform: none; }
@@ -384,3 +391,34 @@ h2.anchored { border-bottom: none; }
 // La note des sources, longue, reste en casse normale ; marge pour la frise.
 .recit .chapitre:last-child { padding-bottom: 9rem; }
 .recit .chapitre:last-child .source-recit { text-transform: none; letter-spacing: 0; font-size: 0.78rem; line-height: 1.6; max-width: 50rem; }
+
+// --- Style imprimé (session 27, D-058) : portraits détourés en demi-teinte posés sur une
+// trame Ben-Day, comme une coupure de presse. Les photos sont des PNG transparents (points
+// noirs) écrits par src/site/photos.py ; la trame bleue est dessinée ici, derrière.
+.portrait { position: relative; display: block; margin: 0 auto; max-width: 30rem; width: 100%;
+  &::before { content: ""; position: absolute; z-index: 0; inset: 8% 4% 0 4%; @include benday(); border-radius: 50% 50% 0 0; }
+  img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+  &.disque::before { inset: 4% 6% 12% 6%; border-radius: 50%; }
+  &.carre::before { inset: 10% 0 0 0; border-radius: 0; }
+}
+.credit-photo { @include etiquette; font-size: 0.62rem; color: $gris-texte; display: block; margin-top: 0.4rem; text-align: right; }
+// Une du journal : titre en très grand, portrait dans la colonne de droite.
+.recit .une { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: end; text-align: left; width: 100%; max-width: 72rem; }
+.recit .une .phrase { font-size: clamp(2.6rem, 1rem + 5.2vw, 6rem); line-height: 0.98; }
+.recit .une .mot-geant { font-size: clamp(5rem, 2rem + 11vw, 12rem); margin-bottom: 1rem; }
+.recit .une .phrase-moyenne { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.3rem); }
+.recit .une .texte { margin-left: 0; font-size: 1.2rem; }
+.recit .une .portrait { max-width: 26rem; }
+.recit #question { padding-bottom: 9rem; }
+.recit .une-portrait { align-self: end; }
+.recit .filet { display: block; width: 100%; max-width: 72rem; border-top: 3px double $encre; margin: 0 auto 1.5rem; padding-top: 0.5rem; }
+.recit .grille-points span { border-color: currentColor; }
+@media (max-width: 700px) {
+  .recit .une { grid-template-columns: 1fr; text-align: center; }
+  .portrait { max-width: 20rem; }
+}
+.portrait-page { float: right; max-width: 15rem; margin: 0 0 1rem 1.5rem; }
+@media (max-width: 700px) { .portrait-page { float: none; margin: 0 auto 1.5rem; } }
+.recit .une .verdict { font-size: clamp(2.4rem, 1rem + 4.4vw, 5.4rem); }
+.recit #reponse .une .portrait { max-width: 20rem; }
+@media (max-width: 576px) { .navbar .navbar-title { letter-spacing: 0.1em; font-size: 0.85rem; } }

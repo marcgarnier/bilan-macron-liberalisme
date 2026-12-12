@@ -19,6 +19,8 @@ project:
     - polices/*.woff2
     # image de partage (Open Graph), écrite par src.site.donnees (D-056)
     - donnees/*.png
+    # portraits en demi-teinte écrits par src.site.photos (session 27, D-058)
+    - photos/*.png
 
 lang: fr
 
@@ -35,8 +37,6 @@ website:
     image-height: 630
   twitter-card:
     card-style: summary_large_image
-    image-width: 1200
-    image-height: 630
   page-navigation: true
   reader-mode: false
   navbar:
