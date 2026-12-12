@@ -105,7 +105,9 @@
         const parts = [["moins", +d.part_moins], ["zero", +d.part_zero], ["plus", +d.part_plus]];
         const n = parts.map(([, p]) => Math.floor(100 * p));
         const restes = parts.map(([, p], i) => [100 * p - n[i], i]).sort((a, b) => b[0] - a[0]);
-        for (let k = 0; k < 100 - n.reduce((a, b) => a + b, 0); k++) n[restes[k][1]]++;
+        // manque calculé une fois : le recalculer dans la boucle l'arrêtait trop tôt (99 points)
+        const manque = 100 - n.reduce((a, b) => a + b, 0);
+        for (let k = 0; k < manque; k++) n[restes[k][1]]++;
         const classes = parts.flatMap(([c], i) => Array(n[i]).fill(c));
         g.setAttribute("role", "img");
         g.setAttribute("aria-label",
