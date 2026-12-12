@@ -847,9 +847,16 @@ def ecrire(cfg: dict, racine: Path = RACINE, sortie: Path | None = None) -> Path
     (dossier / "palette.json").write_text(
         json.dumps(palette, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
+    v = variables(cfg, racine)
     texte = "# Écrit par src/site/donnees.py : ne pas modifier à la main.\n" + yaml.safe_dump(
-        variables(cfg, racine), allow_unicode=True, sort_keys=False, width=1000
+        v, allow_unicode=True, sort_keys=False, width=1000
     )
+    # image de partage (Open Graph), recalculée avec les chiffres (D-056)
+    from src.site.partage import image_partage
+
+    adresse = cfg["site"]["url"].removeprefix("https://").rstrip("/")
+    image_partage(v, cfg["site"]["palette"], racine / cfg["site"]["dossier"] / "polices",
+                  dossier / "partage.png", adresse)  # fmt: skip
     (sortie / cfg["site"]["dossier"] / "_variables.yml").write_text(texte, encoding="utf-8")
     return dossier
 

@@ -282,6 +282,7 @@ analyse:
 
 site:
   dossier: site
+  url: https://marcgarnier.github.io/bilan-macron-liberalisme/ # adresse publique (image de partage, D-056)
   dossier_donnees: site/donnees # fichiers produits par `src.site.donnees`, non versionnés
   graine_demo: 20170514
   # Accueil et méthode (session 21, D-049). Chiffres lus dans les fichiers versionnés

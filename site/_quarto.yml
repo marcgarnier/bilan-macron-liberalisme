@@ -17,12 +17,26 @@ project:
     - js/*.js
     # polices libres servies par le site (session 26, D-054)
     - polices/*.woff2
+    # image de partage (Open Graph), écrite par src.site.donnees (D-056)
+    - donnees/*.png
 
 lang: fr
 
 website:
   title: "Bilan libéral des présidences Macron"
   description: "Les politiques adoptées en France depuis 2017 vont-elles dans un sens libéral ou non libéral ?"
+  # aperçu du lien sur Discord, WhatsApp, LinkedIn, X… (D-056) : adresse absolue requise
+  site-url: "https://marcgarnier.github.io/bilan-macron-liberalisme/"
+  image: donnees/partage.png
+  image-alt: "Macron était-il vraiment libéral ? Réponse du site, d'après les articles de loi adoptés depuis 2017."
+  open-graph:
+    locale: fr_FR
+    image-width: 1200
+    image-height: 630
+  twitter-card:
+    card-style: summary_large_image
+    image-width: 1200
+    image-height: 630
   page-navigation: true
   reader-mode: false
   navbar:

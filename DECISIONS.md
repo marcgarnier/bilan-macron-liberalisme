@@ -19,6 +19,23 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-12 — Site : image de partage du lien (Open Graph) (D-056)
+
+- **Session** : 26 (suite)
+- **Contexte** : partagé sur Discord, le lien du site n'affichait qu'un titre et une phrase.
+- **Décision** : image 1200 × 630 au style du récit, avec la question choisie par le
+  chercheur (« Macron était-il vraiment libéral ? »), la réponse courte (`accroche.mot`,
+  D-055) et le nombre d'articles, écrite par `src.site.partage` lors de
+  `src.site.donnees` (donc recalculée par la CI) dans `site/donnees/partage.png` ; balises
+  Open Graph et Twitter déclarées dans `site/_quarto.yml` (`site-url`, `image`). Polices
+  woff2 du site lues par fontTools, ce qui ajoute la dépendance `brotli`. Adresse publique
+  centralisée dans `config.yaml` (`site.url`). Description de l'accueil reformulée autour de
+  la même question.
+- **Justification** : demande du chercheur ; aucun chiffre tapé à la main (D-049).
+- **Conséquences** : `src/site/partage.py`, `src/site/donnees.py`, `config.yaml`,
+  `pyproject.toml`, `uv.lock`, `site/_quarto.yml`, `site/index.qmd` ; test
+  `test_image_de_partage`.
+
 ## 2026-12-12 — Site : ouverture du récit par la question et une réponse courte (D-055)
 
 - **Session** : 26 (suite)
