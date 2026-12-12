@@ -19,6 +19,16 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-12 — Image de partage en JPEG léger (D-063)
+
+- **Session** : 27
+- **Contexte** : avec le portrait tramé, l'image de partage en PNG pesait 465 Ko ; WhatsApp
+  n'affiche pas l'aperçu d'un lien dont l'image dépasse environ 300 Ko.
+- **Décision** : l'image est écrite en JPEG (`site/donnees/partage.jpg`, qualité 82, environ
+  160 Ko) ; un test vérifie qu'elle reste sous 250 Ko.
+- **Conséquence** : le nom du fichier change, ce qui force aussi les applications à
+  recharger l'image.
+
 ## 2026-12-12 — Explication « En clair » sous chaque exemple de l'accueil (D-062)
 
 - **Session** : 27
