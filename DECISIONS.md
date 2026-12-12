@@ -23,9 +23,9 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 - **Session** : 26 (suite)
 - **Contexte** : partagé sur Discord, le lien du site n'affichait qu'un titre et une phrase.
-- **Décision** : image 1200 × 630 au style du récit, avec la question choisie par le
-  chercheur (« Macron était-il vraiment libéral ? »), la réponse courte (`accroche.mot`,
-  D-055) et le nombre d'articles, écrite par `src.site.partage` lors de
+- **Décision** : image 1200 × 630 au style du récit, avec la seule question choisie par le
+  chercheur (« Macron était-il vraiment libéral ? »), sans la réponse (le chercheur l'a
+  retirée le jour même : le lecteur la découvre sur le site), écrite par `src.site.partage` lors de
   `src.site.donnees` (donc recalculée par la CI) dans `site/donnees/partage.png` ; balises
   Open Graph et Twitter déclarées dans `site/_quarto.yml` (`site-url`, `image`). Polices
   woff2 du site lues par fontTools, ce qui ajoute la dépendance `brotli`. Adresse publique
