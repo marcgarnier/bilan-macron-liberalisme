@@ -19,6 +19,16 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-12 — Image de partage : bas à gauche libre (D-064)
+
+- **Session** : 27
+- **Contexte** : X affiche le nom du site dans une étiquette posée en bas à gauche de
+  l'aperçu, qui cachait le mot « libéral ».
+- **Décision** : la question est un peu plus petite et remonte ; le bas à gauche de l'image
+  reste vide (vérifié par un test).
+- **Conséquence** : un lien déjà partagé garde l'ancien aperçu tant que X ne l'a pas relu ;
+  pour un nouveau partage, ajouter un paramètre neuf à l'adresse (`?v=3`).
+
 ## 2026-12-12 — Image de partage en JPEG léger (D-063)
 
 - **Session** : 27

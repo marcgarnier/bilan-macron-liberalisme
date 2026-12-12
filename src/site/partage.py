@@ -67,9 +67,10 @@ def image_partage(palette: dict, polices: Path, chemin: Path, portrait: Path | N
         p = _portrait(portrait, 560)
         img.paste(p, (LARGEUR - p.width + 40, HAUTEUR - p.height), p)
     d = ImageDraw.Draw(img)
-    serif = police(polices, "instrument-serif-latin-400-normal.woff2", 166)
-    italique = police(polices, "instrument-serif-latin-400-italic.woff2", 166)
+    serif = police(polices, "instrument-serif-latin-400-normal.woff2", 132)
+    italique = police(polices, "instrument-serif-latin-400-italic.woff2", 132)
     m = 56  # marge
+    # le bas à gauche reste libre : X y pose le nom du site par-dessus l'aperçu (D-064)
     # quatre lignes courtes, à gauche du visage : « Macron » / « était-il » / « vraiment » /
     # « libéral ? », « libéral » en italique bleu ; liseré de papier autour des lettres
     mots = QUESTION[0].split()
@@ -78,7 +79,7 @@ def image_partage(palette: dict, polices: Path, chemin: Path, portrait: Path | N
     for k, ligne in enumerate(lignes):
         x = m
         for morceau, f, couleur in ligne:
-            d.text((x, 4 + 146 * k), morceau, font=f, fill=couleur,
+            d.text((x, 26 + 116 * k), morceau, font=f, fill=couleur,
                    stroke_width=6, stroke_fill=papier)  # fmt: skip
             x += d.textlength(morceau, font=f)
     chemin.parent.mkdir(parents=True, exist_ok=True)
