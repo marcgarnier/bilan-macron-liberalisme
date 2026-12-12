@@ -115,7 +115,7 @@ son auteur.
 {{< include exemples/_exemples_accueil.md >}}
 :::
 
-[Choisis par le chercheur parmi les articles codés avec la plus grande confiance · [d’autres mesures marquantes](dimensions/economique.qmd)]{.source-recit .apparait}
+[Articles choisis par le chercheur parmi ceux codés avec la plus grande confiance ; explications écrites pour ce site à partir du code de l’IA · [d’autres mesures marquantes](dimensions/economique.qmd)]{.source-recit .apparait}
 ::::
 
 :::: {#economique .chapitre .economique titre="L'économie"}

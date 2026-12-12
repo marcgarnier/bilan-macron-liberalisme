@@ -297,17 +297,52 @@ site:
     longueur_extrait: 400 # caractères de l'extrait cité au-delà desquels il est coupé (…)
     longueur_accueil: 340 # extrait plus court pour l'accueil (session 27, D-060)
     # Exemples de l'accueil choisis par le chercheur (D-061), un par dimension et par sens,
-    # parmi les articles admis par la règle ci-dessus (vérifié par src.site.mesures).
+    # parmi les articles admis par la règle ci-dessus (vérifié par src.site.mesures), avec
+    # une explication « En clair » écrite pour le site (D-062) : elle redit le code de l'IA
+    # et la règle du codebook en mots simples, sans juger la mesure.
     exemples_accueil:
       economique:
-        non_liberal: "jorf:JORFARTI000036339406" # fin des hydrocarbures, 2017
-        liberal: "jorf:JORFARTI000035607331" # primauté de l'accord collectif, 2017
+        non_liberal:
+          id: "jorf:JORFARTI000036339406" # fin des hydrocarbures, 2017
+          explication: >-
+            L'État décide d'arrêter peu à peu l'extraction de pétrole, de gaz et de charbon
+            en France. C'est lui, et non le marché, qui met fin à une activité économique :
+            l'article compte donc dans le sens non libéral, quel que soit son but (ici, le
+            climat).
+        liberal:
+          id: "jorf:JORFARTI000035607331" # primauté de l'accord collectif, 2017
+          explication: >-
+            Un accord signé dans l'entreprise peut désormais modifier le salaire, les horaires
+            ou le lieu de travail prévus dans le contrat de chaque salarié. L'entreprise et
+            les représentants des salariés négocient plus librement, avec moins de règles
+            uniformes : sens libéral.
       libertes_publiques:
-        non_liberal: "jorf:JORFARTI000038358592" # visage dissimulé en manifestation, 2019
-        liberal: "jorf:JORFARTI000049040328" # pas d'OQTF pour un mineur, 2024
+        non_liberal:
+          id: "jorf:JORFARTI000038358592" # visage dissimulé en manifestation, 2019
+          explication: >-
+            Se cacher le visage dans une manifestation où des violences ont lieu, ou risquent
+            d'avoir lieu, devient un délit puni de prison. L'État se donne un nouveau moyen
+            de punir pendant l'exercice d'une liberté, celle de manifester : sens non libéral.
+        liberal:
+          id: "jorf:JORFARTI000049040328" # pas d'OQTF pour un mineur, 2024
+          explication: >-
+            L'administration ne peut pas ordonner à un étranger de moins de 18 ans de quitter
+            la France. L'article limite un pouvoir de contrainte de l'État : sens libéral,
+            même s'il figure dans une loi qui en renforce beaucoup d'autres.
       societale:
-        non_liberal: "jorf:JORFARTI000051244551" # interdiction des « puffs », 2025
-        liberal: "jorf:JORFARTI000045197703" # adoption ouverte aux couples non mariés, 2022
+        non_liberal:
+          id: "jorf:JORFARTI000051244551" # interdiction des « puffs », 2025
+          explication: >-
+            Les cigarettes électroniques jetables (« puffs ») ne peuvent plus être vendues ni
+            données, y compris aux adultes. L'État interdit un produit dont on use d'abord
+            pour soi-même : le codebook range ce type d'interdiction dans le sens non libéral,
+            même quand son but est la santé ou l'environnement.
+        liberal:
+          id: "jorf:JORFARTI000045197703" # adoption ouverte aux couples non mariés, 2022
+          explication: >-
+            Jusqu'ici, seul un couple marié pouvait adopter un enfant ensemble. Désormais, les
+            couples pacsés ou qui vivent ensemble sans être mariés le peuvent aussi. La loi
+            reconnaît plusieurs façons de former une famille : sens libéral.
   # Explorateur des textes et jeu (session 24, D-052), fichiers écrits par
   # `src.site.explorateur` dans site/corpus/ (versionnés).
   explorateur:

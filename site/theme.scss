@@ -451,3 +451,10 @@ h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
     .exemple.liberal::before { content: "Sens libéral →"; }
     .exemple::before { @include etiquette; display: block; font-size: 0.64rem; margin-bottom: 0.4rem; } }
 }
+// Exemples : explication « En clair » d'abord, texte de loi ensuite, en plus petit (D-062).
+.recit .exemples-accueil .exemple {
+  .en-clair { @include etiquette; font-size: 0.66rem; font-weight: 700; margin-right: 0.35rem; color: $encre;
+    border: 1px solid $encre; padding: 0.05rem 0.35rem; }
+  .texte-loi { display: block; font-size: 0.88rem; line-height: 1.4; color: $gris-texte;
+    border-left: 3px solid $gris-bord; padding-left: 0.7rem; }
+}

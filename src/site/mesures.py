@@ -72,13 +72,13 @@ def choisis(codes: pd.DataFrame, exemples: dict) -> dict[str, dict[int, pd.DataF
     for d in DIMENSIONS:
         choix[d] = {}
         for s, cle in ((-1, "non_liberal"), (1, "liberal")):
-            ident = exemples[d][cle]
+            ident = exemples[d][cle]["id"]
             ligne = codes[(codes.id == ident) & codes.adopte & codes.pertinent
                           & (codes.confiance == 3) & codes.extrait_trouve & ~codes.exclu
                           & (codes[f"dir_{d}"] == s)]  # fmt: skip
             if ligne.empty:
                 raise ValueError(f"{ident} n'est pas admis pour {d} ({cle})")
-            choix[d][s] = ligne
+            choix[d][s] = ligne.assign(explication=exemples[d][cle].get("explication", ""))
     return choix
 
 
@@ -133,9 +133,17 @@ def rediger_accueil(choix: dict[str, dict[int, pd.DataFrame]], longueur: int) ->
                 o += [f"::: {{.exemple .{classe}}}", "Aucun article retenu.", ":::", ""]
                 continue
             r = lignes[0]
-            o += [f"::: {{.exemple .{classe}}}", f"<!-- {r.id} -->",
-                  f"**{_echapper(_court(r.texte_titre, r.numero_article, 110))}**", "",
-                  f"« {_echapper(_extrait(r.extrait_cite, longueur))} »", "",
+            o += [
+                f"::: {{.exemple .{classe}}}",
+                f"<!-- {r.id} -->",
+                f"**{_echapper(_court(r.texte_titre, r.numero_article, 110))}**",
+                "",
+            ]
+            explication = " ".join(str(getattr(r, "explication", "") or "").split())
+            if explication:
+                o += [f"[En clair]{{.en-clair}} {_echapper(explication)}", ""]
+            o += [f"[Le texte : « {_echapper(_extrait(r.extrait_cite, longueur))} »]"
+                  "{.texte-loi}", "",
                   f"[{r.gouvernement} · {date_fr(r.date)} · [Légifrance]({r.lien})]"
                   "{.mesure-meta}", ":::", ""]  # fmt: skip
     o += [":::", ""]

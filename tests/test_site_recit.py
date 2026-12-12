@@ -187,15 +187,25 @@ def test_exemples_de_l_accueil_admis_par_la_regle():
             ligne |= {f"dir_{x}": (s if x == d else 0) for x in dims}
             lignes.append(ligne)
     codes = pd.DataFrame(lignes)
-    ex = {d: {"non_liberal": f"a{k}-1", "liberal": f"a{k}1"} for k, d in enumerate(dims)}
+    ex = {
+        d: {"non_liberal": {"id": f"a{k}-1"}, "liberal": {"id": f"a{k}1", "explication": "Ex."}}
+        for k, d in enumerate(dims)
+    }
     choix = choisis(codes, ex)
     assert all(len(choix[d][s]) == 1 for d in dims for s in (-1, 1))
-    ex["societale"]["liberal"] = "a2-1"  # code non libéral : refusé
+    assert choix["societale"][1].explication.iloc[0] == "Ex."
+    ex["societale"]["liberal"]["id"] = "a2-1"  # code non libéral : refusé
     with pytest.raises(ValueError):
         choisis(codes, ex)
-    ex["societale"]["liberal"] = "a21"
+    ex["societale"]["liberal"]["id"] = "a21"
     codes.loc[codes.id == "a21", "exclu"] = True  # échantillon de validation : refusé
     with pytest.raises(ValueError):
         choisis(codes, ex)
     cfg = yaml.safe_load((RACINE / "config.yaml").read_text(encoding="utf-8"))
-    assert set(cfg["site"]["mesures"]["exemples_accueil"]) == set(dims)
+    accueil = cfg["site"]["mesures"]["exemples_accueil"]
+    assert set(accueil) == set(dims)
+    for d in dims:  # une explication simple pour chaque exemple (D-062)
+        for sens in ("non_liberal", "liberal"):
+            assert len(accueil[d][sens]["explication"]) > 80, (d, sens)
+    inclus = (SITE / "exemples/_exemples_accueil.md").read_text(encoding="utf-8")
+    assert inclus.count("[En clair]{.en-clair}") == 6

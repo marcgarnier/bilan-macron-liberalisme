@@ -19,6 +19,17 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-12 — Explication « En clair » sous chaque exemple de l'accueil (D-062)
+
+- **Session** : 27
+- **Contexte** : le chercheur trouve les extraits de loi difficiles à comprendre seuls.
+- **Décision** : chaque exemple de l'accueil reçoit une explication en mots simples, écrite
+  pour le site (`site.mesures.exemples_accueil`, config.yaml) et relue par le chercheur.
+  Elle redit ce que fait l'article et pourquoi le code de l'IA le range dans ce sens, selon
+  la règle du codebook ; elle ne change aucun code et ne juge pas la mesure. Le texte de
+  loi reste affiché en dessous, en plus petit.
+- **Conséquence** : le site signale que ces explications ont été écrites pour lui.
+
 ## 2026-12-12 — Exemples de l'accueil choisis par le chercheur (D-061)
 
 - **Session** : 27
