@@ -1,6 +1,6 @@
 ---
 pagetitle: "Bilan libéral des présidences Macron"
-description: "Les lois et ordonnances adoptées en France depuis 2017 vont-elles dans un sens libéral ou non libéral ? Réponse article par article, sur trois dimensions."
+description: "Macron était-il vraiment libéral ? Les lois et ordonnances adoptées depuis 2017, lues article par article sur trois dimensions : économie, libertés publiques, société."
 page-layout: custom
 body-classes: recit-page
 toc: false
