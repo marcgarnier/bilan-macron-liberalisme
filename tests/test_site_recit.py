@@ -114,7 +114,8 @@ def test_image_de_partage(tmp_path):
     from src.site.partage import image_partage
 
     palette = yaml.safe_load((RACINE / "config.yaml").read_text(encoding="utf-8"))["site"]
-    chemin = image_partage(palette["palette"], SITE / "polices", tmp_path / "p.png")
+    chemin = image_partage(palette["palette"], SITE / "polices", tmp_path / "p.jpg")
+    assert chemin.stat().st_size < 250_000  # WhatsApp ignore les images trop lourdes
     with Image.open(chemin) as img:
         assert img.size == (1200, 630)
         # portrait de Macron en fond, à droite (D-059) : encre foncée dans le coin bas droit
@@ -123,7 +124,7 @@ def test_image_de_partage(tmp_path):
     cfg = yaml.safe_load((SITE / "_quarto.yml").read_text(encoding="utf-8"))
     site = cfg["website"]
     assert site["site-url"] == palette["url"]  # même adresse que config.yaml
-    assert site["image"] == "donnees/partage.png" and "donnees/*.png" in cfg["project"]["resources"]
+    assert site["image"] == "donnees/partage.jpg" and "donnees/*.jpg" in cfg["project"]["resources"]
     assert site["twitter-card"]["card-style"] == "summary_large_image"
 
 

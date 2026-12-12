@@ -82,5 +82,6 @@ def image_partage(palette: dict, polices: Path, chemin: Path, portrait: Path | N
                    stroke_width=6, stroke_fill=papier)  # fmt: skip
             x += d.textlength(morceau, font=f)
     chemin.parent.mkdir(parents=True, exist_ok=True)
-    img.save(chemin, optimize=True)
+    # JPEG léger : WhatsApp n'affiche pas l'aperçu d'une image de plus de 300 Ko environ
+    img.convert("RGB").save(chemin, "JPEG", quality=82, optimize=True, progressive=True)
     return chemin

@@ -13,7 +13,7 @@ Sorties :
 - `site/_variables.yml` (versionné) : chiffres appelés dans les pages par `{{< var … >}}` ;
 - dans `site.dossier_donnees` (non versionné) : `boussole.csv` (accueil et pages par
   dimension), `evolution.csv` (indices par année, pages par dimension), `robustesse.csv`
-  (indices d'ensemble selon chaque variante, page « Données et code »), `partage.png` (image
+  (indices d'ensemble selon chaque variante, page « Données et code »), `partage.jpg` (image
   de partage du lien) et `palette.json` (seule source des couleurs des graphiques).
 
 Aucun chiffre n'est tapé à la main dans les pages (DECISIONS D-049).
@@ -812,7 +812,7 @@ def ecrire(cfg: dict, racine: Path = RACINE, sortie: Path | None = None) -> Path
     from src.site.partage import image_partage
 
     image_partage(cfg["site"]["palette"], racine / cfg["site"]["dossier"] / "polices",
-                  dossier / "partage.png")  # fmt: skip
+                  dossier / "partage.jpg")  # fmt: skip
     (sortie / cfg["site"]["dossier"] / "_variables.yml").write_text(texte, encoding="utf-8")
     return dossier
 

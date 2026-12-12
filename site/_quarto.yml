@@ -19,6 +19,7 @@ project:
     - polices/*.woff2
     # image de partage (Open Graph), écrite par src.site.donnees (D-056)
     - donnees/*.png
+    - donnees/*.jpg
     # portraits en demi-teinte écrits par src.site.photos (session 27, D-058)
     - photos/*.png
 
@@ -29,7 +30,7 @@ website:
   description: "Les politiques adoptées en France depuis 2017 vont-elles dans un sens libéral ou non libéral ?"
   # aperçu du lien sur Discord, WhatsApp, LinkedIn, X… (D-056) : adresse absolue requise
   site-url: "https://marcgarnier.github.io/bilan-macron-liberalisme/"
-  image: donnees/partage.png
+  image: donnees/partage.jpg
   image-alt: "Macron était-il vraiment libéral ?"
   open-graph:
     locale: fr_FR
