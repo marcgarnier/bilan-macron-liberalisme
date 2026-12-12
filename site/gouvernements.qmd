@@ -8,6 +8,8 @@ echo: false
 site/donnees/ et fiches de site/exemples/_gouvernements.md, écrits par
 `uv run python -m src.site.donnees` (DECISIONS D-049 à D-051). -->
 
+[![Emmanuel Macron souriant, sortant d'une voiture (photo retouchée en demi-teinte).](photos/societe.png)]{.portrait .carre .portrait-page}
+
 ```{ojs}
 palette = FileAttachment("donnees/palette.json").json()
 boussole = FileAttachment("donnees/boussole.csv").csv({typed: true})

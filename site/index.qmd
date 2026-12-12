@@ -16,9 +16,17 @@ lisible. -->
 ::::::: {.recit}
 
 :::: {#question .chapitre titre="La question"}
-[Bilan des présidences Macron · {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .apparait}
+[Bilan des présidences Macron · {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .filet .apparait}
 
+::: {.une}
+::: {}
 [Emmanuel Macron est-il un président *libéral*&nbsp;?]{.phrase .apparait}
+:::
+
+::: {.une-portrait .apparait}
+[![Portrait d'Emmanuel Macron, de face, en costume (photo retouchée en demi-teinte).](photos/question.png)]{.portrait}
+:::
+:::
 
 [Faites défiler]{.defiler}
 ::::
@@ -26,11 +34,19 @@ lisible. -->
 :::: {#non .chapitre .braise titre="En bref"}
 [D'après {{< var corpus.adoptes >}} articles de loi]{.etiquette .apparait}
 
+::: {.une}
+::: {}
 [{{< var accroche.mot >}}]{.mot-geant .apparait}
 
 [{{< var accroche.suite >}}]{.phrase-moyenne .apparait}
 
 [{{< var accroche.detail >}}]{.texte .apparait}
+:::
+
+::: {.une-portrait .apparait}
+[![Emmanuel Macron de profil, les mains jointes devant le visage (photo retouchée en demi-teinte).](photos/en-bref.png)]{.portrait .disque}
+:::
+:::
 
 [« Libéral » décrit une direction, pas un jugement · [ce que veut dire le mot](#mot)]{.source-recit .apparait}
 ::::
@@ -41,6 +57,8 @@ lisible. -->
 [{{< var corpus.adoptes >}}]{.geant .compteur .apparait}
 
 [articles de loi, lus *un par un*.]{.phrase-moyenne .apparait}
+
+[![Emmanuel Macron penché sur une table de travail (photo retouchée en demi-teinte).](photos/economie.png)]{.portrait .carre .apparait}
 
 [Une intelligence artificielle les a codés en suivant des règles écrites à l'avance et
 publiques ; un chercheur a vérifié son travail sur un échantillon.
@@ -201,6 +219,8 @@ d'articles.]{.texte .apparait}
 
 [articles recodés à l'aveugle par *un seul* chercheur.]{.phrase-moyenne .apparait}
 
+[![Emmanuel Macron assis à une table de réunion, regard vers l'objectif (photo retouchée en demi-teinte).](photos/fiabilite.png)]{.portrait .apparait}
+
 [{{< var fiab.accueil >}}]{.texte .apparait}
 
 [Échantillon de test · [fiabilité et limites](donnees.qmd)]{.source-recit .apparait}
@@ -209,7 +229,15 @@ d'articles.]{.texte .apparait}
 :::: {#reponse .chapitre titre="La réponse"}
 [La réponse, {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .apparait}
 
+::: {.une}
+::: {}
 [{{< var verdict >}}]{.verdict .apparait}
+:::
+
+::: {.une-portrait .apparait}
+[![Emmanuel Macron assis, de face, en chemise et cravate (photo retouchée en demi-teinte).](photos/reponse.png)]{.portrait .carre}
+:::
+:::
 
 [{{< var reponse >}}]{.texte .apparait}
 
@@ -224,7 +252,8 @@ d'articles.]{.texte .apparait}
 [Sources : lois, lois organiques et constitutionnelles, et ordonnances publiées au *Journal
 officiel* (Légifrance), découpées en articles, chaque article codé par {{< var modele >}}
 selon le [codebook](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/codebook/codebook_v0.md) ;
-ni décrets ni amendements ; vérification à l'aveugle par un codeur humain unique. Indice :
+ni décrets ni amendements ; vérification à l'aveugle par un codeur humain unique.
+Photos retouchées en demi-teinte : [crédits](donnees.qmd#credits-photo). Indice :
 moyenne de la direction (+1, 0, −1) multipliée par l'intensité (1 à 3) ; chaque article
 compte autant ([fichier des indices](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/indices.csv)).]{.source-recit .apparait}
 ::::

@@ -1,13 +1,12 @@
 # PROGRESS — Note de passation entre sessions
-## Dernière session : 26 — Site : récit plein écran et thème sombre (2026-12-11)
+## Dernière session : 27 — Site : style imprimé (2026-12-12)
 
 ## Fait
-- Accueil en récit plein écran (9 chapitres, frise, grilles de points), thème sombre et
-  polices libres sur tout le site (D-054) ; rendu Quarto réel vérifié, ordinateur et téléphone.
-- Corrigé : apostrophe entre deux variables, que Quarto 1.11 ne savait pas lire (5 pages).
-
+- Thème papier clair, Times New Roman, double filet, trame Ben-Day (D-058) ; six portraits
+  détourés et tramés en demi-teinte (`src/site/photos.py`, rembg hors dépendances).
+- Image de partage refaite dans le même style ; crédits photo sur « Données et code ».
 ## En suspens
-- Fusionner dans l'ordre les PR des sessions 24, 25 puis 26 (branches empilées).
+- Crédits des cinq autres photos à fournir par le chercheur (seul Moissonnière est connu).
 - Quarto portable dans le dossier temporaire de la session : à installer pour de bon.
 - Dates des gouvernements (D-001) à vérifier ; relecture de l'article ; release `data-v1`.
 

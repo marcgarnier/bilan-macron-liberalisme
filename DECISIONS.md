@@ -19,6 +19,26 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-12 — Style imprimé : papier, demi-teinte, trame Ben-Day (D-058)
+
+- **Session** : 27
+- **Contexte** : le chercheur demande de reprendre le style de son site personnel
+  (marcgarnier.github.io : papier blanc, Times New Roman, filets fins) avec un style de
+  journal imprimé (demi-teinte, points Ben-Day, détourage) et des photos de Macron dont il
+  détient les droits.
+- **Décision** : le thème sombre (D-054) est remplacé par un papier clair (#f4f1ea, grain
+  SVG léger), de l'encre (#1a1d1e) et un bleu d'encre (#2338b0) ; Times New Roman pour le
+  texte, Archivo très gras pour les chiffres d'affiche ; double filet sous le bandeau.
+  Six portraits (sur sept fournis) sont détourés localement par rembg (modèle bria-rmbg,
+  meilleur que u2net sur les mains et les profils) puis tramés en demi-teinte noire
+  (`src/site/photos.py`) ; la trame bleue Ben-Day est dessinée en CSS derrière eux. La
+  photo de boxe n'est pas utilisée : elle pourrait se lire comme un commentaire. Les
+  originaux ne sont pas versionnés ; les crédits figurent sur « Données et code ».
+  Couleurs des dimensions : #2338b0, #c45200, #00906a (contraste et daltonisme testés).
+- **Conséquence** : la mention de copyright incrustée dans une photo est retirée de
+  l'image et reprise dans les crédits ; rembg reste hors des dépendances du projet (le
+  script se lance avec `uv run --with "rembg[cpu]"`), la CI ne régénère pas les photos.
+
 ## 2026-12-12 — Site : menu simplifié, fiabilité fusionnée dans « Données et code » (D-057)
 
 - **Session** : 26 (suite)

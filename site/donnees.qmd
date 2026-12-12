@@ -429,6 +429,16 @@ La référence est tenue à jour dans le fichier
 [`CITATION.cff`](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/CITATION.cff) du dépôt ; GitHub en tire
 automatiquement une version aux formats APA et BibTeX (bouton « Cite this repository »).
 
+## Crédits photo {#credits-photo}
+
+Les portraits d'Emmanuel Macron sont des photographies fournies par l'auteur du site, qui en
+détient les droits d'utilisation. Ils ont été détourés et retouchés en demi-teinte pour ce
+site (`src/site/photos.py`) ; les originaux ne sont pas publiés dans le dépôt.
+
+- Réunion de travail (chapitre « Peut-on s'y fier ? ») : © Soazig de la Moissonnière /
+  Présidence de la République.
+- Autres portraits : crédits à préciser par l'auteur.
+
 ## L'usage de l'intelligence artificielle générative
 
 L'intelligence artificielle générative intervient à trois endroits, et il vaut mieux le dire

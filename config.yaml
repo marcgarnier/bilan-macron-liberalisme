@@ -304,16 +304,16 @@ site:
     longueur_min: 80 # caractères de l'article : assez pour comprendre la mesure
     longueur_max: 1000 # et assez court pour être lu en entier
     graine: 20170514
-  # Thème sombre sur le modèle ou-va-largent.fr (session 26, D-054) : fond bleu nuit, texte
-  # crème ; couleurs d'Okabe et Ito choisies pour le contraste sur fond sombre.
+  # Style imprimé (session 27, D-058) : papier, encre, bleu d'encre ; contraste et daltonisme
+  # vérifiés par tests/test_site.py.
   palette:
-    fond: "#0a0e22"
-    texte: "#f5f0e6"
-    lien: "#f2b880"
+    fond: "#f4f1ea"
+    texte: "#1a1d1e"
+    lien: "#2338b0"
     dimensions:
-      economique: "#56B4E9" # bleu ciel
-      libertes_publiques: "#E69F00" # orange
-      societale: "#009E73" # vert bleuté
+      economique: "#2338b0" # bleu d'encre
+      libertes_publiques: "#c45200" # orange brûlé
+      societale: "#00906a" # vert
     directions:
-      liberal: "#56B4E9"
-      non_liberal: "#E69F00"
+      liberal: "#2338b0"
+      non_liberal: "#c45200"
