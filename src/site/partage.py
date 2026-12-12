@@ -56,8 +56,8 @@ def image_partage(v: dict, palette: dict, polices: Path, chemin: Path, adresse: 
     img = _fond(palette["fond"])
     d = ImageDraw.Draw(img)
     mono = police(polices, "geist-mono-latin-400-normal.woff2", 22)
-    serif = police(polices, "instrument-serif-latin-400-normal.woff2", 132)
-    italique = police(polices, "instrument-serif-latin-400-italic.woff2", 132)
+    serif = police(polices, "instrument-serif-latin-400-normal.woff2", 172)
+    italique = police(polices, "instrument-serif-latin-400-italic.woff2", 172)
     m = 72  # marge
     c = v["corpus"]
     d.text((m, 58), f"BILAN DES PRÉSIDENCES MACRON · {c['annee_debut']}–{c['annee_fin']}",
@@ -69,7 +69,7 @@ def image_partage(v: dict, palette: dict, polices: Path, chemin: Path, adresse: 
     for k, ligne in enumerate(lignes):
         x = m
         for morceau, f, couleur in ligne:
-            d.text((x, 150 + 150 * k), morceau, font=f, fill=couleur)
+            d.text((x, 118 + 192 * k), morceau, font=f, fill=couleur)
             x += d.textlength(morceau, font=f)
     d.text((m, 548), adresse.upper(), font=mono, fill=gris)
     chemin.parent.mkdir(parents=True, exist_ok=True)
