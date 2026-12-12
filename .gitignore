@@ -45,3 +45,4 @@ site/.quarto/
 site/donnees/
 article/_output/
 article/.quarto/
+**/*.quarto_ipynb

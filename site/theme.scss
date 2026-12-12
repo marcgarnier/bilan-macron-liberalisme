@@ -1,59 +1,117 @@
 /*-- scss:defaults --*/
-// Couleurs reprises de `site.palette` dans config.yaml (vérifiées par tests/test_site.py).
-$body-bg: #ffffff;
-$body-color: #1f1f1f;
-$link-color: #0b5394;
-$primary: #0b5394;
+// Thème sombre sur le modèle ou-va-largent.fr (session 26, D-054). Couleurs reprises de
+// `site.palette` dans config.yaml (vérifiées par tests/test_site.py).
+$body-bg: #0a0e22;
+$body-color: #f5f0e6;
+$link-color: #f2b880;
+$primary: #f2b880;
 $font-size-base: 1.0625rem;
 $line-height-base: 1.6;
-// Polices du système : aucune police chargée depuis un serveur tiers (vie privée, vitesse).
-$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-$headings-font-weight: 750;
-$gris-doux: #f4f6f8;
-$gris-texte: #555b61; // contraste 6,9:1 sur blanc
-$eco: #0072B2;
-$lib: #D55E00;
+// Trois polices libres (SIL OFL) servies par le site lui-même (site/polices/), aucune
+// depuis un serveur tiers : Archivo (texte et chiffres), Instrument Serif (titres et
+// phrases), Geist Mono (étiquettes et sources).
+$font-family-sans-serif: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$font-family-monospace: "Geist Mono", ui-monospace, Consolas, "Courier New", monospace;
+$serif: "Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
+$headings-font-family: $serif;
+$headings-font-weight: 400;
+$gris-doux: #131836; // fond des cartes
+$gris-bord: #262c52;
+$gris-texte: #b4b8c8; // contraste 9,7:1 sur le fond
+$eco: #56B4E9;
+$lib: #E69F00;
 $soc: #009E73;
+// Bootstrap et Quarto sur fond sombre
+$navbar-bg: #070a1c;
+$navbar-fg: #b4b8c8;
+$navbar-hl: #f5f0e6;
+$footer-bg: #070a1c;
+$footer-fg: #b4b8c8;
+$border-color: $gris-bord;
+$table-border-color: $gris-bord;
+$hr-border-color: $gris-bord;
+$input-bg: $gris-doux;
+$input-color: $body-color;
+$input-border-color: #4a5180;
+$card-bg: $gris-doux;
+$dropdown-bg: #10152f;
+$dropdown-link-color: $body-color;
+$dropdown-link-hover-bg: $gris-bord;
+$dropdown-link-hover-color: $body-color;
+$code-bg: $gris-doux;
+$code-color: #f2b880;
+$btn-border-radius: 2rem;
 
 /*-- scss:rules --*/
+// Les sept @font-face sont dans site/polices/polices.css (chemins relatifs aux fichiers).
+
+// Fond nuit avec un halo bas, comme le modèle ; commandes de formulaire et infobulles des
+// graphiques (Observable Plot) en mode sombre.
+:root { color-scheme: dark; --plot-background: #{$body-bg}; }
+body {
+  background: radial-gradient(ellipse 90% 60% at 50% 110%, #18204d 0%, rgba(10, 14, 34, 0) 70%) fixed,
+              $body-bg;
+}
+::selection { background: #f2b880; color: $body-bg; }
+
+// Petites capitales à chasse fixe : menu, étiquettes, sources, légendes.
+@mixin etiquette {
+  font-family: $font-family-monospace; text-transform: uppercase; letter-spacing: 0.08em;
+  font-size: 0.72rem; font-weight: 400;
+}
+.navbar { border-bottom: 1px solid $gris-bord; }
+.navbar .navbar-title { font-family: $serif; font-size: 1.25rem; letter-spacing: 0; }
+.navbar .nav-link, .navbar .dropdown-item { @include etiquette; white-space: nowrap; letter-spacing: 0.04em; font-size: 0.68rem; }
+.navbar .navbar-nav .nav-link { padding-left: 0.45rem; padding-right: 0.45rem; }
+#TOC, .sidebar nav[role="doc-toc"] { .toc-title, a { font-family: $font-family-monospace; font-size: 0.75rem; } }
+.nav-footer { @include etiquette; }
+figcaption, .figure-caption, caption, .table caption { @include etiquette; color: $gris-texte !important; }
+h1.title, .quarto-title h1, .quarto-title h1.title { font-family: $serif; font-weight: 400; font-size: clamp(2.4rem, 1.6rem + 3.5vw, 4.2rem); line-height: 1.02; letter-spacing: -0.01em; }
+h1, h2 { font-family: $serif; font-weight: 400; }
+#title-block-header { margin-top: 1.5rem; margin-bottom: 2.5rem; }
+.quarto-title .description, .quarto-title .description p, .quarto-title p.subtitle { font-family: $serif; font-size: 1.35rem; color: $gris-texte; }
+h3, h4 { font-family: $font-family-sans-serif; font-weight: 800; }
+em, i { font-family: inherit; }
+.callout { background: $gris-doux !important; border-color: $gris-bord !important; }
+.callout .callout-header { background: transparent !important; }
+.table { --bs-table-color: #{$body-color}; --bs-table-bg: transparent; }
+.btn-outline-primary, .btn-outline-secondary { color: $body-color; border-color: #4a5180; }
+
 // Lisibilité sur téléphone : marges et graphiques qui ne débordent pas.
 main.content { padding-left: 1rem; padding-right: 1rem; }
 figure, .cell-output-display, svg { max-width: 100%; height: auto; }
 .callout { font-size: 0.95rem; }
 .donnees-fictives {
   display: inline-block;
-  border: 2px solid #1f1f1f;
+  border: 2px solid $body-color;
   padding: 0.1rem 0.5rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-  outline: 3px solid #0b5394;
+  outline: 3px solid $link-color;
   outline-offset: 2px;
 }
 
 // --- Style éditorial (session 21) : un grand chiffre par idée, des phrases courtes,
 // la source sous chaque chiffre.
-h2 { margin-top: 3.5rem; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); letter-spacing: -0.01em; }
+h2 { margin-top: 3.5rem; font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.7rem); line-height: 1.1; }
 h2.anchored { border-bottom: none; }
-.lead-texte { font-size: 1.2rem; color: $gris-texte; }
+.lead-texte { font-family: $serif; font-size: 1.45rem; line-height: 1.35; color: $gris-texte; }
 
 .hero {
   margin: 1rem 0 2.5rem;
-  .hero-sur-titre {
-    text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; font-weight: 700;
-    color: $gris-texte;
-  }
+  .hero-sur-titre { @include etiquette; color: $gris-texte; }
   .hero-question {
-    font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.1rem); line-height: 1.12; font-weight: 800;
-    letter-spacing: -0.02em; margin: 0.4rem 0 1.5rem;
+    font-family: $serif; font-size: clamp(2.2rem, 1.4rem + 3.4vw, 3.8rem); line-height: 1.05;
+    margin: 0.4rem 0 1.5rem;
   }
   .hero-verdict {
-    display: inline-block; font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); font-weight: 800;
-    border-bottom: 4px solid $body-color; margin-bottom: 0.6rem;
+    display: inline-block; font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); font-weight: 900;
+    text-transform: uppercase; border-bottom: 4px solid $link-color; margin-bottom: 0.6rem;
   }
-  .hero-reponse { font-size: 1.25rem; max-width: 42rem; }
+  .hero-reponse { font-family: $serif; font-size: 1.45rem; line-height: 1.35; max-width: 42rem; }
 }
 
 // Chiffres clés : trois cartes, une par dimension.
@@ -67,11 +125,9 @@ h2.anchored { border-bottom: none; }
   &.economique { border-top-color: $eco; }
   &.libertes_publiques { border-top-color: $lib; }
   &.societale { border-top-color: $soc; }
-  .chiffre-dimension {
-    font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-  }
+  .chiffre-dimension { @include etiquette; }
   .chiffre-valeur {
-    display: block; font-size: clamp(2.6rem, 2rem + 2vw, 3.4rem); font-weight: 800;
+    display: block; font-size: clamp(3rem, 2.2rem + 2.6vw, 4.4rem); font-weight: 900;
     line-height: 1.05; font-variant-numeric: tabular-nums; margin: 0.3rem 0;
   }
   .chiffre-legende { display: block; font-size: 1rem; }
@@ -83,14 +139,14 @@ h2.anchored { border-bottom: none; }
   display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
   margin: 1.5rem 0;
   > div { background: $gris-doux; border-radius: 0.5rem; padding: 1rem 1.2rem; }
-  .parcours-num { font-size: 2.2rem; font-weight: 800; line-height: 1; color: $primary; }
+  .parcours-num { font-size: 3rem; font-weight: 900; line-height: 1; color: $primary; }
   .parcours-titre { display: block; font-weight: 750; font-size: 1.1rem; margin: 0.3rem 0; }
 }
 
 // Article de loi présenté comme un extrait du Journal officiel, sans en imiter la maquette.
 .article-loi {
   border-left: 6px solid $body-color; background: $gris-doux; padding: 1rem 1.25rem;
-  margin: 1.5rem 0; font-family: Georgia, "Times New Roman", serif;
+  margin: 1.5rem 0; font-family: $serif; font-size: 1.1rem;
   .article-loi-titre {
     display: block; font-family: $font-family-sans-serif; font-size: 0.9rem; font-weight: 700;
     color: $gris-texte; margin-bottom: 0.5rem;
@@ -98,7 +154,7 @@ h2.anchored { border-bottom: none; }
   a { font-family: $font-family-sans-serif; font-size: 0.9rem; }
 }
 .etape {
-  border-left: 3px solid #d0d5da; padding: 0.2rem 0 0.2rem 1.1rem; margin: 1.5rem 0;
+  border-left: 3px solid $gris-bord; padding: 0.2rem 0 0.2rem 1.1rem; margin: 1.5rem 0;
   h3 { font-size: 1.15rem; margin-top: 0.6rem; }
   blockquote { border-left: 4px solid $primary; color: $body-color; font-size: 1rem; }
 }
@@ -122,8 +178,8 @@ h2.anchored { border-bottom: none; }
   }
   .mesure-meta { font-size: 0.85rem; color: $gris-texte; }
   blockquote {
-    font-family: Georgia, "Times New Roman", serif; font-size: 0.95rem; color: $body-color;
-    border-left: 3px solid #d0d5da; margin: 0.4rem 0; padding: 0.1rem 0 0.1rem 0.8rem;
+    font-family: $serif; font-size: 1.1rem; font-size: 0.95rem; color: $body-color;
+    border-left: 3px solid $gris-bord; margin: 0.4rem 0; padding: 0.1rem 0 0.1rem 0.8rem;
   }
   a { font-size: 0.9rem; }
 }
@@ -150,8 +206,8 @@ h2.anchored { border-bottom: none; }
   .explo-champ:first-child { grid-column: 1 / -1; }
   label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.2rem; }
   input[type="search"], select {
-    width: 100%; padding: 0.45rem 0.6rem; border: 1px solid #8a9198; border-radius: 0.3rem;
-    background: #fff; color: $body-color; font-size: 1rem;
+    width: 100%; padding: 0.45rem 0.6rem; border: 1px solid #4a5180; border-radius: 0.3rem;
+    background: $gris-doux; color: $body-color; font-size: 1rem;
   }
   .explo-case { display: flex; gap: 0.5rem; align-items: center; align-self: end;
     label { margin: 0; font-weight: 400; font-size: 0.95rem; } }
@@ -165,7 +221,7 @@ h2.anchored { border-bottom: none; }
   display: block; background: $gris-doux; border-radius: 0.5rem; padding: 0.8rem 1rem;
   margin-bottom: 0.6rem; color: $body-color; text-decoration: none;
   border-left: 5px solid $body-color;
-  &:hover, &:focus-visible { background: #e8ecf0; }
+  &:hover, &:focus-visible { background: #1b2147; }
   .explo-item-titre { display: block; font-weight: 700; color: $link-color; text-decoration: underline; }
 }
 .explo-meta { display: block; font-size: 0.85rem; color: $gris-texte; }
@@ -180,19 +236,19 @@ h2.anchored { border-bottom: none; }
 .explo-retour { padding-left: 0; }
 .explo-tableau { max-width: 36rem; caption { caption-side: top; color: $gris-texte; font-size: 0.85rem; } }
 .explo-article {
-  border-top: 1px solid #d0d5da; padding: 0.9rem 0 0.4rem;
+  border-top: 1px solid $gris-bord; padding: 0.9rem 0 0.4rem;
   .explo-article-titre { font-size: 1.05rem; margin: 0 0 0.4rem; }
 }
 .explo-codes {
   list-style: none; padding: 0; margin: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem;
   li { font-size: 0.85rem; background: $gris-doux; border-radius: 0.3rem; padding: 0.15rem 0.5rem;
-    border-left: 4px solid #8a9198; }
+    border-left: 4px solid #4a5180; }
   .explo-np, .explo-conf, .explo-tag { border-left-color: transparent; }
-  .explo-tag { background: transparent; border: 1px solid #8a9198; }
+  .explo-tag { background: transparent; border: 1px solid #4a5180; }
 }
 .explo-extrait {
-  font-family: Georgia, "Times New Roman", serif; font-size: 0.95rem; color: $body-color;
-  border-left: 3px solid #d0d5da; margin: 0.4rem 0; padding: 0.1rem 0 0.1rem 0.8rem;
+  font-family: $serif; font-size: 1.1rem; font-size: 0.95rem; color: $body-color;
+  border-left: 3px solid $gris-bord; margin: 0.4rem 0; padding: 0.1rem 0 0.1rem 0.8rem;
 }
 .explo-lien { font-size: 0.9rem; }
 .jeu-score { font-weight: 700; color: $gris-texte; }
@@ -202,18 +258,126 @@ h2.anchored { border-bottom: none; }
 .jeu-boutons {
   display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 1rem 0;
   .btn { font-size: 1.1rem; font-weight: 700; padding: 0.7rem; }
-  .jeu-choisi:disabled { background: $primary; color: #fff; opacity: 1; }
+  .jeu-choisi:disabled { background: $primary; color: $body-bg; opacity: 1; }
 }
 .jeu-reponse {
   .jeu-verdict { font-size: 1.2rem; font-weight: 750; }
   .jeu-suivant { margin-top: 0.5rem; }
 }
-.jeu-fin { text-align: center; .jeu-fin-chiffre { font-size: 3rem; font-weight: 800; color: $primary; margin: 0; } }
+.jeu-fin { text-align: center; .jeu-fin-chiffre { font-size: 5rem; font-weight: 900; color: $primary; margin: 0; } }
 
-.source { font-size: 0.85rem; color: $gris-texte; }
+.source { font-family: $font-family-monospace; font-size: 0.78rem; line-height: 1.55; color: $gris-texte; }
 .sources-liste { font-size: 0.9rem; color: $gris-texte; }
 
 @media (max-width: 576px) {
   .hero .hero-reponse { font-size: 1.1rem; }
   h2 { margin-top: 2.5rem; }
 }
+
+// --- Récit plein écran de l'accueil (session 26, D-054), sur le modèle ou-va-largent.fr :
+// un chapitre par écran, une idée par chapitre, frise des chapitres en bas. Sans JavaScript,
+// tout reste lisible ; avec JavaScript (classe recit-js), les éléments apparaissent au
+// défilement, sauf si le lecteur a demandé moins d'animations.
+.recit-page main.content { padding: 0; }
+.recit-page #title-block-header { display: none; }
+.recit { counter-reset: chapitre; }
+.chapitre {
+  min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center;
+  padding: 6rem 1.25rem 7rem; position: relative; isolation: isolate;
+  &::before { // halo propre à chaque chapitre
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 70% 55% at 50% 100%, #1b2452 0%, rgba(10, 14, 34, 0) 75%);
+  }
+  &.braise::before {
+    background: radial-gradient(ellipse 65% 55% at 50% 105%, #7a3a14 0%, #2a140c 45%, rgba(10, 14, 34, 0) 80%);
+  }
+  &.economique::before { background: radial-gradient(ellipse 60% 50% at 50% 105%, rgba(86, 180, 233, 0.28) 0%, rgba(10, 14, 34, 0) 75%); }
+  &.libertes_publiques::before { background: radial-gradient(ellipse 60% 50% at 50% 105%, rgba(230, 159, 0, 0.26) 0%, rgba(10, 14, 34, 0) 75%); }
+  &.societale::before { background: radial-gradient(ellipse 60% 50% at 50% 105%, rgba(0, 158, 115, 0.3) 0%, rgba(10, 14, 34, 0) 75%); }
+  > * { max-width: 62rem; }
+  p { margin: 0; }
+}
+.recit .etiquette { @include etiquette; color: $gris-texte; display: block; margin-bottom: 1.5rem; }
+.recit .phrase {
+  display: block; font-family: $serif; font-size: clamp(2.2rem, 1.2rem + 4.6vw, 5.6rem);
+  line-height: 1.02; letter-spacing: -0.01em;
+  em { font-style: italic; }
+}
+.recit .phrase-moyenne { display: block; font-family: $serif; font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.9rem); line-height: 1.12; }
+.recit .texte { display: block; font-family: $serif; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.7rem); line-height: 1.3; color: $gris-texte; max-width: 40rem; margin: 1.2rem auto 0; }
+.recit .geant {
+  display: block; font-weight: 900; font-size: clamp(4.5rem, 2rem + 13vw, 13rem); line-height: 0.9;
+  letter-spacing: -0.04em; font-variant-numeric: tabular-nums; margin: 0.5rem 0 1rem;
+  .unite { font-size: 0.35em; font-weight: 800; vertical-align: super; color: $gris-texte; margin-left: 0.05em; }
+}
+.recit .source-recit { @include etiquette; color: $gris-texte; display: block; margin-top: 2rem; font-size: 0.68rem;
+  a { color: $gris-texte; text-decoration: underline; text-underline-offset: 3px; } }
+.recit .defiler { @include etiquette; color: $gris-texte; position: absolute; bottom: 5.5rem; left: 0; right: 0;
+  &::after { content: "↓"; display: block; margin-top: 0.4rem; font-size: 1rem; } }
+.recit .verdict { display: block; font-weight: 900; text-transform: uppercase; font-size: clamp(2.6rem, 1.2rem + 6.5vw, 7.5rem); line-height: 0.95; letter-spacing: -0.02em; margin: 0.5rem 0 1.5rem; }
+
+// Deux colonnes côte à côte (sens libéral / non libéral), à gauche le non libéral comme l'axe.
+.recit .deux-sens { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; text-align: left; max-width: 52rem;
+  > div { border-top: 1px solid $gris-bord; padding-top: 1rem; }
+  .etiquette { margin-bottom: 0.6rem; }
+  p { font-family: $serif; font-size: 1.3rem; line-height: 1.3; } }
+
+// Un chapitre par dimension : gros chiffre à gauche, phrase et grille de 100 points à droite.
+.recit .dimension-grille { display: grid; grid-template-columns: auto minmax(16rem, 26rem); gap: 1rem 3rem; align-items: center; text-align: left; }
+.recit .dimension-grille .geant { margin: 0; }
+.recit .dimension-grille .phrase-moyenne { font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.3rem); }
+.recit .dimension-grille .texte { font-size: 1.15rem; margin-top: 0.6rem; }
+.recit .dimension-grille + .texte { font-size: 1.15rem; margin-top: 1.5rem; }
+.grille-points { display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px; margin: 1.2rem 0 0.8rem; max-width: 26rem;
+  span { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0.9;
+    transition: background-color 0.5s ease, transform 0.5s ease; }
+  .moins { background: currentColor; }
+  .zero { border-style: dotted; opacity: 0.55; }
+  .plus { background: transparent; } }
+.legende-points { @include etiquette; color: $gris-texte; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.66rem;
+  i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1.5px solid currentColor; margin-right: 0.35rem; vertical-align: -1px; }
+  .moins i { background: currentColor; } .zero i { border-style: dotted; } }
+.recit .economique { --dim: #{$eco}; } .recit .libertes_publiques { --dim: #{$lib}; } .recit .societale { --dim: #{$soc}; }
+.recit .en-couleur { color: var(--dim); }
+
+// Liens de fin : cartes à étiquette, comme les boutons du modèle.
+.recit .suite > p { display: contents; }
+.recit .suite { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.8rem; margin-top: 3rem; width: 100%; max-width: 62rem; text-align: left;
+  a { display: block; border: 1px solid $gris-bord; border-radius: 0.8rem; padding: 1rem 1.1rem; color: $body-color; text-decoration: none; background: rgba(19, 24, 54, 0.6);
+    &:hover, &:focus-visible { border-color: $link-color; }
+    .etiquette { margin-bottom: 0.3rem; color: $link-color; }
+    .etiquette { display: block; }
+    .resume { display: block; font-family: $serif; font-size: 1.2rem; line-height: 1.2; } } }
+.recit .graphique-recit { width: 100%; max-width: 62rem; margin-top: 2rem; text-align: left; }
+
+// Repère du chapitre en haut à gauche et frise des chapitres en bas (construits par recit.js).
+.recit-repere { @include etiquette; position: fixed; top: 4.2rem; left: 1rem; z-index: 20; color: $gris-texte; pointer-events: none; }
+.recit-frise { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 0.4rem 1rem 0.6rem;
+  background: linear-gradient(to top, rgba(7, 10, 28, 0.95), rgba(7, 10, 28, 0));
+  ol { list-style: none; display: flex; justify-content: center; gap: 0; margin: 0 auto; padding: 0; max-width: 70rem; }
+  li { flex: 1; min-width: 0; padding: 0 0.25rem; }
+  a { @include etiquette; font-size: 0.62rem; display: block; color: $gris-texte; text-decoration: none; padding-top: 0.6rem; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    .nom { margin-left: 0.4em; }
+    background: repeating-linear-gradient(to right, #4a5180 0 1px, transparent 1px 8px) top / 100% 6px no-repeat;
+    &[aria-current="step"] { color: $body-color; background-image: linear-gradient(to right, $body-color, $body-color); background-size: 100% 2px; } } }
+.recit-js .apparait { opacity: 0; transform: translateY(1.5rem); transition: opacity 0.9s ease, transform 0.9s ease; }
+.recit-js .apparait.vu { opacity: 1; transform: none; }
+.recit-js .apparait.vu:nth-child(2) { transition-delay: 0.15s; }
+.recit-js .apparait.vu:nth-child(3) { transition-delay: 0.3s; }
+.recit-js .apparait.vu:nth-child(n+4) { transition-delay: 0.45s; }
+// noms des chapitres seulement sur grand écran ; numéros ailleurs (le nom reste en infobulle)
+@media (max-width: 1199.98px) { .recit-frise a .nom { display: none; } .recit-frise a { text-align: center; } }
+@media (prefers-reduced-motion: reduce) {
+  .recit-js .apparait { opacity: 1; transform: none; transition: none; }
+  .grille-points span { transition: none; }
+}
+@media (max-width: 700px) {
+  .recit .dimension-grille { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .recit .deux-sens { grid-template-columns: 1fr; gap: 1rem; }
+  .recit-frise a { padding-top: 0.5rem; } // sur téléphone, seulement les repères
+  .recit-repere { top: 3.8rem; }
+}
+// La note des sources, longue, reste en casse normale ; marge pour la frise.
+.recit .chapitre:last-child { padding-bottom: 9rem; }
+.recit .chapitre:last-child .source-recit { text-transform: none; letter-spacing: 0; font-size: 0.78rem; line-height: 1.6; max-width: 50rem; }

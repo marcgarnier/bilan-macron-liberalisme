@@ -21,7 +21,7 @@ viewof echelleGouv = Inputs.toggle({label: "Échelle complète (de −3 à +3)",
         fontWeight: "bold", text: d => `${d.valeur} : ${fr(d.indice)}`}),
       // deux séries (effectif suffisant, effectif faible) : opacité et fond constants,
       // qui ne passent par aucune échelle
-      ...[[false, couleur, 0.8], [true, "white", 0.3]].flatMap(([faible, fond, opacite]) => {
+      ...[[false, couleur, 0.8], [true, palette.fond, 0.3]].flatMap(([faible, fond, opacite]) => {
         const s = g.filter(d => d.effectif_faible === faible);
         return [
           Plot.ruleY(s, {y: "valeur", x1: "ic_bas", x2: "ic_haut", stroke: couleur,

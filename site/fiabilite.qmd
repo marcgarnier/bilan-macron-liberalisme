@@ -20,7 +20,7 @@ fr = (x, k = 2, signe = false) => x.toLocaleString("fr-FR", {minimumFractionDigi
 pc = x => x.toLocaleString("fr-FR", {style: "percent", maximumFractionDigits: 0})
 libelles = Object.keys(palette.libelles).map(k => palette.libelles[k])
 couleurs = Object.keys(palette.libelles).map(k => palette.dimensions[k])
-gris = "#5f6b76"
+gris = "#8a90a8" // gris lisible sur le fond sombre (contraste 6:1)
 ```
 
 ::: {.hero}
@@ -120,14 +120,14 @@ viewof dimConfusion = Inputs.radio(libelles, {label: "Dimension", value: libelle
     x: {domain: ordre, axis: "top", label: "Code de l'IA →",
         tickFormat: d => etroit ? d.replaceAll(" ", "\n") : d},
     y: {domain: ordre, label: "Code du chercheur ↓"},
-    color: {type: "linear", domain: [0, max], range: ["#ffffff", "#5f6b76"]},
+    color: {type: "linear", domain: [0, max], range: [palette.fond, "#8a90a8"]},
     marks: [
-      Plot.cell(c, {x: "ia", y: "humain", fill: "n", inset: 1, stroke: "#c3ccd4",
+      Plot.cell(c, {x: "ia", y: "humain", fill: "n", inset: 1, stroke: "#262c52",
         title: d => `Chercheur : ${d.humain}\nIA : ${d.ia}\n${d.n} articles`, tip: true}),
       Plot.cell(c.filter(d => d.accord), {x: "ia", y: "humain", fill: null,
         stroke: palette.texte, strokeWidth: 2.5, inset: 2}),
       Plot.text(c, {x: "ia", y: "humain", text: d => d.n,
-        fill: d => d.n > max / 2 ? "white" : palette.texte, fontWeight: d => d.accord ? 700 : 400})
+        fill: d => d.n > max / 2 ? palette.fond : palette.texte, fontWeight: d => d.accord ? 700 : 400})
     ]
   });
 }
@@ -195,7 +195,7 @@ viewof groupeBiais = Inputs.radio(new Map([["Par dimension", "dimension"],
       Plot.ruleY(b, {y: "modalite", x1: "ecart_bas", x2: "ecart_haut", stroke: gris,
         strokeWidth: 4, strokeOpacity: 0.6}),
       Plot.dot(b, {y: "modalite", x: "ecart_signe", r: 6, stroke: palette.texte,
-        strokeWidth: 2, fill: d => d.biais_systematique ? palette.texte : "white", tip: true,
+        strokeWidth: 2, fill: d => d.biais_systematique ? palette.texte : palette.fond, tip: true,
         title: d => `${d.modalite} · ${forme(d)}\nÉcart IA − chercheur : ${fr(d.ecart_signe, 2, true)}` +
           ` (de ${fr(d.ecart_bas, 2, true)} à ${fr(d.ecart_haut, 2, true)})\n` +
           `${d.dispositions} articles · même sens dans ${pc(d.accord)} des cas`}),
@@ -264,7 +264,7 @@ viewof dimRobustesse = Inputs.radio(["Les trois", ...libelles], {label: "Dimensi
       Plot.ruleY(r, {fx: "dimension_libelle", y: d => nom(d.variante_libelle), x1: "ic_bas",
         x2: "ic_haut", stroke: "dimension_libelle", strokeWidth: 4, strokeOpacity: 0.8}),
       Plot.dot(r, {fx: "dimension_libelle", y: d => nom(d.variante_libelle), x: "indice", r: 6,
-        fill: "dimension_libelle", stroke: "white", tip: true,
+        fill: "dimension_libelle", stroke: palette.fond, tip: true,
         title: d => `${d.dimension_libelle} · ${d.variante_libelle}\nIndice : ${fr(d.indice, 2, true)}` +
           ` (de ${fr(d.ic_bas, 2, true)} à ${fr(d.ic_haut, 2, true)})\n` +
           `${d.n.toLocaleString("fr-FR")} articles`})
@@ -301,7 +301,7 @@ Les indices sont confrontés à deux mesures internationales reconnues : l'indic
 protection de l'emploi de l'OCDE pour l'économie, l'indice des libertés civiles du projet
 V-Dem pour les libertés publiques. Ces indices bougent très peu pour la France sur la
 période. La corrélation, sur {{< var fiab.annees_epl >}} années, est de
-{{< var fiab.correlation_epl >}} pour l'économie et de {{< var fiab.correlation_vdem >}}
+{{< var fiab.correlation_epl >}} pour l’économie et de {{< var fiab.correlation_vdem >}}
 pour les libertés publiques : trop peu d'années et de variations pour valider ou démentir
 la mesure. Cette comparaison vérifie la cohérence des tendances, pas les chiffres
 ([rapport détaillé](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/rapport_externes.md)).

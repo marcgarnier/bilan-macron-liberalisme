@@ -19,6 +19,34 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-11 — Site : refonte visuelle sur le modèle, récit plein écran et thème sombre (D-054)
+
+- **Session** : 26
+- **Contexte** : le chercheur juge que le site des sessions 21 à 25 (thème Quarto clair, en
+  colonne) n'a pas l'allure du modèle qu'il avait désigné (ou-va-largent.fr : récit plein
+  écran, fond sombre, très gros caractères).
+- **Options envisagées** : (a) thème sombre seul ; (b) accueil en récit plein écran et thème
+  sombre partout ; (c) site entièrement refait hors Quarto.
+- **Décision** : (b), choix du chercheur (2026-12-11). Accueil en chapitres plein écran
+  (frise des chapitres en bas, repère en haut, chiffres qui défilent, grille de 100 points
+  par dimension, graphique par gouvernement), construit par `site/js/recit.js` sur des
+  chiffres écrits par Quarto ; thème sombre pour toutes les pages ; trois polices libres
+  (SIL OFL) servies par le site (`site/polices/`) : Archivo, Instrument Serif, Geist Mono.
+  Palette : fond `#0a0e22`, texte `#f5f0e6`, lien `#f2b880` ; dimensions bleu ciel
+  `#56B4E9`, orange `#E69F00`, vert `#009E73` (Okabe et Ito, contraste ≥ 5,6:1 sur le
+  fond, distinctes pour les trois daltonismes). Le ton militant et les images du modèle ne
+  sont pas repris. Grille de points : non libéral plein, sans direction pointillé, libéral
+  creux, pour ne pas dépendre de la couleur.
+- **Justification** : demande du chercheur ; accessibilité (WCAG AA, daltonisme, animations
+  coupées par `prefers-reduced-motion`, tout reste lisible sans JavaScript) ; aucun chiffre
+  tapé à la main (D-049) ; aucune police chargée depuis un serveur tiers.
+- **Conséquences** : `config.yaml` (palette), `site/theme.scss`, `site/polices/polices.css`
+  (Quarto ne réécrit pas les chemins `url()` du thème), `site/index.qmd`, `site/js/recit.js`,
+  couleurs des graphiques ; tests `tests/test_site_recit.py`. Le premier rendu Quarto réel
+  (1.11.9) a révélé qu'une apostrophe droite entre deux variables `{{< var >}}` d'une même
+  ligne casse la lecture des variables : apostrophe typographique sur ces lignes (5 pages).
+- **Remplace** : la palette claire de D-022.
+
 ## 2026-12-11 — Site : fiabilité et limites, glossaire, données et code (D-053)
 
 - **Session** : 25
