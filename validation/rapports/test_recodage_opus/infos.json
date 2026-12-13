@@ -1,0 +1,9 @@
+{
+  "n_items": 400,
+  "n_recodage": 400,
+  "n_reference": 3769,
+  "avertissement_recodage": "Le recodage « Opus » a été fait hors du pipeline d'API, dans une session conversationnelle, à l'aveugle (sans voir les codes du chercheur ni ceux du LLM de référence), avec le codebook v1.0 et le schéma de sortie du pipeline.",
+  "n_reference_dans_echantillon": 44,
+  "rapport_reference": "validation/rapports/test/rapport.md",
+  "empreintes_differentes": 317
+}

@@ -1,0 +1,34 @@
+paire,variable,niveau,n,accord_brut,alpha,kappa
+Marc – Opus,pertinent,nominal,400,0.875,0.7357174988753936,0.7373949579831932
+Marc – Opus,dir_economique,nominal,400,0.87,0.7041099012227865,0.7047635269403285
+Marc – Opus,int_economique,ordinal,400,0.88,0.7555297072465463,0.763634771951325
+Marc – Opus,signe_economique,intervalle,400,0.87,0.7211743230909644,0.7208703120526692
+Marc – Opus,dir_libertes_publiques,nominal,400,0.96,0.7963260949224911,0.7963664131852749
+Marc – Opus,int_libertes_publiques,ordinal,400,0.9675,0.8332334942978669,0.8882105082122282
+Marc – Opus,signe_libertes_publiques,intervalle,400,0.965,0.8593295290962002,0.859224908910211
+Marc – Opus,dir_societale,nominal,400,0.995,0.49811557788944727,0.4974874371859243
+Marc – Opus,int_societale,ordinal,400,0.995,0.49811557788944727,0.497487437185913
+Marc – Opus,signe_societale,intervalle,400,0.995,0.49811557788944727,0.4974874371861133
+Marc – Opus,saillance,ordinal,128,0.6640625,0.3135004610437593,0.3717948717948718
+Marc – Haiku (44 items communs),pertinent,nominal,44,0.8181818181818182,0.6375,0.634095634095634
+Marc – Haiku (44 items communs),dir_economique,nominal,44,0.7954545454545454,0.5737615677735438,0.5704989154013016
+Marc – Haiku (44 items communs),int_economique,ordinal,44,0.8409090909090909,0.7162247474747474,0.7577092511013225
+Marc – Haiku (44 items communs),signe_economique,intervalle,44,0.8181818181818182,0.6880122950819672,0.6844262295081965
+Marc – Haiku (44 items communs),dir_libertes_publiques,nominal,44,0.9318181818181818,0.7355623100303952,0.7344064386317909
+Marc – Haiku (44 items communs),int_libertes_publiques,ordinal,44,0.8863636363636364,0.804056703261046,0.7006802721088448
+Marc – Haiku (44 items communs),signe_libertes_publiques,intervalle,44,0.8863636363636364,0.6994818652849741,0.7006802721088404
+Marc – Haiku (44 items communs),dir_societale,nominal,44,1.0,,
+Marc – Haiku (44 items communs),int_societale,ordinal,44,1.0,,
+Marc – Haiku (44 items communs),signe_societale,intervalle,44,1.0,,
+Marc – Haiku (44 items communs),saillance,ordinal,16,0.6875,0.6707278306059266,0.6610169491525424
+Haiku – Opus (44 items communs),pertinent,nominal,44,0.75,0.5054263565891473,0.5
+Haiku – Opus (44 items communs),dir_economique,nominal,44,0.75,0.516422435573522,0.5140562248995983
+Haiku – Opus (44 items communs),int_economique,ordinal,44,0.75,0.5984608745684695,0.6467889908256893
+Haiku – Opus (44 items communs),signe_economique,intervalle,44,0.75,0.6976166832174777,0.6944444444444474
+Haiku – Opus (44 items communs),dir_libertes_publiques,nominal,44,0.9318181818181818,0.7355623100303952,0.7344064386317909
+Haiku – Opus (44 items communs),int_libertes_publiques,ordinal,44,0.8636363636363636,0.7979248644409287,0.629213483146068
+Haiku – Opus (44 items communs),signe_libertes_publiques,intervalle,44,0.8636363636363636,0.6248203162434116,0.6292134831460736
+Haiku – Opus (44 items communs),dir_societale,nominal,44,1.0,,
+Haiku – Opus (44 items communs),int_societale,ordinal,44,1.0,,
+Haiku – Opus (44 items communs),signe_societale,intervalle,44,1.0,,
+Haiku – Opus (44 items communs),saillance,ordinal,16,0.3125,0.0019154456654456586,0.30158730158730157
