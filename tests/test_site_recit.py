@@ -240,6 +240,65 @@ def test_recit_en_points():
     assert ".sans-points" in texte and ".si-points" in texte
 
 
+def test_points_gardent_leur_identite(tmp_path):
+    """D'une image à l'autre (D-068), chaque point a une place et une seule, reste dans son groupe
+    tant qu'il y a de la place, et va près de lui ; calcul fait par le vrai js/points.js."""
+    import json
+    import shutil
+    import subprocess
+
+    import pytest
+
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node absent")
+    essai = tmp_path / "essai.js"
+    essai.write_text(
+        """
+        globalThis.document = {};
+        require(process.argv[2]);
+        const n = 3000, blanc = [1, 1, 1];
+        const groupes = (l) =>
+          l.map(([nb, cle]) => ({ n: nb, cle, couleur: blanc, opacite: 1 }));
+        const zone = { x: 500, y: 80, l: 700, h: 600 };
+        const faire = (g) => Points.disques(n, 1200, 800, zone, groupes(g), { encre: blanc });
+        const a = faire([[1500, 10], [500, 20]]), b = faire([[900, 11], [300, 12], [300, 13]]);
+        const r = Points.apparier(a, b);
+        const place = (t, i) => t[8 * i].toFixed(3) + "/" + t[8 * i + 1].toFixed(3);
+        const lieux = (im) => Array.from({ length: n }, (_, i) => place(im.t, i)).sort().join();
+        let domaine = 0, trajet = 0, hasard = 0;
+        for (let i = 0; i < n; i++) {
+          if (a.cles[i] === 10 && r.cles[i] >= 10 && r.cles[i] < 20) domaine++;
+          trajet += Math.hypot(r.t[8 * i] - a.t[8 * i], r.t[8 * i + 1] - a.t[8 * i + 1]);
+          const j = (i * 7919) % n;
+          hasard += Math.hypot(b.t[8 * j] - a.t[8 * i], b.t[8 * j + 1] - a.t[8 * i + 1]);
+        }
+        const memes = lieux(r) === lieux(b);
+        console.log(JSON.stringify({ memes, domaine, rapport: trajet / hasard }));
+        """,
+        encoding="utf-8",
+    )
+    sortie = subprocess.run(
+        [node, str(essai), str(SITE / "js/points.js")],
+        capture_output=True, text=True, encoding="utf-8", check=True, timeout=60,
+    )  # fmt: skip
+    r = json.loads(sortie.stdout)
+    assert r["memes"]  # aucune place perdue ni prise deux fois
+    assert r["domaine"] == 1500  # les articles de l'économie restent ceux de l'économie
+    assert r["rapport"] < 0.6  # trajets nettement plus courts qu'au hasard
+
+
+def test_animations_sobres():
+    """Pas de dépendance, pas de travail lourd sur le fil principal, repli si mouvement réduit."""
+    js = (SITE / "js/recit.js").read_text(encoding="utf-8")
+    points = (SITE / "js/points.js").read_text(encoding="utf-8")
+    scss = (SITE / "theme.scss").read_text(encoding="utf-8")
+    assert 'new Worker("js/points.js")' in js and "onmessage" in points
+    assert "if (calme || !window.Points) return;" in js and "if (!calme) {" in js
+    assert "if (!vif && t - dessine < 0.03) return;" in js  # cadence réduite au repos
+    assert "prefers-reduced-motion: reduce" in scss
+
+
 def test_parcours_guide():
     """Chaque notion est expliquée avant de servir (D-066) : les trois domaines avant le tri des
     articles et les résultats, l'indice seulement au chapitre qui le définit."""

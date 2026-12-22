@@ -19,6 +19,30 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-22 — Animations de l'accueil refaites (D-068)
+
+- **Session** : 28b
+- **Contexte** : le chercheur demande des animations bien meilleures et optimisées. Avant, les
+  points changeaient de place au hasard et leur mouvement était collé à la molette : passages
+  brouillés, souvent arrêtés à mi-chemin ; le chargement bloquait la page près d'une seconde.
+- **Décision** :
+  1. Le défilement choisit la scène ; le mouvement va ensuite toujours au bout. Interrompu, il
+     repart de la position et de la vitesse de chaque point.
+  2. Chaque point garde son identité : il va vers une place proche, dans son groupe, puis dans son
+     domaine. Les articles « libéraux » de l'économie sont les mêmes points d'une scène à l'autre.
+  3. Le fond change de couleur par un front en demi-teinte, parti du disque du domaine quand il
+     est à l'écran ; titres révélés mot à mot, chiffres à rouleaux, courbes qui se tracent.
+  4. Optimisation : appariement dans un fil de calcul séparé, photos décodées hors du fil
+     principal, images préparées pendant les temps morts, 30 images par seconde au repos,
+     définition réduite sur appareil lent. Toujours sans bibliothèque.
+- **Options écartées** : bibliothèque d'animation (poids, dépendance) ; défilement détourné
+  (gêne la lecture et l'accessibilité).
+- **Justification** : un point suivi des yeux rend les passages compréhensibles ; les chiffres et
+  les effectifs dessinés ne changent pas.
+- **Conséquences** : `site/js/points.js`, `site/js/recit.js`, `site/theme.scss`, tests. Sans
+  WebGL ou avec les animations réduites, la page simple reste en place.
+- **Remplace** : D-065 pour l'enchaînement des scènes seulement.
+
 ## 2026-12-22 — Définitions par domaine déplacées dans la Méthode (D-067)
 
 - **Session** : 28b

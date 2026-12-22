@@ -11,6 +11,7 @@ $line-height-base: 1.6;
 // Times New Roman, police système (rien à télécharger), comme le site du chercheur ; Archivo
 // très gras (SIL OFL, site/polices/) pour les chiffres d'affiche.
 $serif: "Times New Roman", Times, "Liberation Serif", Tinos, "Nimbus Roman", serif;
+$doux: cubic-bezier(0.16, 1, 0.3, 1); // arrivée longue et douce, partout la même
 $affiche: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
 $font-family-sans-serif: $serif;
 $font-family-monospace: "Geist Mono", ui-monospace, Consolas, "Courier New", monospace;
@@ -325,6 +326,7 @@ h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
 // Réponse courte de l'ouverture : un mot, très grand (« Non. »).
 .recit .mot-geant { display: block; font-family: $affiche; font-weight: 900; text-transform: uppercase; line-height: 0.85;
   font-size: clamp(6rem, 2rem + 20vw, 19rem); letter-spacing: -0.05em; margin: 0 0 1.5rem; color: $encre; }
+.recit #mot .mot-geant { font-size: clamp(3.4rem, 13.5vw, 13rem); } // mot long : tient dans l'écran
 .recit .verdict { display: block; font-family: $affiche; font-weight: 900; text-transform: uppercase; font-size: clamp(2.6rem, 1.2rem + 6.5vw, 7.5rem); line-height: 0.95; letter-spacing: -0.02em; margin: 0.5rem 0 1.5rem; }
 
 // Deux colonnes côte à côte (sens libéral / non libéral), à gauche le non libéral comme l'axe.
@@ -371,7 +373,7 @@ h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
     .nom { margin-left: 0.4em; }
     background: repeating-linear-gradient(to right, #8c8577 0 1px, transparent 1px 8px) top / 100% 6px no-repeat;
     &[aria-current="step"] { color: $body-color; background-image: linear-gradient(to right, $body-color, $body-color); background-size: 100% 2px; } } }
-.recit-js .apparait { opacity: 0; transform: translateY(1.5rem); transition: opacity 0.9s ease, transform 0.9s ease; }
+.recit-js .apparait { opacity: 0; transform: translateY(1.5rem); transition: opacity 0.8s ease-out, transform 1.1s $doux; }
 .recit-js .apparait.vu { opacity: 1; transform: none; }
 .recit-js .apparait.vu:nth-child(2) { transition-delay: 0.15s; }
 .recit-js .apparait.vu:nth-child(3) { transition-delay: 0.3s; }
@@ -475,7 +477,7 @@ h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
 .recit-points {
   .recit-fond, .recit-toile { position: fixed; inset: 0; pointer-events: none; }
   --fond: var(--papier);
-  .recit-fond { z-index: 0; background: var(--fond); transition: background-color 0.7s ease; }
+  .recit-fond { z-index: 0; background: var(--fond); }
   .recit-toile { z-index: 1; }
   &[data-fond="economique"] { --fond: var(--fond-economique); }
   &[data-fond="libertes_publiques"] { --fond: var(--fond-libertes); }
@@ -486,6 +488,7 @@ h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
   &[data-fond]:not([data-fond="papier"]) { --fixe: var(--papier); }
   #quarto-content, .nav-footer { position: relative; z-index: 2; }
   .nav-footer { background: var(--papier); padding-bottom: 5rem; }
+  @media (min-width: 900px) { .nav-footer-right { padding-right: 8.5rem; } } // place du bouton « Partager »
 
   .recit .si-points { display: block; }
   .recit .sans-points { display: none; }
@@ -504,10 +507,14 @@ h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
   // tous les pas d'une scène occupent le même écran ; seul le pas actif se voit
   .recit .pas { position: sticky; top: 0; height: 100vh; height: 100svh; max-width: none; margin: 0 0 -100svh;
     padding: 5rem 4vw 6rem; justify-content: center; align-items: flex-start; text-align: left;
-    opacity: 0; visibility: hidden; transform: translateY(1.2rem);
-    transition: opacity 0.45s ease, transform 0.6s ease, visibility 0s 0.45s; }
-  .recit .pas.actif { opacity: 1; visibility: visible; transform: none; transition-delay: 0.1s, 0.1s, 0s; }
+    opacity: 0; visibility: hidden; transition: opacity 0.24s ease-out, visibility 0s 0.24s; }
+  .recit .pas.actif { opacity: 1; visibility: visible; transition: opacity 0.01s 0.2s, visibility 0s 0.2s; }
   .recit .pas .apparait { opacity: 1; transform: none; transition: none; }
+  // le texte sort dans le sens du défilement, puis ses lignes entrent l'une après l'autre
+  .recit .pas .pas-texte > * { opacity: 0; transform: translate3d(0, 26px, 0); transition: transform 0.3s cubic-bezier(.4, 0, 1, 1), opacity 0s 0.26s; }
+  .recit .pas.passe .pas-texte > * { transform: translate3d(0, -26px, 0); }
+  .recit .pas.actif .pas-texte > * { opacity: 1; transform: none;
+    transition: transform 1.1s $doux, opacity 0.7s ease-out; transition-delay: calc(0.26s + var(--o, 0) * 0.075s); }
   .recit .pas-texte { max-width: 40vw; }
   .recit .pas .texte { margin-left: 0; font-size: clamp(1.05rem, 0.9rem + 0.45vw, 1.35rem); }
   .recit .pas .etiquette { margin-bottom: 1rem; }
@@ -524,7 +531,10 @@ h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
   .recit .pas .defiler { position: static; display: block; margin-top: 2rem; &::after { display: inline-block; margin: 0 0 0 0.6em; } }
   .recit .repere-points { position: absolute; transform: translateX(-50%); white-space: nowrap; text-align: center;
     font-family: $serif; font-size: 0.95rem; line-height: 1.15; font-variant-numeric: tabular-nums;
+    opacity: 0;
     b { display: block; font-family: $affiche; font-weight: 900; font-size: 1.5rem; } }
+  // les étiquettes attendent que les points soient arrivés
+  .recit .pas.actif .repere-points { animation: paraitre 0.6s ease calc(0.95s + var(--r, 0) * 0.45s) forwards; }
   .recit .deroule { max-width: none; min-height: 100svh; justify-content: center; text-align: center; margin: 0;
     padding: 6rem 4vw 8rem; transition: opacity 0.4s ease;
     > * { max-width: 68rem; } }
@@ -532,19 +542,19 @@ h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
   .recit .exemples-accueil .exemple { border: 0; padding: 1.4rem 1.5rem; }
 
   // menu, repère et frise : même fond que la scène, pour rester lisibles quand les points ou le texte passent dessous
-  #quarto-header, #quarto-header .navbar { background: var(--fond) !important; border: 0; transition: background-color 0.7s ease; }
-  .recit-repere { background: var(--fond); padding: 0.15rem 0.5rem; left: 0.5rem; transition: color 0.7s ease, background-color 0.7s ease; }
-  .navbar .navbar-title, .navbar .nav-link { color: var(--fixe) !important; transition: color 0.7s ease; }
+  #quarto-header, #quarto-header .navbar { background: var(--fond) !important; border: 0; transition: background-color 0.45s ease 0.3s; }
+  .recit-repere { background: var(--fond); padding: 0.15rem 0.5rem; left: 0.5rem; transition: color 0.3s ease 0.35s, background-color 0.3s ease 0.35s; }
+  .navbar .navbar-title, .navbar .nav-link { color: var(--fixe) !important; transition: color 0.45s ease 0.15s; }
   .recit-repere { color: var(--fixe); }
   .navbar .navbar-toggler { color: var(--fixe); border-color: var(--fixe); }
   @media (max-width: 991.98px) { .navbar-collapse.show, .navbar-collapse.collapsing { background: var(--papier); padding: 0.5rem 1rem; .nav-link { color: var(--encre) !important; } } }
 }
 
 // Frise graduée : les chapitres glissent sous un repère fixe, au centre de l'écran.
-.recit-js .recit-frise { --ecart: 12rem; height: 3.6rem; padding: 0; overflow: hidden; color: var(--fixe, #{$encre});
-  transition: color 0.7s ease;
+.recit-js .recit-frise { --ecart: 15rem; height: 3.6rem; padding: 0; overflow: hidden; color: var(--fixe, #{$encre});
+  transition: color 0.45s ease 0.15s;
   ol { position: absolute; left: 50%; top: 0.9rem; max-width: none; margin: 0; display: flex; justify-content: flex-start;
-    transform: translateX(calc(var(--position, 0) * -1 * var(--ecart))); }
+    will-change: transform; } // déplacée par recit.js
   li { flex: 0 0 var(--ecart); padding: 0; }
   a, a[aria-current="step"] { color: inherit; opacity: 0.72; text-align: left; padding: 1rem 0 0; font-size: 0.68rem; overflow: visible;
     background: linear-gradient(to right, currentColor, currentColor) top left / 1px 0.75rem no-repeat,
@@ -554,9 +564,9 @@ h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
   .aiguille { position: absolute; left: 50%; top: 0.35rem; width: 2px; height: 1.4rem; margin-left: -1px; background: currentColor;
     &::before { content: ""; position: absolute; left: -3px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; } }
 }
-.recit-points .recit-frise { background: var(--fond); border: 0; transition: color 0.7s ease, background-color 0.7s ease; }
+.recit-points .recit-frise { background: var(--fond); border: 0; transition: color 0.45s ease 0.15s, background-color 0.45s ease 0.15s; }
 .recit-partager { @include etiquette; position: fixed; right: 1rem; bottom: 4.2rem; z-index: 21; padding: 0.45rem 0.9rem;
-  color: var(--fixe, #{$encre}); background: var(--fond, #{$body-bg}); border: 1px solid currentColor; transition: color 0.7s ease, background-color 0.7s ease;
+  color: var(--fixe, #{$encre}); background: var(--fond, #{$body-bg}); border: 1px solid currentColor; transition: color 0.45s ease 0.15s, background-color 0.45s ease 0.15s;
   &:hover { text-decoration: underline; } }
 
 @media (max-width: 899.98px) {
@@ -568,11 +578,35 @@ h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
     &.centre { justify-content: center; } &.bas { justify-content: flex-end; } }
   .recit-points .recit .repere-points { font-size: 0.8rem; b { font-size: 1.1rem; } }
   .recit-points .recit .deroule { padding: 5rem 1.1rem 7rem; }
-  .recit-js .recit-frise { --ecart: 11.5rem; }
+  .recit-js .recit-frise { --ecart: 14.5rem; }
   .recit-js .recit-repere { display: none; }
   .recit-partager { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .recit-js .recit-frise, .recit-partager { transition: none; } }
+
+@keyframes paraitre { to { opacity: 1; } }
+// Titres révélés mot à mot et chiffres à rouleaux (D-068). `clip-path` cache le mot sans changer
+// la ligne ; la marge laisse passer les accents, les jambages et l'italique.
+.recit { .mot-cache { display: inline-block; clip-path: inset(-0.12em -0.14em -0.16em -0.14em);
+    > span { display: inline-block; } }
+  .colle { font-style: normal; } em.colle { font-style: italic; }
+  .lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .rouleaux { display: inline-block; white-space: nowrap; }
+  .rouleau { display: inline-block; position: relative; clip-path: inset(0 -0.06em); height: 0.9em; line-height: 0.9;
+    > span:first-child { visibility: hidden; } }
+  .ruban { position: absolute; top: 0; left: -0.3em; right: -0.3em; text-align: center; transition: transform 1.7s $doux; transition-delay: calc(0.1s + var(--no, 0) * 0.07s);
+    &::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; display: block; white-space: pre; } }
+  .roule .ruban { transform: translate3d(0, calc(var(--cran) * -0.9em), 0); } }
+.recit-js .recit { .mot-cache > span { transform: translate3d(0, 118%, 0) rotate(4deg); transform-origin: 0 100%; }
+  .vu .mot-cache > span, .vu.phrase-moyenne .mot-cache > span { transform: none; transition: transform 1.05s $doux calc(var(--m) * 0.035s); } }
+.recit-points .recit { .pas .mot-cache > span { transform: translate3d(0, 118%, 0) rotate(4deg); transition: transform 0s 0.28s; }
+  .pas.actif .mot-cache > span { transform: none; transition: transform 1.05s $doux calc(0.24s + var(--o, 0) * 0.05s + var(--m) * 0.035s); } }
+// Cartes de fin et exemples : ombre portée d'imprimerie au survol.
+.recit .suite a, .recit .exemples-accueil .exemple { transition: transform 0.35s $doux, box-shadow 0.35s $doux;
+  &:hover, &:focus-visible { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 $encre; } }
+@media (prefers-reduced-motion: reduce) {
+  .recit .ruban, .recit .mot-cache > span, .recit .suite a, .recit .exemples-accueil .exemple { transition: none !important; }
+  .recit .suite a:hover, .recit .exemples-accueil .exemple:hover { transform: none; } }
 
 // Parcours guidé (session 28, D-066) : la question de chaque domaine, le bilan en trois lignes,
 // le lien vers l'étape suivante.

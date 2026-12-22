@@ -3,7 +3,7 @@
 
 ## Fait
 - Accueil réordonné pas à pas, chaque notion expliquée avant de servir ; tableau défilant de
-  100 mesures à l'échelle (D-066).
+  100 mesures à l'échelle (D-066) ; définitions en page Méthode (D-067) ; animations refaites (D-068).
 ## En suspens
 - Relire les 100 noms de `site/exemples/tableau_mesures.yml`.
 - Crédits des cinq autres photos à fournir par le chercheur (seul Moissonnière est connu).
