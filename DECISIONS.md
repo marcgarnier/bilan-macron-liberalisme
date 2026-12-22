@@ -19,6 +19,26 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-22 — Accueil : récit dessiné par les articles (D-065)
+
+- **Session** : 28
+- **Contexte** : le chercheur veut un vrai site-récit, avec un graphisme aussi fort que celui
+  du site modèle (ou-va-largent.fr).
+- **Décision** : l'accueil devient une suite de scènes plein écran. Un point = un article
+  adopté ; les mêmes points dessinent le portrait, le mot « Non. », puis se rangent en disques
+  et en colonnes par année. Fond de couleur par dimension, règle graduée des chapitres en bas.
+  Le style imprimé (D-058) est gardé ; aucune image du site modèle n'est reprise.
+- **Exemples** : les six exemples (D-061, D-062) sont inchangés mais placés dans le chapitre
+  de leur dimension, donc un fichier par dimension.
+- **Données** : seuls les totaux déjà publiés (`boussole.csv`, `evolution.csv`) servent à
+  placer les points. Un point ne désigne aucun article précis : rien des échantillons de
+  validation n'est révélé. Les articles sans direction nette ne sont pas dans les colonnes.
+- **Repli** : sans JavaScript, sans WebGL ou avec les animations réduites, la page simple
+  reste entière et lisible.
+- **Conséquences** : `site/index.qmd`, `site/js/points.js` (sans bibliothèque),
+  `site/js/recit.js`, `site/theme.scss`, `src/site/mesures.py`. Remplace la mise en page de
+  l'accueil de D-058 et la place des exemples de D-060.
+
 ## 2026-12-12 — Image de partage : bas à gauche libre (D-064)
 
 - **Session** : 27
