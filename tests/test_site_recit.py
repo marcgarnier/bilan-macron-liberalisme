@@ -18,9 +18,9 @@ def test_accueil_en_chapitres():
     chapitres = re.findall(r"^:::: \{#([\w-]+) \.chapitre[^}]*titre=\"([^\"]+)\"", texte, re.M)
     assert len(chapitres) >= 6
     assert len({c for c, _ in chapitres}) == len(chapitres)  # ancres uniques pour la frise
-    # le dessinateur de points se charge avant le récit qui s'en sert
-    assert 0 < texte.index('src="js/points.js"') < texte.index('src="js/recit.js"')
-    # une image de points par dimension, lue dans boussole.csv par recit.js
+    # le moteur de la maquette se charge avant le récit qui s'en sert
+    assert 0 < texte.index('src="js/maquette.js"') < texte.index('src="js/recit.js"')
+    # une scène par dimension, effectifs lus dans boussole.csv par recit.js
     for d in ("economique", "libertes_publiques", "societale"):
         assert f'dimension="{d}"' in texte, d
     js = (SITE / "js/recit.js").read_text(encoding="utf-8")
@@ -104,6 +104,9 @@ def test_accroche_suit_le_verdict():
                              societale=(200, 0.1, 0.4)), 1000, 0.1)  # fmt: skip
     assert a["mot"] == "Ça dépend."
     texte = (SITE / "index.qmd").read_text(encoding="utf-8")
+    assert texte.index("accroche.detail") > texte.index(
+        "{#gouvernements"
+    )  # nuances au bilan (D-066)
     for k in ("mot", "suite", "detail"):
         assert f"{{{{< var accroche.{k} >}}}}" in texte
 
@@ -160,8 +163,10 @@ def test_definition_et_exemples_de_l_accueil():
     for d in ("economique", "libertes_publiques", "societale"):  # dans le chapitre de la dimension
         assert f"{{{{< include exemples/_exemples_accueil_{d}.md >}}}}" in texte, d
     assert "#fiabilite" not in texte and "pas un jugement" not in texte
+    methode = (SITE / "methode.qmd").read_text(encoding="utf-8")
+    assert "{#definitions}" in methode and "(methode.qmd#definitions)" in texte
     for d in ("economique", "libertes_publiques", "societale"):
-        assert f"{{.definition .{d}}}" in texte, d
+        assert f"{{.definition .{d}}}" in methode and ".definition" not in texte, d  # D-067
         inclus = (SITE / f"exemples/_exemples_accueil_{d}.md").read_text(encoding="utf-8")
         assert inclus.count("::: {.exemple .liberal}") == 1, d
         assert inclus.count("::: {.exemple .non-liberal}") == 1, d
@@ -215,21 +220,186 @@ def test_exemples_de_l_accueil_admis_par_la_regle():
         assert inclus.count("[En clair]{.en-clair}") == 2, d
 
 
-def test_recit_en_points():
-    """Un point par article (D-065) : chaque scène demandée existe, le nombre de points vient des
-    données, et la page simple reste lisible sans WebGL ni animation."""
+ANIMATION = ("feuilles", "maquette", "decors", "recit")
+
+
+def test_recit_en_maquette():
+    """Une feuille par article (D-069) : chaque scène demandée existe, le nombre de feuilles vient
+    des données, et la page simple reste lisible sans WebGL 2 ni animation."""
     texte = (SITE / "index.qmd").read_text(encoding="utf-8")
-    js = (SITE / "js/recit.js").read_text(encoding="utf-8")
-    points = (SITE / "js/points.js").read_text(encoding="utf-8")
+    js = {f: (SITE / f"js/{f}.js").read_text(encoding="utf-8") for f in ANIMATION}
     scenes = re.findall(r'\bscene="(\w+)"', texte)
-    assert len(scenes) >= 15 and scenes[0] == "portrait"
-    connues = set(re.findall(r'case "(\w+)":', js)) | {"fond"}  # « fond » : poussière par défaut
+    assert len(scenes) >= 15 and scenes[0] == "presse" and "balances" in scenes
+    connues = set(re.findall(r"^    (\w+)\(\{[^)]*\}\) \{$", js["decors"], re.M))
     assert set(scenes) <= connues, set(scenes) - connues
+    for f in ANIMATION:  # chargés dans l'ordre où ils dépendent l'un de l'autre
+        assert f'<script src="js/{f}.js"></script>' in texte, f
+    assert [texte.index(f'js/{f}.js"') for f in ANIMATION] == sorted(
+        texte.index(f'js/{f}.js"') for f in ANIMATION
+    )
     # la durée d'une scène se mesure sur la scène seule, pas sur les exemples qui la suivent
-    assert "const b = ep.getBoundingClientRect();" in js
-    assert not re.search(r"\b20\s?859\b", texte + js + points)  # nombre d'articles jamais écrit
-    assert "Math.random" not in points  # même dessin à chaque visite
-    assert "innerHTML" not in points and "http" not in points
-    for repli in ("webglcontextlost", 'classList.remove("recit-points")'):
-        assert repli in js, repli
-    assert ".sans-points" in texte and ".si-points" in texte
+    assert "const b = ep.getBoundingClientRect();" in js["recit"]
+    tout = texte + "".join(js.values())
+    assert not re.search(r"\b(20\s?859|8\s?304|2\s?520)\b", tout)  # effectifs jamais écrits
+    dessin = js["feuilles"] + js["maquette"] + js["decors"]
+    assert "Math.random" not in dessin  # même dessin à chaque visite
+    assert "innerHTML" not in dessin and "http" not in dessin  # rien d'extérieur
+    for repli in ("webglcontextlost", 'classList.remove("recit-anime")', "return retirer()"):
+        assert repli in js["recit"], repli
+    assert ".sans-anime" in texte and ".si-anime" in texte
+
+
+def test_feuilles_gardent_leur_identite(tmp_path):
+    """Calcul fait par le vrai js/feuilles.js : autant de feuilles que d'articles, aucune place
+    perdue, et une feuille reste dans son domaine en allant près d'elle."""
+    import json
+    import shutil
+    import subprocess
+
+    import pytest
+
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node absent")
+    essai = tmp_path / "essai.js"
+    essai.write_text(
+        """
+        globalThis.document = {};
+        require(process.argv[2]);
+        const n = 3000, C = Feuilles.CHAMPS, blanc = [1, 1, 1];
+        const tours = (l) => Feuilles.disposer(n, { type: "tours", cols: 4, rangees: 3, l: 0.4,
+          p: 0.4, e: 0.03, couleur: blanc, tours: l.map(([nb, cle, x]) => ({ n: nb, cle, x })) });
+        const a = tours([[1500, 10, -5], [500, 20, 5]]);
+        const b = tours([[900, 11, -5], [300, 12, 0], [300, 13, 5]]);
+        const r = Feuilles.apparier(a, b);
+        // mêmes piles, un peu plus loin : chaque feuille doit prendre une place voisine
+        const c = tours([[1500, 11, -4], [500, 21, 6]]), s = Feuilles.apparier(a, c);
+        const place = (t, i) => [0, 1, 2].map((k) => t[C * i + k].toFixed(3)).join("/");
+        const lieux = (im) => Array.from({ length: n }, (_, i) => place(im.t, i)).sort().join();
+        const vues = (im, cle) =>
+          im.cles.reduce((s, c, i) => s + (c === cle && im.t[C * i + 8] > 0 ? 1 : 0), 0);
+        const ecart = (t, u, i, j) =>
+          Math.hypot(...[0, 1, 2].map((k) => t[C * i + k] - u[C * j + k]));
+        let domaine = 0, trajet = 0, hasard = 0;
+        for (let i = 0; i < n; i++) {
+          if (a.cles[i] === 10 && r.cles[i] >= 10 && r.cles[i] < 20) domaine++;
+          trajet += ecart(s.t, a.t, i, i);
+          hasard += ecart(c.t, a.t, (i * 7919) % n, i);
+        }
+        const lignes = [{ plus: 30, moins: 70 }, { plus: 5, moins: 95 }];
+        const ans = Feuilles.disposer(n, { type: "annees", lignes, ecart: 1, axe: 5, rail: 0.3,
+          cle: 10, cols: 2, rangees: 2, l: 0.5, p: 0.5, e: 0.05, couleur: blanc, accent: blanc });
+        const specs = [a, b, r, ans,
+          ...[{ type: "tourbillon", oeil: 5, recul: 26, accent: blanc },
+            { type: "neige", nb: 200, largeur: 30, hauteur: 20 },
+            { type: "sol", nb: 200, vide: [3, 2] },
+          ].map((x) => Feuilles.disposer(n, { ...x, couleur: blanc }))];
+        const valides = specs.every((im) =>
+          im.t.every(Number.isFinite) && im.rangs.every((x) => x >= 0 && x <= 1));
+        console.log(JSON.stringify({
+          memes: lieux(r) === lieux(b), domaine, valides, rapport: trajet / hasard,
+          groupes: [11, 12, 13].map((c) => vues(r, c)), ans: [vues(ans, 13), vues(ans, 11)] }));
+        """,
+        encoding="utf-8",
+    )
+    sortie = subprocess.run(
+        [node, str(essai), str(SITE / "js/feuilles.js")],
+        capture_output=True, text=True, encoding="utf-8", check=True, timeout=60,
+    )  # fmt: skip
+    r = json.loads(sortie.stdout)
+    assert r["valides"]  # une coordonnée absente ferait disparaître la feuille pour de bon
+    assert r["memes"]  # aucune place perdue ni prise deux fois
+    assert r["groupes"] == [900, 300, 300] and r["ans"] == [35, 165]  # une feuille = un article
+    assert r["domaine"] == 1500  # les articles de l'économie restent ceux de l'économie
+    assert r["rapport"] < 0.4  # trajets nettement plus courts qu'au hasard
+
+
+def test_animations_sobres():
+    """Pas de dépendance, pas de travail lourd sur le fil principal, repli si mouvement réduit."""
+    js = {f: (SITE / f"js/{f}.js").read_text(encoding="utf-8") for f in ANIMATION}
+    scss = (SITE / "theme.scss").read_text(encoding="utf-8")
+    assert 'new Worker("js/feuilles.js")' in js["recit"] and "onmessage" in js["feuilles"]
+    assert "if (calme || !window.Maquette" in js["recit"] and "if (!calme) {" in js["recit"]
+    assert "failIfMajorPerformanceCaveat: true" in js["maquette"]  # rendu logiciel : page simple
+    assert "KHR_parallel_shader_compile" in js["maquette"]
+    assert 'classList.add("prete")' in js["recit"] and "&.prete { opacity: 1; }" in scss
+    assert "voile" in js["maquette"]  # la maquette s'efface derrière le texte
+    assert "prefers-reduced-motion: reduce" in scss
+
+
+def test_parcours_guide():
+    """Chaque notion est expliquée avant de servir (D-066) : les trois domaines avant le tri des
+    articles et les résultats, l'indice seulement au chapitre qui le définit."""
+    texte = (SITE / "index.qmd").read_text(encoding="utf-8").split("::::::: {.recit}")[1]
+    ordre = re.findall(r"^:::: \{#([\w-]+) \.chapitre", texte, re.M)
+    assert ordre == ["question", "non", "mot", "corpus", "economique", "libertes", "societe",
+                     "gouvernements", "mesures", "reponse"]  # fmt: skip
+    debut = texte[: texte.index("nous regardons séparément **l'économie**")]
+    assert "libertés publiques" in texte[len(debut) : texte.index("{#corpus")]
+    for mot in ("dimension", "économi", "libertés publiques", "indice"):
+        assert mot not in debut, mot
+    assert "indice" not in texte[: texte.index("{#gouvernements")]
+    for k in (1, 2, 3):
+        assert f"Domaine {k} sur 3" in texte
+    methode = (SITE / "methode.qmd").read_text(encoding="utf-8")
+    questions = re.findall(r"^\[([^\]]+)\]\{\.question-domaine \.apparait\}$", texte, re.M)
+    assert len(questions) == 3 and all(q in methode for q in questions)  # mêmes mots partout
+
+
+def test_tableau_des_mesures():
+    """« 100 mesures » (D-066) : à l'échelle de l'ensemble, chaque mesure avec un nom simple."""
+    import pandas as pd
+    import pytest
+
+    from src.site import donnees
+    from src.site.mesures import rediger_tableau, tableau
+
+    ens = pd.DataFrame({"dimension": ["economique", "societale"], "n": [100, 50],
+                        "part_moins": [0.6, 0.2], "part_plus": [0.2, 0.4]})  # fmt: skip
+    q = donnees.quotas(ens, 10)
+    assert sum(q.values()) == 10 and q[("economique", -1)] in (5, 6)
+    ligne = {"adopte": True, "pertinent": True, "confiance": 3, "extrait_trouve": True,
+             "exclu": False, "saillance": 0.0, "date": pd.Timestamp("2020-01-01"), "annee": 2020,
+             "int_economique": 2, "lien": "https://exemple.org"}  # fmt: skip
+    codes = pd.DataFrame(
+        [
+            ligne | {"id": f"a{k}", "texte_id": f"t{k}", "dir_economique": 1 if k < 2 else -1}
+            for k in range(6)
+        ]
+    )
+    codes.loc[5, "exclu"] = True  # échantillon de validation : jamais montré
+    t = tableau(codes, {("economique", 1): 1, ("economique", -1): 3})
+    assert set(t.id) == {"a0", "a2", "a3", "a4"} and t.id.is_unique
+    with pytest.raises(ValueError):
+        tableau(codes, {("economique", -1): 4})
+    with pytest.raises(ValueError):
+        rediger_tableau(t, {})
+    md = rediger_tableau(t, {i: {"mesure": "A & B", "raison": "R"} for i in t.id})
+    assert "A &amp; B" in md and md.index("Mesures libérales") < md.index("Mesures non libérales")
+
+    v = yaml.safe_load((SITE / "_variables.yml").read_text(encoding="utf-8"))["tableau"]
+    noms = yaml.safe_load((SITE / "exemples/tableau_mesures.yml").read_text(encoding="utf-8"))
+    publie = (SITE / "exemples/_tableau_mesures.md").read_text(encoding="utf-8")
+    colonnes = publie.split("<section")[1:]
+    assert [str(c.count("<li ")) for c in colonnes] == [v["liberal"], v["non_liberal"]]
+    assert len(noms) == int(v["total"]) == 100
+    cfg = yaml.safe_load((RACINE / "config.yaml").read_text(encoding="utf-8"))
+    for i in cfg["site"]["mesures"]["tableau"]["ecartes"]:
+        assert i not in noms and i.split(":")[1] not in publie
+
+
+def test_annees_en_une_phrase():
+    import pandas as pd
+
+    from src.site.donnees import resume_simple
+
+    def t(*lignes):
+        return pd.DataFrame(lignes, columns=["valeur", "n", "ic_bas", "ic_haut"])
+
+    neg, pos, nul = (40, -0.7, -0.3), (40, 0.3, 0.7), (40, -0.2, 0.2)
+    assert resume_simple(t((2018, *neg), (2019, *neg)), 20) == (
+        "Chaque année penche vers le non libéral."
+    )
+    r = resume_simple(t((2017, 5, -1, 1), (2018, *pos), (2019, *nul), (2020, *nul)), 20)
+    assert r.startswith("1 année penche vers le libéral ; 2 n'ont pas de direction nette.")
+    assert "trop peu d'articles" in r

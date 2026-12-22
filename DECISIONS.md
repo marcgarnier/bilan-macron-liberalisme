@@ -19,6 +19,98 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-22 — Accueil en maquette animée (D-069)
+
+- **Session** : 28b
+- **Contexte** : le chercheur veut de vraies animations, plus créatives, « pas juste des photos ou
+  des points qui bougent ».
+- **Décision** :
+  1. Les points deviennent des feuilles de papier (une par article) dans une maquette en 3D au
+     rendu imprimé : traits d'encre, ombres en trame, couleurs du site. Une scène par étape : une
+     presse sort la une, un tampon frappe « Non. », un mur avance et recule entre chacun et l'État,
+     une machine trie, trois piles se construisent, un convoi passe sur les années, trois balances
+     donnent le bilan.
+  2. Les effectifs dessinés viennent toujours de `boussole.csv` et `evolution.csv`. Dans les
+     balances seulement, une feuille vaut un article sur cent du domaine (dit à l'écran).
+  3. Les décors (usine, caméra, barrière, maisons) rappellent le sujet et ne portent aucun
+     résultat. La scène du mur reprend les mots de la page : liberté de chacun, pouvoir de l'État.
+  4. La maquette s'efface derrière le texte ; un clic refait frapper le tampon ou sauter les
+     feuilles. Le titre de la une est lu dans la page.
+  5. Optimisation : position des feuilles calculée une fois par image par la carte graphique,
+     raccord des scènes dans un fil séparé, définition réduite sur appareil lent.
+- **Options écartées** : bibliothèque 3D (poids, dépendance) ; vidéos ou images de synthèse
+  (lourdes, sans lien avec les données).
+- **Justification** : un objet familier (balance, tri, mur) s'explique tout seul ; chiffres, textes
+  et règles ne changent pas.
+- **Conséquences** : `site/js/feuilles.js`, `maquette.js`, `decors.js` remplacent `points.js` ;
+  `recit.js`, `theme.scss`, `index.qmd`, tests. Sans WebGL 2 ou avec les animations réduites, la
+  page simple reste en place.
+- **Remplace** : D-065 et D-068 pour le dessin des scènes ; leurs autres points restent.
+
+## 2026-12-22 — Animations de l'accueil refaites (D-068)
+
+- **Session** : 28b
+- **Contexte** : le chercheur demande des animations bien meilleures et optimisées. Avant, les
+  points changeaient de place au hasard et leur mouvement était collé à la molette : passages
+  brouillés, souvent arrêtés à mi-chemin ; le chargement bloquait la page près d'une seconde.
+- **Décision** :
+  1. Le défilement choisit la scène ; le mouvement va ensuite toujours au bout. Interrompu, il
+     repart de la position et de la vitesse de chaque point.
+  2. Chaque point garde son identité : il va vers une place proche, dans son groupe, puis dans son
+     domaine. Les articles « libéraux » de l'économie sont les mêmes points d'une scène à l'autre.
+  3. Le fond change de couleur par un front en demi-teinte, parti du disque du domaine quand il
+     est à l'écran ; titres révélés mot à mot, chiffres à rouleaux, courbes qui se tracent.
+  4. Optimisation : appariement dans un fil de calcul séparé, photos décodées hors du fil
+     principal, images préparées pendant les temps morts, 30 images par seconde au repos,
+     définition réduite sur appareil lent. Toujours sans bibliothèque.
+- **Options écartées** : bibliothèque d'animation (poids, dépendance) ; défilement détourné
+  (gêne la lecture et l'accessibilité).
+- **Justification** : un point suivi des yeux rend les passages compréhensibles ; les chiffres et
+  les effectifs dessinés ne changent pas.
+- **Conséquences** : `site/js/points.js`, `site/js/recit.js`, `site/theme.scss`, tests. Sans
+  WebGL ou avec les animations réduites, la page simple reste en place.
+- **Remplace** : D-065 pour l'enchaînement des scènes seulement.
+
+## 2026-12-22 — Définitions par domaine déplacées dans la Méthode (D-067)
+
+- **Session** : 28b
+- **Contexte** : le chercheur demande de retirer de l'accueil l'écran « Trois domaines, trois
+  questions » et de le mettre dans la méthode.
+- **Décision** : les trois définitions du codebook (texte inchangé) et la mention « ni un
+  compliment, ni une critique » passent dans `site/methode.qmd`, section 1. L'accueil nomme les
+  trois domaines en une phrase, avec un lien vers ces définitions ; chaque chapitre garde sa
+  question simple.
+- **Justification** : récit plus court, sans perdre l'ordre « expliquer avant d'utiliser ».
+- **Conséquences** : `site/index.qmd`, `site/methode.qmd`, `site/theme.scss`, tests du site.
+- **Remplace** : D-060 et D-066 pour la place des définitions seulement.
+
+## 2026-12-22 — Accueil guidé pas à pas et tableau de 100 mesures (D-066)
+
+- **Session** : 28b
+- **Contexte** : le chercheur juge le récit difficile à suivre, les trois dimensions étant citées
+  avant d'être présentées ; il demande aussi un tableau défilant, mesures libérales d'un côté et
+  non libérales de l'autre.
+- **Décision** :
+  1. Ordre : question, réponse courte, le mot « libéral » et les trois domaines, ce qui a été lu
+     (lecture, tri, classement), un chapitre par domaine, gouvernements, 100 mesures, bilan.
+     Aucune notion ne sert avant d'être expliquée ; « indice » n'apparaît qu'au chapitre des
+     gouvernements, « dimension » devient « domaine ». Les définitions du codebook sont inchangées.
+  2. Tableau de 100 mesures à l'échelle de l'ensemble : le nombre de lignes par domaine et par
+     sens est proportionnel aux articles codés (plus fort reste), hors articles sans direction.
+  3. Choix par la règle des mesures marquantes déjà en place (confiance, intensité, saillance),
+     une fois par article ; textes réservés à la validation humaine exclus.
+  4. Quatre articles écartés (`site.mesures.tableau.ecartes`), car la justification de l'IA
+     contredit son propre code : JORFARTI000036526065, 000042665457, 000048678306, 000054707029.
+     Leurs codes ne sont pas modifiés.
+  5. Noms et raisons rédigés pour le site (`site/exemples/tableau_mesures.yml`) à partir du code,
+     de sa justification et de l'extrait ; à relire par le chercheur.
+- **Justification** : un lecteur sans connaissance préalable doit pouvoir suivre ; des proportions
+  respectées évitent qu'une liste choisie à la main donne une fausse impression.
+- **Conséquences** : `site/index.qmd`, `site/js/recit.js`, `site/theme.scss`,
+  `src/site/donnees.py`, `src/site/mesures.py`, `config.yaml`, `tests/test_site_recit.py`.
+  Écarter ces quatre articles est une intervention manuelle : elle touche les exemples affichés,
+  pas les proportions ni les résultats.
+
 ## 2026-12-22 — Accueil : récit dessiné par les articles (D-065)
 
 - **Session** : 28

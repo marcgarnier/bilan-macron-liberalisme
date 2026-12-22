@@ -388,6 +388,47 @@ ACCROCHES = {
 }  # fmt: skip
 
 
+# Ce que veut dire, en mots simples, la direction la plus fréquente d'un domaine (codebook,
+# sections 6 à 8) : l'accueil prend la phrase qui correspond au sens calculé (D-066).
+EN_CLAIR = {
+    "economique": {
+        -1: "l'État dépense, possède ou encadre davantage",
+        1: "le marché gagne du terrain, ou les impôts et la dépense publique reculent",
+    },
+    "libertes_publiques": {
+        -1: "l'État gagne en pouvoir de contrainte, est moins contrôlé, ou une liberté recule",
+        1: "le pouvoir de l'État est mieux encadré, ou une liberté s'étend",
+    },
+    "societale": {
+        -1: "la loi impose davantage une façon de vivre",
+        1: "la loi laisse à chacun plus de choix dans sa façon de vivre",
+    },
+}
+
+
+def resume_simple(t: pd.DataFrame, effectif_min: int) -> str:
+    """Les années en une phrase courte pour l'accueil, sans parler d'indice (D-066). Même
+    classement que `resume`."""
+    ok = t[t.n >= effectif_min]
+    compte = {v: sum(sens(r.ic_bas, r.ic_haut) == v for r in ok.itertuples()) for v in (-1, 1, 0)}
+    presents = [v for v in (-1, 1, 0) if compte[v]]
+    if not presents:
+        return "Trop peu d'articles pour comparer les années."
+    vers = {-1: "vers le non libéral", 1: "vers le libéral"}
+    reserve = " (Une ou plusieurs années ont trop peu d'articles pour juger.)" * (len(ok) < len(t))
+    if len(presents) == 1:
+        v = presents[0]
+        return (f"Chaque année penche {vers[v]}." if v
+                else "Aucune année n'a de direction nette.") + reserve  # fmt: skip
+    bouts = []
+    for v in presents:
+        k, s = compte[v], compte[v] > 1
+        nom = f"{k} année{'s' if s else ''}" if not bouts else str(k)
+        bouts.append(f"{nom} {'penchent' if s else 'penche'} {vers[v]}" if v
+                     else f"{nom} {'n’ont' if s else 'n’a'} pas de direction nette")  # fmt: skip
+    return " ; ".join(bouts).replace("’", "'") + "." + reserve
+
+
 def accroche(ens: pd.DataFrame, n_pertinents: int, part_peu: float) -> dict:
     """Ouverture du récit (session 26, D-055) : « Non. » / « Oui. » / « Ça dépend. », suivi
     d'une phrase et du détail par dimension, tirés du même verdict que `reponse`."""
@@ -412,6 +453,22 @@ def accroche(ens: pd.DataFrame, n_pertinents: int, part_peu: float) -> dict:
         detail += " Seule exception : " if len(autres) == 1 else " Exceptions : "
         detail += " ; ".join(autres) + "."
     return {"mot": mot, "suite": suite, "detail": detail}
+
+
+def quotas(ens: pd.DataFrame, total: int) -> dict[tuple[str, int], int]:
+    """Nombre de lignes par dimension et par sens, proportionnel au nombre d'articles codés dans
+    ce sens (plus fort reste) : le tableau est à l'échelle de l'ensemble. `ens` : une ligne par
+    dimension (`n`, `part_moins`, `part_plus`)."""
+    poids = {}
+    for r in ens.itertuples():
+        poids[(r.dimension, -1)] = r.n * r.part_moins
+        poids[(r.dimension, 1)] = r.n * r.part_plus
+    somme = sum(poids.values())
+    exact = {k: total * x / somme for k, x in poids.items()}
+    q = {k: int(x) for k, x in exact.items()}
+    for k in sorted(exact, key=lambda k: q[k] - exact[k])[: total - sum(q.values())]:
+        q[k] += 1
+    return q
 
 
 def variables(cfg: dict, racine: Path = RACINE) -> dict:
@@ -455,7 +512,15 @@ def variables(cfg: dict, racine: Path = RACINE) -> dict:
             "sens_dominant": SENS[1 if dominant == "plus" else -1],
             "autres": f"{pct(r[f'part_{autre}'])} dans le sens "
             f"{SENS[1 if autre == 'plus' else -1]} et {pct(r.part_zero)} sans direction nette",
+            "en_clair": EN_CLAIR[r.dimension][1 if dominant == "plus" else -1],
         }
+    # tableau « 100 mesures » de l'accueil (D-066)
+    q = quotas(ens, cfg["site"]["mesures"]["tableau"]["lignes"])
+    v["tableau"] = {
+        "total": str(sum(q.values())),
+        "liberal": str(sum(k for (_, s), k in q.items() if s == 1)),
+        "non_liberal": str(sum(k for (_, s), k in q.items() if s == -1)),
+    }
     # pages par dimension (session 22, D-050)
     emin = cfg["site"]["effectif_min"]
     annees = lire_annees(racine)
@@ -471,6 +536,7 @@ def variables(cfg: dict, racine: Path = RACINE) -> dict:
             "bilan": f"Sur l'ensemble de la période, les articles qui touchent {SUJETS[d]} "
             + (f"vont dans le sens {SENS[sd]}." if sd else "ne vont dans aucune direction nette."),
             "annees": resume(a, "annee", emin),
+            "annees_simple": resume_simple(a, emin),
             "annee_haute": haut,
             "annee_basse": bas,
             "gouvernements": resume(gouv[gouv.dimension == d], "gouvernement", emin),

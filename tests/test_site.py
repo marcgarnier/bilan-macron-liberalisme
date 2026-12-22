@@ -44,8 +44,8 @@ def test_navigation_complete():
 
 
 def test_accueil_neutre_et_projet_annexe():
-    accueil = (SITE / "index.qmd").read_text(encoding="utf-8")
-    assert "ni compliment, ni critique" in accueil
+    methode = (SITE / "methode.qmd").read_text(encoding="utf-8")
+    assert "ni un compliment, ni une\ncritique" in methode  # avec les définitions (D-067)
     for f in [*SITE.rglob("*.qmd"), SITE / "_quarto.yml", ARTICLE / "article.qmd"]:
         assert "thèse" not in f.read_text(encoding="utf-8").lower(), f
 

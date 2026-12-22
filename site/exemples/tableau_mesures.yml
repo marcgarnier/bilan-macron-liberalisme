@@ -1,0 +1,302 @@
+# Noms simples des 100 mesures du tableau de l'accueil (D-066), écrits pour le site à partir du
+# code et de la justification de l'IA. La liste des articles est choisie par src/site/mesures.py.
+"jorf:JORFARTI000035607331":
+  mesure: "Un accord d'entreprise peut modifier le contrat de travail"
+  raison: "Salaires et horaires se négocient avec moins de règles uniformes."
+"jorf:JORFARTI000036526072":
+  mesure: "Niches fiscales nouvelles limitées à quatre ans"
+  raison: "La dépense fiscale de l'État est plafonnée."
+"jorf:JORFARTI000036755453":
+  mesure: "Franchises : fin de l'instance de dialogue social obligatoire"
+  raison: "Une obligation pesant sur les entreprises est supprimée."
+"jorf:JORFARTI000037367722":
+  mesure: "Fin de la contribution de 50 € par salarié détaché"
+  raison: "Un prélèvement sur les employeurs disparaît."
+"jorf:JORFARTI000037367796":
+  mesure: "Chômage : les voies de recours doivent être indiquées"
+  raison: "Contester une décision de l'administration devient plus facile."
+"jorf:JORFARTI000037801144":
+  mesure: "Train : la vente de billets ouverte à d'autres distributeurs"
+  raison: "Une concurrence est créée."
+"jorf:JORFARTI000038766569":
+  mesure: "Complémentaire santé : résiliation sans frais"
+  raison: "Changer d'assureur est plus facile : la concurrence augmente."
+"jorf:JORFARTI000038811836":
+  mesure: "Épargne retraite : prestations exonérées de certaines cotisations"
+  raison: "Un prélèvement baisse."
+"jorf:JORFARTI000039684251":
+  mesure: "Violences conjugales : protection du juge possible sans plainte"
+  raison: "L'accès au juge est élargi."
+"jorf:JORFARTI000041755941":
+  mesure: "Covid : l'employeur peut fixer des dates de congés, avec un accord collectif"
+  raison: "Le droit du travail est assoupli pour l'entreprise."
+"jorf:JORFARTI000041820870":
+  mesure: "Loyers abandonnés à une entreprise pendant le Covid : pas d'impôt"
+  raison: "Un prélèvement est allégé."
+"jorf:JORFARTI000041982773":
+  mesure: "Vins mousseux : une interdiction de fabrication supprimée dans la zone de Die"
+  raison: "Les producteurs retrouvent une liberté."
+"jorf:JORFARTI000042424125":
+  mesure: "Fin de l'indemnité minimale de chômage partiel des apprentis créée pendant le Covid"
+  raison: "Une prestation publique est supprimée."
+"jorf:JORFARTI000042677404":
+  mesure: "Covid : les organisateurs peuvent annuler des contrats devenus impossibles"
+  raison: "Les entreprises ont une faculté de plus."
+"jorf:JORFARTI000043339227":
+  mesure: "Prison : un juge peut être saisi en cas de conditions indignes"
+  raison: "Les détenus obtiennent un recours contre l'État."
+"jorf:JORFARTI000043694636":
+  mesure: "Ancienne taxe d'apprentissage abrogée"
+  raison: "Des prélèvements sur les employeurs sont supprimés du code des impôts."
+"jorf:JORFARTI000045197703":
+  mesure: "Adoption ouverte aux couples non mariés"
+  raison: "Davantage de formes de famille sont reconnues."
+"jorf:JORFARTI000046114631":
+  mesure: "Fin des régimes d'exception du Covid"
+  raison: "Des pouvoirs exceptionnels de l'État sont supprimés."
+"jorf:JORFARTI000046114634":
+  mesure: "Vaccination des soignants : l'obligation peut être suspendue"
+  raison: "Une contrainte sur les personnes est levée."
+"jorf:JORFARTI000046771788":
+  mesure: "Intérim : missions sans durée maximale pour les intérimaires en CDI"
+  raison: "Les contrats de travail sont plus souples."
+"jorf:JORFARTI000047561960":
+  mesure: "Orthophonistes : accès direct, sans ordonnance"
+  raison: "Une profession réglementée devient plus libre."
+"jorf:JORFARTI000047562005":
+  mesure: "Taxis parisiens : des licences ouvertes à des sociétés, à titre d'essai"
+  raison: "L'entrée sur un marché fermé est assouplie."
+"jorf:JORFARTI000047862224":
+  mesure: "Parité dans les postes de direction de la fonction publique"
+  raison: "L'accès des femmes et des hommes aux responsabilités est rendu plus égal."
+"jorf:JORFARTI000049040328":
+  mesure: "Pas d'expulsion du territoire (OQTF) pour un mineur"
+  raison: "Un pouvoir de contrainte de l'État est limité."
+"jorf:JORFARTI000052857983":
+  mesure: "Urbanisme : moins d'obligations de places de stationnement"
+  raison: "Construire demande de respecter moins de règles."
+"jorf:JORFARTI000054707252":
+  mesure: "Carburant ou produit volé : la taxe n'est plus due"
+  raison: "Un prélèvement est allégé."
+"jorf:JORFARTI000055047269":
+  mesure: "Abrogation officielle du « code noir »"
+  raison: "Des règles historiques d'esclavage disparaissent du droit."
+"jorf:JORFARTI000036126775":
+  mesure: "Contribution exceptionnelle des grandes entreprises (2017)"
+  raison: "Un prélèvement s'ajoute à l'impôt sur les sociétés."
+"jorf:JORFARTI000036339406":
+  mesure: "Fin progressive des hydrocarbures"
+  raison: "L'État, et non le marché, met fin à la recherche et à l'extraction de pétrole, de gaz et de charbon."
+"jorf:JORFARTI000036683789":
+  mesure: "Contribution de vie étudiante (CVEC)"
+  raison: "Un prélèvement obligatoire nouveau pèse sur les étudiants."
+"jorf:JORFARTI000037367725":
+  mesure: "Travail : plafonds d'amende doublés pour les employeurs"
+  raison: "Les sanctions contre les entreprises augmentent."
+"jorf:JORFARTI000037847570":
+  mesure: "Loi « fake news » : suspension d'une chaîne en période électorale"
+  raison: "Une autorité administrative peut suspendre un média sans juge préalable."
+"jorf:JORFARTI000038358588":
+  mesure: "Manifestations : fouille des sacs et des véhicules"
+  raison: "La police obtient de nouveaux pouvoirs de contrôle."
+"jorf:JORFARTI000038720911":
+  mesure: "Contribution patronale de 29,7 % sur certaines retraites supplémentaires"
+  raison: "Les employeurs paient un prélèvement supplémentaire."
+"jorf:JORFARTI000038811589":
+  mesure: "Taxe sur les services numériques (« taxe GAFA »)"
+  raison: "Un impôt nouveau est créé."
+"jorf:JORFARTI000038864095":
+  mesure: "Autorisation préalable pour les équipements 5G"
+  raison: "Le Premier ministre peut refuser un équipement choisi par un opérateur."
+"jorf:JORFARTI000041746310":
+  mesure: "Prêts garantis par l'État (300 milliards d'euros)"
+  raison: "L'État prend à sa charge le risque des prêts privés."
+"jorf:JORFARTI000041746319":
+  mesure: "État d'urgence sanitaire"
+  raison: "Le Premier ministre peut, par décret, interdire de sortir de chez soi et de se rassembler."
+"jorf:JORFARTI000041746325":
+  mesure: "Covid : arrêt maladie payé dès le premier jour"
+  raison: "La protection sociale est élargie."
+"jorf:JORFARTI000041820889":
+  mesure: "Covid : chômage partiel pour les salariés empêchés de travailler"
+  raison: "L'État finance une prestation nouvelle."
+"jorf:JORFARTI000041865258":
+  mesure: "Fichiers de suivi des cas de Covid"
+  raison: "Des données de santé sont partagées sans le consentement des personnes."
+"jorf:JORFARTI000042101319":
+  mesure: "Covid : des restrictions encore possibles après l'état d'urgence"
+  raison: "Des pouvoirs de restriction des déplacements et de fermeture sont maintenus."
+"jorf:JORFARTI000042148122":
+  mesure: "Démarchage téléphonique interdit pour la rénovation énergétique"
+  raison: "Une façon de vendre est interdite aux entreprises."
+"jorf:JORFARTI000042219381":
+  mesure: "Cinquième branche de la Sécurité sociale : l'autonomie"
+  raison: "La protection sociale couvre un risque de plus."
+"jorf:JORFARTI000042520666":
+  mesure: "Covid : amendes forfaitaires étendues aux règles locales"
+  raison: "On peut être puni sans passer devant un juge."
+"jorf:JORFARTI000042738019":
+  mesure: "Site pollué non remis en état : un nouveau délit"
+  raison: "Une contrainte pénale pèse sur les entreprises."
+"jorf:JORFARTI000043694582":
+  mesure: "Entreprises d'investissement : surveillance financière renforcée"
+  raison: "Des obligations nouvelles pèsent sur le secteur."
+"jorf:JORFARTI000043884460":
+  mesure: "Équipements de travail : contrôles et sanctions des fabricants"
+  raison: "L'État surveille davantage des entreprises."
+"jorf:JORFARTI000043898541":
+  mesure: "Aide au développement : le montant versé aux ONG doit doubler"
+  raison: "La dépense publique augmente."
+"jorf:JORFARTI000044177011":
+  mesure: "Jeunes travailleurs : pause obligatoire et horaires plafonnés"
+  raison: "Des obligations pèsent sur l'employeur."
+"jorf:JORFARTI000044245644":
+  mesure: "Œuvres audiovisuelles : la vente d'un catalogue doit être déclarée"
+  raison: "L'État contrôle une vente entre entreprises."
+"jorf:JORFARTI000044367916":
+  mesure: "Pompiers volontaires : soins mieux remboursés après un accident"
+  raison: "Une prestation publique est étendue."
+"jorf:JORFARTI000044387581":
+  mesure: "Élevages et animaleries : suspension en cas de manquements répétés"
+  raison: "L'État peut arrêter une activité économique."
+"jorf:JORFARTI000044513776":
+  mesure: "Revalorisation des petites retraites agricoles"
+  raison: "Une prestation est relevée par décision politique, au-delà de l'indexation."
+"jorf:JORFARTI000044537525":
+  mesure: "Bibliothèques départementales : interdiction de les fermer"
+  raison: "La loi impose le maintien d'un service public."
+"jorf:JORFARTI000044553575":
+  mesure: "Contrôle des ventes de sociétés détenant des terres agricoles"
+  raison: "L'acheteur doit demander une autorisation préalable au-delà d'un seuil."
+"jorf:JORFARTI000044637893":
+  mesure: "Livraison gratuite des livres interdite"
+  raison: "L'État empêche les vendeurs de se faire concurrence sur la livraison."
+"jorf:JORFARTI000045220746":
+  mesure: "Harkis : indemnisation par l'État"
+  raison: "L'État verse une réparation."
+"jorf:JORFARTI000046751170":
+  mesure: "Accompagnants d'élèves handicapés : accès au CDI"
+  raison: "L'État emploie de façon plus durable."
+"jorf:JORFARTI000046760878":
+  mesure: "Démarchage interdit sur le compte formation (CPF)"
+  raison: "Même logique : la prospection commerciale est interdite."
+"jorf:JORFARTI000047046804":
+  mesure: "Police scientifique : examens et fichiers sans réquisition"
+  raison: "Les pouvoirs d'enquête sont étendus."
+"jorf:JORFARTI000047087032":
+  mesure: "Clôtures en pleine nature : hauteur limitée"
+  raison: "Les propriétaires sont moins libres sur leur terrain."
+"jorf:JORFARTI000047241406":
+  mesure: "Violences conjugales : aide financière d'urgence"
+  raison: "Une aide publique est créée."
+"jorf:JORFARTI000047377300":
+  mesure: "Matières premières agricoles exclues de la négociation des prix"
+  raison: "Une part du prix échappe à la négociation entre fournisseur et distributeur."
+"jorf:JORFARTI000047439304":
+  mesure: "Restauration à tarif modéré pour tous les étudiants"
+  raison: "Une offre subventionnée est étendue."
+"jorf:JORFARTI000047561944":
+  mesure: "Centres dentaires : agrément obligatoire"
+  raison: "Il faut une autorisation pour exercer."
+"jorf:JORFARTI000047561994":
+  mesure: "Enquêtes administratives pour les grands événements"
+  raison: "L'accès à certains lieux dépend d'un avis de l'administration."
+"jorf:JORFARTI000047663198":
+  mesure: "Influenceurs : contrat écrit obligatoire"
+  raison: "La loi encadre un accord entre acteurs privés."
+"jorf:JORFARTI000047799544":
+  mesure: "Fausse couche tardive : licenciement interdit pendant dix semaines"
+  raison: "Une obligation pèse sur l'employeur."
+"jorf:JORFARTI000047858027":
+  mesure: "Droit de visite des douanes"
+  raison: "Les agents peuvent fouiller personnes et véhicules dans une large zone, sans juge préalable."
+"jorf:JORFARTI000047862210":
+  mesure: "Enfant gravement malade : le parent en congé ne peut être licencié"
+  raison: "Une obligation pèse sur l'employeur."
+"jorf:JORFARTI000047887526":
+  mesure: "Salaire minimum français sur les ferries transmanche"
+  raison: "Le salaire et l'organisation du travail sont fixés par la loi, pas par le contrat."
+"jorf:JORFARTI000047897049":
+  mesure: "Évacuation administrative des squats élargie"
+  raison: "Le préfet, et non le juge, décide dans davantage de cas."
+"jorf:JORFARTI000048242326":
+  mesure: "Pollution industrielle : l'amende peut accompagner la mise en demeure"
+  raison: "Les sanctions contre les exploitants sont durcies."
+"jorf:JORFARTI000048678333":
+  mesure: "Limites à l'intérim dans les établissements sociaux et médico-sociaux"
+  raison: "Les employeurs perdent une souplesse d'embauche."
+"jorf:JORFARTI000049040282":
+  mesure: "Emploi d'étrangers sans titre : amendes ajoutées"
+  raison: "Une sanction de plus pèse sur les employeurs."
+"jorf:JORFARTI000049040326":
+  mesure: "Immigration : expulsions possibles dans davantage de cas"
+  raison: "Des protections contre l'expulsion sont réduites."
+"jorf:JORFARTI000049309604":
+  mesure: "Élus agressés : la commune prend en charge des frais de santé"
+  raison: "Une dépense publique est créée."
+"jorf:JORFARTI000049405324":
+  mesure: "EDF détenue à 100 % par l'État"
+  raison: "La propriété publique d'une entreprise est inscrite dans la loi."
+"jorf:JORFARTI000049418435":
+  mesure: "Troubles de voisinage : responsabilité automatique inscrite dans la loi"
+  raison: "Une responsabilité pèse sur les propriétaires et exploitants."
+"jorf:JORFARTI000049453444":
+  mesure: "Importateurs : amendes en cas de déclaration carbone manquante"
+  raison: "Une obligation et une sanction nouvelles pèsent sur les entreprises."
+"jorf:JORFARTI000049563402":
+  mesure: "Réseaux sociaux : un tribunal peut suspendre un compte"
+  raison: "Une peine nouvelle limite l'expression en ligne."
+"jorf:JORFARTI000049563442":
+  mesure: "Sites frauduleux : l'administration peut faire bloquer l'accès"
+  raison: "Des obligations pèsent sur les navigateurs et les fournisseurs d'accès."
+"jorf:JORFARTI000049602936":
+  mesure: "Élèves handicapés : l'État paie leurs accompagnants à la cantine"
+  raison: "Une dépense de l'État est créée."
+"jorf:JORFARTI000050612722":
+  mesure: "Meublés de tourisme : loyers non dus en cas d'arrêté sur le logement"
+  raison: "Une contrainte nouvelle pèse sur les loueurs."
+"jorf:JORFARTI000051138765":
+  mesure: "Cancer du sein : soins pris en charge à 100 %"
+  raison: "La dépense publique augmente."
+"jorf:JORFARTI000051244551":
+  mesure: "Interdiction des « puffs »"
+  raison: "L'État restreint un choix de consommation personnel."
+"jorf:JORFARTI000051260912":
+  mesure: "« Polluants éternels » : rejets industriels à réduire"
+  raison: "Une contrainte pèse sur les industriels."
+"jorf:JORFARTI000051368135":
+  mesure: "Détruire une haie : déclaration préalable obligatoire"
+  raison: "Les propriétaires et agriculteurs sont moins libres d'agir."
+"jorf:JORFARTI000051465672":
+  mesure: "Négociations commerciales : amendes selon le chiffre d'affaires"
+  raison: "Les sanctions contre les entreprises augmentent."
+"jorf:JORFARTI000051528231":
+  mesure: "Transports : accès refusé en cas de trouble ou de refus de fouille"
+  raison: "Des agents peuvent écarter une personne sans décision d'un juge."
+"jorf:JORFARTI000051783010":
+  mesure: "Terrorisme : placement d'un mineur poursuivi après ses 18 ans sans son accord"
+  raison: "La contrainte dure plus longtemps, sur décision motivée du juge."
+"jorf:JORFARTI000053142216":
+  mesure: "Élus locaux : allocation de fin de mandat étendue"
+  raison: "Une prestation publique couvre plus de personnes."
+"jorf:JORFARTI000054496928":
+  mesure: "Rétention de sûreté terroriste"
+  raison: "Une personne peut rester enfermée après avoir fini sa peine."
+"jorf:JORFARTI000054707023":
+  mesure: "Aliments importés interdits : amendes administratives"
+  raison: "L'administration peut punir sans passer d'abord par un juge."
+"jorf:JORFARTI000054707093":
+  mesure: "Producteurs de lait : adhésion de cinq ans minimum à leur organisation"
+  raison: "La liberté de partir est réduite."
+"jorf:JORFARTI000054707365":
+  mesure: "Rassemblements interdits : décisions exécutées d'office"
+  raison: "L'administration agit sans accord préalable du juge."
+"jorf:JORFARTI000054707454":
+  mesure: "Sanctions renforcées pour usage de stupéfiants"
+  raison: "L'État punit davantage un comportement qui nuit d'abord à son auteur."
+"jorf:JORFARTI000054707589":
+  mesure: "Commerce fermé par arrêté : prison et amende s'il reste ouvert"
+  raison: "La contrainte sur les commerçants est renforcée."
+"jorf:JORFARTI000055029363":
+  mesure: "Rapatriés d'Indochine : indemnisation par l'État"
+  raison: "L'État verse une réparation."
