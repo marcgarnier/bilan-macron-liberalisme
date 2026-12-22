@@ -19,6 +19,19 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-22 — Définitions par domaine déplacées dans la Méthode (D-067)
+
+- **Session** : 28b
+- **Contexte** : le chercheur demande de retirer de l'accueil l'écran « Trois domaines, trois
+  questions » et de le mettre dans la méthode.
+- **Décision** : les trois définitions du codebook (texte inchangé) et la mention « ni un
+  compliment, ni une critique » passent dans `site/methode.qmd`, section 1. L'accueil nomme les
+  trois domaines en une phrase, avec un lien vers ces définitions ; chaque chapitre garde sa
+  question simple.
+- **Justification** : récit plus court, sans perdre l'ordre « expliquer avant d'utiliser ».
+- **Conséquences** : `site/index.qmd`, `site/methode.qmd`, `site/theme.scss`, tests du site.
+- **Remplace** : D-060 et D-066 pour la place des définitions seulement.
+
 ## 2026-12-22 — Accueil guidé pas à pas et tableau de 100 mesures (D-066)
 
 - **Session** : 28b

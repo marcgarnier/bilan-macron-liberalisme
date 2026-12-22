@@ -163,8 +163,10 @@ def test_definition_et_exemples_de_l_accueil():
     for d in ("economique", "libertes_publiques", "societale"):  # dans le chapitre de la dimension
         assert f"{{{{< include exemples/_exemples_accueil_{d}.md >}}}}" in texte, d
     assert "#fiabilite" not in texte and "pas un jugement" not in texte
+    methode = (SITE / "methode.qmd").read_text(encoding="utf-8")
+    assert "{#definitions}" in methode and "(methode.qmd#definitions)" in texte
     for d in ("economique", "libertes_publiques", "societale"):
-        assert f"{{.definition .{d}}}" in texte, d
+        assert f"{{.definition .{d}}}" in methode and ".definition" not in texte, d  # D-067
         inclus = (SITE / f"exemples/_exemples_accueil_{d}.md").read_text(encoding="utf-8")
         assert inclus.count("::: {.exemple .liberal}") == 1, d
         assert inclus.count("::: {.exemple .non-liberal}") == 1, d
@@ -245,14 +247,16 @@ def test_parcours_guide():
     ordre = re.findall(r"^:::: \{#([\w-]+) \.chapitre", texte, re.M)
     assert ordre == ["question", "non", "mot", "corpus", "economique", "libertes", "societe",
                      "gouvernements", "mesures", "reponse"]  # fmt: skip
-    debut = texte[: texte.index("Trois domaines, *trois questions*")]
+    debut = texte[: texte.index("nous regardons séparément **l'économie**")]
+    assert "libertés publiques" in texte[len(debut) : texte.index("{#corpus")]
     for mot in ("dimension", "économi", "libertés publiques", "indice"):
         assert mot not in debut, mot
     assert "indice" not in texte[: texte.index("{#gouvernements")]
     for k in (1, 2, 3):
         assert f"Domaine {k} sur 3" in texte
-    for question in re.findall(r"^\[([^\]]+)\]\{\.question-domaine\}$", texte, re.M):
-        assert texte.count(question) == 2, question  # posée une fois, rappelée avec le résultat
+    methode = (SITE / "methode.qmd").read_text(encoding="utf-8")
+    questions = re.findall(r"^\[([^\]]+)\]\{\.question-domaine \.apparait\}$", texte, re.M)
+    assert len(questions) == 3 and all(q in methode for q in questions)  # mêmes mots partout
 
 
 def test_tableau_des_mesures():

@@ -62,53 +62,12 @@ la page s'affiche en chapitres simples, avec les portraits (`.sans-points`) et l
 [Le libéralisme défend la liberté de chacun et un *pouvoir limité*.]{.phrase-moyenne .apparait}
 
 [Mais on peut défendre la liberté dans un domaine et pas dans un autre. Une seule note ne
-suffit donc pas : nous regardons trois domaines, séparément.]{.texte .apparait}
+suffit donc pas : nous regardons séparément **l'économie**, **les libertés publiques** et
+**la société**.]{.texte .apparait}
+
+[[Les définitions exactes](methode.qmd#definitions)]{.source-recit .apparait}
 :::
 :::
-:::
-
-::: {.deroule scene="fond"}
-[Définition retenue · ni compliment, ni critique]{.etiquette .apparait}
-
-[Trois domaines, *trois questions*.]{.phrase-moyenne .apparait}
-
-::: {.trois-definitions .apparait}
-::: {.definition .economique}
-[L'économie]{.etiquette}
-
-[Qui décide&nbsp;: le marché ou l'État&nbsp;?]{.question-domaine}
-
-**Libéral** : étend le rôle du marché, de la concurrence et de la liberté contractuelle, ou
-réduit les prélèvements et la dépense publics.
-
-**Non libéral** : étend l'allocation, la propriété ou l'encadrement publics.
-:::
-
-::: {.definition .libertes_publiques}
-[Les libertés publiques]{.etiquette}
-
-[L'État a-t-il plus ou moins de pouvoir sur les personnes&nbsp;?]{.question-domaine}
-
-**Libéral** : limite le pouvoir de contrainte de l'État (police, justice pénale,
-surveillance), renforce les garanties qui l'encadrent ou étend les libertés civiles.
-
-**Non libéral** : étend ces prérogatives, allège leur contrôle ou restreint une liberté.
-:::
-
-::: {.definition .societale}
-[La société]{.etiquette}
-
-[Chacun peut-il choisir sa façon de vivre&nbsp;?]{.question-domaine}
-
-**Libéral** : élargit les choix de vie permis (corps, famille, fin de vie, mœurs) ou
-reconnaît également des modes de vie différents.
-
-**Non libéral** : impose une conception de la vie bonne, ou interdit ce qui ne nuit qu'à
-son auteur.
-:::
-:::
-
-[Codebook, sections 2 et 6 à 8 · [la méthode](methode.qmd)]{.source-recit .apparait}
 :::
 ::::
 
