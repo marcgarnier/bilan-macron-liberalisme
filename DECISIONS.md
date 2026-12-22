@@ -19,6 +19,33 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-22 — Accueil guidé pas à pas et tableau de 100 mesures (D-066)
+
+- **Session** : 28b
+- **Contexte** : le chercheur juge le récit difficile à suivre, les trois dimensions étant citées
+  avant d'être présentées ; il demande aussi un tableau défilant, mesures libérales d'un côté et
+  non libérales de l'autre.
+- **Décision** :
+  1. Ordre : question, réponse courte, le mot « libéral » et les trois domaines, ce qui a été lu
+     (lecture, tri, classement), un chapitre par domaine, gouvernements, 100 mesures, bilan.
+     Aucune notion ne sert avant d'être expliquée ; « indice » n'apparaît qu'au chapitre des
+     gouvernements, « dimension » devient « domaine ». Les définitions du codebook sont inchangées.
+  2. Tableau de 100 mesures à l'échelle de l'ensemble : le nombre de lignes par domaine et par
+     sens est proportionnel aux articles codés (plus fort reste), hors articles sans direction.
+  3. Choix par la règle des mesures marquantes déjà en place (confiance, intensité, saillance),
+     une fois par article ; textes réservés à la validation humaine exclus.
+  4. Quatre articles écartés (`site.mesures.tableau.ecartes`), car la justification de l'IA
+     contredit son propre code : JORFARTI000036526065, 000042665457, 000048678306, 000054707029.
+     Leurs codes ne sont pas modifiés.
+  5. Noms et raisons rédigés pour le site (`site/exemples/tableau_mesures.yml`) à partir du code,
+     de sa justification et de l'extrait ; à relire par le chercheur.
+- **Justification** : un lecteur sans connaissance préalable doit pouvoir suivre ; des proportions
+  respectées évitent qu'une liste choisie à la main donne une fausse impression.
+- **Conséquences** : `site/index.qmd`, `site/js/recit.js`, `site/theme.scss`,
+  `src/site/donnees.py`, `src/site/mesures.py`, `config.yaml`, `tests/test_site_recit.py`.
+  Écarter ces quatre articles est une intervention manuelle : elle touche les exemples affichés,
+  pas les proportions ni les résultats.
+
 ## 2026-12-22 — Accueil : récit dessiné par les articles (D-065)
 
 - **Session** : 28

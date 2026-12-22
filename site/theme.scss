@@ -501,6 +501,7 @@ h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
   .recit .epingle { position: relative; max-width: none; height: calc(var(--crans, 1) * 130svh + 100svh); }
   .recit .epingle:has(> .pas:nth-child(2)) { --crans: 2; }
   .recit .epingle:has(> .pas:nth-child(3)) { --crans: 3; }
+  .recit .pas .question-domaine { margin: 0 0 0.6rem; }
   // tous les pas d'une scène occupent le même écran ; seul le pas actif se voit
   .recit .pas { position: sticky; top: 0; height: 100vh; height: 100svh; max-width: none; margin: 0 0 -100svh;
     padding: 5rem 4vw 6rem; justify-content: center; align-items: flex-start; text-align: left;
@@ -573,3 +574,40 @@ h2 { border-top: 1px solid $encre; padding-top: 0.6rem; }
   .recit-partager { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .recit-js .recit-frise, .recit-partager { transition: none; } }
+
+// Parcours guidé (session 28, D-066) : la question de chaque domaine, le bilan en trois lignes,
+// le lien vers l'étape suivante.
+.recit .question-domaine { display: block; font-family: $serif; font-style: italic; font-size: clamp(1.2rem, 1rem + 0.7vw, 1.7rem); line-height: 1.2; margin-bottom: 0.8rem; }
+.recit .recap { margin: 0.4rem 0 1.2rem; width: 100%; max-width: 34rem; text-align: left;
+  p { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0; padding: 0.45rem 0; border-top: 1px solid currentColor; font-family: $serif; font-size: 1.2rem; }
+  p:last-child { border-bottom: 1px solid currentColor; }
+  .domaine::before { content: ""; display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.5em; background: var(--dim); }
+  .score { font-family: $affiche; font-weight: 800; white-space: nowrap; } }
+@media (max-width: 700px) { .recit .recap { p { font-size: 1.02rem; gap: 0.5rem; } } }
+.recit .suivant { display: block; margin-top: 2rem; font-family: $serif; font-size: 1.35rem; &::after { content: " ↓"; } a { color: inherit; } }
+
+// Tableau défilant « 100 mesures » (D-066) : une colonne par sens, un seul défilement ; la colonne
+// la plus courte s'arrête avant l'autre, et ce vide montre l'écart.
+.recit .large { width: 100%; }
+.recit .legende-domaines { margin-top: 1rem; p { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.4rem; margin: 0; font-family: $serif; font-size: 1rem; }
+  span::before { content: ""; display: inline-block; width: 0.65em; height: 0.65em; border-radius: 50%; margin-right: 0.4em; background: var(--dim); } }
+.recit .tableau-mesures { display: grid; grid-template-columns: 1fr 1fr; height: min(56vh, 38rem); overflow-y: auto; margin-top: 1rem;
+  border: 1px solid $encre; background: $body-bg; color: $encre; text-align: left; scrollbar-color: $encre transparent;
+  &:focus-visible { outline: 3px solid $eco; outline-offset: 2px; }
+  .colonne + .colonne { border-left: 1px solid $encre; }
+  h3 { position: sticky; top: 0; z-index: 1; opacity: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin: 0; padding: 0.7rem 1rem;
+    background: $encre; color: $body-bg; font-family: $serif; font-size: 1.15rem; font-weight: 400; border: 0;
+    b { font-family: $affiche; font-weight: 900; font-size: 1.6rem; line-height: 1; } }
+  .colonne + .colonne h3 { border-left: 1px solid $body-bg; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0; padding: 0.6rem 1rem 0.65rem; border-bottom: 1px solid rgba($encre, 0.18); font-family: $serif; font-size: 1.05rem; line-height: 1.25;
+    &::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; margin-right: 0.45em; background: var(--dim); }
+    a { color: $encre; text-decoration: none; &:hover { text-decoration: underline; } } }
+  .an { font-family: $affiche; font-weight: 700; font-size: 0.78em; margin-right: 0.25em; }
+  .raison { display: block; color: $gris-texte; font-size: 0.92em; margin-top: 0.15rem; }
+  .fin { @include etiquette; position: sticky; top: 3.6rem; margin: 0; padding: 1.2rem 1rem; color: $gris-texte; } }
+@media (max-width: 700px) { .recit .tableau-mesures { height: 66vh; h3 { font-size: 0.92rem; padding: 0.5rem 0.55rem; b { font-size: 1.2rem; } }
+  li { font-size: 0.9rem; padding: 0.5rem 0.55rem; } .fin { padding: 1rem 0.55rem; } } }
+.recit .note-tableau { display: block; margin: 0.9rem auto 0; max-width: 60rem; font-family: $serif; font-size: 0.95rem; line-height: 1.35; color: $gris-texte; a { color: inherit; } }
+.recit #mesures .texte { font-size: 1.15rem; margin-top: 0.6rem; max-width: 46rem; }
+.recit-points .recit #mesures .deroule { padding-top: 4.6rem; justify-content: flex-start; }

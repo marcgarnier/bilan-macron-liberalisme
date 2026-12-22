@@ -104,6 +104,9 @@ def test_accroche_suit_le_verdict():
                              societale=(200, 0.1, 0.4)), 1000, 0.1)  # fmt: skip
     assert a["mot"] == "Ça dépend."
     texte = (SITE / "index.qmd").read_text(encoding="utf-8")
+    assert texte.index("accroche.detail") > texte.index(
+        "{#gouvernements"
+    )  # nuances au bilan (D-066)
     for k in ("mot", "suite", "detail"):
         assert f"{{{{< var accroche.{k} >}}}}" in texte
 
@@ -233,3 +236,79 @@ def test_recit_en_points():
     for repli in ("webglcontextlost", 'classList.remove("recit-points")'):
         assert repli in js, repli
     assert ".sans-points" in texte and ".si-points" in texte
+
+
+def test_parcours_guide():
+    """Chaque notion est expliquée avant de servir (D-066) : les trois domaines avant le tri des
+    articles et les résultats, l'indice seulement au chapitre qui le définit."""
+    texte = (SITE / "index.qmd").read_text(encoding="utf-8").split("::::::: {.recit}")[1]
+    ordre = re.findall(r"^:::: \{#([\w-]+) \.chapitre", texte, re.M)
+    assert ordre == ["question", "non", "mot", "corpus", "economique", "libertes", "societe",
+                     "gouvernements", "mesures", "reponse"]  # fmt: skip
+    debut = texte[: texte.index("Trois domaines, *trois questions*")]
+    for mot in ("dimension", "économi", "libertés publiques", "indice"):
+        assert mot not in debut, mot
+    assert "indice" not in texte[: texte.index("{#gouvernements")]
+    for k in (1, 2, 3):
+        assert f"Domaine {k} sur 3" in texte
+    for question in re.findall(r"^\[([^\]]+)\]\{\.question-domaine\}$", texte, re.M):
+        assert texte.count(question) == 2, question  # posée une fois, rappelée avec le résultat
+
+
+def test_tableau_des_mesures():
+    """« 100 mesures » (D-066) : à l'échelle de l'ensemble, chaque mesure avec un nom simple."""
+    import pandas as pd
+    import pytest
+
+    from src.site import donnees
+    from src.site.mesures import rediger_tableau, tableau
+
+    ens = pd.DataFrame({"dimension": ["economique", "societale"], "n": [100, 50],
+                        "part_moins": [0.6, 0.2], "part_plus": [0.2, 0.4]})  # fmt: skip
+    q = donnees.quotas(ens, 10)
+    assert sum(q.values()) == 10 and q[("economique", -1)] in (5, 6)
+    ligne = {"adopte": True, "pertinent": True, "confiance": 3, "extrait_trouve": True,
+             "exclu": False, "saillance": 0.0, "date": pd.Timestamp("2020-01-01"), "annee": 2020,
+             "int_economique": 2, "lien": "https://exemple.org"}  # fmt: skip
+    codes = pd.DataFrame(
+        [
+            ligne | {"id": f"a{k}", "texte_id": f"t{k}", "dir_economique": 1 if k < 2 else -1}
+            for k in range(6)
+        ]
+    )
+    codes.loc[5, "exclu"] = True  # échantillon de validation : jamais montré
+    t = tableau(codes, {("economique", 1): 1, ("economique", -1): 3})
+    assert set(t.id) == {"a0", "a2", "a3", "a4"} and t.id.is_unique
+    with pytest.raises(ValueError):
+        tableau(codes, {("economique", -1): 4})
+    with pytest.raises(ValueError):
+        rediger_tableau(t, {})
+    md = rediger_tableau(t, {i: {"mesure": "A & B", "raison": "R"} for i in t.id})
+    assert "A &amp; B" in md and md.index("Mesures libérales") < md.index("Mesures non libérales")
+
+    v = yaml.safe_load((SITE / "_variables.yml").read_text(encoding="utf-8"))["tableau"]
+    noms = yaml.safe_load((SITE / "exemples/tableau_mesures.yml").read_text(encoding="utf-8"))
+    publie = (SITE / "exemples/_tableau_mesures.md").read_text(encoding="utf-8")
+    colonnes = publie.split("<section")[1:]
+    assert [str(c.count("<li ")) for c in colonnes] == [v["liberal"], v["non_liberal"]]
+    assert len(noms) == int(v["total"]) == 100
+    cfg = yaml.safe_load((RACINE / "config.yaml").read_text(encoding="utf-8"))
+    for i in cfg["site"]["mesures"]["tableau"]["ecartes"]:
+        assert i not in noms and i.split(":")[1] not in publie
+
+
+def test_annees_en_une_phrase():
+    import pandas as pd
+
+    from src.site.donnees import resume_simple
+
+    def t(*lignes):
+        return pd.DataFrame(lignes, columns=["valeur", "n", "ic_bas", "ic_haut"])
+
+    neg, pos, nul = (40, -0.7, -0.3), (40, 0.3, 0.7), (40, -0.2, 0.2)
+    assert resume_simple(t((2018, *neg), (2019, *neg)), 20) == (
+        "Chaque année penche vers le non libéral."
+    )
+    r = resume_simple(t((2017, 5, -1, 1), (2018, *pos), (2019, *nul), (2020, *nul)), 20)
+    assert r.startswith("1 année penche vers le libéral ; 2 n'ont pas de direction nette.")
+    assert "trop peu d'articles" in r

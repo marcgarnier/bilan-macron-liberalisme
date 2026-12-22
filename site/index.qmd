@@ -24,6 +24,8 @@ la page s'affiche en chapitres simples, avec les portraits (`.sans-points`) et l
 
 [Emmanuel Macron est-il un président *libéral*&nbsp;?]{.phrase .apparait}
 
+[Pour le savoir, regardons les lois adoptées sous sa présidence, article par article.]{.texte .apparait}
+
 [Faites défiler]{.defiler}
 :::
 
@@ -35,7 +37,7 @@ la page s'affiche en chapitres simples, avec les portraits (`.sans-points`) et l
 :::
 ::::
 
-:::: {#non .chapitre .scene .nuit titre="En bref"}
+:::: {#non .chapitre .scene .nuit titre="La réponse courte"}
 ::: {.epingle}
 ::: {.pas .bas scene="mot"}
 ::: {.pas-texte}
@@ -43,58 +45,38 @@ la page s'affiche en chapitres simples, avec les portraits (`.sans-points`) et l
 
 [{{< var accroche.suite >}}]{.phrase-moyenne .apparait}
 
-[{{< var accroche.detail >}}]{.texte .apparait}
-
-[[Ce que « libéral » veut dire ici](#mot)]{.source-recit .apparait}
+[La réponse complète est plus nuancée. Voici comment on y arrive, étape par étape.]{.texte .apparait}
 :::
 :::
 :::
 ::::
 
-:::: {#corpus .chapitre .scene titre="Ce qui a été lu"}
+:::: {#mot .chapitre .scene titre="Le mot « libéral »"}
 ::: {.epingle}
-::: {.pas .centre scene="champ"}
+::: {.pas .bas scene="mot"}
 ::: {.pas-texte}
-[Lois et ordonnances, {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .apparait}
+[Étape 1 · le mot]{.etiquette .apparait}
 
-[{{< var corpus.adoptes >}}]{.geant .compteur .apparait}
+[Libéral&nbsp;?]{.mot-geant .apparait}
 
-[articles de loi, lus *un par un*.]{.phrase-moyenne .apparait}
+[Le libéralisme défend la liberté de chacun et un *pouvoir limité*.]{.phrase-moyenne .apparait}
 
-[Chaque point de cet écran est l'un d'eux. Le portrait du début en était fait.]{.texte .si-points}
-:::
-:::
-
-::: {.pas scene="tri" n="{{< var corpus.pertinents >}}"}
-::: {.pas-texte}
-[Le tri]{.etiquette .apparait}
-
-[{{< var corpus.part_pertinents >}}]{.geant .compteur .apparait}
-
-[changent vraiment le droit sur l'une des trois dimensions. Les autres sont techniques et *ne comptent pas*.]{.phrase-moyenne .apparait}
-
-[Une intelligence artificielle les a codés en suivant des règles écrites à l'avance et
-publiques ; un chercheur a vérifié son travail sur un échantillon.]{.texte .apparait}
-
-[Légifrance · codage par {{< var modele >}} · [comment ça marche](methode.qmd)]{.source-recit .apparait}
-:::
-
-::: {.une-portrait .sans-points .apparait}
-[![Emmanuel Macron penché sur une table de travail (photo retouchée en demi-teinte).](photos/economie.png)]{.portrait .carre}
+[Mais on peut défendre la liberté dans un domaine et pas dans un autre. Une seule note ne
+suffit donc pas : nous regardons trois domaines, séparément.]{.texte .apparait}
 :::
 :::
 :::
-::::
 
-:::: {#mot .chapitre titre="La définition"}
 ::: {.deroule scene="fond"}
 [Définition retenue · ni compliment, ni critique]{.etiquette .apparait}
 
-[Le libéralisme n'est pas mesuré sur une seule échelle, mais sur *trois* dimensions séparées.]{.phrase-moyenne .apparait}
+[Trois domaines, *trois questions*.]{.phrase-moyenne .apparait}
 
 ::: {.trois-definitions .apparait}
 ::: {.definition .economique}
-[Économique]{.etiquette}
+[L'économie]{.etiquette}
+
+[Qui décide&nbsp;: le marché ou l'État&nbsp;?]{.question-domaine}
 
 **Libéral** : étend le rôle du marché, de la concurrence et de la liberté contractuelle, ou
 réduit les prélèvements et la dépense publics.
@@ -103,7 +85,9 @@ réduit les prélèvements et la dépense publics.
 :::
 
 ::: {.definition .libertes_publiques}
-[Libertés publiques]{.etiquette}
+[Les libertés publiques]{.etiquette}
+
+[L'État a-t-il plus ou moins de pouvoir sur les personnes&nbsp;?]{.question-domaine}
 
 **Libéral** : limite le pouvoir de contrainte de l'État (police, justice pénale,
 surveillance), renforce les garanties qui l'encadrent ou étend les libertés civiles.
@@ -112,7 +96,9 @@ surveillance), renforce les garanties qui l'encadrent ou étend les libertés ci
 :::
 
 ::: {.definition .societale}
-[Sociétale]{.etiquette}
+[La société]{.etiquette}
+
+[Chacun peut-il choisir sa façon de vivre&nbsp;?]{.question-domaine}
 
 **Libéral** : élargit les choix de vie permis (corps, famille, fin de vie, mœurs) ou
 reconnaît également des modes de vie différents.
@@ -126,85 +112,154 @@ son auteur.
 :::
 ::::
 
+:::: {#corpus .chapitre .scene titre="Ce qui a été lu"}
+::: {.epingle}
+::: {.pas .centre scene="champ"}
+::: {.pas-texte}
+[Étape 2 · la lecture]{.etiquette .apparait}
+
+[{{< var corpus.adoptes >}}]{.geant .compteur .apparait}
+
+[articles de loi, lus *un par un*.]{.phrase-moyenne .apparait}
+
+[Une loi est découpée en articles : chacun contient une ou plusieurs règles. Voici ceux des lois
+et ordonnances de {{< var corpus.annee_debut >}} à {{< var corpus.annee_fin >}}.]{.texte .apparait}
+
+[Un point = un article]{.source-recit .si-points}
+:::
+:::
+
+::: {.pas scene="tri" n="{{< var corpus.pertinents >}}"}
+::: {.pas-texte}
+[Étape 3 · le tri]{.etiquette .apparait}
+
+[{{< var corpus.part_pertinents >}}]{.geant .compteur .apparait}
+
+[changent vraiment le droit dans au moins un des trois domaines.]{.phrase-moyenne .apparait}
+
+[Les autres sont techniques : on les met de côté.]{.texte .apparait}
+:::
+
+::: {.une-portrait .sans-points .apparait}
+[![Emmanuel Macron penché sur une table de travail (photo retouchée en demi-teinte).](photos/economie.png)]{.portrait .carre}
+:::
+:::
+
+::: {.pas scene="domaines"}
+::: {.pas-texte}
+[Étape 4 · le classement]{.etiquette .apparait}
+
+[Chaque article gardé rejoint *son domaine*.]{.phrase-moyenne .apparait}
+
+[Puis on lui pose la question de ce domaine. Trois réponses possibles : il va dans le sens
+**libéral**, dans le sens **non libéral**, ou n'a **pas de direction nette**.]{.texte .apparait}
+
+[Une intelligence artificielle fait ce classement en suivant des règles écrites à l'avance et
+publiques ; un chercheur a vérifié son travail sur un échantillon.]{.texte .apparait}
+
+[Un article qui touche plusieurs domaines compte dans chacun · Légifrance · codage par {{< var modele >}} · [comment ça marche](methode.qmd)]{.source-recit .apparait}
+:::
+:::
+:::
+::::
+
 :::: {#economique .chapitre .scene .economique titre="L'économie"}
 ::: {.epingle}
 ::: {.pas scene="dimension" dimension="economique"}
 ::: {.pas-texte}
-[Économique]{.etiquette .en-couleur .apparait}
+[Domaine 1 sur 3 · L'économie]{.etiquette .en-couleur .apparait}
+
+[Qui décide&nbsp;: le marché ou l'État&nbsp;?]{.question-domaine .apparait}
 
 [{{< var economique.part_dominante >}}]{.geant .compteur .apparait}
 
-[des {{< var economique.n >}} articles qui touchent l'économie vont dans le sens
+[des {{< var economique.n >}} articles sur l'économie vont dans le sens
 *{{< var economique.sens_dominant >}}*.]{.phrase-moyenne .apparait}
 
 []{.grille-points .en-couleur dimension="economique"}
 
-[Les autres : {{< var economique.autres >}}. Impôts, dépenses, aides, règles imposées aux entreprises, droit du travail.]{.texte .apparait}
+[Autrement dit, le plus souvent : {{< var economique.en_clair >}}.]{.texte .apparait}
+
+[Les autres : {{< var economique.autres >}}. Impôts, dépenses, aides, règles pour les entreprises, droit du travail.]{.source-recit .apparait}
 :::
 :::
 
 ::: {.pas scene="annees" dimension="economique"}
 ::: {.pas-texte}
-[Année après année]{.etiquette .en-couleur .apparait}
+[L'économie · année après année]{.etiquette .en-couleur .apparait}
 
-[{{< var economique.annees >}}]{.phrase-moyenne .apparait}
+[{{< var economique.annees_simple >}}]{.phrase-moyenne .apparait}
 
-[{{< var economique.gouvernements >}}]{.texte .apparait}
+[Comment lire : une colonne par année, un point par article. Au-dessus de la ligne, les articles
+libéraux ; en dessous, les non libéraux.]{.texte .si-points}
 
-[Un point = un article. Ceux sans direction nette ne sont pas dans les colonnes.]{.source-recit .si-points}
+[Les articles sans direction nette ne sont pas dessinés.]{.source-recit .si-points}
 :::
 :::
 :::
 
 ::: {.deroule scene="fond"}
+[L'économie · en pratique]{.etiquette .apparait}
+
 [Deux exemples, *un dans chaque sens*.]{.phrase-moyenne .apparait}
 
 ::: {.apparait}
 {{< include exemples/_exemples_accueil_economique.md >}}
 :::
 
-[Articles choisis par le chercheur parmi ceux codés avec la plus grande confiance ; explications écrites pour ce site à partir du code de l’IA · [la dimension en détail](dimensions/economique.qmd)]{.source-recit .apparait}
+[Articles choisis par le chercheur parmi ceux codés avec la plus grande confiance ; explications écrites pour ce site à partir du code de l’IA · [ce domaine en détail](dimensions/economique.qmd)]{.source-recit .apparait}
+
+[Domaine suivant : [les libertés publiques](#libertes)]{.suivant .apparait}
 :::
 ::::
 
-:::: {#libertes .chapitre .scene .libertes_publiques titre="Les libertés"}
+:::: {#libertes .chapitre .scene .libertes_publiques titre="Les libertés publiques"}
 ::: {.epingle}
 ::: {.pas scene="dimension" dimension="libertes_publiques"}
 ::: {.pas-texte}
-[Libertés publiques]{.etiquette .en-couleur .apparait}
+[Domaine 2 sur 3 · Les libertés publiques]{.etiquette .en-couleur .apparait}
+
+[L'État a-t-il plus ou moins de pouvoir sur les personnes&nbsp;?]{.question-domaine .apparait}
 
 [{{< var libertes_publiques.part_dominante >}}]{.geant .compteur .apparait}
 
-[des {{< var libertes_publiques.n >}} articles qui touchent les libertés publiques vont dans le sens
+[des {{< var libertes_publiques.n >}} articles sur les libertés publiques vont dans le sens
 *{{< var libertes_publiques.sens_dominant >}}*.]{.phrase-moyenne .apparait}
 
 []{.grille-points .en-couleur dimension="libertes_publiques"}
 
-[Les autres : {{< var libertes_publiques.autres >}}. Police, justice pénale, surveillance, garanties des personnes.]{.texte .apparait}
+[Autrement dit, le plus souvent : {{< var libertes_publiques.en_clair >}}.]{.texte .apparait}
+
+[Les autres : {{< var libertes_publiques.autres >}}. Police, justice pénale, surveillance, garanties des personnes.]{.source-recit .apparait}
 :::
 :::
 
 ::: {.pas scene="annees" dimension="libertes_publiques"}
 ::: {.pas-texte}
-[Année après année]{.etiquette .en-couleur .apparait}
+[Les libertés publiques · année après année]{.etiquette .en-couleur .apparait}
 
-[{{< var libertes_publiques.annees >}}]{.phrase-moyenne .apparait}
+[{{< var libertes_publiques.annees_simple >}}]{.phrase-moyenne .apparait}
 
-[{{< var libertes_publiques.gouvernements >}}]{.texte .apparait}
+[Comment lire : une colonne par année, un point par article. Au-dessus de la ligne, les articles
+libéraux ; en dessous, les non libéraux.]{.texte .si-points}
 
-[Un point = un article. Ceux sans direction nette ne sont pas dans les colonnes.]{.source-recit .si-points}
+[Les articles sans direction nette ne sont pas dessinés.]{.source-recit .si-points}
 :::
 :::
 :::
 
 ::: {.deroule scene="fond"}
+[Les libertés publiques · en pratique]{.etiquette .apparait}
+
 [Deux exemples, *un dans chaque sens*.]{.phrase-moyenne .apparait}
 
 ::: {.apparait}
 {{< include exemples/_exemples_accueil_libertes_publiques.md >}}
 :::
 
-[Articles choisis par le chercheur parmi ceux codés avec la plus grande confiance ; explications écrites pour ce site à partir du code de l’IA · [la dimension en détail](dimensions/libertes-publiques.qmd)]{.source-recit .apparait}
+[Articles choisis par le chercheur parmi ceux codés avec la plus grande confiance ; explications écrites pour ce site à partir du code de l’IA · [ce domaine en détail](dimensions/libertes-publiques.qmd)]{.source-recit .apparait}
+
+[Dernier domaine : [la société](#societe)]{.suivant .apparait}
 :::
 ::::
 
@@ -212,11 +267,11 @@ son auteur.
 ::: {.epingle}
 ::: {.pas scene="dimension" dimension="societale" echelle="economique"}
 ::: {.pas-texte}
-[Sociétale]{.etiquette .en-couleur .apparait}
+[Domaine 3 sur 3 · La société]{.etiquette .en-couleur .apparait}
 
 [Seulement {{< var societale.n >}} articles.]{.phrase-moyenne .apparait}
 
-[Famille, procréation, fin de vie, mœurs, consommation personnelle : peu de textes y touchent, contre {{< var economique.n >}} pour l'économie.]{.texte .apparait}
+[Famille, procréation, fin de vie, mœurs, consommation personnelle : peu de lois y touchent, contre {{< var economique.n >}} articles pour l'économie. Le résultat est donc plus fragile.]{.texte .apparait}
 
 [Dessiné à la même échelle que l'économie.]{.source-recit .si-points}
 :::
@@ -224,42 +279,49 @@ son auteur.
 
 ::: {.pas scene="dimension" dimension="societale"}
 ::: {.pas-texte}
-[Sociétale]{.etiquette .en-couleur .apparait}
+[Domaine 3 sur 3 · La société]{.etiquette .en-couleur .apparait}
+
+[Chacun peut-il choisir sa façon de vivre&nbsp;?]{.question-domaine .apparait}
 
 [{{< var societale.part_dominante >}}]{.geant .compteur .apparait}
 
-[des {{< var societale.n >}} articles qui touchent les questions de société vont dans le sens
+[des {{< var societale.n >}} articles sur la société vont dans le sens
 *{{< var societale.sens_dominant >}}*.]{.phrase-moyenne .apparait}
 
 []{.grille-points .en-couleur dimension="societale"}
 
-[Les autres : {{< var societale.autres >}}. ]{.texte .apparait}
+[Autrement dit, le plus souvent : {{< var societale.en_clair >}}.]{.texte .apparait}
+
+[Les autres : {{< var societale.autres >}}.]{.source-recit .apparait}
 :::
 :::
 
 ::: {.pas scene="annees" dimension="societale"}
 ::: {.pas-texte}
-[Année après année]{.etiquette .en-couleur .apparait}
+[La société · année après année]{.etiquette .en-couleur .apparait}
 
-[Peu d'articles, donc des années *plus contrastées*.]{.phrase-moyenne .apparait}
+[{{< var societale.annees_simple >}}]{.phrase-moyenne .apparait}
 
-[{{< var societale.annees >}}]{.texte .apparait}
+[Comment lire : une colonne par année, un point par article. Au-dessus de la ligne, les articles
+libéraux ; en dessous, les non libéraux.]{.texte .si-points}
 
-[{{< var societale.gouvernements >}}]{.texte .apparait}
-
-[Un point = un article. Ceux sans direction nette ne sont pas dans les colonnes.]{.source-recit .si-points}
+[Les articles sans direction nette ne sont pas dessinés.]{.source-recit .si-points}
 :::
 :::
 :::
 
 ::: {.deroule scene="fond"}
+[La société · en pratique]{.etiquette .apparait}
+
 [Deux exemples, *un dans chaque sens*.]{.phrase-moyenne .apparait}
 
 ::: {.apparait}
 {{< include exemples/_exemples_accueil_societale.md >}}
 :::
 
-[Articles choisis par le chercheur parmi ceux codés avec la plus grande confiance ; explications écrites pour ce site à partir du code de l’IA · [la dimension en détail](dimensions/societale.qmd)]{.source-recit .apparait}
+[Articles choisis par le chercheur parmi ceux codés avec la plus grande confiance ; explications écrites pour ce site à partir du code de l’IA · [ce domaine en détail](dimensions/societale.qmd)]{.source-recit .apparait}
+
+[Et maintenant, [gouvernement par gouvernement](#gouvernements)]{.suivant .apparait}
 :::
 ::::
 
@@ -267,7 +329,10 @@ son auteur.
 ::: {.deroule scene="fond"}
 [De Philippe à Lecornu]{.etiquette .apparait}
 
-[Gouvernement après gouvernement, *la même pente*&nbsp;?]{.phrase-moyenne .apparait}
+[Et d'un gouvernement *à l'autre*&nbsp;?]{.phrase-moyenne .apparait}
+
+[Pour comparer, on résume chaque gouvernement par une note dans chaque domaine : l'*indice*. Au-dessus de zéro, il
+penche vers le libéral ; en dessous, vers le non libéral.]{.texte .apparait}
 
 ::: {.graphique-recit .apparait}
 ```{ojs}
@@ -313,15 +378,47 @@ d'articles.]{.texte .apparait}
 :::
 ::::
 
-:::: {#reponse .chapitre .scene titre="La réponse"}
+:::: {#mesures .chapitre titre="Les mesures"}
+::: {.deroule scene="fond"}
+[Pour s'en rendre compte]{.etiquette .apparait}
+
+[Et si tout tenait en *{{< var tableau.total >}} mesures*&nbsp;?]{.phrase-moyenne .apparait}
+
+[En gardant les vraies proportions, {{< var tableau.liberal >}} iraient dans le sens libéral et
+{{< var tableau.non_liberal >}} dans le sens non libéral. Faites défiler le tableau.]{.texte .apparait}
+
+::: {.legende-domaines .apparait}
+[L'économie]{.economique} [Les libertés publiques]{.libertes_publiques} [La société]{.societale}
+:::
+
+::: {.apparait .large}
+{{< include exemples/_tableau_mesures.md >}}
+:::
+
+[Proportions calculées sans les articles sans direction nette. Mesures choisies par une règle fixe :
+codes les plus sûrs, effets les plus forts, puis textes les plus débattus ; les textes réservés à
+la vérification humaine n'y sont pas. Noms simples écrits pour ce site à partir du code de l'IA,
+qui peut se tromper · [chercher une autre loi](explorateur.qmd)]{.note-tableau .apparait}
+:::
+::::
+
+:::: {#reponse .chapitre .scene titre="Le bilan"}
 ::: {.epingle}
 ::: {.pas scene="portrait" photo="reponse"}
 ::: {.pas-texte}
-[La réponse, {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .apparait}
+[Le bilan, {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .apparait}
 
 [{{< var verdict >}}]{.verdict .apparait}
 
-[{{< var reponse >}}]{.texte .apparait}
+::: {.recap .apparait}
+[L'économie]{.domaine .economique} [{{< var economique.part_dominante >}} {{< var economique.sens_dominant >}}]{.score}
+
+[Les libertés publiques]{.domaine .libertes_publiques} [{{< var libertes_publiques.part_dominante >}} {{< var libertes_publiques.sens_dominant >}}]{.score}
+
+[La société]{.domaine .societale} [{{< var societale.part_dominante >}} {{< var societale.sens_dominant >}}]{.score}
+:::
+
+[{{< var accroche.detail >}}]{.texte .apparait}
 :::
 
 ::: {.une-portrait .sans-points .apparait}

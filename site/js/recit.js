@@ -217,13 +217,13 @@
     const teinte = (nom) => Points.rgb(css.getPropertyValue(nom).trim());
     const papier = { encre: teinte("--encre"), trame: teinte("--trame"), accent: teinte("--encre") };
     const nuit = { encre: teinte("--papier"), trame: teinte("--trame"), accent: teinte("--accent") };
-    const mot = recit.querySelector(".mot-geant");
+    const mots = [...recit.querySelectorAll(".mot-geant")];
     const [ensemble, evolution, visage, fin] = await Promise.all([
       fetch("donnees/boussole.csv").then((r) => r.text()).then(lireCsv),
       fetch("donnees/evolution.csv").then((r) => r.text()).then(lireCsv),
       chargerImage("photos/question.png"),
       chargerImage("photos/reponse.png"),
-      document.fonts.load("900 100px Archivo", mot.textContent),
+      document.fonts.load("900 100px Archivo", mots.map((m) => m.textContent).join("")),
     ]);
     const fond = document.createElement("div");
     fond.className = "recit-fond";
@@ -251,7 +251,7 @@
         case "portrait":
           return { t: Points.portrait(n, w, h, { ...droite, h: bas - droite.y + 20 }, el.dataset.photo === "reponse" ? fin : visage, c) };
         case "mot":
-          return { t: Points.mot(n, w, h, { x: w * 0.06, y: large ? 90 : h * 0.14, l: w * 0.88, h: h * (large ? 0.5 : 0.34) }, mot.textContent.trim(), "Archivo", c) };
+          return { t: Points.mot(n, w, h, { x: w * 0.06, y: large ? 90 : h * 0.14, l: w * 0.88, h: h * (large ? 0.5 : 0.34) }, el.querySelector(".mot-geant").textContent.trim(), "Archivo", c) };
         case "champ": {
           const b = el.querySelector(".pas-texte")?.getBoundingClientRect() || { width: 0, height: 0 };
           const rx = Math.max(b.width, 200) * 0.62, ry = Math.max(b.height, 200) * 0.66;
@@ -263,6 +263,12 @@
             { n: utiles, couleur: c.encre, opacite: 1, valeur: "", texte: "changent le droit" },
             { n: n - utiles, couleur: c.encre, opacite: 0.28, valeur: "", texte: "techniques" }], c);
         }
+        case "domaines": // un disque par domaine, à sa couleur ; un article peut compter dans plusieurs
+          return Points.disques(n, w, h, droite, [
+            ["economique", "--fond-economique", "l'économie"],
+            ["libertes_publiques", "--fond-libertes", "les libertés"],
+            ["societale", "--fond-societe", "la société"],
+          ].map(([d, couleur, texte]) => ({ n: +donnee(d).n, couleur: teinte(couleur), opacite: 1, valeur: formater(+donnee(d).n), texte })), c);
         case "dimension": {
           const groupes = (d) => {
             const e = effectifs(d);

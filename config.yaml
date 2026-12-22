@@ -295,6 +295,13 @@ site:
   mesures:
     par_sens: 3 # autant d'articles dans chaque sens, pour ne privilégier aucun sens
     longueur_extrait: 400 # caractères de l'extrait cité au-delà desquels il est coupé (…)
+    tableau: # « 100 mesures » de l'accueil, à l'échelle de l'ensemble (session 28, D-066)
+      lignes: 100
+      ecartes: # la justification de l'IA y contredit son propre code ; codes inchangés
+        - "jorf:JORFARTI000036526065" # plafond de dépenses des collectivités, codé +1, justifié « non libéral »
+        - "jorf:JORFARTI000042665457" # néonicotinoïdes : loi de dérogation, codée comme une interdiction
+        - "jorf:JORFARTI000048678306" # aides à l'installation restreintes, codé −1
+        - "jorf:JORFARTI000054707029" # dérogation à une interdiction de pesticides, codée −1
     longueur_accueil: 340 # extrait plus court pour l'accueil (session 27, D-060)
     # Exemples de l'accueil choisis par le chercheur (D-061), un par dimension et par sens,
     # parmi les articles admis par la règle ci-dessus (vérifié par src.site.mesures), avec

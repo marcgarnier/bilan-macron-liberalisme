@@ -21,6 +21,10 @@ l'accueil, un article par dimension et par sens, choisi par le chercheur
 (`site.mesures.exemples_accueil`) parmi ceux qu'admet la règle ci-dessus (points 1 et 2, sens
 du code compris), en version courte.
 
+Écrit enfin `site/exemples/_tableau_mesures.md` (D-066) : 100 mesures, réparties entre sens et
+dimensions comme l'ensemble des articles codés, choisies par la règle ci-dessus. Leurs noms
+simples sont dans `site/exemples/tableau_mesures.yml`.
+
 Usage :
     uv run python -m src.site.mesures [--donnees DOSSIER]
 """
@@ -28,15 +32,25 @@ Usage :
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
 from pathlib import Path
 
 import pandas as pd
+import yaml
 
 from src.normalize.commun import RACINE, charger_config
-from src.site.donnees import DIMENSIONS, LIBELLES, date_fr, nb
+from src.site.donnees import (
+    DIMENSIONS,
+    LIBELLES,
+    date_fr,
+    ensemble,
+    lire_indices,
+    nb,
+    quotas,
+)
 from src.site.exemple import _echapper, exclus
 
 SENS_TITRE = {1: "Dans le sens libéral", -1: "Dans le sens non libéral"}
@@ -149,6 +163,48 @@ def rediger_accueil(choix: dict[int, pd.DataFrame], longueur: int) -> str:
     return "\n".join(o)
 
 
+# --- tableau « 100 mesures » de l'accueil (D-066) -----------------------------------------------
+
+
+def tableau(codes: pd.DataFrame, q: dict[tuple[str, int], int]) -> pd.DataFrame:
+    """Lignes du tableau : la règle des mesures marquantes, appliquée à chaque case. Un article
+    n'y figure qu'une fois (les cases les plus petites se servent d'abord)."""
+    pris: set[str] = set()
+    morceaux = []
+    for (d, s), k in sorted(q.items(), key=lambda x: x[1]):
+        t = selectionner(codes[~codes.id.isin(pris)], d, s, k)
+        if len(t) < k:
+            raise ValueError(f"{d} ({s}) : {len(t)} mesures admises pour {k} lignes")
+        pris |= set(t.id)
+        morceaux.append(t.assign(dimension=d, sens=s))
+    return pd.concat(morceaux, ignore_index=True)
+
+
+def rediger_tableau(t: pd.DataFrame, noms: dict[str, dict]) -> str:
+    """Tableau défilant (HTML) : une colonne par sens, dans l'ordre des dates. Les noms simples
+    et les raisons viennent de `noms` (écrits pour le site) ; une mesure sans nom est refusée."""
+    manque = [i for i in t.id if i not in noms]
+    if manque:
+        raise ValueError(f"sans nom simple dans tableau_mesures.yml : {manque}")
+    e = html.escape
+    o = ["<!-- Écrit par src/site/mesures.py : ne pas modifier à la main. -->", "", "```{=html}",
+         '<div class="tableau-mesures" tabindex="0" role="region" '
+         'aria-label="Tableau défilant des mesures libérales et non libérales">']  # fmt: skip
+    for s, titre, classe in ((1, "Mesures libérales", "liberal"),
+                             (-1, "Mesures non libérales", "non-liberal")):  # fmt: skip
+        c = t[t.sens == s].sort_values(["date", "id"])
+        o += [f'<section class="colonne {classe}">',
+              f'<h3 class="unlisted">{titre} <b>{len(c)}</b></h3>', "<ol>"]  # fmt: skip
+        for r in c.itertuples():
+            nom = noms[r.id]
+            o.append(f'<li class="{r.dimension}"><span class="an">{r.annee}</span> '
+                     f'<a href="{e(r.lien)}">{e(nom["mesure"])}</a>'
+                     f'<span class="raison">{e(nom["raison"])}</span></li>')  # fmt: skip
+        o += ["</ol>", f'<p class="fin">Fin de la colonne : {len(c)} mesures.</p>', "</section>"]
+    o += ["</div>", "```", ""]
+    return "\n".join(o)
+
+
 # --- lecture des données ---------------------------------------------------------------------
 
 
@@ -210,6 +266,12 @@ def main(argv: list[str] | None = None) -> int:
         (dossier / f"_exemples_accueil_{d}.md").write_text(
             rediger_accueil(accueil[d], p["longueur_accueil"]), encoding="utf-8"
         )
+    # tableau « 100 mesures » : l'IA s'y contredit sur les articles écartés (D-066)
+    q = quotas(ensemble(lire_indices(RACINE)), p["tableau"]["lignes"])
+    t = tableau(codes[~codes.id.isin(p["tableau"]["ecartes"])], q)
+    noms = yaml.safe_load((dossier / "tableau_mesures.yml").read_text(encoding="utf-8"))
+    (dossier / "_tableau_mesures.md").write_text(rediger_tableau(t, noms), encoding="utf-8")
+    print(f"Tableau : {(t.sens == 1).sum()} libérales, {(t.sens == -1).sum()} non libérales")
     return 0
 
 
