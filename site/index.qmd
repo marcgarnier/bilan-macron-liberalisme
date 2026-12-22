@@ -10,15 +10,15 @@ echo: false
 <!-- Récit plein écran sur le modèle ou-va-largent.fr (sessions 26 et 28, D-054, D-065). Aucun
 chiffre n'est tapé à la main : variables de site/_variables.yml et fichiers de site/donnees/,
 écrits par `uv run python -m src.site.donnees` (D-049). Chaque bloc `scene=…` est une image
-faite de points, un par article adopté, dessinée par site/js/points.js et enchaînée au
-défilement par site/js/recit.js. Sans JavaScript, sans WebGL ou avec les animations réduites,
-la page s'affiche en chapitres simples, avec les portraits (`.sans-points`) et les grilles. -->
+d'une maquette en 3D où une feuille = un article adopté (js/feuilles.js, js/maquette.js,
+js/decors.js), enchaînée au défilement par js/recit.js. Sans JavaScript, sans WebGL 2 ou avec les animations réduites,
+la page s'affiche en chapitres simples, avec les portraits (`.sans-anime`) et les grilles. -->
 
 ::::::: {.recit}
 
 :::: {#question .chapitre .scene titre="La question"}
 ::: {.epingle}
-::: {.pas scene="portrait"}
+::: {.pas scene="presse"}
 ::: {.pas-texte}
 [Bilan des présidences Macron · {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .apparait}
 
@@ -29,7 +29,7 @@ la page s'affiche en chapitres simples, avec les portraits (`.sans-points`) et l
 [Faites défiler]{.defiler}
 :::
 
-::: {.une-portrait .sans-points .apparait}
+::: {.une-portrait .sans-anime .apparait}
 [![Portrait d'Emmanuel Macron, de face, en costume (photo retouchée en demi-teinte).](photos/question.png)]{.portrait}
 :::
 
@@ -39,7 +39,7 @@ la page s'affiche en chapitres simples, avec les portraits (`.sans-points`) et l
 
 :::: {#non .chapitre .scene .nuit titre="La réponse courte"}
 ::: {.epingle}
-::: {.pas .bas scene="mot"}
+::: {.pas .bas scene="tampon"}
 ::: {.pas-texte}
 [{{< var accroche.mot >}}]{.mot-geant .apparait}
 
@@ -53,7 +53,7 @@ la page s'affiche en chapitres simples, avec les portraits (`.sans-points`) et l
 
 :::: {#mot .chapitre .scene titre="Le mot « libéral »"}
 ::: {.epingle}
-::: {.pas .bas scene="mot"}
+::: {.pas scene="mur"}
 ::: {.pas-texte}
 [Étape 1 · le mot]{.etiquette .apparait}
 
@@ -73,7 +73,7 @@ suffit donc pas : nous regardons séparément **l'économie**, **les libertés p
 
 :::: {#corpus .chapitre .scene titre="Ce qui a été lu"}
 ::: {.epingle}
-::: {.pas .centre scene="champ"}
+::: {.pas .centre scene="tourbillon"}
 ::: {.pas-texte}
 [Étape 2 · la lecture]{.etiquette .apparait}
 
@@ -84,7 +84,7 @@ suffit donc pas : nous regardons séparément **l'économie**, **les libertés p
 [Une loi est découpée en articles : chacun contient une ou plusieurs règles. Voici ceux des lois
 et ordonnances de {{< var corpus.annee_debut >}} à {{< var corpus.annee_fin >}}.]{.texte .apparait}
 
-[Un point = un article]{.source-recit .si-points}
+[Une feuille = un article]{.source-recit .si-anime}
 :::
 :::
 
@@ -99,7 +99,7 @@ et ordonnances de {{< var corpus.annee_debut >}} à {{< var corpus.annee_fin >}}
 [Les autres sont techniques : on les met de côté.]{.texte .apparait}
 :::
 
-::: {.une-portrait .sans-points .apparait}
+::: {.une-portrait .sans-anime .apparait}
 [![Emmanuel Macron penché sur une table de travail (photo retouchée en demi-teinte).](photos/economie.png)]{.portrait .carre}
 :::
 :::
@@ -149,10 +149,10 @@ publiques ; un chercheur a vérifié son travail sur un échantillon.]{.texte .a
 
 [{{< var economique.annees_simple >}}]{.phrase-moyenne .apparait}
 
-[Comment lire : une colonne par année, un point par article. Au-dessus de la ligne, les articles
-libéraux ; en dessous, les non libéraux.]{.texte .si-points}
+[Comment lire : une pile par année, une feuille par article. Au-dessus des rails, les articles
+libéraux ; en dessous, les non libéraux.]{.texte .si-anime}
 
-[Les articles sans direction nette ne sont pas dessinés.]{.source-recit .si-points}
+[Les articles sans direction nette ne sont pas dessinés.]{.source-recit .si-anime}
 :::
 :::
 :::
@@ -199,10 +199,10 @@ libéraux ; en dessous, les non libéraux.]{.texte .si-points}
 
 [{{< var libertes_publiques.annees_simple >}}]{.phrase-moyenne .apparait}
 
-[Comment lire : une colonne par année, un point par article. Au-dessus de la ligne, les articles
-libéraux ; en dessous, les non libéraux.]{.texte .si-points}
+[Comment lire : une pile par année, une feuille par article. Au-dessus des rails, les articles
+libéraux ; en dessous, les non libéraux.]{.texte .si-anime}
 
-[Les articles sans direction nette ne sont pas dessinés.]{.source-recit .si-points}
+[Les articles sans direction nette ne sont pas dessinés.]{.source-recit .si-anime}
 :::
 :::
 :::
@@ -232,7 +232,7 @@ libéraux ; en dessous, les non libéraux.]{.texte .si-points}
 
 [Famille, procréation, fin de vie, mœurs, consommation personnelle : peu de lois y touchent, contre {{< var economique.n >}} articles pour l'économie. Le résultat est donc plus fragile.]{.texte .apparait}
 
-[Dessiné à la même échelle que l'économie.]{.source-recit .si-points}
+[Dessiné à la même échelle que l'économie.]{.source-recit .si-anime}
 :::
 :::
 
@@ -261,10 +261,10 @@ libéraux ; en dessous, les non libéraux.]{.texte .si-points}
 
 [{{< var societale.annees_simple >}}]{.phrase-moyenne .apparait}
 
-[Comment lire : une colonne par année, un point par article. Au-dessus de la ligne, les articles
-libéraux ; en dessous, les non libéraux.]{.texte .si-points}
+[Comment lire : une pile par année, une feuille par article. Au-dessus des rails, les articles
+libéraux ; en dessous, les non libéraux.]{.texte .si-anime}
 
-[Les articles sans direction nette ne sont pas dessinés.]{.source-recit .si-points}
+[Les articles sans direction nette ne sont pas dessinés.]{.source-recit .si-anime}
 :::
 :::
 :::
@@ -363,7 +363,7 @@ qui peut se tromper · [chercher une autre loi](explorateur.qmd)]{.note-tableau 
 
 :::: {#reponse .chapitre .scene titre="Le bilan"}
 ::: {.epingle}
-::: {.pas scene="portrait" photo="reponse"}
+::: {.pas scene="balances"}
 ::: {.pas-texte}
 [Le bilan, {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .apparait}
 
@@ -378,9 +378,11 @@ qui peut se tromper · [chercher une autre loi](explorateur.qmd)]{.note-tableau 
 :::
 
 [{{< var accroche.detail >}}]{.texte .apparait}
+
+[Balances : pour 100 articles du domaine, une feuille noire par article non libéral, une jaune par article libéral.]{.source-recit .si-anime}
 :::
 
-::: {.une-portrait .sans-points .apparait}
+::: {.une-portrait .sans-anime .apparait}
 [![Emmanuel Macron assis, de face, en chemise et cravate (photo retouchée en demi-teinte).](photos/reponse.png)]{.portrait .carre}
 :::
 :::
@@ -409,5 +411,7 @@ compte autant ([fichier des indices](https://github.com/marcgarnier/bilan-macron
 
 :::::::
 
-<script src="js/points.js"></script>
+<script src="js/feuilles.js"></script>
+<script src="js/maquette.js"></script>
+<script src="js/decors.js"></script>
 <script src="js/recit.js"></script>

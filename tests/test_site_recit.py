@@ -18,9 +18,9 @@ def test_accueil_en_chapitres():
     chapitres = re.findall(r"^:::: \{#([\w-]+) \.chapitre[^}]*titre=\"([^\"]+)\"", texte, re.M)
     assert len(chapitres) >= 6
     assert len({c for c, _ in chapitres}) == len(chapitres)  # ancres uniques pour la frise
-    # le dessinateur de points se charge avant le récit qui s'en sert
-    assert 0 < texte.index('src="js/points.js"') < texte.index('src="js/recit.js"')
-    # une image de points par dimension, lue dans boussole.csv par recit.js
+    # le moteur de la maquette se charge avant le récit qui s'en sert
+    assert 0 < texte.index('src="js/maquette.js"') < texte.index('src="js/recit.js"')
+    # une scène par dimension, effectifs lus dans boussole.csv par recit.js
     for d in ("economique", "libertes_publiques", "societale"):
         assert f'dimension="{d}"' in texte, d
     js = (SITE / "js/recit.js").read_text(encoding="utf-8")
@@ -220,29 +220,38 @@ def test_exemples_de_l_accueil_admis_par_la_regle():
         assert inclus.count("[En clair]{.en-clair}") == 2, d
 
 
-def test_recit_en_points():
-    """Un point par article (D-065) : chaque scène demandée existe, le nombre de points vient des
-    données, et la page simple reste lisible sans WebGL ni animation."""
+ANIMATION = ("feuilles", "maquette", "decors", "recit")
+
+
+def test_recit_en_maquette():
+    """Une feuille par article (D-069) : chaque scène demandée existe, le nombre de feuilles vient
+    des données, et la page simple reste lisible sans WebGL 2 ni animation."""
     texte = (SITE / "index.qmd").read_text(encoding="utf-8")
-    js = (SITE / "js/recit.js").read_text(encoding="utf-8")
-    points = (SITE / "js/points.js").read_text(encoding="utf-8")
+    js = {f: (SITE / f"js/{f}.js").read_text(encoding="utf-8") for f in ANIMATION}
     scenes = re.findall(r'\bscene="(\w+)"', texte)
-    assert len(scenes) >= 15 and scenes[0] == "portrait"
-    connues = set(re.findall(r'case "(\w+)":', js)) | {"fond"}  # « fond » : poussière par défaut
+    assert len(scenes) >= 15 and scenes[0] == "presse" and "balances" in scenes
+    connues = set(re.findall(r"^    (\w+)\(\{[^)]*\}\) \{$", js["decors"], re.M))
     assert set(scenes) <= connues, set(scenes) - connues
+    for f in ANIMATION:  # chargés dans l'ordre où ils dépendent l'un de l'autre
+        assert f'<script src="js/{f}.js"></script>' in texte, f
+    assert [texte.index(f'js/{f}.js"') for f in ANIMATION] == sorted(
+        texte.index(f'js/{f}.js"') for f in ANIMATION
+    )
     # la durée d'une scène se mesure sur la scène seule, pas sur les exemples qui la suivent
-    assert "const b = ep.getBoundingClientRect();" in js
-    assert not re.search(r"\b20\s?859\b", texte + js + points)  # nombre d'articles jamais écrit
-    assert "Math.random" not in points  # même dessin à chaque visite
-    assert "innerHTML" not in points and "http" not in points
-    for repli in ("webglcontextlost", 'classList.remove("recit-points")'):
-        assert repli in js, repli
-    assert ".sans-points" in texte and ".si-points" in texte
+    assert "const b = ep.getBoundingClientRect();" in js["recit"]
+    tout = texte + "".join(js.values())
+    assert not re.search(r"\b(20\s?859|8\s?304|2\s?520)\b", tout)  # effectifs jamais écrits
+    dessin = js["feuilles"] + js["maquette"] + js["decors"]
+    assert "Math.random" not in dessin  # même dessin à chaque visite
+    assert "innerHTML" not in dessin and "http" not in dessin  # rien d'extérieur
+    for repli in ("webglcontextlost", 'classList.remove("recit-anime")', "return retirer()"):
+        assert repli in js["recit"], repli
+    assert ".sans-anime" in texte and ".si-anime" in texte
 
 
-def test_points_gardent_leur_identite(tmp_path):
-    """D'une image à l'autre (D-068), chaque point a une place et une seule, reste dans son groupe
-    tant qu'il y a de la place, et va près de lui ; calcul fait par le vrai js/points.js."""
+def test_feuilles_gardent_leur_identite(tmp_path):
+    """Calcul fait par le vrai js/feuilles.js : autant de feuilles que d'articles, aucune place
+    perdue, et une feuille reste dans son domaine en allant près d'elle."""
     import json
     import shutil
     import subprocess
@@ -257,45 +266,64 @@ def test_points_gardent_leur_identite(tmp_path):
         """
         globalThis.document = {};
         require(process.argv[2]);
-        const n = 3000, blanc = [1, 1, 1];
-        const groupes = (l) =>
-          l.map(([nb, cle]) => ({ n: nb, cle, couleur: blanc, opacite: 1 }));
-        const zone = { x: 500, y: 80, l: 700, h: 600 };
-        const faire = (g) => Points.disques(n, 1200, 800, zone, groupes(g), { encre: blanc });
-        const a = faire([[1500, 10], [500, 20]]), b = faire([[900, 11], [300, 12], [300, 13]]);
-        const r = Points.apparier(a, b);
-        const place = (t, i) => t[8 * i].toFixed(3) + "/" + t[8 * i + 1].toFixed(3);
+        const n = 3000, C = Feuilles.CHAMPS, blanc = [1, 1, 1];
+        const tours = (l) => Feuilles.disposer(n, { type: "tours", cols: 4, rangees: 3, l: 0.4,
+          p: 0.4, e: 0.03, couleur: blanc, tours: l.map(([nb, cle, x]) => ({ n: nb, cle, x })) });
+        const a = tours([[1500, 10, -5], [500, 20, 5]]);
+        const b = tours([[900, 11, -5], [300, 12, 0], [300, 13, 5]]);
+        const r = Feuilles.apparier(a, b);
+        // mêmes piles, un peu plus loin : chaque feuille doit prendre une place voisine
+        const c = tours([[1500, 11, -4], [500, 21, 6]]), s = Feuilles.apparier(a, c);
+        const place = (t, i) => [0, 1, 2].map((k) => t[C * i + k].toFixed(3)).join("/");
         const lieux = (im) => Array.from({ length: n }, (_, i) => place(im.t, i)).sort().join();
+        const vues = (im, cle) =>
+          im.cles.reduce((s, c, i) => s + (c === cle && im.t[C * i + 8] > 0 ? 1 : 0), 0);
+        const ecart = (t, u, i, j) =>
+          Math.hypot(...[0, 1, 2].map((k) => t[C * i + k] - u[C * j + k]));
         let domaine = 0, trajet = 0, hasard = 0;
         for (let i = 0; i < n; i++) {
           if (a.cles[i] === 10 && r.cles[i] >= 10 && r.cles[i] < 20) domaine++;
-          trajet += Math.hypot(r.t[8 * i] - a.t[8 * i], r.t[8 * i + 1] - a.t[8 * i + 1]);
-          const j = (i * 7919) % n;
-          hasard += Math.hypot(b.t[8 * j] - a.t[8 * i], b.t[8 * j + 1] - a.t[8 * i + 1]);
+          trajet += ecart(s.t, a.t, i, i);
+          hasard += ecart(c.t, a.t, (i * 7919) % n, i);
         }
-        const memes = lieux(r) === lieux(b);
-        console.log(JSON.stringify({ memes, domaine, rapport: trajet / hasard }));
+        const lignes = [{ plus: 30, moins: 70 }, { plus: 5, moins: 95 }];
+        const ans = Feuilles.disposer(n, { type: "annees", lignes, ecart: 1, axe: 5, rail: 0.3,
+          cle: 10, cols: 2, rangees: 2, l: 0.5, p: 0.5, e: 0.05, couleur: blanc, accent: blanc });
+        const specs = [a, b, r, ans,
+          ...[{ type: "tourbillon", oeil: 5, recul: 26, accent: blanc },
+            { type: "neige", nb: 200, largeur: 30, hauteur: 20 },
+            { type: "sol", nb: 200, vide: [3, 2] },
+          ].map((x) => Feuilles.disposer(n, { ...x, couleur: blanc }))];
+        const valides = specs.every((im) =>
+          im.t.every(Number.isFinite) && im.rangs.every((x) => x >= 0 && x <= 1));
+        console.log(JSON.stringify({
+          memes: lieux(r) === lieux(b), domaine, valides, rapport: trajet / hasard,
+          groupes: [11, 12, 13].map((c) => vues(r, c)), ans: [vues(ans, 13), vues(ans, 11)] }));
         """,
         encoding="utf-8",
     )
     sortie = subprocess.run(
-        [node, str(essai), str(SITE / "js/points.js")],
+        [node, str(essai), str(SITE / "js/feuilles.js")],
         capture_output=True, text=True, encoding="utf-8", check=True, timeout=60,
     )  # fmt: skip
     r = json.loads(sortie.stdout)
+    assert r["valides"]  # une coordonnée absente ferait disparaître la feuille pour de bon
     assert r["memes"]  # aucune place perdue ni prise deux fois
+    assert r["groupes"] == [900, 300, 300] and r["ans"] == [35, 165]  # une feuille = un article
     assert r["domaine"] == 1500  # les articles de l'économie restent ceux de l'économie
-    assert r["rapport"] < 0.6  # trajets nettement plus courts qu'au hasard
+    assert r["rapport"] < 0.4  # trajets nettement plus courts qu'au hasard
 
 
 def test_animations_sobres():
     """Pas de dépendance, pas de travail lourd sur le fil principal, repli si mouvement réduit."""
-    js = (SITE / "js/recit.js").read_text(encoding="utf-8")
-    points = (SITE / "js/points.js").read_text(encoding="utf-8")
+    js = {f: (SITE / f"js/{f}.js").read_text(encoding="utf-8") for f in ANIMATION}
     scss = (SITE / "theme.scss").read_text(encoding="utf-8")
-    assert 'new Worker("js/points.js")' in js and "onmessage" in points
-    assert "if (calme || !window.Points) return;" in js and "if (!calme) {" in js
-    assert "if (!vif && t - dessine < 0.03) return;" in js  # cadence réduite au repos
+    assert 'new Worker("js/feuilles.js")' in js["recit"] and "onmessage" in js["feuilles"]
+    assert "if (calme || !window.Maquette" in js["recit"] and "if (!calme) {" in js["recit"]
+    assert "failIfMajorPerformanceCaveat: true" in js["maquette"]  # rendu logiciel : page simple
+    assert "KHR_parallel_shader_compile" in js["maquette"]
+    assert 'classList.add("prete")' in js["recit"] and "&.prete { opacity: 1; }" in scss
+    assert "voile" in js["maquette"]  # la maquette s'efface derrière le texte
     assert "prefers-reduced-motion: reduce" in scss
 
 

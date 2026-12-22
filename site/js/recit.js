@@ -1,6 +1,6 @@
-// Récit plein écran de l'accueil (sessions 26, 28 et 28b, DECISIONS D-054, D-065, D-068).
-// - scènes épinglées : un point par article, animés par js/points.js ; le défilement choisit la
-//   scène, le mouvement va ensuite toujours au bout ;
+// Récit plein écran de l'accueil (sessions 26, 28 et 28b, DECISIONS D-054, D-065, D-069).
+// - scènes épinglées : une maquette en 3D (js/maquette.js, js/decors.js) où une feuille = un
+//   article (js/feuilles.js) ; le défilement choisit la scène, le mouvement va toujours au bout ;
 // - titres révélés mot à mot, chiffres à rouleaux, graphique qui se trace ;
 // - frise graduée des chapitres en bas et repère « 03 · L'ÉCONOMIE » en haut à gauche ;
 // - grilles de 100 points par dimension, lues dans donnees/boussole.csv.
@@ -271,7 +271,7 @@
         el.classList.add("vu");
         vus.unobserve(el);
         if (!el.closest(".pas")) animer(el);
-        const epingle = el.closest(".pas") && document.documentElement.classList.contains("recit-points");
+        const epingle = el.closest(".pas") && document.documentElement.classList.contains("recit-anime");
         if (compteurs.has(el) && !epingle) defiler(el); // sinon : à l'arrivée de la scène
         el.querySelectorAll(".grille-points").forEach((g) => grilles.get(g)?.());
       }
@@ -280,7 +280,7 @@
   );
   recit.querySelectorAll(".apparait").forEach((el) => (calme ? el.classList.add("vu") : vus.observe(el)));
 
-  // --- scènes : les points passent d'une image à l'autre au défilement -----------------------
+  // --- scènes : une maquette en trois dimensions, que l'on traverse en défilant ----------------
   const lireCsv = (texte) => {
     const [tete, ...lignes] = texte.trim().split(/\r?\n/);
     const col = tete.split(",");
@@ -298,121 +298,55 @@
   const FONDS = ["economique", "libertes_publiques", "societale", "nuit"];
   const racine = document.documentElement;
   const borner = (x, a, b) => Math.min(b, Math.max(a, x));
+  const lisse = (x) => { x = borner(x, 0, 1); return x * x * (3 - 2 * x); };
+  let retirer = () => {}; // remet la page simple en place
 
   async function scenes() {
-    if (calme || !window.Points) return;
+    if (calme || !window.Maquette || !window.Decors) return;
     const n = entier(recit.querySelector("#corpus .compteur"));
     const etapes = [...recit.querySelectorAll("[data-scene]")];
     if (!n || !etapes.length) return;
     const toile = document.createElement("canvas");
     toile.className = "recit-toile";
     toile.setAttribute("aria-hidden", "true");
-    const moteur = Points.moteur(toile, n);
-    if (!moteur) return; // pas de WebGL : la page simple reste en place
-    // La mise en page animée est posée tout de suite, sans attendre les images : rien ne saute.
-    const fond = document.createElement("div");
+    if (!window.WebGL2RenderingContext) return; // la page simple reste en place
+    let moteur = null;
+    // La mise en page animée est posée tout de suite, sans attendre les données : rien ne saute.
+    const fond = document.createElement("div"), calque = document.createElement("div");
     fond.className = "recit-fond";
-    document.body.prepend(fond, toile);
-    racine.classList.add("recit-points");
+    calque.className = "recit-etiquettes";
+    calque.setAttribute("aria-hidden", "true"); // déjà dit dans le texte
+    document.body.prepend(fond, toile, calque);
+    racine.classList.add("recit-anime");
+    let arret = false;
+    retirer = () => {
+      arret = true;
+      racine.classList.remove("recit-anime");
+      recit.style.marginTop = "";
+      [toile, fond, calque].forEach((e) => e.remove());
+    };
+    toile.addEventListener("webglcontextlost", () => retirer());
 
     const css = getComputedStyle(racine);
-    const teinte = (nom) => Points.rgb(css.getPropertyValue(nom).trim());
-    const papier = { encre: teinte("--encre"), trame: teinte("--trame"), accent: teinte("--encre") };
-    const nuit = { encre: teinte("--papier"), trame: teinte("--trame"), accent: teinte("--accent") };
+    const teinte = (nom) => Maquette.rgb(css.getPropertyValue(nom).trim());
     const fonds = { papier: teinte("--papier"), economique: teinte("--fond-economique"),
       libertes_publiques: teinte("--fond-libertes"), societale: teinte("--fond-societe"), nuit: teinte("--fond-nuit") };
     const fondDe = etapes.map((e) => FONDS.find((k) => e.closest(".chapitre").classList.contains(k)) || "papier");
-    const pc = (x) => `${Math.round(100 * x)} %`;
-    let ensemble = [], evolution = [], photos = {};
-    const effectifs = (d) => {
-      const nb = +d.n, plus = Math.round(nb * d.part_plus), moins = Math.round(nb * d.part_moins);
-      return { plus, moins, zero: nb - plus - moins };
-    };
-    const donnee = (dim) => ensemble.find((d) => d.niveau === "ensemble" && d.dimension === dim);
+    const temps = () => performance.now() / 1000;
+    let w = 0, h = 0, bornes = [], zones = [], voiles = [], decors = [], images = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    let w = 0, h = 0, bornes = [], images = [], brutes = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
-    function dessinDe(el, no) {
-      const c = fondDe[no] === "papier" ? papier : nuit;
-      const large = w >= 900;
-      const bas = h - 78;
-      // zone des points : à droite du texte sur grand écran, sous le texte sur téléphone
-      const texte = el.querySelector(".pas-texte");
-      const sous = Math.min(h * 0.68, Math.max(h * 0.5, texte ? texte.offsetTop + texte.offsetHeight + 12 : 0));
-      const droite = large ? { x: w * 0.47, y: 84, l: w * 0.49, h: bas - 100 } : { x: w * 0.05, y: sous, l: w * 0.9, h: bas - sous };
-      const dim = el.dataset.dimension;
-      switch (el.dataset.scene) {
-        case "portrait": {
-          const photo = photos[el.dataset.photo || "question"];
-          if (!photo) return { ...Points.champ(n, w, h, c, 0.1), provisoire: true };
-          return Points.portrait(n, w, h, { ...droite, h: bas - droite.y + 20 }, photo, c);
-        }
-        case "mot":
-          return Points.mot(n, w, h, { x: w * 0.06, y: large ? 90 : h * 0.14, l: w * 0.88, h: h * (large ? 0.5 : 0.34) }, el.querySelector(".mot-geant").textContent.trim(), "Archivo", c);
-        case "champ": {
-          const rx = Math.max(texte?.offsetWidth || 0, 200) * 0.62, ry = Math.max(texte?.offsetHeight || 0, 200) * 0.66;
-          return Points.champ(n, w, h, c, 0.95, (x, y) => ((x - w / 2) / rx) ** 2 + ((y - h / 2) / ry) ** 2 < 1);
-        }
-        case "tri": {
-          const utiles = entier(el);
-          return Points.disques(n, w, h, droite, [
-            { n: utiles, cle: 1, couleur: c.encre, opacite: 1, valeur: "", texte: "changent le droit" },
-            { n: n - utiles, cle: 0, couleur: c.encre, opacite: 0.28, valeur: "", texte: "techniques" }], c);
-        }
-        case "domaines": // un disque par domaine, à sa couleur ; un article peut compter dans plusieurs
-          return Points.disques(n, w, h, droite, [
-            ["economique", "l'économie"], ["libertes_publiques", "les libertés"], ["societale", "la société"],
-          ].map(([d, texte]) => ({ n: +donnee(d).n, cle: DOMAINES[d], couleur: fonds[d], opacite: 1, valeur: formater(+donnee(d).n), texte })), c);
-        case "dimension": {
-          const groupes = (nom) => {
-            const d = donnee(nom), e = effectifs(d), cle = DOMAINES[nom];
-            return [
-              { n: e.moins, cle: cle + 1, couleur: c.encre, opacite: 1, valeur: pc(d.part_moins), texte: "non libéral" },
-              { n: e.zero, cle: cle + 2, couleur: c.encre, opacite: 0.45, valeur: pc(d.part_zero), texte: "sans direction" },
-              { n: e.plus, cle: cle + 3, couleur: c.accent, opacite: 1, valeur: pc(d.part_plus), texte: "libéral" }];
-          };
-          // même échelle que l'économie : un petit effectif doit se voir comme tel
-          const pas = el.dataset.echelle ? Points.disques(n, w, h, droite, groupes(el.dataset.echelle), c).pas : 0;
-          return Points.disques(n, w, h, droite, groupes(dim), c, pas);
-        }
-        case "annees":
-          return Points.annees(n, w, h, droite, evolution.filter((d) => d.dimension === dim)
-            .map((d) => ({ annee: d.annee, ...effectifs(d) })), c, DOMAINES[dim]);
-        default:
-          return Points.champ(n, w, h, c, 0.11);
+    // Rectangle de l'écran laissé à la maquette, selon la place du texte.
+    function zoneDe(el) {
+      const large = w >= 900, bas = h - 74, texte = el.querySelector(".pas-texte");
+      if (!el.classList.contains("pas")) return { x: 0, y: 0, l: w, h };
+      if (el.classList.contains("centre")) { // l'œil du tourbillon entoure le texte
+        const r = Math.min(0.62 * Math.hypot(texte.offsetWidth, texte.offsetHeight), Math.max(w, h) * 0.42);
+        return { x: w / 2 - r, y: h / 2 - r, l: 2 * r, h: 2 * r };
       }
-    }
-    // Image de la scène i, calculée à la demande et raccordée à sa voisine déjà prête.
-    function image(i) {
-      if (images[i]) return images[i];
-      const im = brutes[i] || dessinDe(etapes[i], i), voisine = voisineDe(i);
-      return ranger(i, voisine ? Points.apparier(voisine, im) : im);
-    }
-    function voisineDe(i) {
-      for (let k = 1; k < etapes.length; k++) if (images[i - k] || images[i + k]) return images[i - k] || images[i + k];
-      return null;
-    }
-    function ranger(i, im) {
-      brutes[i] = null;
-      etiqueter(etapes[i], im.reperes);
-      return (images[i] = im);
-    }
-    function etiqueter(el, reperes) {
-      el.querySelectorAll(".repere-points").forEach((e) => e.remove());
-      (reperes || []).forEach((r, k) => {
-        const e = document.createElement("span");
-        e.className = "repere-points";
-        e.setAttribute("aria-hidden", "true"); // déjà dit dans le texte
-        e.style.left = `${r.x}px`;
-        e.style.top = `${r.y}px`;
-        e.style.setProperty("--r", k / Math.max(1, reperes.length - 1));
-        if (r.valeur) {
-          const v = document.createElement("b");
-          v.textContent = r.valeur;
-          e.append(v);
-        }
-        e.append(r.texte);
-        el.append(e);
-      });
+      if (el.classList.contains("bas")) return { x: w * 0.03, y: 62, l: w * 0.94, h: Math.max(h * 0.25, texte.offsetTop - 72) };
+      if (large) return { x: w * 0.45, y: 66, l: w * 0.54, h: bas - 80 };
+      const sous = Math.min(h * 0.68, Math.max(h * 0.46, texte.offsetTop + texte.offsetHeight + 8));
+      return { x: w * 0.02, y: sous, l: w * 0.96, h: bas - sous };
     }
     // Où commence et finit chaque scène, en pixels de défilement.
     function mesurer() {
@@ -437,13 +371,33 @@
       // la première scène commence tout en haut, sous le menu : sinon son texte serait décalé
       recit.style.marginTop = "";
       recit.style.marginTop = `${-(recit.getBoundingClientRect().top + window.scrollY)}px`;
-      moteur.dimensionner(w, h, dpr);
+      moteur?.dimensionner(w, h, dpr);
       mesurer();
+      zones = etapes.map(zoneDe);
+      voiles = etapes.map((el) => { // rectangle du texte : la maquette s'y efface
+        const x = el.querySelector(".pas-texte");
+        if (!x) return [w / 2 - 560, 0, w / 2 + 560, h, 0.9]; // colonne centrale des textes longs
+        const lignes = document.createRange();
+        lignes.selectNodeContents(x);
+        const droite = Math.max(...[...lignes.getClientRects()].map((r) => r.right)) - x.getBoundingClientRect().left;
+        return [x.offsetLeft, x.offsetTop, x.offsetLeft + Math.min(droite, x.offsetWidth) - 10, x.offsetTop + x.offsetHeight - (w < 900 ? 20 : 0), 0.9];
+      });
     }
 
-    // --- scène en cours ---
-    const temps = () => performance.now() / 1000;
-    let actif = -1, pret = false, dernierPassage = -1, relache = 0;
+    // --- scène en cours -----------------------------------------------------------------------
+    // Une visite = une scène montée à l'écran ; en la quittant, son décor se replie (`sortie`).
+    let actif = -1, pret = false, dernierPassage = -1, avancee = 0, visite = null, ancienne = null, bal = null;
+    const souris = { x: 0, y: 0 }, pointeur = { x: 0, y: 0 };
+    function visiter(i, t, premiere) {
+      const m = {
+        t, age: 0, naissance: t + (premiere ? 0.1 : 0.42), sortie: 0, reste: 1, sx: 0, sy: 0,
+        pop: (k) => Decors.rebond((m.age - k) / 0.7) * m.reste,
+        texture: moteur.texture,
+        choc: (x, z, force, tremble) => { moteur.frapper(x, z, force, m.t); if (tremble) moteur.secouer(tremble); },
+      };
+      decors[i].entrer?.();
+      return { i, m };
+    }
     function etat(maintenant, vitesse) {
       const y = window.scrollY;
       let i = 0;
@@ -451,8 +405,9 @@
       const j = Math.min(i + 1, bornes.length - 1);
       const p = j === i ? 0 : borner((y - bornes[i][1]) / Math.max(1, bornes[j][0] - bornes[i][1]), 0, 1);
       const vu = p > 0.5 ? j : i;
-      // à l'approche d'un passage, les points se desserrent : on sent que l'image va changer
-      relache = etapes[vu].classList.contains("pas") ? 1 - Math.abs(2 * p - 1) : 0;
+      // avancée dans la scène, de 0 à 1 : la caméra tourne un peu autour de la maquette
+      const [d, f] = [bornes[vu][0], vu + 1 < bornes.length ? bornes[vu + 1][0] : bornes[vu][1] + h];
+      avancee = borner((y - d) / Math.max(1, f - d), 0, 1);
       if (vu === actif || maintenant - dernierPassage < 0.09) return;
       const avant = actif, sens = vu >= avant ? 1 : -1;
       actif = vu;
@@ -465,14 +420,20 @@
       if (pret) passer(avant, vu, sens, maintenant, vitesse);
     }
     function passer(avant, vu, sens, maintenant, vitesse) {
-      let front = null;
-      if (avant < 0) moteur.fond(fonds[fondDe[vu]]);
+      const d = decors[vu], premiere = avant < 0;
+      if (premiere) moteur.fond(fonds[fondDe[vu]]);
       else if (fondDe[avant] !== fondDe[vu]) {
-        // la couleur part du disque du domaine s'il est à l'écran, sinon du bord d'où l'on vient
-        const disque = images[avant]?.reperes?.find((r) => r.cle && r.cle === DOMAINES[fondDe[vu]]);
-        front = { x: disque ? disque.cx : w / 2, y: disque ? disque.cy : sens > 0 ? h * 1.06 : -h * 0.06, couleur: fonds[fondDe[vu]] };
+        // la couleur part de la pile du domaine si elle est à l'écran, sinon du bord d'où l'on vient
+        const r = decors[avant].reperes?.find((x) => x.cle && x.cle === DOMAINES[fondDe[vu]]);
+        const [x, y] = r ? moteur.projeter(...r.place(visite.m)) : [w / 2, sens > 0 ? h * 1.06 : -h * 0.06];
+        moteur.front({ x, y, couleur: fonds[fondDe[vu]] }, maintenant);
       }
-      moteur.montrer(image(vu), maintenant, { front, lent: avant < 0 ? 1.45 : 1, presse: borner((Math.abs(vitesse) - 1500) / 4000, 0, 1) });
+      moteur.montrer(image(vu), maintenant, { sens, premiere, bal, rythme: d.rythme, mode: d.mode, m: d.m, passage: d.passage && sens > 0 ? d.passage : undefined,
+        presse: borner((Math.abs(vitesse) - 1500) / 4000, 0, 1) });
+      const retour = ancienne?.i === vu && ancienne.m.sortie < 0.5 ? ancienne : visiter(vu, maintenant, premiere);
+      ancienne = visite && { ...visite, dx: -sens * Maquette.PAS };
+      visite = { ...retour, dx: 0 };
+      calque.querySelectorAll(".groupe").forEach((g, k) => g.classList.toggle("actif", k === vu));
     }
 
     dimensionner();
@@ -481,80 +442,116 @@
     const ancre = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (ancre) ancre.scrollIntoView({ behavior: "instant" });
 
-    const mots = [...recit.querySelectorAll(".mot-geant")];
-    const charger = (nom) => chargerImage(`photos/${nom}.png`).then((im) => { photos[nom] = im; });
-    const premiere = etapes[Math.max(0, actif)].dataset.photo || "question";
-    [ensemble, evolution] = await Promise.all([
+    // le texte s'affiche d'abord ; la 3D se prépare juste après
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+    moteur = Maquette.moteur(toile, n);
+    if (!moteur) return retirer(); // carte graphique absente ou trop lente : page simple
+    moteur.dimensionner(w, h, dpr);
+
+    let photo = null;
+    const texteDe = (q) => (recit.querySelector(q)?.textContent || "").replace(/\s+/g, " ").trim();
+    const [ensemble, evolution] = await Promise.all([
       fetch("donnees/boussole.csv").then((r) => r.text()).then(lireCsv),
       fetch("donnees/evolution.csv").then((r) => r.text()).then(lireCsv),
-      charger(premiere),
-      document.fonts.load("900 100px Archivo", mots.map((m) => m.textContent).join("")),
+      chargerImage("photos/question.png").then((im) => { photo = im; }),
+      document.fonts.load("900 100px Archivo", texteDe(".mot-geant") + texteDe(".phrase")),
+      moteur.pret,
     ]);
-    // les autres photos arrivent après ; leur scène se redessine alors
-    for (const nom of ["question", "reponse"].filter((x) => x !== premiere))
-      charger(nom).then(() => {
-        const k = etapes.findIndex((e) => e.dataset.scene === "portrait" && (e.dataset.photo || "question") === nom);
-        brutes[k] = null;
-        if (!images[k]?.provisoire) return;
-        images[k] = null;
-        if (k === actif) moteur.montrer(image(k), temps());
-      }).catch(() => {});
+
+    // --- décors : effectifs lus dans les données publiées ---
+    const ens = (nom) => ensemble.find((d) => d.niveau === "ensemble" && d.dimension === nom);
+    const noms = Object.keys(DOMAINES);
+    decors = etapes.map((el, i) => {
+      const c = Decors.teintes(fondDe[i] !== "papier", fonds[fondDe[i]]), nom = el.dataset.dimension;
+      const lignes = evolution.filter((d) => d.dimension === nom)
+        .map((d) => ({ annee: d.annee, plus: Math.round(d.n * d.part_plus), moins: Math.round(d.n * d.part_moins) }));
+      return (Decors.SCENES[el.dataset.scene] || Decors.SCENES.fond)({
+        c, nom, noms, ens, lignes, fonds, CLES: DOMAINES, echelle: el.dataset.echelle, total: n, utiles: entier(el),
+        photo: () => photo, titre: texteDe("#question .phrase"), bandeau: texteDe("#question .etiquette"), texte: texteDe(`#${el.closest(".chapitre").id} .mot-geant`),
+      });
+    });
+    const etiquettes = etapes.map((el, i) => {
+      const g = document.createElement("div");
+      g.className = `groupe ${fondDe[i] === "papier" ? "" : "clair"}`;
+      calque.append(g);
+      return (decors[i].reperes || []).map((r, k, tous) => {
+        const e = document.createElement("span");
+        e.className = `repere-scene ${r.classe || ""}`;
+        e.style.setProperty("--r", r.ordre ?? k / Math.max(1, tous.length - 1));
+        const boite = document.createElement("span");
+        if (r.valeur) {
+          const v = document.createElement("b");
+          v.textContent = r.valeur;
+          boite.append(v);
+        }
+        boite.append(r.texte);
+        e.append(boite);
+        g.append(e);
+        return { e, place: r.place, haut: /haut/.test(r.classe) ? -100 : r.classe === "an" ? -50 : 0 };
+      });
+    });
+    function suivreReperes() {
+      for (const { e, place, haut } of etiquettes[visite.i]) {
+        const [x, y, z, force = 1] = place(visite.m), [px, py] = moteur.projeter(x, y, z);
+        e.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, ${haut}%)`;
+        e.style.opacity = force.toFixed(2);
+      }
+    }
+
+    // --- feuilles : chaque scène est raccordée à sa voisine, pour qu'une feuille reste la même ---
+    const voisineDe = (i) => {
+      for (let k = 1; k < etapes.length; k++) if (images[i - k] || images[i + k]) return images[i - k] || images[i + k];
+      return null;
+    };
+    function image(i) { // préparée d'avance d'ordinaire ; sinon calculée tout de suite
+      if (images[i]) return images[i];
+      const im = Feuilles.disposer(n, decors[i].feuilles), voisine = voisineDe(i);
+      return (images[i] = voisine ? Feuilles.apparier(voisine, im) : im);
+    }
+    const loisir = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 1500 }) : (f) => setTimeout(f, 60);
+    let ouvrier = null;
+    try {
+      ouvrier = new Worker("js/feuilles.js");
+      ouvrier.onmessage = ({ data: { no, ...im } }) => { images[no] ||= im; loisir(preparerSuite); };
+      ouvrier.onerror = () => { ouvrier = null; loisir(preparerSuite); };
+    } catch { ouvrier = null; } // sans fil séparé, tout se fait dans les temps morts
+    function preparerSuite() {
+      if (arret) return;
+      const reste = etapes.map((_, k) => k).filter((k) => !images[k]).sort((a, b) => Math.abs(a - actif) - Math.abs(b - actif) || b - a);
+      if (!reste.length) return;
+      if (moteur.enMouvement(temps())) return void setTimeout(() => loisir(preparerSuite), 150);
+      const i = reste[0], voisine = voisineDe(i);
+      if (ouvrier) ouvrier.postMessage({ no: i, n, spec: decors[i].feuilles, prec: voisine && { t: voisine.t, cles: voisine.cles } });
+      else { image(i); loisir(preparerSuite); }
+    }
 
     // --- gestes du lecteur ---
     let dernierGeste = 0;
     const geste = () => (dernierGeste = temps());
-    const pointeur = { x: -999, y: -999 }, souris = { x: -999, y: -999, vx: 0, vy: 0 };
     window.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
-      if (pointeur.x < -900) Object.assign(souris, { x: e.clientX, y: e.clientY });
-      Object.assign(pointeur, { x: e.clientX, y: e.clientY });
+      pointeur.x = (e.clientX / w) * 2 - 1;
+      pointeur.y = (e.clientY / h) * 2 - 1;
       geste();
     }, { passive: true });
     window.addEventListener("scroll", geste, { passive: true });
+    // un clic dans le décor : le tampon refrappe, ailleurs les feuilles sautent
+    window.addEventListener("click", (e) => {
+      if (arret || !visite || e.target.closest("a, button, input, .deroule, nav, header, footer")) return;
+      geste();
+      if (decors[visite.i].clic) return decors[visite.i].clic(visite.m.t);
+      const p = moteur.sol(e.clientX, e.clientY);
+      if (p) visite.m.choc(p[0], p[1], 1.3, 0.008);
+    });
 
-    // Les images suivantes se préparent pendant les temps morts, de proche en proche.
-    const loisir = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 1500 }) : (f) => setTimeout(f, 60);
-    let generation = 0, ouvrier = null;
-    try {
-      ouvrier = new Worker("js/points.js");
-      ouvrier.onmessage = ({ data: { no, generation: g, ...raccord } }) => {
-        if (g !== generation) return;
-        if (brutes[no] && !images[no]) ranger(no, { ...brutes[no], ...raccord });
-        loisir(() => preparerSuite(g));
-      };
-      ouvrier.onerror = () => { ouvrier = null; loisir(() => preparerSuite(generation)); };
-    } catch { ouvrier = null; } // sans fil séparé, tout se fait dans les temps morts
-    function preparerSuite(g) {
-      if (g !== generation || arret) return;
-      if (moteur.enMouvement(temps()) || temps() - dernierGeste < 0.25) return void setTimeout(() => loisir(() => preparerSuite(g)), 120);
-      const i = etapes.map((_, k) => k).filter((k) => !images[k]).sort((a, b) => Math.abs(a - actif) - Math.abs(b - actif) || b - a)[0];
-      if (i === undefined) return;
-      const voisine = voisineDe(i);
-      if (!ouvrier || !voisine) {
-        image(i);
-        return void loisir(() => preparerSuite(g));
-      }
-      const { t, cles, rangs } = (brutes[i] = dessinDe(etapes[i], i));
-      ouvrier.postMessage({ no: i, generation: g, prec: { t: voisine.t, cles: voisine.cles }, suiv: { t, cles, rangs } });
-    }
-    function refaireTout() {
-      images = [];
-      brutes = [];
-      generation++;
-      moteur.fond(fonds[fondDe[actif]]);
-      moteur.placer(image(actif), temps());
-      const g = generation;
-      loisir(() => preparerSuite(g));
-    }
     let dernier = [w, h], minuterie = 0;
     const refaire = () => {
       clearTimeout(minuterie);
       minuterie = setTimeout(() => {
         const l = racine.clientWidth;
-        // la barre d'adresse des téléphones change la hauteur : ne pas tout redessiner pour elle
+        // la barre d'adresse des téléphones change la hauteur : ne pas tout recadrer pour elle
         if (l !== dernier[0] || Math.abs(window.innerHeight - dernier[1]) > 120) {
           dimensionner();
-          refaireTout();
           dernier = [w, h];
         } else mesurer();
       }, 180);
@@ -562,60 +559,76 @@
     window.addEventListener("resize", refaire);
     new ResizeObserver(refaire).observe(recit); // graphiques et polices qui arrivent tard
 
-    let arret = false;
-    toile.addEventListener("webglcontextlost", () => {
-      arret = true;
-      racine.classList.remove("recit-points");
-      recit.style.marginTop = "";
-      toile.remove();
-      fond.remove();
-      recit.querySelectorAll(".repere-points").forEach((e) => e.remove());
-    });
-
-    // --- boucle : pleine cadence quand ça bouge, 30 images par seconde au repos ---
-    let tPrec = temps(), yPrec = window.scrollY, dessine = 0, elan = 0, relacheVue = 0, lentes = 0;
+    // --- boucle : pleine cadence quand ça bouge, moins derrière les textes longs ---
+    let tPrec = temps(), yPrec = window.scrollY, dessine = 0, lentes = 0, tourne = 0;
     const suivre = (v, cible, raideur, dt) => v + (cible - v) * (1 - Math.exp(-raideur * dt));
+    function viser(t, dt, sauter) {
+      const { etroit, ...large } = decors[visite.i].camera, c = w < 900 ? { ...large, ...etroit } : large, calmeIci = decors[visite.i].calme;
+      tourne = suivre(tourne, avancee - 0.35, 5, dt);
+      const v = moteur.cadrer(c, zones[visite.i]);
+      const jeu = calmeIci ? 0.35 : 1;
+      v[4] += jeu * (0.42 * tourne + 0.045 * Math.sin(t * 0.31) - 0.13 * souris.x);
+      v[5] = Math.max(0.02, v[5] + jeu * (0.02 * Math.sin(t * 0.43) + 0.06 * souris.y));
+      if (!c.haut) { v[4] *= 0.5; v[5] = jeu * 0.05 * souris.y; } // dans les airs : regard droit
+      moteur.viser(v, sauter);
+    }
+    function vieillir(v, t, dt, part) {
+      const { m } = v;
+      m.t = t;
+      m.age = Math.max(0, t - m.naissance);
+      m.sortie = borner(m.sortie + (part ? dt : -dt), 0, 0.5);
+      m.reste = 1 - lisse(m.sortie / 0.5);
+      m.sx = souris.x;
+      m.sy = souris.y;
+    }
     function boucle() {
       if (arret) return;
       requestAnimationFrame(boucle);
-      const t = temps(), brut = t - tPrec, dt = borner(brut, 0.001, 0.05), y = window.scrollY;
-      tPrec = t;
-      const vitesse = (y - yPrec) / dt;
-      yPrec = y;
-      elan = suivre(elan, borner(-vitesse * 0.016, -60, 60), 7, dt);
-      const { x: sx, y: sy } = souris;
-      souris.x = suivre(sx, pointeur.x, 16, dt);
-      souris.y = suivre(sy, pointeur.y, 16, dt);
-      souris.vx = suivre(souris.vx, borner(((souris.x - sx) / dt) * 0.045, -42, 42), 9, dt);
-      souris.vy = suivre(souris.vy, borner(((souris.y - sy) / dt) * 0.045, -42, 42), 9, dt);
+      const t = temps(), brut = t - tPrec, y = window.scrollY;
+      const vitesse = (y - yPrec) / Math.max(0.001, brut);
       etat(t, vitesse);
-      relacheVue = suivre(relacheVue, relache, 8, dt);
-      const vif = moteur.enMouvement(t) || t - dernierGeste < 1.2;
-      if (!vif && t - dessine < 0.03) return;
-      // appareil lent : moins de pixels plutôt que moins d'images
-      if (vif && brut < 0.2) lentes = Math.max(0, lentes + (brut > 0.022 ? 1 : -0.5));
-      if (lentes > 24 && dpr > 1) {
-        dpr = Math.max(1, dpr - 0.5);
-        lentes = 0;
-        moteur.dimensionner(w, h, dpr);
-      }
+      const vif = moteur.enMouvement(t) || t - dernierGeste < 0.8;
+      if (!vif && t - dessine < (decors[actif].calme ? 0.031 : 0.0155)) return;
+      const dt = borner(t - dessine, 0.001, 0.05);
+      tPrec = t;
+      yPrec = y;
       dessine = t;
-      moteur.dessiner(t, { souris, elan, relache: relacheVue });
+      souris.x = suivre(souris.x, pointeur.x, 5, dt);
+      souris.y = suivre(souris.y, pointeur.y, 5, dt);
+      vieillir(visite, t, dt, false);
+      if (ancienne) {
+        vieillir(ancienne, t, dt, true);
+        if (ancienne.m.sortie >= 0.5) ancienne = null;
+      }
+      // appareil lent : moins de pixels, puis ombres plus simples, plutôt que moins d'images
+      if (brut < 0.2) lentes = Math.max(0, lentes + (brut > 0.022 ? 1 : -0.5));
+      if (lentes > 24) {
+        lentes = 0;
+        if (dpr > 1) moteur.dimensionner(w, h, (dpr = Math.max(1, dpr - 0.5)));
+        else moteur.ombres(1024);
+      }
+      viser(t, dt);
+      bal = decors[visite.i].bal?.(visite.m) || null;
+      moteur.dessiner(t, dt, { bal, raideur: 3.6, texte: voiles[visite.i],
+        scenes: [visite, ancienne].filter(Boolean).map((v) => ({ dx: v.dx, objets: (d) => decors[v.i].objets(d, v.m) })) });
+      suivreReperes();
     }
-    // ouverture : la première image se condense à partir d'un nuage
+    // ouverture : les premières feuilles tombent du ciel
     dimensionner();
-    const depart = image(actif);
-    moteur.fond(fonds[fondDe[actif]]);
-    moteur.placer(Points.nuage(depart, w, h), temps(), 0);
+    const depart = image(actif), haut = { ...depart, t: depart.t.slice() };
+    for (let i = 0; i < n; i++) haut.t[i * Feuilles.CHAMPS + 1] += 7 + 5 * depart.rangs[i];
+    moteur.placer(haut, temps());
     pret = true;
     passer(-1, actif, 1, temps(), 0);
-    requestAnimationFrame(boucle);
-    loisir(() => preparerSuite(generation));
+    viser(temps(), 0.001, true);
+    dessine = temps() - 0.016;
+    boucle();
+    toile.classList.add("prete"); // cachée jusqu'à la première image : sinon écran noir pendant le chargement
+    loisir(preparerSuite);
+    setTimeout(() => decors.forEach((d) => loisir(() => !arret && d.preparer?.(moteur.texture))), 2500);
   }
   scenes().catch((e) => {
-    racine.classList.remove("recit-points");
-    recit.style.marginTop = "";
-    document.querySelectorAll(".recit-toile, .recit-fond").forEach((x) => x.remove());
+    retirer();
     console.warn("Récit animé indisponible :", e);
   });
 })();

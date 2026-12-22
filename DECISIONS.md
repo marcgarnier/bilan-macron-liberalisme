@@ -19,6 +19,34 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-22 — Accueil en maquette animée (D-069)
+
+- **Session** : 28b
+- **Contexte** : le chercheur veut de vraies animations, plus créatives, « pas juste des photos ou
+  des points qui bougent ».
+- **Décision** :
+  1. Les points deviennent des feuilles de papier (une par article) dans une maquette en 3D au
+     rendu imprimé : traits d'encre, ombres en trame, couleurs du site. Une scène par étape : une
+     presse sort la une, un tampon frappe « Non. », un mur avance et recule entre chacun et l'État,
+     une machine trie, trois piles se construisent, un convoi passe sur les années, trois balances
+     donnent le bilan.
+  2. Les effectifs dessinés viennent toujours de `boussole.csv` et `evolution.csv`. Dans les
+     balances seulement, une feuille vaut un article sur cent du domaine (dit à l'écran).
+  3. Les décors (usine, caméra, barrière, maisons) rappellent le sujet et ne portent aucun
+     résultat. La scène du mur reprend les mots de la page : liberté de chacun, pouvoir de l'État.
+  4. La maquette s'efface derrière le texte ; un clic refait frapper le tampon ou sauter les
+     feuilles. Le titre de la une est lu dans la page.
+  5. Optimisation : position des feuilles calculée une fois par image par la carte graphique,
+     raccord des scènes dans un fil séparé, définition réduite sur appareil lent.
+- **Options écartées** : bibliothèque 3D (poids, dépendance) ; vidéos ou images de synthèse
+  (lourdes, sans lien avec les données).
+- **Justification** : un objet familier (balance, tri, mur) s'explique tout seul ; chiffres, textes
+  et règles ne changent pas.
+- **Conséquences** : `site/js/feuilles.js`, `maquette.js`, `decors.js` remplacent `points.js` ;
+  `recit.js`, `theme.scss`, `index.qmd`, tests. Sans WebGL 2 ou avec les animations réduites, la
+  page simple reste en place.
+- **Remplace** : D-065 et D-068 pour le dessin des scènes ; leurs autres points restent.
+
 ## 2026-12-22 — Animations de l'accueil refaites (D-068)
 
 - **Session** : 28b
