@@ -7,68 +7,87 @@ toc: false
 echo: false
 ---
 
-<!-- Récit plein écran sur le modèle ou-va-largent.fr (session 26, D-054). Aucun chiffre n'est
-tapé à la main : variables de site/_variables.yml et fichiers de site/donnees/, écrits par
-`uv run python -m src.site.donnees` (D-049). La frise des chapitres, les grilles de points et
-les chiffres qui défilent sont construits par site/js/recit.js ; sans JavaScript, tout reste
-lisible. -->
+<!-- Récit plein écran sur le modèle ou-va-largent.fr (sessions 26 et 28, D-054, D-065). Aucun
+chiffre n'est tapé à la main : variables de site/_variables.yml et fichiers de site/donnees/,
+écrits par `uv run python -m src.site.donnees` (D-049). Chaque bloc `scene=…` est une image
+faite de points, un par article adopté, dessinée par site/js/points.js et enchaînée au
+défilement par site/js/recit.js. Sans JavaScript, sans WebGL ou avec les animations réduites,
+la page s'affiche en chapitres simples, avec les portraits (`.sans-points`) et les grilles. -->
 
 ::::::: {.recit}
 
-:::: {#question .chapitre titre="La question"}
-[Bilan des présidences Macron · {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .filet .apparait}
+:::: {#question .chapitre .scene titre="La question"}
+::: {.epingle}
+::: {.pas scene="portrait"}
+::: {.pas-texte}
+[Bilan des présidences Macron · {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .apparait}
 
-::: {.une}
-::: {}
 [Emmanuel Macron est-il un président *libéral*&nbsp;?]{.phrase .apparait}
-:::
-
-::: {.une-portrait .apparait}
-[![Portrait d'Emmanuel Macron, de face, en costume (photo retouchée en demi-teinte).](photos/question.png)]{.portrait}
-:::
-:::
 
 [Faites défiler]{.defiler}
+:::
+
+::: {.une-portrait .sans-points .apparait}
+[![Portrait d'Emmanuel Macron, de face, en costume (photo retouchée en demi-teinte).](photos/question.png)]{.portrait}
+:::
+
+:::
+:::
 ::::
 
-:::: {#non .chapitre .braise titre="En bref"}
-[D'après {{< var corpus.adoptes >}} articles de loi]{.etiquette .apparait}
-
-::: {.une}
-::: {}
+:::: {#non .chapitre .scene .nuit titre="En bref"}
+::: {.epingle}
+::: {.pas .bas scene="mot"}
+::: {.pas-texte}
 [{{< var accroche.mot >}}]{.mot-geant .apparait}
 
 [{{< var accroche.suite >}}]{.phrase-moyenne .apparait}
 
 [{{< var accroche.detail >}}]{.texte .apparait}
-:::
-
-::: {.une-portrait .apparait}
-[![Emmanuel Macron de profil, les mains jointes devant le visage (photo retouchée en demi-teinte).](photos/en-bref.png)]{.portrait .disque}
-:::
-:::
 
 [[Ce que « libéral » veut dire ici](#mot)]{.source-recit .apparait}
+:::
+:::
+:::
 ::::
 
-:::: {#corpus .chapitre titre="Ce qui a été lu"}
+:::: {#corpus .chapitre .scene titre="Ce qui a été lu"}
+::: {.epingle}
+::: {.pas .centre scene="champ"}
+::: {.pas-texte}
 [Lois et ordonnances, {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .apparait}
 
 [{{< var corpus.adoptes >}}]{.geant .compteur .apparait}
 
 [articles de loi, lus *un par un*.]{.phrase-moyenne .apparait}
 
-[![Emmanuel Macron penché sur une table de travail (photo retouchée en demi-teinte).](photos/economie.png)]{.portrait .carre .apparait}
+[Chaque point de cet écran est l'un d'eux. Le portrait du début en était fait.]{.texte .si-points}
+:::
+:::
+
+::: {.pas scene="tri" n="{{< var corpus.pertinents >}}"}
+::: {.pas-texte}
+[Le tri]{.etiquette .apparait}
+
+[{{< var corpus.part_pertinents >}}]{.geant .compteur .apparait}
+
+[changent vraiment le droit sur l'une des trois dimensions. Les autres sont techniques et *ne comptent pas*.]{.phrase-moyenne .apparait}
 
 [Une intelligence artificielle les a codés en suivant des règles écrites à l'avance et
-publiques ; un chercheur a vérifié son travail sur un échantillon.
-Seuls {{< var corpus.part_pertinents >}} changent vraiment le droit sur l'une des trois
-dimensions ; les autres sont techniques et ne comptent pas.]{.texte .apparait}
+publiques ; un chercheur a vérifié son travail sur un échantillon.]{.texte .apparait}
 
 [Légifrance · codage par {{< var modele >}} · [comment ça marche](methode.qmd)]{.source-recit .apparait}
+:::
+
+::: {.une-portrait .sans-points .apparait}
+[![Emmanuel Macron penché sur une table de travail (photo retouchée en demi-teinte).](photos/economie.png)]{.portrait .carre}
+:::
+:::
+:::
 ::::
 
-:::: {#mot .chapitre .braise titre="La définition"}
+:::: {#mot .chapitre titre="La définition"}
+::: {.deroule scene="fond"}
 [Définition retenue · ni compliment, ni critique]{.etiquette .apparait}
 
 [Le libéralisme n'est pas mesuré sur une seule échelle, mais sur *trois* dimensions séparées.]{.phrase-moyenne .apparait}
@@ -104,93 +123,148 @@ son auteur.
 :::
 
 [Codebook, sections 2 et 6 à 8 · [la méthode](methode.qmd)]{.source-recit .apparait}
-::::
-
-:::: {#exemples .chapitre titre="Des exemples"}
-[Un article par dimension et par sens]{.etiquette .apparait}
-
-[Ce que le codage range d'un côté *et de l'autre*.]{.phrase-moyenne .apparait}
-
-::: {.apparait}
-{{< include exemples/_exemples_accueil.md >}}
 :::
-
-[Articles choisis par le chercheur parmi ceux codés avec la plus grande confiance ; explications écrites pour ce site à partir du code de l’IA · [d’autres mesures marquantes](dimensions/economique.qmd)]{.source-recit .apparait}
 ::::
 
-:::: {#economique .chapitre .economique titre="L'économie"}
-::: {.dimension-grille}
-::: {}
+:::: {#economique .chapitre .scene .economique titre="L'économie"}
+::: {.epingle}
+::: {.pas scene="dimension" dimension="economique"}
+::: {.pas-texte}
 [Économique]{.etiquette .en-couleur .apparait}
 
 [{{< var economique.part_dominante >}}]{.geant .compteur .apparait}
-:::
 
-::: {.apparait}
 [des {{< var economique.n >}} articles qui touchent l'économie vont dans le sens
-*{{< var economique.sens_dominant >}}*.]{.phrase-moyenne}
+*{{< var economique.sens_dominant >}}*.]{.phrase-moyenne .apparait}
 
 []{.grille-points .en-couleur dimension="economique"}
 
-[Les autres : {{< var economique.autres >}}. Impôts, dépenses, aides, règles imposées aux
-entreprises, droit du travail.]{.texte}
+[Les autres : {{< var economique.autres >}}. Impôts, dépenses, aides, règles imposées aux entreprises, droit du travail.]{.texte .apparait}
 :::
 :::
+
+::: {.pas scene="annees" dimension="economique"}
+::: {.pas-texte}
+[Année après année]{.etiquette .en-couleur .apparait}
+
+[{{< var economique.annees >}}]{.phrase-moyenne .apparait}
 
 [{{< var economique.gouvernements >}}]{.texte .apparait}
 
-[Codage des textes · [la dimension en détail](dimensions/economique.qmd)]{.source-recit .apparait}
+[Un point = un article. Ceux sans direction nette ne sont pas dans les colonnes.]{.source-recit .si-points}
+:::
+:::
+:::
+
+::: {.deroule scene="fond"}
+[Deux exemples, *un dans chaque sens*.]{.phrase-moyenne .apparait}
+
+::: {.apparait}
+{{< include exemples/_exemples_accueil_economique.md >}}
+:::
+
+[Articles choisis par le chercheur parmi ceux codés avec la plus grande confiance ; explications écrites pour ce site à partir du code de l’IA · [la dimension en détail](dimensions/economique.qmd)]{.source-recit .apparait}
+:::
 ::::
 
-:::: {#libertes .chapitre .libertes_publiques titre="Les libertés"}
-::: {.dimension-grille}
-::: {}
+:::: {#libertes .chapitre .scene .libertes_publiques titre="Les libertés"}
+::: {.epingle}
+::: {.pas scene="dimension" dimension="libertes_publiques"}
+::: {.pas-texte}
 [Libertés publiques]{.etiquette .en-couleur .apparait}
 
 [{{< var libertes_publiques.part_dominante >}}]{.geant .compteur .apparait}
-:::
 
-::: {.apparait}
-[des {{< var libertes_publiques.n >}} articles qui touchent les libertés publiques vont dans
-le sens *{{< var libertes_publiques.sens_dominant >}}*.]{.phrase-moyenne}
+[des {{< var libertes_publiques.n >}} articles qui touchent les libertés publiques vont dans le sens
+*{{< var libertes_publiques.sens_dominant >}}*.]{.phrase-moyenne .apparait}
 
 []{.grille-points .en-couleur dimension="libertes_publiques"}
 
-[Les autres : {{< var libertes_publiques.autres >}}. Police, justice pénale, surveillance,
-garanties des personnes.]{.texte}
+[Les autres : {{< var libertes_publiques.autres >}}. Police, justice pénale, surveillance, garanties des personnes.]{.texte .apparait}
 :::
 :::
+
+::: {.pas scene="annees" dimension="libertes_publiques"}
+::: {.pas-texte}
+[Année après année]{.etiquette .en-couleur .apparait}
+
+[{{< var libertes_publiques.annees >}}]{.phrase-moyenne .apparait}
 
 [{{< var libertes_publiques.gouvernements >}}]{.texte .apparait}
 
-[Codage des textes · [la dimension en détail](dimensions/libertes-publiques.qmd)]{.source-recit .apparait}
+[Un point = un article. Ceux sans direction nette ne sont pas dans les colonnes.]{.source-recit .si-points}
+:::
+:::
+:::
+
+::: {.deroule scene="fond"}
+[Deux exemples, *un dans chaque sens*.]{.phrase-moyenne .apparait}
+
+::: {.apparait}
+{{< include exemples/_exemples_accueil_libertes_publiques.md >}}
+:::
+
+[Articles choisis par le chercheur parmi ceux codés avec la plus grande confiance ; explications écrites pour ce site à partir du code de l’IA · [la dimension en détail](dimensions/libertes-publiques.qmd)]{.source-recit .apparait}
+:::
 ::::
 
-:::: {#societe .chapitre .societale titre="La société"}
-::: {.dimension-grille}
-::: {}
+:::: {#societe .chapitre .scene .societale titre="La société"}
+::: {.epingle}
+::: {.pas scene="dimension" dimension="societale" echelle="economique"}
+::: {.pas-texte}
+[Sociétale]{.etiquette .en-couleur .apparait}
+
+[Seulement {{< var societale.n >}} articles.]{.phrase-moyenne .apparait}
+
+[Famille, procréation, fin de vie, mœurs, consommation personnelle : peu de textes y touchent, contre {{< var economique.n >}} pour l'économie.]{.texte .apparait}
+
+[Dessiné à la même échelle que l'économie.]{.source-recit .si-points}
+:::
+:::
+
+::: {.pas scene="dimension" dimension="societale"}
+::: {.pas-texte}
 [Sociétale]{.etiquette .en-couleur .apparait}
 
 [{{< var societale.part_dominante >}}]{.geant .compteur .apparait}
-:::
 
-::: {.apparait}
-[des {{< var societale.n >}} articles qui touchent les questions de société vont dans le
-sens *{{< var societale.sens_dominant >}}*.]{.phrase-moyenne}
+[des {{< var societale.n >}} articles qui touchent les questions de société vont dans le sens
+*{{< var societale.sens_dominant >}}*.]{.phrase-moyenne .apparait}
 
 []{.grille-points .en-couleur dimension="societale"}
 
-[Les autres : {{< var societale.autres >}}. Famille, procréation, fin de vie, mœurs,
-consommation personnelle.]{.texte}
+[Les autres : {{< var societale.autres >}}. ]{.texte .apparait}
 :::
 :::
+
+::: {.pas scene="annees" dimension="societale"}
+::: {.pas-texte}
+[Année après année]{.etiquette .en-couleur .apparait}
+
+[Peu d'articles, donc des années *plus contrastées*.]{.phrase-moyenne .apparait}
+
+[{{< var societale.annees >}}]{.texte .apparait}
 
 [{{< var societale.gouvernements >}}]{.texte .apparait}
 
-[Codage des textes · [la dimension en détail](dimensions/societale.qmd)]{.source-recit .apparait}
+[Un point = un article. Ceux sans direction nette ne sont pas dans les colonnes.]{.source-recit .si-points}
+:::
+:::
+:::
+
+::: {.deroule scene="fond"}
+[Deux exemples, *un dans chaque sens*.]{.phrase-moyenne .apparait}
+
+::: {.apparait}
+{{< include exemples/_exemples_accueil_societale.md >}}
+:::
+
+[Articles choisis par le chercheur parmi ceux codés avec la plus grande confiance ; explications écrites pour ce site à partir du code de l’IA · [la dimension en détail](dimensions/societale.qmd)]{.source-recit .apparait}
+:::
 ::::
 
 :::: {#gouvernements .chapitre titre="Les gouvernements"}
+::: {.deroule scene="fond"}
 [De Philippe à Lecornu]{.etiquette .apparait}
 
 [Gouvernement après gouvernement, *la même pente*&nbsp;?]{.phrase-moyenne .apparait}
@@ -208,7 +282,7 @@ consommation personnelle.]{.texte}
   const cles = Object.keys(palette.libelles);
   const libelles = cles.map(k => palette.libelles[k]);
   const fin = b.filter(d => d.valeur === ordre.at(-1));
-  const w = Math.min(width, 980);
+  const w = Math.min(width, 1200);
   return Plot.plot({
     width: w, height: 420, marginLeft: 45, marginRight: w < 600 ? 20 : 130, marginBottom: 45,
     x: {domain: ordre, label: null, tickRotate: w < 600 ? -40 : 0},
@@ -236,22 +310,28 @@ consommation personnelle.]{.texte}
 d'articles.]{.texte .apparait}
 
 [Codage des textes, indices par gouvernement · [gouvernement par gouvernement](gouvernements.qmd)]{.source-recit .apparait}
+:::
 ::::
 
-:::: {#reponse .chapitre titre="La réponse"}
+:::: {#reponse .chapitre .scene titre="La réponse"}
+::: {.epingle}
+::: {.pas scene="portrait" photo="reponse"}
+::: {.pas-texte}
 [La réponse, {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .apparait}
 
-::: {.une}
-::: {}
 [{{< var verdict >}}]{.verdict .apparait}
+
+[{{< var reponse >}}]{.texte .apparait}
 :::
 
-::: {.une-portrait .apparait}
+::: {.une-portrait .sans-points .apparait}
 [![Emmanuel Macron assis, de face, en chemise et cravate (photo retouchée en demi-teinte).](photos/reponse.png)]{.portrait .carre}
 :::
 :::
+:::
 
-[{{< var reponse >}}]{.texte .apparait}
+::: {.deroule scene="fond"}
+[Et maintenant, *vérifiez par vous-même*.]{.phrase-moyenne .apparait}
 
 ::: {.suite .apparait}
 [[La méthode]{.etiquette}[Ce que fait l'IA, ce que fait l'humain]{.resume}](methode.qmd)
@@ -268,8 +348,10 @@ ni décrets ni amendements ; vérification à l'aveugle par un codeur humain uni
 Photos retouchées en demi-teinte : [crédits](donnees.qmd#credits-photo). Indice :
 moyenne de la direction (+1, 0, −1) multipliée par l'intensité (1 à 3) ; chaque article
 compte autant ([fichier des indices](https://github.com/marcgarnier/bilan-macron-liberalisme/blob/main/analysis/indices/indices.csv)).]{.source-recit .apparait}
+:::
 ::::
 
 :::::::
 
+<script src="js/points.js"></script>
 <script src="js/recit.js"></script>

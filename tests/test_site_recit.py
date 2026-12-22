@@ -18,8 +18,9 @@ def test_accueil_en_chapitres():
     chapitres = re.findall(r"^:::: \{#([\w-]+) \.chapitre[^}]*titre=\"([^\"]+)\"", texte, re.M)
     assert len(chapitres) >= 6
     assert len({c for c, _ in chapitres}) == len(chapitres)  # ancres uniques pour la frise
-    assert '<script src="js/recit.js"></script>' in texte
-    # une grille de points par dimension, lue dans boussole.csv par recit.js
+    # le dessinateur de points se charge avant le récit qui s'en sert
+    assert 0 < texte.index('src="js/points.js"') < texte.index('src="js/recit.js"')
+    # une image de points par dimension, lue dans boussole.csv par recit.js
     for d in ("economique", "libertes_publiques", "societale"):
         assert f'dimension="{d}"' in texte, d
     js = (SITE / "js/recit.js").read_text(encoding="utf-8")
@@ -156,20 +157,20 @@ def test_definition_et_exemples_de_l_accueil():
     from src.site.mesures import rediger_accueil
 
     texte = (SITE / "index.qmd").read_text(encoding="utf-8")
-    assert "{{< include exemples/_exemples_accueil.md >}}" in texte
+    for d in ("economique", "libertes_publiques", "societale"):  # dans le chapitre de la dimension
+        assert f"{{{{< include exemples/_exemples_accueil_{d}.md >}}}}" in texte, d
     assert "#fiabilite" not in texte and "pas un jugement" not in texte
     for d in ("economique", "libertes_publiques", "societale"):
         assert f"{{.definition .{d}}}" in texte, d
-    inclus = (SITE / "exemples/_exemples_accueil.md").read_text(encoding="utf-8")
-    assert inclus.count("::: {.exemple .liberal}") == inclus.count("::: {.exemple .non-liberal}")
+        inclus = (SITE / f"exemples/_exemples_accueil_{d}.md").read_text(encoding="utf-8")
+        assert inclus.count("::: {.exemple .liberal}") == 1, d
+        assert inclus.count("::: {.exemple .non-liberal}") == 1, d
     ligne = {"id": "jorf:X", "texte_titre": "LOI n° 2020-1 du 1er janvier 2020 (1)",
              "numero_article": "2", "extrait_cite": "mot " * 80, "gouvernement": "Castex",
              "date": pd.Timestamp("2020-01-01"), "lien": "https://exemple.org"}  # fmt: skip
     un = pd.DataFrame([ligne])
-    choix = {d: {1: un, -1: un.iloc[0:0]} for d in ("economique", "libertes_publiques",
-                                                   "societale")}  # fmt: skip
-    md = rediger_accueil(choix, 60)
-    assert md.count("::: {.exemple .liberal}") == 3 and md.count("Aucun article retenu.") == 3
+    md = rediger_accueil({1: un, -1: un.iloc[0:0]}, 60)
+    assert md.count("::: {.exemple .liberal}") == 1 and md.count("Aucun article retenu.") == 1
     assert "LOI n° 2020-1 du 1er janvier 2020, art. 2" in md and "(…)" in md
 
 
@@ -210,5 +211,25 @@ def test_exemples_de_l_accueil_admis_par_la_regle():
     for d in dims:  # une explication simple pour chaque exemple (D-062)
         for sens in ("non_liberal", "liberal"):
             assert len(accueil[d][sens]["explication"]) > 80, (d, sens)
-    inclus = (SITE / "exemples/_exemples_accueil.md").read_text(encoding="utf-8")
-    assert inclus.count("[En clair]{.en-clair}") == 6
+        inclus = (SITE / f"exemples/_exemples_accueil_{d}.md").read_text(encoding="utf-8")
+        assert inclus.count("[En clair]{.en-clair}") == 2, d
+
+
+def test_recit_en_points():
+    """Un point par article (D-065) : chaque scène demandée existe, le nombre de points vient des
+    données, et la page simple reste lisible sans WebGL ni animation."""
+    texte = (SITE / "index.qmd").read_text(encoding="utf-8")
+    js = (SITE / "js/recit.js").read_text(encoding="utf-8")
+    points = (SITE / "js/points.js").read_text(encoding="utf-8")
+    scenes = re.findall(r'\bscene="(\w+)"', texte)
+    assert len(scenes) >= 15 and scenes[0] == "portrait"
+    connues = set(re.findall(r'case "(\w+)":', js)) | {"fond"}  # « fond » : poussière par défaut
+    assert set(scenes) <= connues, set(scenes) - connues
+    # la durée d'une scène se mesure sur la scène seule, pas sur les exemples qui la suivent
+    assert "const b = ep.getBoundingClientRect();" in js
+    assert not re.search(r"\b20\s?859\b", texte + js + points)  # nombre d'articles jamais écrit
+    assert "Math.random" not in points  # même dessin à chaque visite
+    assert "innerHTML" not in points and "http" not in points
+    for repli in ("webglcontextlost", 'classList.remove("recit-points")'):
+        assert repli in js, repli
+    assert ".sans-points" in texte and ".si-points" in texte
