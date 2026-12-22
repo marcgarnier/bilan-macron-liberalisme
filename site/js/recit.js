@@ -454,7 +454,7 @@
       fetch("donnees/boussole.csv").then((r) => r.text()).then(lireCsv),
       fetch("donnees/evolution.csv").then((r) => r.text()).then(lireCsv),
       chargerImage("photos/question.png").then((im) => { photo = im; }),
-      document.fonts.load("900 100px Archivo", texteDe(".mot-geant") + texteDe(".phrase")),
+      document.fonts.load("900 100px Archivo", texteDe(".mot-geant") + texteDe(".phrase") + texteDe(".coupures") + "JOURNAUX"),
       moteur.pret,
     ]);
 
@@ -463,10 +463,16 @@
     const noms = Object.keys(DOMAINES);
     decors = etapes.map((el, i) => {
       const c = Decors.teintes(fondDe[i] !== "papier", fonds[fondDe[i]]), nom = el.dataset.dimension;
+      const titres = [...el.querySelectorAll(".coupures li")];
+      titres.forEach((li, k) => { // un titre survolé ou atteint au clavier vient au premier plan
+        for (const [quoi, no] of [["pointerenter", k], ["focusin", k], ["pointerleave", -1], ["focusout", -1]]) li.addEventListener(quoi, () => decors[i].choisir?.(no));
+      });
       const lignes = evolution.filter((d) => d.dimension === nom)
         .map((d) => ({ annee: d.annee, plus: Math.round(d.n * d.part_plus), moins: Math.round(d.n * d.part_moins) }));
       return (Decors.SCENES[el.dataset.scene] || Decors.SCENES.fond)({
         c, nom, noms, ens, lignes, fonds, CLES: DOMAINES, echelle: el.dataset.echelle, total: n, utiles: entier(el),
+        coupures: titres.map((li) => ({ titre: li.querySelector(".titre").textContent, journal: li.querySelector(".journal").textContent })),
+        annoncer: (k) => titres.forEach((li, j) => li.classList.toggle("courant", j === k)),
         photo: () => photo, titre: texteDe("#question .phrase"), bandeau: texteDe("#question .etiquette"), texte: texteDe(`#${el.closest(".chapitre").id} .mot-geant`),
       });
     });
@@ -625,7 +631,8 @@
     boucle();
     toile.classList.add("prete"); // cachée jusqu'à la première image : sinon écran noir pendant le chargement
     loisir(preparerSuite);
-    setTimeout(() => decors.forEach((d) => loisir(() => !arret && d.preparer?.(moteur.texture))), 2500);
+    const imprimer = (d) => loisir(() => { if (!arret && d.preparer?.(moteur.texture)) imprimer(d); });
+    setTimeout(() => decors.forEach(imprimer), 2500);
   }
   scenes().catch((e) => {
     retirer();

@@ -37,6 +37,31 @@ la page s'affiche en chapitres simples, avec les portraits (`.sans-anime`) et le
 :::
 ::::
 
+:::: {#on-dit .chapitre .scene titre="Ce qu'on entend"}
+::: {.epingle}
+::: {.pas scene="kiosque"}
+::: {.pas-texte}
+[Dans la presse et sur le web]{.etiquette .apparait}
+
+[On entend souvent dire que Macron est *libéral*, voire *ultralibéral*.]{.phrase-moyenne .apparait}
+
+::: {.coupures .apparait}
+- [[Un néolibéralisme autoritaire]{.titre} [Politis, 2018]{.journal}](https://www.politis.fr/articles/2018/03/un-neoliberalisme-autoritaire-38502/)
+- [[Macri et Macron à Paris&nbsp;: la rencontre de l'ultra-libéralisme]{.titre} [Révolution Permanente, 2018]{.journal}](https://www.revolutionpermanente.fr/Macri-et-Macron-a-Paris-la-rencontre-de-l-ultra-liberalisme)
+- [[Le bilan d'Emmanuel Macron&nbsp;: agenda néo-libéral et pragmatisme face aux crises]{.titre} [The Conversation, 2022]{.journal}](https://theconversation.com/le-bilan-demmanuel-macron-agenda-neo-liberal-et-pragmatisme-face-aux-crises-178671)
+- [[Un an de Macron vu par la presse internationale&nbsp;: «&nbsp;Du sauveur de l'Europe&nbsp;» au nouveau Thatcher]{.titre} [Public Sénat, 2018]{.journal}](https://www.publicsenat.fr/actualites/politique/un-an-de-macron-vu-par-la-presse-internationale-du-sauveur-de-l-europe-au-nouveau)
+- [[«&nbsp;Macron est un caudillo néolibéral&nbsp;»]{.titre} [Le Vent Se Lève, 2017]{.journal}](https://integrale.fr/archives-lvsl/macron-est-un-caudillo-neoliberal-entretien-avec-inigo-errejon/)
+:::
+
+[D'autres contestent ce mot, comme le journal libéral
+[Contrepoints](https://contrepoints.org/emmanuel-macron-est-il-liberal/). Alors, qui a raison&nbsp;?]{.texte .apparait}
+
+[Titres réels, choisis comme exemples&nbsp;: ce n'est pas un comptage de la presse]{.source-recit .apparait}
+:::
+:::
+:::
+::::
+
 :::: {#non .chapitre .scene .nuit titre="La réponse courte"}
 ::: {.epingle}
 ::: {.pas .bas scene="tampon"}
