@@ -245,6 +245,56 @@ globalThis.Decors = (() => {
     }
   });
 
+  // Une coupure de presse : le vrai titre dans la mise en page du site (pas celle du journal),
+  // le mot qui compte surligné, et des lignes grises à la place du texte.
+  const coupure = ({ titre, journal }) => toile2d(896, 758, (g, l, h) => {
+    const M = 52, [nom, an] = journal.split(/,\s*(?=\d+$)/);
+    g.fillStyle = "#1a1d1e";
+    g.textBaseline = "alphabetic";
+    g.font = "800 38px Archivo, 'Arial Black', sans-serif";
+    g.fillText(nom.toUpperCase(), M, 78);
+    g.textAlign = "right";
+    g.fillText(an || "", l - M, 78);
+    g.textAlign = "left";
+    g.fillRect(M, 100, l - 2 * M, 7);
+    let taille = 128, lignes;
+    do {
+      g.font = `900 ${(taille -= 4)}px Archivo, 'Arial Black', sans-serif`;
+      lignes = [[]];
+      for (const mot of titre.split(/[ \n]+/)) {
+        if (lignes.at(-1).length && g.measureText([...lignes.at(-1), mot].join(" ")).width > l - 2 * M) lignes.push([]);
+        lignes.at(-1).push(mot);
+      }
+    } while (taille > 40 && (lignes.length * taille > 440 || lignes.some((x) => g.measureText(x.join(" ")).width > l - 2 * M)));
+    lignes.forEach((x, i) => {
+      const y = 122 + taille * (i + 0.86);
+      let debut = M;
+      for (const mot of x) {
+        const long = g.measureText(mot).width;
+        if (/lib[ée]ral|Thatcher/i.test(mot)) {
+          g.fillStyle = "#ffd166";
+          g.beginPath();
+          g.moveTo(debut - 10, y - taille * 0.74); g.lineTo(debut + long + 12, y - taille * 0.8);
+          g.lineTo(debut + long + 6, y + taille * 0.17); g.lineTo(debut - 14, y + taille * 0.21);
+          g.fill();
+        }
+        g.fillStyle = "#1a1d1e";
+        g.fillText(mot, debut, y);
+        debut += long + g.measureText(" ").width;
+      }
+    });
+    g.fillStyle = "#c9c3b6";
+    const haut = 122 + taille * lignes.length + 44, col = (l - 2 * M - 40) / 2;
+    for (let y = haut, i = 0; y < h - 40; y += 27, i++) for (const c of [0, 1]) g.fillRect(M + c * (col + 40), y, col * ((i * 7 + c * 3) % 5 === 4 ? 0.62 : 1), 10);
+  });
+  const enseigne = (texte) => toile2d(640, 112, (g, l, h) => {
+    g.fillStyle = "#1a1d1e";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.font = "900 78px Archivo, 'Arial Black', sans-serif";
+    g.fillText(texte, l / 2, h * 0.55);
+  });
+
   // --- scènes ---------------------------------------------------------------------------------
   const pc = (x) => `${Math.round(100 * x)} %`;
   // format des feuilles : une pile de `n` monte à `haut`, sur une base de `l` × `p`
@@ -298,6 +348,90 @@ globalThis.Decors = (() => {
           avion(d, m.t * 0.55, 0, 6.4, -0.5, 5.4, 3.4, 0.95 * m.pop(2.2), c.accent);
           avion(d, m.t * 0.42 + 2.5, 0.6, 3.6, 0, 6.2, 4.6, 0.75 * m.pop(2.6), PAPIER, -1);
         },
+      };
+    },
+
+    // « On entend souvent dire… » : les titres sortent du kiosque l'un après l'autre, se déplient
+    // devant le lecteur, puis vont pendre au fil.
+    kiosque({ coupures, annoncer, c }) {
+      const L = 5.2, H = 4.4, KX = 3.75, MAT = [-6.3, 1.45], Z = -1.1, nb = coupures.length;
+      const images = [], u = Array(nb).fill(0), vues = Array(nb).fill(false);
+      const fil = (x) => 6.75 - 0.45 * (1 - ((x + 2.425) / 3.875) ** 2); // la corde pend un peu
+      const repos = (k) => { const x = -5.35 + (k * 5.85) / max(1, nb - 1); return [x, fil(x) - H * 0.25, Z + 0.06, 0.25]; };
+      const DEVANT = [-2.35, 0.55, 2.3, 1], SORTIE = [KX, 1.7, 1.1, 0.1];
+      let courant = -1, depuis = 0, tenu = false, avant = 0, tour = 0, panneau = null;
+      const image = (k, texture) => (images[k] ||= texture(coupure(coupures[k])));
+      const aller = (k, t) => { if (k === 0 && courant === nb - 1) tour++; courant = k; depuis = t; annoncer(k); };
+      return {
+        feuilles: { type: "tours", x: 0, y: 0, z: 0, cols: 1, rangees: 1, l: 0.95, p: 1.2, e: 0.035, couleur: c.feuille, tours: [{ n: 34, x: 6.15, z: 0.5 }, { n: 22, x: 6.3, z: 1.95 }, { n: 12, x: -5.6, z: 0.9 }] },
+        camera: { x: -0.05, y: 3.35, l: 14.3, h: 8.2, tour: -0.2, haut: 0.15, portee: 11, etroit: { x: 0.55, l: 11.6, h: 8.4 } },
+        rythme: [1.5, 0.8, 3],
+        preparer(texture) { // une image par appel ; rend vrai tant qu'il en reste
+          panneau ||= texture(enseigne("JOURNAUX"));
+          const k = coupures.findIndex((_, i) => !images[i]);
+          if (k >= 0) image(k, texture);
+          return k >= 0 && k < nb - 1;
+        },
+        entrer() { u.fill(0); vues.fill(false); courant = -1; tour = 0; tenu = false; },
+        clic(t) { aller((courant + 1) % nb, t); },
+        choisir(k) { tenu = k >= 0; if (k >= 0 && k !== courant) aller(k, avant); }, // un titre de la liste survolé
+        objets(d, m) {
+          const dt = borner(m.t - avant, 0, 0.05);
+          avant = m.t;
+          panneau ||= m.texture(enseigne("JOURNAUX"));
+          if (courant < 0 ? m.age > 1 : !tenu && m.t - depuis > (tour ? 4.4 : 2.7)) aller((courant + 1) % nb, m.t);
+
+          d.ici(KX, 0, 0, () => { // le kiosque
+            const k = m.pop(0.05);
+            d.echelle(k, m.pop(0.12), k);
+            d.boite(0, 0, 0, 3.7, 0.22, 3, SOMBRE);
+            d.boite(0, 0.22, -0.55, 3.1, 3.1, 1.5, VERT);
+            d.boite(0, 1.35, 0.21, 2.6, 1.75, 0.04, SOMBRE);
+            d.boite(0, 0.22, 0.75, 3.1, 1.02, 0.95, VERT);
+            d.boite(0, 1.24, 0.8, 3.35, 0.12, 1.15, BOIS);
+            for (const s of [-1, 1]) d.boite(s * 1.47, 1.3, 0.72, 0.16, 2, 0.16, VERT);
+            for (let i = 0; i < 4; i++) d.boite(-1.05 + i * 0.7, 0.42, 1.24, 0.52, 0.66, 0.04, [JAUNE, PAPIER, ROUGE, BLEU][i]);
+            personne(d, 0.1, 0.85, 0.5, 1.05, 3, m.t * 2.2);
+            for (const s of [-0.95, 0.95]) for (let i = 0; i < 4; i++) d.boite(s, 1.36 + i * 0.07, 0.95, 0.62, 0.06, 0.5, i % 2 ? CREME : PAPIER);
+            d.ici(0, 3.3, 0.35, () => { d.tourner("x", 0.42); for (let i = 0; i < 9; i++) d.boite(-1.6 + i * 0.4, -0.05, 0.72, 0.4, 0.08, 1.5, i % 2 ? PAPIER : ROUGE); }); // store
+            d.boite(0, 3.3, -0.4, 3.5, 0.24, 2, VERT);
+            d.ici(0, 3.54, 0.52, () => { d.boite(0, 0, -0.05, 2.9, 0.56, 0.08, PAPIER); d.page({ image: panneau, l: 2.9, h: 0.52, couleur: PAPIER }); });
+            d.cylindre(0, 3.54, -0.6, 1, 0.5, VERT);
+            d.ici(0, 4.04, -0.6, () => { d.echelle(1, 0.72, 1); d.boule(0, 0, 0, 1, VERT); });
+            d.cone(0, 4.7, -0.6, 0.12, 0.5, JAUNE);
+            d.boule(0, 5.22, -0.6, 0.12, JAUNE);
+          });
+
+          for (const x of MAT) d.ici(x, 0, Z, () => { d.echelle(1, m.pop(0.25), 1); d.cylindre(0, 0, 0, 0.09, 6.95, BOIS); d.boule(0, 7, 0, 0.16, ROUGE); d.cylindre(0, 0, 0, 0.42, 0.16, SOMBRE); });
+          const tendu = m.pop(0.55), pas = (MAT[1] - MAT[0]) / 14;
+          for (let i = 0; i < 14 * tendu; i++) { // la corde, en petits segments
+            const x0 = MAT[0] + i * pas, y0 = fil(x0), y1 = fil(x0 + pas);
+            d.ici(x0 + pas / 2, (y0 + y1) / 2, Z, () => { d.tourner("z", Math.atan2(y1 - y0, pas)); d.boite(0, 0, 0, Math.hypot(pas, y1 - y0) + 0.02, 0.035, 0.035, SOMBRE); });
+          }
+
+          coupures.forEach((_, k) => {
+            u[k] = borner(u[k] + borner((k === courant ? 1 : 0) - u[k], -dt / 0.85, dt / 0.95));
+            const v = lisse(u[k]), pend = vues[k];
+            if (u[k] > 0.98) vues[k] = true;
+            if (!pend && !u[k]) return; // encore dans le kiosque
+            const a = pend ? repos(k) : SORTIE, [x, y, z, s] = a.map((e, i) => e + (DEVANT[i] - e) * v);
+            if (pend && v < 0.6) for (const e of [-0.42, 0.42]) d.boite(a[0] + e, fil(a[0] + e) - 0.12, Z + 0.1, 0.09, 0.24, 0.12, JAUNE); // pinces
+            d.ici(x, y + (pend ? 0 : 1.5 * sin(PI * v)), z + 0.9 * sin(PI * v), () => {
+              d.tourner("y", 0.1 * v + (pend ? 0 : 5.2 * (1 - v)));
+              d.tourner("z", (pend ? 0.045 * sin(m.t * 1.3 + k * 1.7) * (1 - v) : -0.5 * (1 - v)) - 0.02 * v);
+              d.echelle(s * m.reste);
+              d.page({ image: image(k, m.texture), l: L, h: H, couleur: PAPIER, pli: 0.6 * v, vent: 0.12 });
+            });
+          });
+
+          [[2.2, 2.5], [3.65, 2.9], [4.9, 2.35]].forEach(([x, z], i) => personne(d, x, 0, z, m.pop(0.7 + i * 0.12), i, m.t * 3.2 + i * 1.4));
+          avion(d, m.t * 0.4, 0.4, 6.2, -2.6, 7.4, 2.2, 0.85 * m.pop(1.8), c.accent);
+        },
+        // les clients en parlent, chacun son tour
+        reperes: ["libéral !", "ultralibéral !", "néolibéral !"].map((texte, i) => ({
+          texte, classe: "bulle haut",
+          place: (m) => { const p = (m.t * 0.24 + 1 - i / 3) % 1; return [[2.2, 3.65, 4.9][i], 1.5, [2.5, 2.9, 2.35][i], lisse(p * 14) * lisse((0.36 - p) * 14)]; },
+        })),
       };
     },
 

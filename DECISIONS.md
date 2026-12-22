@@ -19,6 +19,26 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-22 — « On entend souvent dire… » (D-070)
+
+- **Session** : 28c
+- **Contexte** : le chercheur veut, au début du récit, rappeler que Macron est souvent dit
+  « libéral, voire ultralibéral », avec des articles de presse ou du web.
+- **Décision** :
+  1. Un écran juste après la question et avant « Non. » : un kiosque à journaux d'où sortent cinq
+     titres réels, chacun relié à son article. La question avec le portrait reste la couverture.
+  2. Articles retenus seulement si la page a pu être ouverte et son titre, sa date et son sens
+     relus (consultation du 2026-12-22) : Politis (2018), Révolution Permanente (2018),
+     The Conversation (2022), Public Sénat (2018), Le Vent Se Lève (2017, republié par L'Intégrale).
+  3. Un avis contraire est cité à côté : Contrepoints (2024), qui décrit ce refrain et le conteste.
+  4. La page dit que ce sont des exemples choisis, pas un comptage de la presse.
+  5. Les titres sont composés dans la mise en page du site, jamais avec le logo ni la maquette du journal.
+- **Limites** : Le Monde, Le Figaro, Libération, L'Humanité, Slate et d'autres refusent la lecture
+  automatique ; ils ne sont donc pas cités. Les titres retenus viennent surtout de médias
+  critiques, et emploient plus souvent « néolibéral » que « libéral ».
+- **Conséquences** : `site/index.qmd`, `site/js/decors.js` (scène `kiosque`), `site/js/recit.js`,
+  `site/theme.scss`, `tests/test_site_recit.py`.
+
 ## 2026-12-22 — Accueil en maquette animée (D-069)
 
 - **Session** : 28b

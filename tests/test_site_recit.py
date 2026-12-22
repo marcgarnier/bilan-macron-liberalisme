@@ -249,6 +249,25 @@ def test_recit_en_maquette():
     assert ".sans-anime" in texte and ".si-anime" in texte
 
 
+def test_on_entend_souvent_dire():
+    """Titres de presse (D-070) : chacun mène à son article, un avis contraire est cité, et la page
+    dit que ce sont des exemples. La maquette lit les titres dans la page, elle n'en écrit aucun."""
+    texte = (SITE / "index.qmd").read_text(encoding="utf-8")
+    bloc = texte[texte.index("{#on-dit") : texte.index("{#non ")]
+    assert "On entend souvent dire que Macron est *libéral*, voire *ultralibéral*." in bloc
+    ligne = r"^- \[\[(.+)\]\{\.titre\} \[(.+), (\d{4})\]\{\.journal\}\]\((https://[^)\s]+)\)$"
+    articles = re.findall(ligne, bloc, re.M)
+    assert len(articles) == bloc.count("{.titre}") == 5
+    assert len({a[3] for a in articles}) == len({a[1] for a in articles}) == 5
+    assert all(2017 <= int(a[2]) <= 2026 for a in articles)  # articles de ses présidences
+    assert all(re.search(r"lib[ée]ral|Thatcher", a[0]) for a in articles)
+    assert "D'autres contestent ce mot" in bloc and "https://contrepoints.org/" in bloc
+    assert "ce n'est pas un comptage de la presse" in bloc
+    js = {f: (SITE / f"js/{f}.js").read_text(encoding="utf-8") for f in ("decors", "recit")}
+    assert 'querySelectorAll(".coupures li")' in js["recit"] and '"focusin"' in js["recit"]
+    assert not any(a[1] in js["decors"] for a in articles)
+
+
 def test_feuilles_gardent_leur_identite(tmp_path):
     """Calcul fait par le vrai js/feuilles.js : autant de feuilles que d'articles, aucune place
     perdue, et une feuille reste dans son domaine en allant près d'elle."""
@@ -332,8 +351,8 @@ def test_parcours_guide():
     articles et les résultats, l'indice seulement au chapitre qui le définit."""
     texte = (SITE / "index.qmd").read_text(encoding="utf-8").split("::::::: {.recit}")[1]
     ordre = re.findall(r"^:::: \{#([\w-]+) \.chapitre", texte, re.M)
-    assert ordre == ["question", "non", "mot", "corpus", "economique", "libertes", "societe",
-                     "gouvernements", "mesures", "reponse"]  # fmt: skip
+    assert ordre == ["question", "on-dit", "non", "mot", "corpus", "economique", "libertes",
+                     "societe", "gouvernements", "mesures", "reponse"]  # fmt: skip
     debut = texte[: texte.index("nous regardons séparément **l'économie**")]
     assert "libertés publiques" in texte[len(debut) : texte.index("{#corpus")]
     for mot in ("dimension", "économi", "libertés publiques", "indice"):

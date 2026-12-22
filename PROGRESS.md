@@ -1,9 +1,9 @@
 # PROGRESS — Note de passation entre sessions
-## Dernière session : 28b — Site : parcours guidé et 100 mesures (2026-12-22)
+## Dernière session : 28c — Site : « On entend souvent dire… » (2026-12-22)
 
 ## Fait
 - Accueil réordonné pas à pas, chaque notion expliquée avant de servir ; tableau défilant de
-  100 mesures à l'échelle (D-066) ; définitions en page Méthode (D-067) ; accueil en maquette 3D animée (D-068, D-069).
+  100 mesures à l'échelle (D-066) ; définitions en page Méthode (D-067) ; accueil en maquette 3D (D-069) ; écran des titres de presse (D-070).
 ## En suspens
 - Relire les 100 noms de `site/exemples/tableau_mesures.yml`.
 - Crédits des cinq autres photos à fournir par le chercheur (seul Moissonnière est connu).
