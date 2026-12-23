@@ -229,7 +229,7 @@ def test_recit_en_maquette():
     texte = (SITE / "index.qmd").read_text(encoding="utf-8")
     js = {f: (SITE / f"js/{f}.js").read_text(encoding="utf-8") for f in ANIMATION}
     scenes = re.findall(r'\bscene="(\w+)"', texte)
-    assert len(scenes) >= 15 and scenes[0] == "presse" and "balances" in scenes
+    assert len(scenes) >= 15 and scenes[0] == "fresque" and "balances" in scenes
     connues = set(re.findall(r"^    (\w+)\(\{[^)]*\}\) \{$", js["decors"], re.M))
     assert set(scenes) <= connues, set(scenes) - connues
     for f in ANIMATION:  # chargés dans l'ordre où ils dépendent l'un de l'autre
@@ -247,6 +247,22 @@ def test_recit_en_maquette():
     for repli in ("webglcontextlost", 'classList.remove("recit-anime")', "return retirer()"):
         assert repli in js["recit"], repli
     assert ".sans-anime" in texte and ".si-anime" in texte
+
+
+def test_fresque_dit_la_reponse_des_donnees():
+    """Portrait géant (D-071) : une feuille par article, et le mot du verso vient du verdict
+    calculé, jamais du dessin. La question ouvre le récit, la réponse le ferme."""
+    texte = (SITE / "index.qmd").read_text(encoding="utf-8")
+    js = {f: (SITE / f"js/{f}.js").read_text(encoding="utf-8") for f in ANIMATION}
+    assert texte.count('scene="fresque"') == 2
+    fin = texte[texte.index("{#reponse ") :]
+    assert fin.index('scene="fresque"') < fin.index('scene="balances"')
+    assert "{{< var verdict >}}" in fin and "{{< var corpus.adoptes >}} feuilles" in texte
+    assert 'verdict: texteDe(".verdict")' in js["recit"]
+    dessin = js["decors"].split("fresque({")[1][:1200]
+    assert not re.search(r"plut[oô]t|non lib[ée]ral", dessin, re.I)
+    # au doigt, retourner les feuilles ne doit pas bloquer le défilement
+    assert re.search(r'"touchmove".*passive: true', js["recit"])
 
 
 def test_on_entend_souvent_dire():
@@ -313,10 +329,21 @@ def test_feuilles_gardent_leur_identite(tmp_path):
             { type: "neige", nb: 200, largeur: 30, hauteur: 20 },
             { type: "sol", nb: 200, vide: [3, 2] },
           ].map((x) => Feuilles.disposer(n, { ...x, couleur: blanc }))];
+        // fresque : une feuille par case, dans l'ordre de l'image, et l'autre face gardée intacte
+        const cases = Uint32Array.from({ length: 2900 }, (_, k) => k * 5000);
+        const mur = Feuilles.disposer(n, { type: "fresque", x: 0, y: 1, z: -3, pas: 0.1,
+          cols: 58, rangees: 50, recto: cases, verso: cases.map((v) => 0xffffff - v),
+          couleur: blanc });
+        specs.push(mur);
+        const posees = [...cases.keys()].filter((k) => mur.t[C * k + 3] > 0 &&
+          mur.t[C * k + 15] === 0xffffff - cases[k] &&
+          Math.round(mur.t[C * k + 14] * 255) === (cases[k] & 255));
+        const autour = [...Array(n).keys()].filter((k) => mur.t[C * k + 3] < 0).length;
         const valides = specs.every((im) =>
           im.t.every(Number.isFinite) && im.rangs.every((x) => x >= 0 && x <= 1));
         console.log(JSON.stringify({
           memes: lieux(r) === lieux(b), domaine, valides, rapport: trajet / hasard,
+          fresque: [posees.length, autour],
           groupes: [11, 12, 13].map((c) => vues(r, c)), ans: [vues(ans, 13), vues(ans, 11)] }));
         """,
         encoding="utf-8",
@@ -327,6 +354,7 @@ def test_feuilles_gardent_leur_identite(tmp_path):
     )  # fmt: skip
     r = json.loads(sortie.stdout)
     assert r["valides"]  # une coordonnée absente ferait disparaître la feuille pour de bon
+    assert r["fresque"] == [2900, 100]  # aucune feuille perdue : le reste vole autour du mur
     assert r["memes"]  # aucune place perdue ni prise deux fois
     assert r["groupes"] == [900, 300, 300] and r["ans"] == [35, 165]  # une feuille = un article
     assert r["domaine"] == 1500  # les articles de l'économie restent ceux de l'économie

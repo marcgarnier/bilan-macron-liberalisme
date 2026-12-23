@@ -19,6 +19,25 @@ ajouter une nouvelle qui la remplace et y renvoyer.
 
 ## Décisions
 
+## 2026-12-22 — Portrait géant en feuilles, à l'ouverture et à la fin (D-071)
+
+- **Session** : 28d
+- **Contexte** : le chercheur veut une animation « encore plus spectaculaire ».
+- **Décision** :
+  1. L'ouverture remplace la presse : la caméra descend du ciel sur un Paris en papier qui se
+     déplie, et une nuée de feuilles s'assemble en portrait géant. Une feuille = un article adopté ;
+     le mur prend le plus grand rectangle possible, les feuilles en trop volent autour.
+  2. Chaque feuille a deux faces. Le doigt ou la souris les retourne, un clic retourne tout le mur.
+     Au verso de l'ouverture : « ? ».
+  3. Le bilan reprend le même mur : il se retourne et montre le verdict calculé (`var verdict`),
+     jamais écrit dans le dessin. Les balances, avec les parts par domaine, viennent juste après.
+  4. Le portrait est la photo déjà utilisée (`site/photos/question.png`), réduite à une case par
+     feuille, sans retouche du visage.
+- **Limites** : les monuments sont des dessins stylisés, sans plan réel de Paris. La fluidité n'a pu
+  être comparée qu'à la version précédente, sur un ordinateur occupé ; aucun essai sur un vrai téléphone.
+- **Conséquences** : `site/js/feuilles.js` (type `fresque`), `site/js/maquette.js`,
+  `site/js/decors.js`, `site/js/recit.js`, `site/index.qmd`, `tests/test_site_recit.py`.
+
 ## 2026-12-22 — « On entend souvent dire… » (D-070)
 
 - **Session** : 28c

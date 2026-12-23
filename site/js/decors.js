@@ -1,7 +1,7 @@
 // Décors de l'accueil (session 28b, DECISIONS D-069). Chaque scène donne :
 // - `feuilles` : où vont les feuilles (js/feuilles.js), avec des effectifs lus dans les données ;
 // - `camera`, `rythme` : cadrage et tempo ;
-// - `objets(d, m)` : ce qui bouge (presse, tampon, train…), redessiné à chaque image ;
+// - `objets(d, m)` : ce qui bouge (ville, tampon, train…), redessiné à chaque image ;
 // - `reperes` : étiquettes accrochées à un point de la maquette.
 // Le mouvement illustre, il ne porte aucun résultat de plus que le texte et les données.
 globalThis.Decors = (() => {
@@ -190,40 +190,6 @@ globalThis.Decors = (() => {
     f(t.getContext("2d"), l, h);
     return t;
   }
-  // La une : titre tiré de la page, portrait en demi-teinte sur sa trame bleue, colonnes grisées.
-  const une = (photo, titre, bandeau) => toile2d(1024, 1320, (g, l, h) => {
-    g.fillStyle = "#1a1d1e";
-    g.textAlign = "center";
-    g.font = "700 30px 'Geist Mono', Consolas, monospace";
-    g.fillText(bandeau.toUpperCase(), l / 2, 66);
-    g.fillRect(50, 92, l - 100, 7);
-    g.fillRect(50, 104, l - 100, 2);
-    let taille = 104;
-    const lignes = () => {
-      g.font = `900 ${taille}px Archivo, 'Arial Black', sans-serif`;
-      const r = [""];
-      for (const mot of titre.split(/\s+/)) {
-        const essai = `${r.at(-1)} ${mot}`.trim();
-        if (g.measureText(essai).width > l - 110 && r.at(-1)) r.push(mot);
-        else r[r.length - 1] = essai;
-      }
-      return r;
-    };
-    while (lignes().length > 2 && taille > 40) taille -= 4;
-    lignes().forEach((x, i) => g.fillText(x, l / 2, 106 + taille * (i + 1) * 0.98));
-    const y = 130 + taille * lignes().length * 0.98;
-    g.fillStyle = g.createPattern(toile2d(22, 22, (m) => { // points Ben-Day en quinconce
-      m.fillStyle = "#7083e6";
-      for (const [a, b] of [[5.5, 5.5], [16.5, 16.5]]) { m.beginPath(); m.arc(a, b, 4.6, 0, 7); m.fill(); }
-    }), "repeat");
-    g.fillRect(55, y + 8, l - 110, h - y - 56);
-    if (photo) {
-      const k = min((l - 70) / photo.width, (h - y - 26) / photo.height);
-      g.drawImage(photo, (l - photo.width * k) / 2, h - 34 - photo.height * k, photo.width * k, photo.height * k);
-    }
-    g.fillStyle = "#1a1d1e";
-    g.fillRect(50, h - 36, l - 100, 5);
-  });
   const mot = (texte, couleur) => toile2d(1024, 512, (g, l, h) => { // mot tamponné, encre irrégulière
     g.fillStyle = couleur;
     g.textAlign = "center";
@@ -295,6 +261,143 @@ globalThis.Decors = (() => {
     g.fillText(texte, l / 2, h * 0.55);
   });
 
+  // --- Paris en papier ------------------------------------------------------------------------
+  const FENETRES = 0.25; // façade à fenêtres, dessinées par la carte graphique
+  const FER = rgb("#a8593a"), ZINC = rgb("#8e9fb8"), PIERRE = ["#f3ead6", "#eadfc8", "#f7f0e0", "#e4d6ba"].map(rgb), FLEUVE = rgb("#9aa8ee");
+  function poutre(d, a, b, e, c) { // barre droite entre deux points
+    const [x, y, z] = [0, 1, 2].map((i) => b[i] - a[i]), l = Math.hypot(x, y, z);
+    d.ici(...a, () => { d.tourner("y", Math.atan2(x, z)); d.tourner("x", Math.atan2(Math.hypot(x, z), y)); d.boite(0, 0, 0, e, l, e, c); });
+  }
+  function tourEiffel(d, t) { // haute de 8 : quatre pieds courbes, trois étages, un phare
+    const profil = [[1.55, 0], [1.02, 1.5], [0.68, 2.9], [0.36, 4.6], [0.16, 6.3], [0.07, 7.4]], ep = [0.3, 0.24, 0.19, 0.14, 0.1];
+    for (let k = 0; k < 5; k++) for (const [sx, sz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const [r0, y0] = profil[k], [r1, y1] = profil[k + 1];
+      poutre(d, [sx * r0, y0, sz * r0], [sx * r1, y1, sz * r1], ep[k], FER);
+      if (k < 3) { // croisillons
+        const [a, b] = sx === sz ? [[sx * r0, y0, sz * r0], [-sx * r1, y1, sz * r1]] : [[sx * r0, y0, sz * r0], [sx * r1, y1, -sz * r1]];
+        if (k) poutre(d, a, b, 0.07, FER);
+      }
+    }
+    for (const [y, l, h] of [[1.45, 2.5, 0.2], [2.85, 1.75, 0.18], [6.25, 0.55, 0.16]]) d.boite(0, y, 0, l, h, l, FER);
+    for (const [x, z, a] of [[0, 1.3, 0], [0, -1.3, 0], [1.3, 0, 1], [-1.3, 0, 1]]) for (let i = 0; i < 6; i++) { // arches
+      const u = (i / 6) * PI, v = ((i + 1) / 6) * PI, q = (w) => (a ? [x, 0.35 + sin(w) * 0.85, cos(w) * 0.95] : [cos(w) * 0.95, 0.35 + sin(w) * 0.85, z]);
+      poutre(d, q(u), q(v), 0.09, FER);
+    }
+    d.cylindre(0, 7.3, 0, 0.035, 0.9, FER);
+    d.boule(0, 7.45, 0, (t * 0.7) % 1 < 0.5 ? 0.16 : 0.11, JAUNE, true);
+  }
+  function arcDeTriomphe(d) {
+    for (const s of [-1, 1]) d.boite(s * 0.72, 0, 0, 0.7, 1.5, 0.95, PIERRE[1]);
+    d.boite(0, 1.5, 0, 2.14, 0.42, 0.95, PIERRE[1]);
+    d.boite(0, 1.92, 0, 2.34, 0.12, 1.12, PIERRE[2]);
+    d.boite(0, 2.04, 0, 2.1, 0.34, 0.92, PIERRE[1]);
+    d.boite(0, 2.38, 0, 2.3, 0.08, 1.05, PIERRE[2]);
+  }
+  // Immeubles : tirés au sort une fois pour toutes, hors des places réservées aux monuments.
+  const PATES = (() => {
+    const r = globalThis.Feuilles.alea(23), l = [];
+    for (let gz = 0; gz < 9; gz++) for (let gx = -13; gx <= 13; gx++) {
+      const x = gx * 1.72 + (r() - 0.5) * 0.3, z = -1.2 - gz * 1.75 + (r() - 0.5) * 0.25;
+      const h = 0.95 + 1.15 * r() ** 1.4 + gz * 0.05, a = [r(), r(), r()];
+      if ((abs(x) < 6.3 && z > -5.6) || Math.hypot(x - 8.6, z + 6.6) < 3 || (abs(x + 8.2) < 2.1 && z > -3.4) || (abs(x - 8.4) < 3.3 && z > -2.6)) continue;
+      l.push({ x, z, l: 1.18 + 0.3 * a[0], p: 1.2 + 0.25 * a[1], h, c: PIERRE[floor(a[2] * 4)], quand: 0.15 + 0.055 * Math.hypot(x, z + 3), cheminee: a[0] - 0.5 });
+    }
+    return l;
+  })();
+  const nuage = (d, k, c) => { for (const [x, y, r] of [[-0.9, 0, 0.5], [-0.2, 0.22, 0.72], [0.62, 0.05, 0.55], [1.15, -0.05, 0.34]]) d.boule(x * k, y * k, 0, r * k, c); };
+  function paris(d, m, c) { // la ville se déplie en cercles, à partir de la fresque
+    for (const b of PATES) {
+      const k = m.pop(b.quand);
+      if (k < 0.01) continue;
+      d.boite(b.x, 0, b.z, b.l, b.h * k, b.p, b.c, FENETRES);
+      d.boite(b.x, b.h * k, b.z, b.l * 1.04, 0.07 * k, b.p * 1.04, PIERRE[2]);
+      d.boite(b.x, (b.h + 0.07) * k, b.z, b.l * 0.9, 0.3 * k, b.p * 0.88, ZINC);
+      d.boite(b.x + b.cheminee * 0.7, (b.h + 0.3) * k, b.z, 0.16, 0.3 * k, 0.3, FER);
+    }
+    d.ici(8.6, 0, -6.6, () => { d.echelle(1.12, 1.12 * m.pop(0.55), 1.12); tourEiffel(d, m.t); });
+    d.ici(-8.2, 0, -1.3, () => { d.echelle(1.15, 1.15 * m.pop(0.45), 1.15); d.tourner("y", 0.35); arcDeTriomphe(d); });
+    d.ici(8.4, 0, -0.9, () => { d.echelle(1.25, 0.85 * m.pop(0.7), 0.9); temple(d, m.t, PIERRE[2]); });
+    // la Seine, ses quais, deux ponts et un bateau
+    const eau = m.pop(0.2);
+    d.boite(0, 0.01, 4.3, 52 * eau, 0.03, 2.5, FLEUVE, 1);
+    for (const z of [2.95, 5.65]) d.boite(0, 0, z, 52 * eau, 0.16, 0.22, PIERRE[1]);
+    for (let i = 0; i < 16; i++) { const u = (i * 0.618 + m.t * 0.006 * (1 + (i % 3))) % 1; d.boite(-24 + 48 * u, 0.045, 3.4 + (i % 5) * 0.45, 0.9 + (i % 3) * 0.4, 0.012, 0.05, PAPIER, 1); }
+    for (const x of [-6.4, 6.4]) d.ici(x, 0, 4.3, () => {
+      const k = m.pop(0.9);
+      d.echelle(1, k, 1);
+      d.boite(0, 0.42, 0, 1.05, 0.14, 3.2, PIERRE[2]);
+      for (const s of [-0.5, 0.5]) d.boite(s, 0.56, 0, 0.07, 0.16, 3.2, PIERRE[1]);
+      for (const z of [-0.6, 0.6]) d.boite(0, 0, z, 0.9, 0.42, 0.3, PIERRE[1]);
+    });
+    for (const [vite, dec, sens, col] of [[0.022, 0.36, 1, ROUGE], [0.017, 0.8, -1, JAUNE]]) { // bateaux-mouches
+      const u = (m.t * vite + dec) % 1, x = sens * (-19 + 38 * u);
+      d.ici(x, 0.06 + 0.02 * sin(m.t * 2 + dec * 9), sens > 0 ? 4.75 : 3.8, () => {
+        d.echelle(0.62 * m.pop(1));
+        d.boite(0, 0, 0, 3.1, 0.3, 0.86, col);
+        d.ici(sens * 1.55, 0.15, 0, () => { d.tourner("y", PI / 4); d.boite(0, -0.15, 0, 0.6, 0.3, 0.6, col); });
+        d.boite(-0.1, 0.3, 0, 2.5, 0.34, 0.7, PAPIER, FENETRES);
+        d.boite(-0.1, 0.64, 0, 2.6, 0.07, 0.78, col);
+        for (let i = 0; i < 4; i++) d.boule(-1 + i * 0.6, 0.84, 0, 0.13, PEAUX[i]);
+      });
+    }
+    for (let i = 0; i < 15; i++) { const x = -15.4 + i * 2.2; if (abs(abs(x) - 6.4) > 0.8) d.ici(x, 0, 2.45, () => { d.echelle(0.72 * m.pop(0.8 + 0.03 * i)); arbre(d, 0, 0, 1); }); }
+    for (let i = 0; i < 6; i++) { // voitures sur le quai
+      const sens = i % 2 ? 1 : -1, u = (m.t * (0.03 + 0.008 * (i % 3)) + i * 0.29) % 1;
+      d.ici(sens * (-18 + 36 * u), 0.05, 1.45 + 0.4 * (i % 2), () => { d.echelle(0.5 * m.pop(1.1)); d.boite(0, 0, 0, 1, 0.3, 0.5, HABITS[i]); d.boite(-0.05, 0.3, 0, 0.55, 0.24, 0.44, PAPIER); });
+    }
+    [[-12.5, 9.5, -9, 1.5], [-4, 14.6, -12, 1.2], [12.6, 11.4, -10, 1.4], [16, 7.6, -12, 1]].forEach(([x, y, z, k], i) => d.ici(x + sin(m.t * 0.1 + i * 2) * 1.2, y, z, () => { d.echelle(m.pop(0.5 + i * 0.15)); nuage(d, k, c.feuille); }));
+    d.ici(-7.6, 6.4, -5, () => { d.echelle(0.95 * m.pop(1.3)); montgolfiere(d, m.t, ORANGE); });
+    d.ici(12.4, 7.4, -7, () => { d.echelle(0.75 * m.pop(1.5)); montgolfiere(d, m.t + 3, VERT); });
+  }
+
+  // --- fresque : une image par face, une feuille par case ---------------------------------------
+  const serrer = (c) => c.reduce((n, v) => n * 256 + Math.round(255 * borner(v)), 0); // trois couleurs en un nombre
+  function cases(l, h, dessiner) { // l'image réduite à l × h cases : moyenne de 4 × 4 pixels
+    const F = 4, p = toile2d(l * F, h * F, dessiner).getContext("2d").getImageData(0, 0, l * F, h * F).data, r = new Float32Array(l * h * 4);
+    for (let y = 0; y < h * F; y++) for (let x = 0; x < l * F; x++) {
+      const o = 4 * (y * l * F + x), k = 4 * (floor(y / F) * l + floor(x / F)), a = p[o + 3] / 255 / (F * F);
+      for (let c = 0; c < 3; c++) r[k + c] += (p[o + c] / 255) * a;
+      r[k + 3] += a;
+    }
+    return r;
+  }
+  let visage = null; // le même portrait sert à l'ouverture et à la fin
+  function portrait(photo, l, h) { // sept tons d'encre pour le visage ; le fond, trouvé depuis les bords, passe en bleu
+    const p = cases(l, h, (g, L, H) => { g.imageSmoothingQuality = "high"; g.drawImage(photo, 10, 0, 780, 900, 0, 0, L, H); });
+    const dehors = new Uint8Array(l * h), file = [];
+    const voir = (i, j) => {
+      const k = j * l + i;
+      if (i < 0 || j < 0 || i >= l || j >= h || dehors[k] || p[4 * k + 3] > 0.075) return;
+      if (j > h * 0.655 && i > l * 0.352 && i < l * 0.79) return; // le col blanc touche le fond : il reste blanc
+      dehors[k] = 1;
+      file.push([i, j]);
+    };
+    for (let i = 0; i < l; i++) voir(i, 0);
+    for (let j = 0; j < h; j++) { voir(0, j); voir(l - 1, j); }
+    while (file.length) { const [i, j] = file.pop(); voir(i + 1, j); voir(i - 1, j); voir(i, j + 1); voir(i, j - 1); }
+    const bleus = ["#6f82e4", "#93a2ee"].map((x) => serrer(rgb(x)));
+    return Uint32Array.from({ length: l * h }, (_, k) => {
+      const i = k % l, j = floor(k / l);
+      if (min(i, j, l - 1 - i, h - 1 - j) < 2) return serrer(ENCRE);
+      if (dehors[k]) return bleus[(floor(i / 2) + floor(j / 2)) % 2];
+      return serrer(meler(PAPIER, ENCRE, Math.round(6 * lisse((p[4 * k + 3] - 0.03) / 0.84)) / 6));
+    });
+  }
+  function affiche(l, h, fond, lignes) { // le verso : quelques mots, aussi grands que possible
+    const p = cases(l, h, (g, L, H) => {
+      g.fillStyle = fond;
+      g.fillRect(0, 0, L, H);
+      g.textAlign = "center";
+      g.textBaseline = "alphabetic";
+      const tailles = lignes.map(([x]) => { g.font = "900 100px Archivo, 'Arial Black', sans-serif"; return min((100 * L * 0.88) / g.measureText(x).width, (H * 0.86) / 0.72); });
+      const total = tailles.reduce((a, t) => a + t * 0.72, 0), jeu = min(0.055 * H, max(0, (H * 0.9 - total) / max(1, lignes.length - 1)));
+      const k = min(1, (H * 0.9 - jeu * (lignes.length - 1)) / total);
+      let y = (H - total * k - jeu * (lignes.length - 1)) / 2;
+      lignes.forEach(([x, c], i) => { const t = tailles[i] * k; g.font = `900 ${t}px Archivo, 'Arial Black', sans-serif`; g.fillStyle = c; g.fillText(x, L / 2, y + t * 0.72); y += t * 0.72 + jeu; });
+    });
+    return Uint32Array.from({ length: l * h }, (_, k) => serrer([p[4 * k], p[4 * k + 1], p[4 * k + 2]]));
+  }
+
   // --- scènes ---------------------------------------------------------------------------------
   const pc = (x) => `${Math.round(100 * x)} %`;
   // format des feuilles : une pile de `n` monte à `haut`, sur une base de `l` × `p`
@@ -308,45 +411,65 @@ globalThis.Decors = (() => {
     : { feuille: PAPIER, neutre: GRIS, accent: JAUNE, corps: CREME, pale: rgb("#e9e3d6") };
 
   const SCENES = {
-    // Ouverture : une presse sort la une, avec la question et le portrait.
-    presse({ photo, titre, bandeau, c }) {
-      let image = null;
+    // Ouverture et final : au-dessus d'un Paris en papier, les feuilles s'assemblent en un portrait
+    // géant, une feuille par article. Au verso, la question ; à la fin, la réponse.
+    fresque({ photo, total, verdict, final, c }) {
+      const l = Math.round(Math.sqrt((total * 780) / 900)), h = floor(total / l), PAS = 0.0745, L = l * PAS, H = h * PAS, Y = 1.15, Z = -3;
+      const mots = final ? verdict.toUpperCase().split(/\s+/) : ["?"];
+      const verso = () => final ? affiche(l, h, "#1a1d1e", mots.map((x) => [x, x === "NON" ? "#ff6a4d" : "#fffdf6"])) : affiche(l, h, "#ffd166", mots.map((x) => [x, "#1a1d1e"]));
+      const MONTAGE = final ? 3.7 : 5.2;
+      let montree = false, geste = -9, plan = null;
       return {
-        feuilles: { type: "tours", x: 0, y: 0, z: 0, cols: 2, rangees: 2, l: 0.8, p: 1.05, e: 0.035, couleur: c.feuille, tours: [{ n: 150, x: 4.5, z: 0.7 }, { n: 84, x: -4.5, z: 0.9 }] },
-        camera: { y: 4.15, l: 9.4, h: 9.3, tour: -0.3, haut: 0.13, portee: 9 },
-        rythme: [1.6, 0.9, 3],
-        preparer(texture) { image ||= texture(une(photo(), titre, bandeau)); },
+        get feuilles() { // calculées à la première demande : la fin n'alourdit pas l'ouverture
+          return (plan ||= { type: "fresque", x: 0, y: Y, z: Z, cols: l, rangees: h, pas: PAS, recto: (visage ||= portrait(photo(), l, h)), verso: verso(), couleur: c.feuille });
+        },
+        camera: { x: 0.4, y: 6.55, z: -2, l: 15.8, h: 14.4, tour: -0.2, haut: 0.17, portee: 15, etroit: { x: 0, l: 11.6, h: 13.4 } },
+        rythme: final ? [1.7, 1.5, 2.4] : [2, 2.7, 2.4],
+        mode: 4,
+        approche: final ? 0 : 0.42, // en défilant, on s'avance vers le portrait
+        envol: { y: 7, recul: 0.75, tour: 1.15, haut: 0.95 }, // point de départ de la caméra, haut dans le ciel
+        mur: { z: Z, x: L / 2 + 0.5, bas: Y - 0.5, haut: Y + H + 0.5 },
+        // à l'ouverture, la nuée arrive derrière le lecteur et passe par-dessus son épaule
+        depart(im) {
+          const n = im.rangs.length, C = globalThis.Feuilles.CHAMPS, t = im.t.slice(), v = new Float32Array(3 * n), r = globalThis.Feuilles.alea(41);
+          for (let i = 0; i < n; i++) {
+            const q = im.rangs[i], a = 11 * q + 1.5 * r(), e = 4 + 6 * Math.sqrt(r()), k = 0.7 + 0.6 * r();
+            t.set([cos(a) * e * 1.5 - 3, 11 + sin(a) * e * 0.8, 9 + 30 * q + 4 * r()], C * i);
+            t.set([0.34 * k, 0.012, 0.46 * k], C * i + 8);
+            t.set(r() < 0.14 ? JAUNE : c.feuille, C * i + 12);
+            v.set([-sin(a) * 9, cos(a) * 5, -7], 3 * i);
+          }
+          return { ...im, t, v };
+        },
+        entrer() { montree = false; geste = -9; },
+        clic(t, p, m) { m.vague(p ? p[0] : 0, p ? p[1] : Y); geste = t; },
+        effleurer(t) { geste = t; },
         objets(d, m) {
-          this.preparer(m.texture);
-          const sort = etape(m.age, 0.7, 3.1), cadence = m.age < 3.1 ? 7 : 1.1, tour = m.age < 3.1 ? m.age * 7 : 21.7 + (m.age - 3.1) * 1.1;
-          const tremble = m.age < 3.1 ? sin(m.t * 46) * 0.018 : 0;
-          d.ici(0, tremble, 0, () => {
-            const k = m.pop(0.05);
-            d.echelle(1, k, 1);
-            d.boite(0, 0, 0, 7.2, 0.35, 3.2, SOMBRE);
-            d.boite(0, 0.35, 0, 6.3, 0.95, 2.5, c.corps);
-            for (const s of [1, -1]) {
-              d.boite(s * 3.2, 0.35, 0, 0.42, 2.35, 2.7, BLEU);
-              d.roue(s * 3.55, 1.95, 0.42, 0.62, 0.24, JAUNE, 0);
-              d.boule(s * 3.2, 2.86, 0, 0.17, ROUGE);
+          paris(d, m, c);
+          d.ici(0, 0, Z, () => { // l'échafaudage qui porte la fresque
+            d.echelle(1, m.pop(0.1), 1);
+            for (const s of [-1, 1]) {
+              d.boite(s * (L / 2 + 0.16), 0, -0.1, 0.2, Y + H + 0.45, 0.2, BOIS);
+              poutre(d, [s * L * 0.36, 0, -3], [s * L * 0.36, H * 0.72, -0.3], 0.16, BOIS);
             }
-            for (let i = 0; i < 5; i++) d.boite(-2 + i, 0.62, 1.27, 0.62, 0.36, 0.05, i === floor(m.t * cadence * 0.7) % 5 ? JAUNE : ACIER, i === floor(m.t * cadence * 0.7) % 5);
+            d.boite(0, Y - 0.34, -0.1, L + 0.9, 0.2, 0.34, BOIS);
+            d.boite(0, Y + H + 0.14, -0.1, L + 0.9, 0.2, 0.3, BOIS);
+            for (let i = 0; i < 6; i++) d.boite(-L / 2 + 0.6 + (i * (L - 1.2)) / 5, 0, -0.1, 0.16, Y - 0.3, 0.16, BOIS);
           });
-          // rouleaux : des bandes montrent qu'ils tournent ; engrenages sur le côté
-          for (const [z, s] of [[0.5, 1], [-0.5, -1]]) d.ici(0, 1.95, z, () => {
-            d.echelle(m.pop(0.25));
-            d.tourner("x", s * tour);
-            d.cylindre(0, 0, 0, 0.45, 5.9, ACIER, "x");
-            for (let i = 0; i < 6; i++) d.ici(0, 0, 0, () => { d.tourner("x", (i * PI) / 3); d.boite(0, 0.42, 0, 5.8, 0.06, 0.09, SOMBRE); });
-          });
-          for (const [z, y, r, s, col] of [[0.62, 1.95, 0.72, 1, ROUGE], [-0.62, 1.95, 0.72, -1, JAUNE], [0.1, 0.92, 0.5, -1.4, PAPIER]])
-            for (const x of [3.75, -3.75]) d.ici(x, y, z, () => { d.echelle(m.pop(0.35)); d.tourner("y", PI / 2); d.roue(0, 0, 0, r, 0.22, col, -s * tour + (s < 0 ? 0.31 : 0)); d.cylindre(0, 0, 0, 0.13, 0.4, SOMBRE, "z"); });
-          // la page monte entre les rouleaux, par à-coups pendant l'impression
-          const h = 6.5, cran = sort < 1 ? sort - 0.012 * abs(sin(m.t * 23)) * (1 - sort) : 1;
-          const sortie = cran * m.reste;
-          if (sortie > 0.01) d.ici(0, 1.95 - h * (1 - sortie), 0, () => d.page({ image, l: 5.05, h, couleur: PAPIER, sort: 1 - sortie, pli: 0.55 * sortie, vent: 0.16 * sort }));
-          avion(d, m.t * 0.55, 0, 6.4, -0.5, 5.4, 3.4, 0.95 * m.pop(2.2), c.accent);
-          avion(d, m.t * 0.42 + 2.5, 0.6, 3.6, 0, 6.2, 4.6, 0.75 * m.pop(2.6), PAPIER, -1);
+          const nb = final ? 46 : 13; // les passants lèvent la tête
+          for (let i = 0; i < nb; i++) {
+            const u = (i * 0.618) % 1, v = (i * 0.383 + 0.2) % 1;
+            personne(d, -5.6 + 11.2 * u, 0, -1.6 + 2.6 * v, 0.66 * m.pop(1 + 0.03 * i), i, m.t * (final && montree ? 7 : 2.4) + i * 1.3);
+          }
+          for (const [vite, dec, x, y, z, rx, rz, k, col, s] of [[0.42, 0, 0, 8, -2, 8.5, 5, 0.95, JAUNE, 1], [0.34, 2.5, 1, 11, -3, 9.5, 6, 0.8, PAPIER, -1], [0.5, 4, -1, 4.4, 1, 7.5, 2.4, 0.7, ROUGE, 1]])
+            avion(d, m.t * vite + dec, x, y, z, rx, rz, k * m.pop(1.6), col, s);
+          if (m.reste < 1 || m.age < MONTAGE) return;
+          if (final && !montree) { m.vague(-L / 2, Y); geste = m.t + 2; } // la réponse se retourne, feuille après feuille
+          if (!final) { // sans geste du lecteur, un souffle montre de temps en temps qu'il y a un verso
+            const u = ((m.age - MONTAGE) % 9) / 1.7;
+            if (u < 1 && m.t - geste > 4) m.toucher(-L / 2 + L * u, Y + H * (0.5 + 0.3 * sin(u * 6.3)));
+          }
+          montree = true;
         },
       };
     },
@@ -358,7 +481,7 @@ globalThis.Decors = (() => {
       const images = [], u = Array(nb).fill(0), vues = Array(nb).fill(false);
       const fil = (x) => 6.75 - 0.45 * (1 - ((x + 2.425) / 3.875) ** 2); // la corde pend un peu
       const repos = (k) => { const x = -5.35 + (k * 5.85) / max(1, nb - 1); return [x, fil(x) - H * 0.25, Z + 0.06, 0.25]; };
-      const DEVANT = [-2.35, 0.55, 2.3, 1], SORTIE = [KX, 1.7, 1.1, 0.1];
+      const DEVANT = [-2.35, 0.55, 2.3, 1], SORTIE = [KX, 1.7, 1.1, 0.1], CLIENTS = [[1.7, 2.5], [2.95, 2.9], [4.05, 2.35]];
       let courant = -1, depuis = 0, tenu = false, avant = 0, tour = 0, panneau = null;
       const image = (k, texture) => (images[k] ||= texture(coupure(coupures[k])));
       const aller = (k, t) => { if (k === 0 && courant === nb - 1) tour++; courant = k; depuis = t; annoncer(k); };
@@ -424,13 +547,13 @@ globalThis.Decors = (() => {
             });
           });
 
-          [[2.2, 2.5], [3.65, 2.9], [4.9, 2.35]].forEach(([x, z], i) => personne(d, x, 0, z, m.pop(0.7 + i * 0.12), i, m.t * 3.2 + i * 1.4));
+          CLIENTS.forEach(([x, z], i) => personne(d, x, 0, z, m.pop(0.7 + i * 0.12), i, m.t * 3.2 + i * 1.4));
           avion(d, m.t * 0.4, 0.4, 6.2, -2.6, 7.4, 2.2, 0.85 * m.pop(1.8), c.accent);
         },
         // les clients en parlent, chacun son tour
         reperes: ["libéral !", "ultralibéral !", "néolibéral !"].map((texte, i) => ({
           texte, classe: "bulle haut",
-          place: (m) => { const p = (m.t * 0.24 + 1 - i / 3) % 1; return [[2.2, 3.65, 4.9][i], 1.5, [2.5, 2.9, 2.35][i], lisse(p * 14) * lisse((0.36 - p) * 14)]; },
+          place: (m) => { const p = (m.t * 0.24 + 1 - i / 3) % 1; return [CLIENTS[i][0], 1.5, CLIENTS[i][1], lisse(p * 14) * lisse((0.36 - p) * 14)]; },
         })),
       };
     },

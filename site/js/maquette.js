@@ -100,12 +100,14 @@ globalThis.Maquette = (() => {
   layout(location=9) in float aRang;
   uniform float uTemps, uDebut; uniform vec3 uDecal; uniform vec3 uRythme; uniform int uMode; uniform vec4 uM;
   uniform vec4 uChoc; uniform vec3 uBal; uniform vec4 uPassage;
+  uniform vec3 uDoigt[32], uVague[3]; uniform int uNbDoigts, uNbVagues; uniform float uFace; // x, y, instant
   out vec4 oPos, oQuat, oTaille, oCouleur, oVitesse;
   float h1(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
   vec4 qm(vec4 a, vec4 b) { return vec4(a.w * b.xyz + b.w * a.xyz + cross(a.xyz, b.xyz), a.w * b.w - dot(a.xyz, b.xyz)); }
   vec4 autour(vec3 a, float t) { return vec4(a * sin(t * .5), cos(t * .5)); }
-  void but(float t, float id, vec3 ax, out vec3 p, out vec4 q, out vec3 l) {
-    p = aB0.xyz; q = aB1; l = aB2.xyz;
+  vec3 couleurDe(float n) { return vec3(floor(n / 65536.), mod(floor(n / 256.), 256.), mod(n, 256.)) / 255.; }
+  void but(float t, float id, vec3 ax, out vec3 p, out vec4 q, out vec3 l, out vec4 c) {
+    p = aB0.xyz; q = aB1; l = aB2.xyz; c = vec4(aB3.xyz, 0.);
     float f = aB0.w;
     if (uMode == 1) { // tourbillon autour de l'axe de la caméra
       float a = f * t, c = cos(a), s = sin(a);
@@ -117,13 +119,35 @@ globalThis.Maquette = (() => {
       p.x += sin(t * f * .9 + id) * .55;
       l *= smoothstep(0., 1.4, u) * smoothstep(0., 1.4, H - u);
       q = qm(autour(ax, t * f * .8), q);
+    } else if (uMode == 4 && f > 0.) { // fresque : le vent la fait onduler, vagues et doigt retournent les feuilles
+      float tours = uFace, g = 0.;
+      for (int i = 0; i < uNbVagues; i++) {
+        float a = clamp((t - uVague[i].z - distance(p.xy, uVague[i].xy) / 8.) / .8, 0., 1.);
+        a = a * a * (3. - 2. * a);
+        tours += a;
+        p.z += sin(a * 3.14159) * .8;
+      }
+      for (int i = 0; i < uNbDoigts; i++) {
+        float d = distance(p.xy, uDoigt[i].xy), a = t - uDoigt[i].z - d * .12;
+        g = max(g, smoothstep(0., .4, a) * (1. - smoothstep(2.6, 3.4, a)) * smoothstep(1.15, .85, d));
+      }
+      tours += g;
+      p.z += sin(g * 3.14159) * .45 + .15 * sin(aB0.x * .8 + t * 1.3) + .1 * sin(aB0.y * 1.1 - t * .9);
+      float phi = tours * 3.14159265;
+      if (cos(phi) < 0.) c.xyz = couleurDe(aB3.w);
+      c.w = 1.;
+      q = qm(autour(vec3(0., 1., 0.), phi + .16 * sin(aB0.x * .8 + aB0.y * .5 + t * 1.3)), q);
+    } else if (uMode == 4) { // les feuilles en trop tournent autour, comme des oiseaux
+      float a = t * f + id * 2.4;
+      p += vec3(cos(a) * (6.5 + 2.5 * h1(id)), sin(a * 1.7) * .9, sin(a) * 4.);
+      q = qm(autour(ax, t * 1.2 + id), q);
     } else if (uMode == 3 && f != 0.) p.y += sign(f) * uBal[int(abs(f) + .5) - 1]; // plateaux de balance
   }
-  void etat(float t, out vec3 p, out vec4 q, out vec3 l, out vec3 c) {
+  void etat(float t, out vec3 p, out vec4 q, out vec3 l, out vec4 c) {
     float id = float(gl_InstanceID), r = h1(id + .37), r2 = h1(id + 7.1), r3 = h1(id + 3.3);
     vec3 ax = normalize(vec3(r - .5, r2 - .5, r3 - .5) + 1e-4);
-    vec3 p1, l1; vec4 q1;
-    but(t, id, ax, p1, q1, l1);
+    vec3 p1, l1; vec4 q1, c1;
+    but(t, id, ax, p1, q1, l1, c1);
     float tr = t - uDebut, att = aRang * uRythme.y + r2 * .22, D = uRythme.x * (.8 + .4 * r);
     // en attendant son tour, la feuille continue sur son élan
     float w = clamp(tr, 0., att);
@@ -148,21 +172,21 @@ globalThis.Maquette = (() => {
     q = normalize(mix(q0, q1, e));
     q = qm(q, autour(ax, 6.283185 * floor(1. + 2. * r) * e * loin)); // tours entiers : départ et arrivée exacts
     l = mix(aS2.xyz, l1, smoothstep(.05, .7, k));
-    c = mix(aS3.xyz, aB3.xyz, smoothstep(.15, .8, k));
+    c = mix(aS3, c1, smoothstep(.15, .8, k)); // c.w : couleur à plat, sans trame (fresque)
     // onde de choc au sol : les feuilles sautent l'une après l'autre
     float d = distance(p.xz, uChoc.xy), a = (uChoc.z - d / 13.) / .75;
-    if (a > 0. && a < 1.) {
+    if (a > 0. && a < 1. && uMode != 4) {
       float g = sin(a * 3.14159) * uChoc.w * exp(-d * .13);
       p.y += g * (.35 + .8 * r) * (1. + .2 * p.y);
       q = qm(autour(normalize(vec3(r - .5, 0., r3 - .5) + 1e-4), g * .9 * r2), q);
     }
   }
   void main() {
-    vec3 p, l, c, pa, la, ca; vec4 q, qa;
+    vec3 p, l, pa, la; vec4 q, qa, c, ca;
     etat(uTemps, p, q, l, c);
     etat(uTemps - .02, pa, qa, la, ca);
     vec3 v = (p - pa) / .02;
-    oPos = vec4(p, 0.); oQuat = q; oTaille = vec4(l, 0.); oCouleur = vec4(c, 0.);
+    oPos = vec4(p, 0.); oQuat = q; oTaille = vec4(l, 0.); oCouleur = c;
     oVitesse = vec4(v * min(1., 16. / max(length(v), .001)), 0.);
   }`;
 
@@ -203,20 +227,20 @@ globalThis.Maquette = (() => {
   layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor;
   layout(location=3) in vec4 aF0; layout(location=4) in vec4 aF1; layout(location=5) in vec4 aF2; layout(location=6) in vec4 aF3;
   uniform mat4 uVue, uOmbre; uniform float uBiais;
-  out vec3 vNor, vLoc, vCouleur; flat out vec3 vTaille, vFace; out vec4 vOmbre;
+  out vec3 vNor, vLoc, vCouleur; flat out vec3 vTaille, vFace; out vec4 vOmbre; flat out float vPlat;
   vec3 qv(vec4 q, vec3 v) { return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
   void main() {
     vec3 m = aF0.xyz + qv(aF1, aPos * aF2.xyz);
     gl_Position = uVue * vec4(m, 1.);
     vNor = qv(aF1, aNor); vLoc = aPos; vTaille = aF2.xyz; vFace = abs(aNor);
     vCouleur = aF3.xyz * (.93 + .1 * fract(sin(float(gl_InstanceID) * 78.233) * 43758.5453));
-    vOmbre = uOmbre * vec4(m + vNor * uBiais, 1.);
+    vOmbre = uOmbre * vec4(m + vNor * uBiais, 1.); vPlat = aF3.w;
   }`;
   const FEUILLE_F = `${TETE}
-  in vec3 vNor, vLoc, vCouleur; flat in vec3 vTaille, vFace; in vec4 vOmbre; out vec4 sortie;
+  in vec3 vNor, vLoc, vCouleur; flat in vec3 vTaille, vFace; in vec4 vOmbre; flat in float vPlat; out vec4 sortie;
   ${IMPRIMER} ${ARETES}
   void main() {
-    vec3 c = imprimer(vCouleur, vNor, vOmbre);
+    vec3 c = mix(imprimer(vCouleur, vNor, vOmbre), vCouleur * (.72 + .3 * abs(normalize(vNor).z)), vPlat);
     vec3 t = vec3(trait(vLoc.x, vTaille.x), trait(vLoc.y, vTaille.y), trait(vLoc.z, vTaille.z)) * (1. - vFace);
     sortie = vec4(mix(mix(c, uEncre, .6 * max(t.x, max(t.y, t.z))), uVoile.rgb, voile()), 1.);
   }`;
@@ -245,7 +269,15 @@ globalThis.Maquette = (() => {
   ${IMPRIMER} ${ARETES}
   void main() {
     if (uContour > 0.) { sortie = vec4(mix(uEncre, uVoile.rgb, voile()), 1.); return; }
-    vec3 c = vPlat > .5 ? vCouleur : imprimer(vCouleur, vNor, vOmbre);
+    vec3 base = vCouleur;
+    if (vPlat > .1 && vPlat < .5 && vFace.y < .5) { // façade : des fenêtres, quelques-unes éclairées
+      vec2 m = vec2(vFace.x > .5 ? vTaille.z : vTaille.x, vTaille.y), nb = max(floor(m / vec2(.27, .36)), 1.);
+      vec2 u = (vec2(vFace.x > .5 ? vLoc.z : vLoc.x, vLoc.y) + .5) * nb, f = fwidth(u), v = abs(fract(u) - .5);
+      vec2 b = smoothstep(vec2(.23, .3) + f, vec2(.23, .3) - f, v);
+      float allumee = step(.8, fract(sin(dot(floor(u), vec2(12.99, 78.23)) + vTaille.x * 91.) * 43758.5));
+      base = mix(base, mix(vec3(.3, .35, .42), vec3(1., .82, .4), allumee), b.x * b.y * (1. - smoothstep(.25, .6, max(f.x, f.y))));
+    }
+    vec3 c = vPlat > .5 ? vCouleur : imprimer(base, vNor, vOmbre);
     float t = 0.;
     if (uGenre == 0) { vec3 a = vec3(trait(vLoc.x, vTaille.x), trait(vLoc.y, vTaille.y), trait(vLoc.z, vTaille.z)) * (1. - vFace); t = max(a.x, max(a.y, a.z)); }
     else if (uGenre == 1) t = abs(vLoc.y) < .4999 ? trait(vLoc.y, vTaille.y) : trait(length(vLoc.xz), vTaille.x);
@@ -474,7 +506,7 @@ globalThis.Maquette = (() => {
       const b = axe === "x" ? [0, h, 0, x, -l, 0, 0, y, 0, 0, p, z] : axe === "z" ? [l, 0, 0, x, 0, 0, -p, y, 0, h, 0, z] : [l, 0, 0, x, 0, h, 0, y, 0, 0, p, z];
       const o = lot.nb++ * 16;
       lot.tab.set(composer(rep, b), o);
-      lot.tab[o + 12] = c[0]; lot.tab[o + 13] = c[1]; lot.tab[o + 14] = c[2]; lot.tab[o + 15] = plat ? 1 : 0;
+      lot.tab[o + 12] = c[0]; lot.tab[o + 13] = c[1]; lot.tab[o + 14] = c[2]; lot.tab[o + 15] = +plat || 0; // 1 : couleur à plat ; 0,25 : façade à fenêtres
     }
     const d = {
       // y = bas de la forme pour les objets debout, centre pour les objets couchés
@@ -516,6 +548,7 @@ globalThis.Maquette = (() => {
 
     let w = 1, h = 1, dpr = 1, vue = new Float32Array(16), im = null, tr = null, fronts = [], base = [1, 1, 1], teinteSol = null, fige = false;
     let choc = { x: 0, z: 0, t: -99, force: 0 };
+    let doigts = [], vagues = [], face = 0; // fresque : traces du doigt, vagues en cours, côté visible
     function dimensionner(l, ht, ratio) {
       w = l; h = ht; dpr = ratio;
       toile.width = Math.round(w * dpr);
@@ -535,6 +568,12 @@ globalThis.Maquette = (() => {
       gl.uniform4f(u.uChoc, choc.x, choc.z, t - choc.t, choc.force);
       gl.uniform3fv(u.uBal, bal || [0, 0, 0]);
       gl.uniform4fv(u.uPassage, tr.passage);
+      while (vagues.length && t - vagues[0][2] > 3.2) { vagues.shift(); face = 1 - face; } // vague finie : le mur est retourné
+      gl.uniform1i(u.uNbDoigts, doigts.length);
+      gl.uniform1i(u.uNbVagues, vagues.length);
+      gl.uniform1f(u.uFace, face);
+      if (doigts.length) gl.uniform3fv(u.uDoigt, doigts.flat());
+      if (vagues.length) gl.uniform3fv(u.uVague, vagues.flat());
       gl.bindVertexArray(vaoCalcul[source]);
       gl.bindBuffer(gl.ARRAY_BUFFER, null);
       gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, retour);
@@ -558,7 +597,10 @@ globalThis.Maquette = (() => {
     // Pose les feuilles sans mouvement (ouverture de la page).
     function placer(image, t) {
       const s = new Float32Array(n * 20);
-      for (let i = 0; i < n; i++) for (let c = 0; c < 16; c++) s[i * 20 + c] = image.t[i * 16 + c];
+      for (let i = 0; i < n; i++) {
+        for (let c = 0; c < 15; c++) s[i * 20 + c] = image.t[i * 16 + c];
+        if (image.v) for (let c = 0; c < 3; c++) s[i * 20 + 16 + c] = image.v[i * 3 + c]; // élan de départ
+      }
       gl.bindBuffer(gl.ARRAY_BUFFER, etats[source]);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, s);
       charger(image);
@@ -570,6 +612,7 @@ globalThis.Maquette = (() => {
       calculer(t, libre, bal);
       [source, libre] = [libre, source];
       charger(image);
+      doigts = []; vagues = []; face = 0;
       const vite = 1 - 0.45 * presse;
       tr = { debut: t, decal: premiere ? 0 : -sens * PAS, rythme: [rythme[0] * vite, rythme[1] * vite, rythme[2]], mode, m, passage };
       if (!premiere) { cam[0] -= sens * PAS; choc.t = -99; }
@@ -596,13 +639,29 @@ globalThis.Maquette = (() => {
       return produit(l, v);
     }
     const enClip = (m) => produit(new Float32Array([2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, -1, -1, -1, 1]), m);
-    function sol(px, py) { // pixel → point du sol, ou null si on vise le ciel
+    function regard(px, py) { // pixel → œil et direction
       const x = ((px / w) * 2 - 1 - cam[6]) / ((FOCALE * h) / w), y = (1 - (py / h) * 2 - cam[7]) / FOCALE;
       const ce = Math.cos(cam[5]), se = Math.sin(cam[5]), ct = Math.cos(cam[4]), st = Math.sin(cam[4]), dist = Math.exp(cam[3]);
-      const dir = [x * ct - y * st * se - st * ce, y * ce - se, -x * st - y * ct * se - ct * ce], haut = cam[1] + dist * se;
-      if (dir[1] > -0.02) return null;
-      const k = haut / -dir[1];
-      return k > 90 ? null : [cam[0] + dist * st * ce + dir[0] * k, cam[2] + dist * ct * ce + dir[2] * k];
+      return { oeil: [cam[0] + dist * st * ce, cam[1] + dist * se, cam[2] + dist * ct * ce], dir: [x * ct - y * st * se - st * ce, y * ce - se, -x * st - y * ct * se - ct * ce] };
+    }
+    function sol(px, py) { // point du sol, ou null si on vise le ciel
+      const { oeil, dir } = regard(px, py), k = oeil[1] / -dir[1];
+      return dir[1] > -0.02 || k > 90 ? null : [oeil[0] + dir[0] * k, oeil[2] + dir[2] * k];
+    }
+    function mur(px, py, z) { // point d'un mur debout, à la profondeur z
+      const { oeil, dir } = regard(px, py), k = (z - oeil[2]) / dir[2];
+      return k > 0 ? [oeil[0] + dir[0] * k, oeil[1] + dir[1] * k] : null;
+    }
+    function toucher(x, y, t) { // le doigt retourne les feuilles sur son passage ; elles reviennent seules
+      const [a, b, avant] = doigts.at(-1) || [0, 0, -99], d = Math.hypot(x - a, y - b);
+      if (t - avant < 0.3 && d < 0.35) return;
+      const pas = t - avant < 0.3 ? Math.min(8, Math.ceil(d / 0.7)) : 1; // geste vif : on comble les trous
+      for (let k = 1; k <= pas; k++) doigts.push([a + ((x - a) * k) / pas, b + ((y - b) * k) / pas, t]);
+      doigts = doigts.slice(-32);
+    }
+    function vague(x, y, t) { // toute la fresque se retourne, à partir d'un point
+      if (vagues.length === 3) { vagues.shift(); face = 1 - face; }
+      vagues.push([x, y, t]);
     }
     function projeter(x, y, z) { // point de la scène → pixels de l'écran
       const c = [0, 1, 3].map((l) => vue[l] * x + vue[4 + l] * y + vue[8 + l] * z + vue[12 + l]);
@@ -748,7 +807,7 @@ globalThis.Maquette = (() => {
     }
 
     return {
-      pret, dimensionner, placer, montrer, enMouvement, fond, front, viser, projeter, sol, dessiner, texture,
+      pret, dimensionner, placer, montrer, enMouvement, fond, front, viser, projeter, sol, mur, toucher, vague, dessiner, texture,
       secouer: (f) => { secousse = Math.max(secousse, f); },
       frapper: (x, z, force, t) => { choc = { x, z, t, force }; },
       // réglage de caméra pour montrer `l` × `h` unités dans un rectangle de l'écran

@@ -18,13 +18,15 @@ la page s'affiche en chapitres simples, avec les portraits (`.sans-anime`) et le
 
 :::: {#question .chapitre .scene titre="La question"}
 ::: {.epingle}
-::: {.pas scene="presse"}
+::: {.pas scene="fresque"}
 ::: {.pas-texte}
 [Bilan des présidences Macron · {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .apparait}
 
 [Emmanuel Macron est-il un président *libéral*&nbsp;?]{.phrase .apparait}
 
 [Pour le savoir, regardons les lois adoptées sous sa présidence, article par article.]{.texte .apparait}
+
+[Portrait en {{< var corpus.adoptes >}} feuilles, une par article de loi&nbsp;: passez dessus pour les retourner]{.source-recit .si-anime .apparait}
 
 [Faites défiler]{.defiler}
 :::
@@ -388,6 +390,16 @@ qui peut se tromper · [chercher une autre loi](explorateur.qmd)]{.note-tableau 
 
 :::: {#reponse .chapitre .scene titre="Le bilan"}
 ::: {.epingle}
+::: {.pas scene="fresque"}
+::: {.pas-texte}
+[La réponse]{.etiquette .apparait}
+
+[Alors, Emmanuel Macron est-il un président *libéral*&nbsp;?]{.phrase .apparait}
+
+[Les {{< var corpus.adoptes >}} articles de loi répondent.]{.texte .apparait}
+:::
+:::
+
 ::: {.pas scene="balances"}
 ::: {.pas-texte}
 [Le bilan, {{< var corpus.annee_debut >}}–{{< var corpus.annee_fin >}}]{.etiquette .apparait}

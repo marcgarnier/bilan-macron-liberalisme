@@ -393,6 +393,8 @@
         t, age: 0, naissance: t + (premiere ? 0.1 : 0.42), sortie: 0, reste: 1, sx: 0, sy: 0,
         pop: (k) => Decors.rebond((m.age - k) / 0.7) * m.reste,
         texture: moteur.texture,
+        toucher: (x, y) => moteur.toucher(x, y, m.t),
+        vague: (x, y) => moteur.vague(x, y, m.t),
         choc: (x, z, force, tremble) => { moteur.frapper(x, z, force, m.t); if (tremble) moteur.secouer(tremble); },
       };
       decors[i].entrer?.();
@@ -421,6 +423,7 @@
     }
     function passer(avant, vu, sens, maintenant, vitesse) {
       const d = decors[vu], premiere = avant < 0;
+      if (!premiere) plongeon = 0; // le lecteur avance déjà : la caméra suit tout de suite
       if (premiere) moteur.fond(fonds[fondDe[vu]]);
       else if (fondDe[avant] !== fondDe[vu]) {
         // la couleur part de la pile du domaine si elle est à l'écran, sinon du bord d'où l'on vient
@@ -454,7 +457,7 @@
       fetch("donnees/boussole.csv").then((r) => r.text()).then(lireCsv),
       fetch("donnees/evolution.csv").then((r) => r.text()).then(lireCsv),
       chargerImage("photos/question.png").then((im) => { photo = im; }),
-      document.fonts.load("900 100px Archivo", texteDe(".mot-geant") + texteDe(".phrase") + texteDe(".coupures") + "JOURNAUX"),
+      document.fonts.load("900 100px Archivo", texteDe(".mot-geant") + texteDe(".phrase") + texteDe(".coupures") + texteDe(".verdict") + "JOURNAUX"),
       moteur.pret,
     ]);
 
@@ -473,7 +476,7 @@
         c, nom, noms, ens, lignes, fonds, CLES: DOMAINES, echelle: el.dataset.echelle, total: n, utiles: entier(el),
         coupures: titres.map((li) => ({ titre: li.querySelector(".titre").textContent, journal: li.querySelector(".journal").textContent })),
         annoncer: (k) => titres.forEach((li, j) => li.classList.toggle("courant", j === k)),
-        photo: () => photo, titre: texteDe("#question .phrase"), bandeau: texteDe("#question .etiquette"), texte: texteDe(`#${el.closest(".chapitre").id} .mot-geant`),
+        photo: () => photo, verdict: texteDe(".verdict"), final: !!el.closest("#reponse"), texte: texteDe(`#${el.closest(".chapitre").id} .mot-geant`),
       });
     });
     const etiquettes = etapes.map((el, i) => {
@@ -534,8 +537,17 @@
     // --- gestes du lecteur ---
     let dernierGeste = 0;
     const geste = () => (dernierGeste = temps());
+    // passer sur la fresque retourne les feuilles (au doigt aussi, même en faisant défiler)
+    function effleurer(px, py) {
+      const { mur, effleurer: suite } = decors[visite.i], p = !arret && mur && moteur.mur(px, py, mur.z);
+      if (!p || Math.abs(p[0]) > mur.x || p[1] < mur.bas || p[1] > mur.haut) return;
+      moteur.toucher(p[0], p[1], temps());
+      suite?.(temps());
+    }
+    window.addEventListener("touchmove", (e) => { effleurer(e.touches[0].clientX, e.touches[0].clientY); geste(); }, { passive: true });
     window.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
+      if (!e.target.closest?.(".pas-texte")) effleurer(e.clientX, e.clientY);
       pointeur.x = (e.clientX / w) * 2 - 1;
       pointeur.y = (e.clientY / h) * 2 - 1;
       geste();
@@ -545,7 +557,8 @@
     window.addEventListener("click", (e) => {
       if (arret || !visite || e.target.closest("a, button, input, .deroule, nav, header, footer")) return;
       geste();
-      if (decors[visite.i].clic) return decors[visite.i].clic(visite.m.t);
+      const { clic, mur } = decors[visite.i];
+      if (clic) return clic(visite.m.t, mur && moteur.mur(e.clientX, e.clientY, mur.z), visite.m);
       const p = moteur.sol(e.clientX, e.clientY);
       if (p) visite.m.choc(p[0], p[1], 1.3, 0.008);
     });
@@ -566,16 +579,21 @@
     new ResizeObserver(refaire).observe(recit); // graphiques et polices qui arrivent tard
 
     // --- boucle : pleine cadence quand ça bouge, moins derrière les textes longs ---
-    let tPrec = temps(), yPrec = window.scrollY, dessine = 0, lentes = 0, tourne = 0;
+    let tPrec = temps(), yPrec = window.scrollY, dessine = 0, lentes = 0, tourne = 0, plongeon = 0;
     const suivre = (v, cible, raideur, dt) => v + (cible - v) * (1 - Math.exp(-raideur * dt));
     function viser(t, dt, sauter) {
       const { etroit, ...large } = decors[visite.i].camera, c = w < 900 ? { ...large, ...etroit } : large, calmeIci = decors[visite.i].calme;
       tourne = suivre(tourne, avancee - 0.35, 5, dt);
-      const v = moteur.cadrer(c, zones[visite.i]);
+      const v = moteur.cadrer(c, zones[visite.i]), { approche = 0, envol } = decors[visite.i];
+      v[3] -= approche * lisse(avancee) ** 2;
       const jeu = calmeIci ? 0.35 : 1;
       v[4] += jeu * (0.42 * tourne + 0.045 * Math.sin(t * 0.31) - 0.13 * souris.x);
       v[5] = Math.max(0.02, v[5] + jeu * (0.02 * Math.sin(t * 0.43) + 0.06 * souris.y));
       if (!c.haut) { v[4] *= 0.5; v[5] = jeu * 0.05 * souris.y; } // dans les airs : regard droit
+      if (sauter && envol) { // ouverture : la caméra part du ciel et descend sur la ville
+        plongeon = 1;
+        return moteur.viser([v[0], v[1] + envol.y, v[2], v[3] + envol.recul, v[4] + envol.tour, envol.haut, v[6] * 0.3, v[7], v[8]], true);
+      }
       moteur.viser(v, sauter);
     }
     function vieillir(v, t, dt, part) {
@@ -615,14 +633,19 @@
       }
       viser(t, dt);
       bal = decors[visite.i].bal?.(visite.m) || null;
-      moteur.dessiner(t, dt, { bal, raideur: 3.6, texte: voiles[visite.i],
+      plongeon = Math.max(0, plongeon - dt / 4.5); // descente lente, puis caméra vive
+      moteur.dessiner(t, dt, { bal, raideur: 3.6 - 2.4 * lisse(plongeon * 1.6), texte: voiles[visite.i],
         scenes: [visite, ancienne].filter(Boolean).map((v) => ({ dx: v.dx, objets: (d) => decors[v.i].objets(d, v.m) })) });
       suivreReperes();
     }
-    // ouverture : les premières feuilles tombent du ciel
+    // ouverture : les premières feuilles tombent du ciel, ou arrivent d'où la scène le demande
     dimensionner();
-    const depart = image(actif), haut = { ...depart, t: depart.t.slice() };
-    for (let i = 0; i < n; i++) haut.t[i * Feuilles.CHAMPS + 1] += 7 + 5 * depart.rangs[i];
+    const depart = image(actif);
+    let haut = decors[actif].depart?.(depart);
+    if (!haut) {
+      haut = { ...depart, t: depart.t.slice() };
+      for (let i = 0; i < n; i++) haut.t[i * Feuilles.CHAMPS + 1] += 7 + 5 * depart.rangs[i];
+    }
     moteur.placer(haut, temps());
     pret = true;
     passer(-1, actif, 1, temps(), 0);
