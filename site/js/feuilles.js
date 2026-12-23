@@ -21,7 +21,8 @@ globalThis.Feuilles = (() => {
     return p;
   };
 
-  const CHAMPS = 16; // x y z liberté | quaternion | largeur épaisseur profondeur – | r v b –
+  const CHAMPS = 16; // x y z liberté | quaternion | largeur épaisseur profondeur – | r v b verso
+  // `verso` : couleur de l'autre face d'une feuille de fresque, rangée dans un seul nombre (0xRRVVBB).
   // `cle` : groupe de la feuille (dizaine = domaine, unité = sens), 0 = aucun.
   // `rang` : ordre d'arrivée, de 0 (première) à 1 (dernière).
   function liasse(n) {
@@ -30,13 +31,13 @@ globalThis.Feuilles = (() => {
     return {
       t, cles, rangs,
       reste: () => n - k,
-      poser(x, y, z, q, l, e, p, c, rang = 0.5, cle = 0, libre = 0) {
+      poser(x, y, z, q, l, e, p, c, rang = 0.5, cle = 0, libre = 0, verso = 0) {
         if (k >= n) return;
         const i = k * CHAMPS;
         t[i] = x; t[i + 1] = y; t[i + 2] = z; t[i + 3] = libre;
         t[i + 4] = q[0]; t[i + 5] = q[1]; t[i + 6] = q[2]; t[i + 7] = q[3];
         t[i + 8] = l; t[i + 9] = e; t[i + 10] = p;
-        t[i + 12] = c[0]; t[i + 13] = c[1]; t[i + 14] = c[2];
+        t[i + 12] = c[0]; t[i + 13] = c[1]; t[i + 14] = c[2]; t[i + 15] = verso;
         cles[k] = cle; rangs[k] = Math.min(1, Math.max(0, rang));
         k++;
       },
@@ -107,6 +108,17 @@ globalThis.Feuilles = (() => {
         empiler(b, r, d.moins, x, s.axe, s.z, { ...s, sens: -1, cle: s.cle + 1, de, a });
       });
       ranger(b, r, s.x, s.axe, s.z);
+    },
+    // fresque : un mur debout, une feuille par case, imprimé des deux côtés ; il se monte de bas en
+    // haut. Les feuilles en trop volent autour (liberté négative).
+    fresque(b, r, s) {
+      const { cols, rangees, pas, recto, verso } = s, debout = [Math.SQRT1_2, 0, 0, Math.SQRT1_2];
+      for (let k = 0; k < cols * rangees; k++) {
+        const i = k % cols, j = Math.floor(k / cols), c = recto[k];
+        b.poser(s.x + (i - (cols - 1) / 2) * pas, s.y + (rangees - j - 0.5) * pas, s.z, debout, pas * 1.03, 0.012, pas * 1.03,
+          [(c >> 16) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255], 0.8 * (1 - j / rangees) + 0.06 * Math.sin(i * 0.13) + 0.14 * r(), 0, 1, verso[k]);
+      }
+      while (b.reste() > 0) b.poser(s.x, s.y + rangees * pas * (0.35 + 0.75 * r()), s.z, quelconque(r), 0.3, 0.012, 0.42, s.couleur, r(), 0, -0.6 - 0.8 * r());
     },
     // quelques feuilles qui tombent doucement, sans fin
     neige(b, r, s) {
